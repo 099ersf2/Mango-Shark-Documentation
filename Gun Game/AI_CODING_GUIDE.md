@@ -4,7 +4,9 @@ Give this file to any AI agent before it writes code for the Roblox place **"FPS
 
 Use the [documentation home](index.md) to find system guides. In particular, see the [API guide](api/index.md) (start with its foundations pages: modules, extension points and packets), plus [Siege](SIEGE.md) for the current game mode, [Matchmaking and parties](MATCHMAKING.md) for queues and parties, and [Design decisions](DECISIONS.md) for recorded design answers.
 
-*Updated 2026-11-11.* Read the doc for the system you touch before changing it.
+*Updated 2026-11-28.* Read the doc for the system you touch before changing it.
+
+This place is also where the shared [Game Template](../game-templates/game-template.md) and the drop-in [Gun System](../systems/gun-system/index.md) are kept (`ServerStorage.MangoShark`). Section 14 says how to keep them in step with the game.
 
 ---
 
@@ -59,6 +61,7 @@ ServerScriptService
 StarterPlayer.StarterPlayerScripts.Start   client bootstrap (do not edit)
 StarterGui.Main                all game UI (plus StarterGui.DroneFeed, the drone camera's own ScreenGui)
 ServerStorage.Archive          old systems kept for reference, disabled (do not re-enable)
+ServerStorage.MangoShark       GameTemplate and GunSystem: copies for other games, not loaded (section 14)
 ```
 
 **Where to put a new module:**
@@ -209,7 +212,7 @@ Example = {
 
 - **Sending:** the client calls `packet:Fire(...)`. The server calls `packet:FireClient(player, ...)` for one player, or `packet:Fire(...)` for all.
 - **Receiving:** use `packet.OnServerEvent:Connect(function(player, ...) end)` or `packet.OnClientEvent:Connect(...)`.
-- **Requests that need an answer:** declare `Packet("Name", ...):Response(Packet.Boolean8, Packet.String)`. The client calls `local ok, message = packet:Fire(...)` (it yields, so call it in `task.spawn` from input handlers), and the server sets `packet.OnServerInvoke = function(player, ...) return ok, message end`. See `Match.Admin` and `Drone.Spot`.
+- **Requests that need an answer:** declare `Packet("Name", ...):Response(Packet.Boolean8, Packet.String)`. The client calls `local ok, message = packet:Fire(...)` (it yields, so call it in `task.spawn` from input handlers), and the server sets `packet.OnServerInvoke = function(player, ...) return ok, message end`. See `Drone.Scan` and `Store.Buy`.
 - **Types:** `Packet.Instance` sends an instance; `Packet.Any` sends tables or nil (use it for an argument that may be nil).
 - **Cosmetic, high-frequency traffic** (tracers, aim pitch) goes in `Shared.UnreliablePackets`.
 - **Server checks:** validate every argument's type and range, check timestamps against `workspace:GetServerTimeNow()`, and rate-limit spammable requests with `Helpers.TokenBucket`.
@@ -317,7 +320,7 @@ This is how features change each other without editing each other's code.
 - **Teams:**
     - Teams are our own system (`Systems.Match.TeamService`, `Content.Match.Teams`), not Roblox `Teams`: a player's team is the `Team` attribute. Code that targets enemies must skip players with the same `Team` attribute (see `Client.Guns.AimAssist`), and use `TeamService.AreAllies` on the server. The [match-system guide](MATCH.md) is historical; use [Siege](SIEGE.md) for the current flow.
     - Friendly-fire rules go through `Combat.PreventFriendlyFire` (or a `…DamageMultiplier` point), not hardcoded checks.
-- **Match flow:** `Systems.Match.MatchService` runs matches. A new mode is one ModuleScript in `Content.Match.Modes`. Systems that should reset between matches listen to `Match.Started` (drones do).
+- **Match flow:** `Systems.Games.Siege.SiegeService` runs the match on a reserved match server ([Siege](SIEGE.md), [Code map](CODE_MAP.md#two-kinds-of-server)). `Systems.Match.MatchService` and `Round.RoundService` are legacy; only `TeamService` (the `Team` attribute) is still used. Rewards and stats after a match hook `Siege.Ended`.
 
 ---
 
@@ -352,7 +355,9 @@ Grenades and smoke bombs ([Consumables](CONSUMABLES.md)) are the reference examp
     - NPCs shoot the test player and kill it. Give it high health, or move hostile NPCs aside for the test (put them back after).
     - **Long tool calls time out** and can drop the Studio connection. Start long tests in a temporary Script that logs to a `workspace` attribute, return at once, then read the attribute in short follow-up calls.
     - **Screenshots** show the play client's own camera. To frame a shot, pin the camera from a temporary LocalScript (`BindToRenderStep` at `Enum.RenderPriority.Last.Value + 50`, `Scriptable`). Unbind it and set `Custom` again afterwards, so you never leave the user's camera stuck.
-    - Studio's input tools may not deliver key presses to the game. Drive the live modules from a temporary script instead (section 3).
+    - **Simulated input works** for guns (checked 2026-11-28): Studio's mouse tool held a click and fired 8 rounds, and the keyboard tool's `R` reloaded and `2` switched slots. Read the result from attributes or a temporary script, not from a command-bar `require` (section 3). For anything input can't reach, drive the live modules from a temporary script.
+    - **Don't `require` `Shared.Data` from the command bar or execute Luau** during a playtest: the copy starts a second Scribe, which logs a `CLIENT_HANDSHAKE_TIMEOUT` that isn't a real fault.
+    - **`ScribeNoSave`** (a `workspace` attribute) kicks the player with "data session ended" in a place that was never published. Leave it off there; an unpublished place saves nothing anyway.
     - Test server rules by firing a packet's `OnServerEvent:Fire(player, ...)` from a temporary server Script.
     - Write results to a `workspace` attribute and read them after.
 - **When done:**
@@ -392,7 +397,7 @@ Grenades and smoke bombs ([Consumables](CONSUMABLES.md)) are the reference examp
 
 ## 12. Documentation (part of every change)
 
-The Markdown guides are maintained in the `Gun Game/` folder of `099ersf2/Mango-Shark-Documentation`; [index.md](index.md) is their home page.
+The Markdown guides are maintained in the `Gun Game/` folder of `099ersf2/Mango-Shark-Documentation`; [index.md](index.md) is their home page. The repository holds more than this game: see [For AI agents](../ai-agents.md) for the layout. The site is built from `home/`, `Gun Game/`, `game-templates/` and `systems/` by `hooks/multi_root.py`, so every page in `mkdocs.yml`'s `nav` keeps its folder prefix (`Gun Game/SIEGE.md`).
 
 - **New system:** start from [Documentation authoring](DOC_TEMPLATE.md), then write `<SYSTEM>.md` in `Gun Game/` with the applicable sections:
     - What it is and how it plays
@@ -425,4 +430,28 @@ The Markdown guides are maintained in the `Gun Game/` folder of `099ersf2/Mango-
 - [ ] Per-player state cleaned up on leave; runtime instances cleaned up.
 - [ ] Console clean in a playtest; temporary scripts and test copies deleted.
 - [ ] Docs, the system's `api/` page and `CHANGELOG.md` updated.
+- [ ] If the change touches a module that is also in `ServerStorage.MangoShark`, the asset copy and its page are updated, or the gap is listed in `NEXT_STEPS.md` (section 14).
 - [ ] Report: what changed (scripts and instances), what you tested with results, what you couldn't verify, and any decision the user must make.
+
+---
+
+## 14. The shared assets in `ServerStorage.MangoShark`
+
+Two folders here are copies of this game's code, made for other games: `GameTemplate` (the framework) and
+`GunSystem` (guns, loadouts, movement, without skins). Each is also a download on the docs site.
+
+- **They are not loaded.** Nothing in `ServerStorage` runs. Don't move them, don't require them, and don't
+  re-enable anything inside them.
+- **Tags inside them are parked** in a `MangoSharkTags` attribute instead of real CollectionService tags, so the
+  running game never finds the copies. A copy with a real `ScribeFragment` tag would be added to `Shared.Data` twice
+  and stop it. When you copy a tagged module in, move its tags into that attribute.
+- **Containers that aren't Folders** (`UILoader`, `Main`, `Packets`, `Registry`, `CmdrSetup`) are placeholder clones
+  with `MangoSharkMerge = true`. Their `Install` module merges into the game's own instead of replacing it.
+- **Keep the hierarchy exact.** Modules require each other by path, so a copy works only at the same path.
+- **When you change a shared module** (anything listed in [What is in it](../game-templates/game-template.md#what-is-in-it)
+  or the Gun System's [contents](../systems/gun-system/index.md#what-is-in-it)), copy it over the asset's copy, keep
+  the asset's own changes (no skins, optional dependencies through `FindFirstChild`), and update that page's
+  **Changes**. Saving a new `.rbxm` needs the user: Studio's **Save to File…** is a manual step.
+- **New code that other games could use** should not name Gun Game-only systems (matchmaking, Siege, store, skins)
+  directly. Reach them through extension points or an optional `FindFirstChild` lookup, so the module can go into an
+  asset unchanged.

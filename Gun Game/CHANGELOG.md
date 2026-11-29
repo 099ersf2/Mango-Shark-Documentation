@@ -17,6 +17,12 @@ Recent implementation notes are kept here. Older dated entries are grouped into 
 
 ## Recent changes
 
+## 2026-11-28: AI docs updated for the multi-game site
+
+- **Added:** [For AI agents](../ai-agents.md), the site-wide start page for agents: what to read per task, shared rules, the shared assets, how the site is built. A [CLAUDE.md starter](../game-templates/claude-template.md) for new games.
+- **Changed:** [CLAUDE.md](CLAUDE.md) and the [AI coding guide](AI_CODING_GUIDE.md) now cover `ServerStorage.MangoShark` (new section 14), the multi-folder docs build, and the current match flow (`SiegeService`, not `MatchService`). The packet example points at `Drone.Scan` and `Store.Buy` instead of the removed `Match.Admin` and `Drone.Spot`. The [Code map](CODE_MAP.md) lists what is in `ServerStorage`.
+- **Fixed:** the testing notes said Studio's key-press tool doesn't reach the game. It does: mouse and keyboard input fired, reloaded and switched guns on 2026-11-28. Added the `ScribeNoSave` and command-bar `Shared.Data` warnings.
+
 ## 2026-11-27: Game Template and Gun System assets
 
 - New folder `ServerStorage.MangoShark` with two assets to put into other games, each with an `Install` module (run from the command bar) and a `README`. Nothing in the running game changed: these are copies.

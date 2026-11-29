@@ -80,7 +80,9 @@ hooks:
   - hooks/multi_root.py
 
 nav:
-  - Home: index.md
+  - Home:
+      - index.md
+      - For AI agents: ai-agents.md
   - Gun Game:
       - Overview: Gun Game/index.md
       - Get started:
@@ -173,6 +175,7 @@ nav:
       - game-templates/index.md
       - Game Template asset: game-templates/game-template.md
       - New game docs: game-templates/new-game-docs.md
+      - CLAUDE.md starter: game-templates/claude-template.md
   - Separate systems:
       - systems/index.md
       - Gun System asset: systems/gun-system/index.md

@@ -1,0 +1,89 @@
+# For AI agents
+
+Read this page first when you work in this repository or on any Mango Shark game. It says which file to read for
+each kind of task, the rules every game shares, and how the docs site is built.
+
+*Updated 2026-11-28.*
+
+## What to read first
+
+| You are working on… | Read, in this order |
+| --- | --- |
+| **Gun Game** (SiegeBlox) | [CLAUDE.md](Gun%20Game/CLAUDE.md), [AI coding guide](Gun%20Game/AI_CODING_GUIDE.md), [Code map](Gun%20Game/CODE_MAP.md), then the page for the system you touch |
+| **A new game** | [Game Template asset](game-templates/game-template.md), [New game docs](game-templates/new-game-docs.md), then copy the [CLAUDE.md starter](game-templates/claude-template.md) into the game's folder |
+| **The Game Template** | [Game Template asset](game-templates/game-template.md): what is in it, merge points, how to update it |
+| **A separate system** (Gun System …) | [Separate systems](systems/index.md), then the system's page, such as [Gun System asset](systems/gun-system/index.md) |
+| **Only the docs** | This page, then [Documentation authoring](Gun%20Game/DOC_TEMPLATE.md) |
+
+A game's own `CLAUDE.md` wins over this page when they disagree.
+
+## Rules for every game
+
+Every game is built on the [Game Template](game-templates/game-template.md), so these hold everywhere:
+
+1. **One loader.** Everything loads through `ReplicatedStorage.ModuleLoader`. New code is a ModuleScript under a
+   Folder in a loaded container; client modules get `ClientOnly`. No new Scripts or LocalScripts.
+2. **The server decides.** Clients send intent through `Shared.Packets` / `Shared.UnreliablePackets`; the server
+   checks every request. No RemoteEvents.
+3. **Content is data.** Tuning numbers live in `ReplicatedStorage.Content`.
+4. **UI is built in Studio**, never by scripts. Every feature works with keyboard and mouse, gamepad and touch.
+5. **Extension points, not edits.** Systems change each other through `Shared.Extensions`, so a system can be
+   dropped into another game.
+6. **Off limits:** `ModuleLoader`, the `Start` scripts, `Packages/` and `Utilities/`, plus anything a game's
+   `CLAUDE.md` adds.
+7. **Never publish** a place unless the user asks.
+
+## How the user wants work done
+
+- Do the work inline; don't spawn sub-agents.
+- Verify with numbers in a playtest, and say plainly what you didn't check.
+- Ask before stopping a playtest the user may be playing in. Use Studio's `screen_capture`, never desktop
+  screenshots.
+- Treat the user's personal details as private.
+
+## Shared assets
+
+The template and the separate systems are kept in the Gun Game place under `ServerStorage.MangoShark` and published
+here as `.rbxm` downloads.
+
+| Asset | In the place | Download | Install |
+| --- | --- | --- | --- |
+| Game Template | `ServerStorage.MangoShark.GameTemplate` | [GameTemplate.rbxm](game-templates/GameTemplate.rbxm) | `require(game.ServerStorage.MangoShark.GameTemplate.Install)()` |
+| Gun System | `ServerStorage.MangoShark.GunSystem` | [GunSystem.rbxm](systems/gun-system/GunSystem.rbxm) | `require(game.ServerStorage.MangoShark.GunSystem.Install)()` |
+
+How they are built, so a change keeps working:
+
+- **Same paths as the game.** Each asset mirrors the services (`ReplicatedStorage`, `ServerScriptService`,
+  `StarterPlayer`, `ReplicatedFirst`, `StarterPack`). Modules require each other by path, so keep the hierarchy
+  exact.
+- **`Install` merges.** Anything missing from the game is moved in. Folders and items marked `MangoSharkMerge = true`
+  are merged into. Anything else that already exists is kept and reported as **Kept**.
+- **Tags are parked** in a `MangoSharkTags` attribute, and `Install` turns them back into tags. A real
+  `ScribeFragment` tag on a copy would make the source game's `Shared.Data` add it twice and stop.
+- **Child-merge points** let a system add to the template without editing it: child ModuleScripts of
+  `Shared.Packets`, `Shared.UnreliablePackets` and `Content.Effects.Registry` are merged in name order, and names
+  must be unique.
+- **Saving a new `.rbxm`** is manual: right-click the asset folder in Studio, **Save to File…**, then replace the
+  file in this repository and add a line to the page's **Changes**.
+
+## How this site is built
+
+| Folder | Served at | Holds |
+| --- | --- | --- |
+| `home/` (`docs_dir`) | `/` | The home page and this page |
+| `Gun Game/` | `/Gun Game/` | Everything about Gun Game |
+| `game-templates/` | `/game-templates/` | The Game Template, new game docs, the CLAUDE.md starter |
+| `systems/` | `/systems/` | Separate systems, one folder each |
+
+- `hooks/multi_root.py` adds each folder in its `ROOTS` list to the site at the same path, so relative links between
+  folders work (`../systems/index.md` from `Gun Game/`).
+- Every `nav` entry in `mkdocs.yml` keeps its folder prefix (`Gun Game/SIEGE.md`).
+- A new top-level folder needs three edits: `ROOTS`, `nav`, and the `paths` lists in `.github/workflows/docs.yml`.
+- Don't name a folder `templates/`: MkDocs leaves it out of the site.
+
+## Before you push doc changes
+
+1. `git pull`, and diff each file against yours. Other agents edit this repository too: merge, don't overwrite.
+2. Run `mkdocs build --strict` and fix every warning.
+3. Commit, then check `git show --stat HEAD` for deletions you didn't mean.
+4. Add an entry to the game's `CHANGELOG.md`, or to the asset page's **Changes**.

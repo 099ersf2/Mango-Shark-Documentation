@@ -32,8 +32,8 @@ same pages in the same places in every game.
 
 For a game built on the [Game Template](game-template.md):
 
-1. `CLAUDE.md`: copy Gun Game's, keep the rules that come with the template (one loader, the server decides, content
-   is data, UI built in Studio), and replace the game-specific ones.
+1. `CLAUDE.md`: copy the [CLAUDE.md starter](claude-template.md) and fill in every `<…>`. Gun Game's
+   [CLAUDE.md](../Gun%20Game/CLAUDE.md) is a filled-in example.
 2. `CODE_MAP.md`: start with the template's layout ([What is in it](game-template.md#what-is-in-it)) and add each
    system as it lands.
 3. A page for each [separate system](../systems/index.md) the game installs only if the game changes it; otherwise

@@ -8,7 +8,8 @@ Context for Claude working on this project. Read it before doing anything. For t
 
 - **What it is:** a Roblox FPS game. The place is "FPS": placeId `80699390327837`, universe `10775243847`.
 - **How you work on it:** in Roblox Studio, through the Studio tools (execute Luau, multi-edit, playtests, screenshots). There is no local source tree; the code lives in the place.
-- **Docs:** maintained in the `Gun Game/` folder of `099ersf2/Mango-Shark-Documentation`, with [index.md](index.md) as the documentation home page.
+- **Docs:** maintained in the `Gun Game/` folder of `099ersf2/Mango-Shark-Documentation`, with [index.md](index.md) as this game's home page. The repository also holds the site home (`home/`), the [Game Template](../game-templates/game-template.md) and the [separate systems](../systems/index.md); see [For AI agents](../ai-agents.md).
+- **Shared assets:** `ServerStorage.MangoShark` holds `GameTemplate` and `GunSystem`, copies of this game's code for other games. They aren't loaded; don't move or require them.
 - **Other contributors:** other developers and other AI agents work on the place and on the docs repo at the same time. Keep what they built, and merge with their doc changes rather than overwriting them.
 
 ## Hard rules
@@ -27,7 +28,8 @@ Context for Claude working on this project. Read it before doing anything. For t
 9. **Publishing:** never publish without the user asking. To publish, run `publish-studio.ps1` (it sends Alt+P to Studio).
 10. **Docs, every change:**
     - write the system doc, plus its page under `api/` (and `api/reference/*` for new points, packets, attributes), `CHANGELOG.md` and `NEXT_STEPS.md`;
-    - add new guides to `index.md` and `mkdocs.yml`, then run `mkdocs build --strict`;
+    - add new guides to `index.md` and `mkdocs.yml` (nav paths keep the `Gun Game/` prefix), then run `mkdocs build --strict`;
+    - if you changed a module that is also in `ServerStorage.MangoShark`, update the asset copy and its page, or list the gap in `NEXT_STEPS.md` ([AI coding guide, section 14](AI_CODING_GUIDE.md#14-the-shared-assets-in-serverstoragemangoshark));
     - push them to the docs repo: `git pull`, diff against the repo copy, merge, then copy and commit;
     - check `git show --stat HEAD` for deletions you didn't mean.
 11. **Privacy:** treat the user's personal details as private.
@@ -47,7 +49,8 @@ Context for Claude working on this project. Read it before doing anything. For t
 | Server systems | `ServerScriptService.Modules.Systems.*`: Guns, Combat (KillFeed, DeathCamService, DamageLog), NPC (NPCService, Brain, Tactics, Tasks), Match (MatchService, TeamService), Drones, Showcase, Breakables, Destruction, Lobby, Consumables, Movement, Effects |
 | Client | `ReplicatedStorage.Modules.Client.*`: Guns (GunController, Viewmodel, ThirdPersonGuns, GunEffects, AimAssist), Gadgets (DroneController), Hud (MatchHud, DeathScreen), Core (Menus, MatchMenu), Movement, Settings |
 | Shared | `ReplicatedStorage.Modules.Shared.*`: Packets, Extensions (Any, Product, Fire, Add), PlayerSettings (keybind actions), Data (Scribe) |
-| Content | `ReplicatedStorage.Content.*`: Guns (Definitions, Registry, Skins), NPC (Profiles), Match (Modes, Settings, Teams), Drones, Effects.Registry, Movement.Config |
+| Content | `ReplicatedStorage.Content.*`: Guns (Definitions, Registry, Skins), Classes, Games.Siege, Matchmaking, NPC (Profiles), Drones, Effects.Registry, Movement.Config |
+| Match | `Systems.Games.Siege.SiegeService` on a reserved match server; `Systems.Matchmaking.*` in the lobby. `Match.MatchService` is legacy |
 | Admin commands | Cmdr: `ServerScriptService.Modules.Services.CmdrSetup.Commands` (a `Name` + `NameServer` pair). Admins are listed in `Classes.Admins` |
 
 ## Key facts you'll need
@@ -71,4 +74,6 @@ Context for Claude working on this project. Read it before doing anything. For t
     - leave the lobby;
     - give the test player high health (NPCs shoot it).
 - **Screenshots:** they use the play client's camera. Pin it from a temporary LocalScript at `RenderPriority.Last + 50`, then always restore it.
-- **Studio's key-press tool** doesn't reach the game. Call the module's functions instead.
+- **Simulated input reaches guns:** Studio's mouse and keyboard tools fired, reloaded (`R`) and switched slots (`2`) on 2026-11-28. Read results from attributes, not from a command-bar `require`.
+- **Don't require `Shared.Data` from the command bar** in a playtest: the copy starts a second Scribe and logs a harmless `CLIENT_HANDSHAKE_TIMEOUT`.
+- **`ScribeNoSave`** kicks the player in a place that was never published. Leave it off there.

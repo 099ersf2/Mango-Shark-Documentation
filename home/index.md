@@ -38,6 +38,6 @@ Both are also kept, ready to save again, in the Gun Game place under `ServerStor
 
 !!! note "For AI agents"
 
-    Work on a game starts with that game's `CLAUDE.md` and `AI_CODING_GUIDE.md` (for Gun Game:
-    [CLAUDE.md](Gun%20Game/CLAUDE.md)). Work on a template or a separate system starts with its page here. The site is
-    built from several folders by `hooks/multi_root.py`; add a new top-level folder there and in `nav`.
+    Start with [For AI agents](ai-agents.md): which file to read for each task, the rules every game shares, the
+    shared assets and how this site is built. Work on a game then goes to that game's `CLAUDE.md` (for Gun Game:
+    [CLAUDE.md](Gun%20Game/CLAUDE.md)).

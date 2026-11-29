@@ -152,6 +152,14 @@ Camera render priority: `MovementCamera` Camera+1, `Viewmodel` +2, drone camera 
 | **A purchase** | `Client.Core.Store` ─ `Store.Buy` (answered) ─▶ `StoreService` ─▶ `Shared.Data` ─▶ `Store.Reward` |
 | **Rewards after a match** | `Siege.Ended` ─▶ `BattlePassService`, `QuestService`, `ProgressService`, `AnalyticsService` (all through extension points) |
 
+## Not loaded: `ServerStorage`
+
+| Folder | Holds |
+| --- | --- |
+| `ServerStorage.Archive` | Old systems kept for reference (off limits) |
+| `ServerStorage.MangoShark.GameTemplate` | Copy of the shared framework for new games ([Game Template](../game-templates/game-template.md)) |
+| `ServerStorage.MangoShark.GunSystem` | Copy of guns, loadouts and movement without skins ([Gun System](../systems/gun-system/index.md)) |
+
 ## Things that differ from older notes
 
 - The match is run by `SiegeService` on a reserved match server. `MatchService` and `RoundService` are legacy;
