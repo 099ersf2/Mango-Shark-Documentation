@@ -1,0 +1,83 @@
+# Content
+
+Data modules in `ReplicatedStorage.Content.TreeLot`. Change numbers here, not in system code.
+
+## Trees
+
+| Member | Meaning |
+| --- | --- |
+| `Species` | Ordered list: `{ Id, Name, Rarity, Hq, Shape, Wholesale = { Small, Medium, Large }, Supply = { min, max }, Color?, Images? }` |
+| `Sizes` | `{ "Small", "Medium", "Large" }` |
+| `HEIGHT` | Feet by size: Small 4–5.5, Medium 6–7.5, Large 8–10 |
+| `SIZE_PRICE` | Price factor by size: 0.75, 1, 1.4 |
+| `TYPICAL_MARKUP` | Fair price = wholesale × 3 |
+| `RARITY_WEIGHT` | How often customers want each rarity |
+| `Get(id)` | A species or nil |
+| `Resolve(id)` | A species id that exists (old ids become the first species) |
+| `IsSize(s)` | True for a size name |
+| `TypicalPrice(species)` | The fair Medium price |
+| `RetailPrice(medium, size)` | A size's price from the Medium price |
+
+Shipped species: **Pine** and **Birch** (Common, HQ 1, wholesale $20 / $28 / $40).
+
+## Land
+
+| Member | Meaning |
+| --- | --- |
+| `Expansions` | `{ Name, Part, Fence, Cost, Storage, Turkeys, Hq }` in order |
+| `Parking` | `{ Model, Cost, Spaces, Hq, Opens?, Post? }` in order; tier 1 is free |
+| `Hq` | `{ Name, Cost, Staff, Patience, Needs = { Expansion, Parking, Rating, Served } }` |
+| `Extras` | Extra upgrades `{ Id, Name, Text, Cost, Hq, Needs?, Appeal? }` ([Plot and upgrades](../PLOT.md#extra-upgrades)) |
+| `Extra(id)` | One extra or nil |
+| `SLOT_SPACING`, `SLOT_EDGE` | Suggested tree spot grid |
+| `TREE_GAP` | Trees keep this share of their combined room apart (0.75) |
+| `ROTATE_STEP` | Degrees per rotate (15) |
+| `KEEP_CLEAR`, `WALKWAY_WIDTH` | Space kept around the HQ, bays and computer; walkway width |
+| `BASE_STORAGE`, `BASE_TURKEYS` | Before any expansion (40, 3) |
+
+## Economy
+
+| Member | Value |
+| --- | --- |
+| `START_CASH` | $1,500 |
+| `DAY_SECONDS` | 480 |
+| `SUPPLY_REFRESH` | 300 s |
+| `SELL_BACK` | 25% of wholesale |
+| `BAYS` | 4 |
+| `TRUCK_INTERVAL`, `UNLOAD_SECONDS`, `RETURN_TRUCK` | 60 s, 3 s, 20 s |
+| `REVIEW_WINDOW`, `START_RATING` | 40 reviews, 3★ |
+| `FAST_LOAD`, `SLOW_LOAD` | 30 s, 90 s |
+| `CHECKOUT_FAST`, `CHECKOUT_SLOW` | 15 s, 45 s |
+| `PRICE_STARS` | `{ { 0.95, 5 }, { 1.1, 4 }, { 1.25, 3 }, { 1.45, 2 } }` |
+| `STARS` | Walk-out reviews: Pricey 2, Queue 1, Car 1, Turkey (accepted offer) 5 |
+| `RATING_EFFECTS` | By star: Customers, Budget, Patience, Tips ([Customers](../CUSTOMERS.md#reviews-and-rating)) |
+| `APPEAL_MAX_BONUS`, `APPEAL_KINDS` | 10%, 6 |
+| `MODES` | Solo 1, Duo 2, Trio 3, Quad 4 players |
+| `MAX_SAVES`, `MAX_LOTS`, `MAX_MEMBERS`, `NAME_MAX` | 3 per mode, 12, 4, 20 |
+| `Review(delivery, checkout, priceRatio)` | stars, `{ Delivery, Checkout, Price }` |
+| `RatingEffect(rating)` | `{ Customers, Budget, Patience, Tips }` |
+| `Mode(id)`, `ModeOf(save)` | A mode, a save's mode |
+
+## Customers
+
+Spawning (`SPAWN_MIN`/`MAX`, `FIRST_DELAY`), budgets (`BUDGET_MIN`/`MAX`), High Demand (`HIGH_DEMAND_*`), switching and
+settling (`POPULAR_SWITCH`, `SETTLE_SIZE`, `SETTLE_ANY`, `IN_STOCK_WEIGHT`, `OUT_OF_STOCK_WEIGHT`), `SIZE_WEIGHT`,
+`TIP_SHARE`, patience (`QUEUE_PATIENCE`, `FULL_LINE_WAIT`, `CAR_PATIENCE`), browsing (`BROWSE_SECONDS`,
+`BROWSE_LOOKS`, `SEARCH_SECONDS`, `SEARCH_STEP`), walking and driving (`WALK_SPEED`, `CAR_SPEED`), families
+(`FAMILY_CHANCE`, `FAMILIES`, `KID_SCALE`, `FAMILY_WALK_SPEED`), rich customers (`RICH_CHANCE`, `RICH_BUDGET`,
+`RICH_PICK_BEST`, `RICH_TIP`, `RICH_TURKEY`, `GOLD`, `GOLD_DARK`), traffic (`TRAFFIC_GAP`, `TRAFFIC_MAX`,
+`TRAFFIC_SPEED`), `CAR_COLORS`, `SHIRT_COLORS`, `SKIN_COLORS`, `NAMES`, and `Lines` (everything customers say).
+
+## Staff, Turkeys, Decor, Quests
+
+| Module | Members |
+| --- | --- |
+| `Staff` | `Roles` (`Cashier`, `LotWorker`: `Name`, `Hire`, `UpgradeBase`, `Stats`), `ROLE_ORDER`, `MAX_LEVEL`, `UPGRADE_GROWTH`, `FIRE_REFUND`, `Looks`, `NAMES`, `StatValue(info, level)`, `UpgradeCost(role, level)` |
+| `Turkeys` | `Stages`, `GOLD_CHANCE`, `GOLD_VALUE`, `OFFER_CHANCE`, `OFFER_RANGE`, `OFFER_PATIENCE`, `WANDER_RADIUS`, `WANDER_PAUSE`, `WALK_SPEED`, `BuyPrice`, `Stage(age)`, `Value(age, gold)`, `Scale(age)` |
+| `Decor` | `Items` (`{ Id, Name, Category, Cost, Appeal }`), `APPEAL_FULL`, `MAX_PLACED`, `Get(id)` |
+| `Quests` | `COUNT`, `HOUR`, `POOL`, `BONUS_SHARE`, `DAILY`, `Get(kind)` |
+
+## Style and Icons
+
+`Style` holds the lot's UI colours (`Frame`, `Go`, `Locked`, `Gold`, `GoodText`, `BadText`, `Toast`, `ToastBad`, …).
+`Icons` maps icon names to image ids ([UI](../UI.md#the-look)).

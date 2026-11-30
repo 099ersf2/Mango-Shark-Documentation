@@ -1,0 +1,95 @@
+# Code map
+
+Where every part of the Christmas Game lives and how the parts talk. The template's own modules (loader, Scribe,
+settings, menus) are listed on the [Game Template](../game-templates/game-template.md#what-is-in-it) page.
+
+## How the pieces talk
+
+```text
+ Client.TreeLot.*                                   Systems.TreeLot.*
+ ┌──────────────────────────┐  Packets.Lot.Action   ┌──────────────────────────────────────────┐
+ │ Saves  Manager  Panels   │ ────────────────────▶ │ LotService: lots, hooks, actions, money   │
+ │ Hud  Carry  Decorate     │                       │   ▲ hooks (Load, Tick, Snapshot, ...)     │
+ │ CustomerTags  Sfx  Fit   │ ◀──────────────────── │   │                                       │
+ │ State (last snapshot)    │  Packets.Lot.State    │ Plot Display Supply Customers Staff       │
+ └──────────────────────────┘  Toast / Say / Sound  │ Turkeys DecorService Quests Traffic       │
+            │                                       │ SaveStore (DataStore)   Npc (characters,  │
+            ▼                                       │                          vehicles)        │
+ Content.TreeLot.* (data)  Shared.TreeLot.* (Models, PlotRules)  Assets (models, UI templates, sounds)
+```
+
+- The client never changes the lot. It sends an action name and arguments; the system that registered that action
+  checks them and changes the lot.
+- The server sends the whole lot as one snapshot (`Packets.Lot.State`) whenever it changed, at most 4 times a
+  second. Every screen reads `State.Get()`.
+- Systems never require each other's features directly except where one is clearly built on another
+  (`Customers` uses `Display` and `Plot`; `Staff` uses `Customers` and `Display`; `Supply` uses `Display`).
+
+## Server: `ServerScriptService.Modules.Systems.TreeLot`
+
+| Module | Job | Guide |
+| --- | --- | --- |
+| `LotService` | Opens lots on plots, co-op, hooks, actions, snapshots, money, reviews, rating, saving, following friends | [Lots, saves and co-op](LOTS_AND_SAVES.md) |
+| `SaveStore` | Lot saves, player lot lists and co-op codes in DataStore `TreeLotSaves_v1`, with a session lock | [Lots, saves and co-op](LOTS_AND_SAVES.md) |
+| `Plot` | Land, fences, parking, HQ models, gates, `ShowWhen`/`HideWhen`, slots, parking spaces, the road, the truck's route, weather, upgrade actions | [Plot and upgrades](PLOT.md) |
+| `Display` | Trees on the lot, bays, planting, moving, carrying, prices, selling back | [Trees and bays](TREES.md) |
+| `Supply` | Supplier stock, orders, the delivery truck | [Supplier and delivery truck](SUPPLY.md) |
+| `Customers` | Customers and families, wants, the line, checkout, delivery, reviews, High Demand, turkey offers | [Customers](CUSTOMERS.md) |
+| `Staff` | Cashiers and lot workers | [Staff](STAFF.md) |
+| `Turkeys` | Turkeys: buying, ageing, wandering, selling | [Turkeys](TURKEYS.md) |
+| `DecorService` | Placed decorations | [Decor](DECOR.md) |
+| `Quests` | Hourly quests and daily rewards | [Quests and daily rewards](QUESTS.md) |
+| `Npc` | Characters (customers, staff), walking, following; vehicles and driving | [Vehicles and traffic](VEHICLES.md) |
+| `Traffic` | Cars that drive past on the road | [Vehicles and traffic](VEHICLES.md#background-traffic) |
+
+## Client: `ReplicatedStorage.Modules.Client.TreeLot`
+
+| Module | Job | Guide |
+| --- | --- | --- |
+| `State` | The last snapshot, `State.Action`, money and star formatting | [UI](UI.md) |
+| `Saves` | Plot picker, lots panel, popups | [Lots, saves and co-op](LOTS_AND_SAVES.md#the-menus-before-play) |
+| `Hud` | Cash, rating, status, co-op, day, weather, High Demand, orders, offers, delivery countdown, toasts | [UI](UI.md#hud) |
+| `Panels` | Side tiles, Menu, Quests, Daily Rewards, Co-op panels | [UI](UI.md#side-tiles-and-panels) |
+| `Manager` | The Lot Manager at the computer: supplier, catalog, pricing, employees, land, turkeys, analytics | [UI](UI.md#lot-manager) |
+| `Carry` | Planting and moving trees (the green/red ghost), carrying orders | [Trees and bays](TREES.md) |
+| `Decorate` | Decorate mode | [Decor](DECOR.md) |
+| `Aim` | Where the player points on the ground (mouse, or in front of the character) | [Trees and bays](TREES.md) |
+| `CustomerTags` | Customer cards (hover, select), the selected customer's outline, the glowing car for your order | [Customers](CUSTOMERS.md#customer-cards) |
+| `Views` | 3D models or pictures in ViewportFrames | [UI](UI.md) |
+| `Sfx` | Every sound | [Sound](SOUND.md) |
+| `Fit` | Scales every screen to the device | [UI](UI.md#phones-and-small-screens) |
+
+## Shared: `ReplicatedStorage.Modules.Shared`
+
+| Module | Job |
+| --- | --- |
+| `TreeLot.Models` | Ready copies of the owner's models: trees, bundles, turkeys, houses, car, truck, crate |
+| `TreeLot.PlotRules` | The `ShowWhen` / `HideWhen` condition language |
+| `Packets.TreeLot` | The `Lot` packet group ([Packets and actions](api/packets.md)) |
+
+## Content: `ReplicatedStorage.Content.TreeLot`
+
+| Module | Holds |
+| --- | --- |
+| `Trees` | Species, sizes, heights, wholesale prices, supply, price rules |
+| `Land` | Expansions, parking tiers, HQ levels and needs, extra upgrades, placement rules |
+| `Economy` | Start cash, day length, supplier, truck, reviews and rating effects, appeal, lot modes and limits |
+| `Customers` | Spawning, budgets, patience, High Demand, settling, families, rich customers, traffic, colours, names, speech |
+| `Staff` | Roles, stats, upgrade costs, looks, names |
+| `Turkeys` | Stages, values, gold turkeys, offers, wandering |
+| `Decor` | Catalog items, appeal |
+| `Quests` | Quest pool, goals and rewards, bonus, daily rewards |
+| `Style` | Lot UI colours |
+| `Icons` | Image ids for UI icons |
+
+## Instances
+
+| Path | What |
+| --- | --- |
+| `Workspace.Lots.Lot1` … `Lot4` | The plots. Each holds `LotExpansions`, `Fences`, `Parking`, `Paths`, `Posts`, `DropOffs`, `HouseFree`, `Regester`, `Computer`, `Snow`, and at runtime `Runtime` |
+| `Workspace.World.Road*` | The road (asphalt parts) |
+| `Workspace.Traffic` | Background traffic cars (runtime) |
+| `ReplicatedStorage.Assets.Models` | The owner's models |
+| `ReplicatedStorage.Assets.TreeLot` | `Templates` (UI), `Sounds`, `Decor`, `Models` (crate) |
+| `ReplicatedStorage.Inputs` | Input contexts `TreeLot`, `TreeLotCarry`, `TreeLotDecorate`, `TreeLotPlotPicker` |
+| `ReplicatedFirst.UILoader.Lot` | The lot's ScreenGui |

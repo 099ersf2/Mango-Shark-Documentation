@@ -171,6 +171,41 @@ nav:
               - Matches, modes, and teams: Gun Game/MATCH.md
               - Team deathmatch rounds: Gun Game/ROUND_SYSTEM.md
               - Verification backlog: Gun Game/NEXT_STEPS_ARCHIVE.md
+  - Christmas Game:
+      - Overview: Christmas Game/index.md
+      - Get started:
+          - AI coding guide: Christmas Game/AI_CODING_GUIDE.md
+          - Claude project context: Christmas Game/CLAUDE.md
+          - Code map: Christmas Game/CODE_MAP.md
+          - Adding content: Christmas Game/ADDING_CONTENT.md
+          - Documentation authoring: Christmas Game/DOC_TEMPLATE.md
+          - Next steps: Christmas Game/NEXT_STEPS.md
+      - Game:
+          - Lots, saves and co-op: Christmas Game/LOTS_AND_SAVES.md
+          - Plot and upgrades: Christmas Game/PLOT.md
+          - Trees and bays: Christmas Game/TREES.md
+          - Supplier and delivery truck: Christmas Game/SUPPLY.md
+          - Customers: Christmas Game/CUSTOMERS.md
+          - Staff: Christmas Game/STAFF.md
+          - Turkeys: Christmas Game/TURKEYS.md
+          - Decor: Christmas Game/DECOR.md
+          - Quests and daily rewards: Christmas Game/QUESTS.md
+          - Vehicles and traffic: Christmas Game/VEHICLES.md
+          - UI: Christmas Game/UI.md
+          - Sound: Christmas Game/SOUND.md
+      - API:
+          - Christmas Game/api/index.md
+          - Server systems: Christmas Game/api/server.md
+          - Client modules: Christmas Game/api/client.md
+          - Shared modules: Christmas Game/api/shared.md
+          - Content: Christmas Game/api/content.md
+          - Packets and actions: Christmas Game/api/packets.md
+          - Attributes: Christmas Game/api/attributes.md
+      - Reference:
+          - Design decisions: Christmas Game/DECISIONS.md
+          - Performance: Christmas Game/PERFORMANCE.md
+          - Security: Christmas Game/SECURITY.md
+          - Changelog: Christmas Game/CHANGELOG.md
   - Game templates:
       - game-templates/index.md
       - Game Template asset: game-templates/game-template.md

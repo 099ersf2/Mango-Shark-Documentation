@@ -1,0 +1,94 @@
+# Trees and bays
+
+Trees on the lot and the drop-off bays they come from: planting, moving, pricing, and sold trees waiting for their
+car.
+
+!!! info "Status"
+
+    Current. Last verified: 2026-11-30 in Studio (planting, saving trees, bundles in bays). **Not verified:** moving
+    a tree on a touch screen.
+
+## At a glance
+
+| Concern | Details |
+| --- | --- |
+| Runtime | Server: `Systems.TreeLot.Display`. Client: `Client.TreeLot.Carry`, `Client.TreeLot.Aim` |
+| Tuning | `Content.TreeLot.Trees` (species, sizes, prices), `Content.TreeLot.Land` (`TREE_GAP`, `ROTATE_STEP`, `KEEP_CLEAR`) |
+| Models | `Assets.Models.Trees.SPineTree` / `M…` / `L…` and `Assets.Models.TreeBundles.Pine.SPineBundle` / `M…` / `L…` (one per species shape), via `Shared.TreeLot.Models` |
+| Actions | `Place`, `AutoFill`, `CarrySize`, `CarryDone`, `SetPrice`, `SellBack` |
+| Saved | `save.Bays`, `save.Display` (each tree: species, size, height, position relative to the plot, turn) |
+
+## Bays
+
+The plot's `DropOffs` hold four bays (`Economy.BAYS`). A bay holds either **one species** of tree in any sizes (shown
+as the owner's bundles) or **one decor crate**. Deliveries fill them (`Display.AddToBays`, `Display.AddCrate`). Its
+prompt reads "Take trees" or "Unpack decor". A bay of trees can be sold back from the Supplier tab for
+`Economy.SELL_BACK` of the wholesale price.
+
+## Planting
+
+1. The player uses a bay's prompt and carries that bay (carry Kind `Bay`).
+2. A see-through copy of the tree follows the mouse (or stands in front of the character on gamepad and touch). It is
+   green where the tree fits and red where it doesn't (the same rules as `Display.Room`).
+3. Controls (input context `TreeLotCarry`):
+
+| Action | Keyboard / mouse | Gamepad |
+| --- | --- | --- |
+| Place | click | R2 |
+| Rotate | R | L1 |
+| Next size the bay has | F | Y |
+| Fill nearby free spots with this size | G | X |
+| Done | Q | B |
+
+The server places it with `Display.Place(lot, species, size, point, degrees)`; the tree gets a random height for its
+size (`Trees.HEIGHT`) and a label with its species, size, height and price.
+
+## Moving a tree
+
+A tree for sale (not reserved or sold) has a **Move tree** prompt. The player picks it up (carry Kind `Move`), the
+tree hides, and they put it down anywhere it fits with the same ghost, PLACE and ROTATE. PUT BACK (or leaving) puts it
+back where it stood. Customers ignore a tree while it is being carried.
+
+## Prices
+
+The Pricing tab sets each species' **Medium** price (`save.Prices[species]`). Small and Large follow by
+`Trees.SIZE_PRICE` (×0.75 and ×1.4): `Trees.RetailPrice(medium, size)`. A species' fair price is
+`Trees.TypicalPrice(species)` (wholesale × `TYPICAL_MARKUP`); customers' budgets and price reviews compare against it.
+
+## Sold trees
+
+When a customer pays, their tree gets an **order number**, a gold highlight and a "Carry to car" prompt
+(`Display.MarkOrder`). A player or a Lot Worker picks it up (`Display.PickUpOrder`) and carries it as a bundle; the
+car waiting for it glows for the carrier. A player can take an order a worker is walking to: the worker stops.
+
+| Tree field | Meaning |
+| --- | --- |
+| `Reserved` | The customer standing at it, before they pay |
+| `Order` | Order number after they paid |
+| `Carrier` | Who carries it now (player or worker character) |
+| `ClaimedBy` | The worker walking to it (a player may still take it) |
+
+## Examples
+
+**Runs on:** server.
+
+```lua
+local Display = require(game.ServerScriptService.Modules.Systems.TreeLot.Display)
+
+-- Put a medium Pine at a ground point, turned 30 degrees
+local tree = Display.Place(lot, "Pine", "Medium", Vector3.new(10, 0, -20), 30)
+if not tree then
+	warn("no room there")
+end
+
+-- Is there room for a large tree here?
+print(Display.Room(lot, Vector3.new(0, 0, 0), "Large"))
+
+-- The trees customers can buy right now
+print(#Display.ForSale(lot))
+```
+
+## Verify changes
+
+- Plant a tree, leave, rejoin: it stands in the same place at the same turn.
+- Try to plant on a path: the ghost is red and the server says "No room there".

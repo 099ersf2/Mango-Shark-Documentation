@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "Gun Game/**"
+      - "Christmas Game/**"
       - "home/**"
       - "game-templates/**"
       - "systems/**"
@@ -17,6 +18,7 @@ on:
       - main
     paths:
       - "Gun Game/**"
+      - "Christmas Game/**"
       - "home/**"
       - "game-templates/**"
       - "systems/**"

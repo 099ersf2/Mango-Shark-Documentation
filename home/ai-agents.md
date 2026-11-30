@@ -3,13 +3,14 @@
 Read this page first when you work in this repository or on any Mango Shark game. It says which file to read for
 each kind of task, the rules every game shares, and how the docs site is built.
 
-*Updated 2026-11-28.*
+*Updated 2026-11-30.*
 
 ## What to read first
 
 | You are working on… | Read, in this order |
 | --- | --- |
 | **Gun Game** (SiegeBlox) | [CLAUDE.md](Gun%20Game/CLAUDE.md), [AI coding guide](Gun%20Game/AI_CODING_GUIDE.md), [Code map](Gun%20Game/CODE_MAP.md), then the page for the system you touch |
+| **Christmas Game** (tree lot) | [CLAUDE.md](Christmas%20Game/CLAUDE.md), [AI coding guide](Christmas%20Game/AI_CODING_GUIDE.md), [Code map](Christmas%20Game/CODE_MAP.md), then the page for the system you touch |
 | **A new game** | [Game Template asset](game-templates/game-template.md), [New game docs](game-templates/new-game-docs.md), then copy the [CLAUDE.md starter](game-templates/claude-template.md) into the game's folder |
 | **The Game Template** | [Game Template asset](game-templates/game-template.md): what is in it, merge points, how to update it |
 | **A separate system** (Gun System …) | [Separate systems](systems/index.md), then the system's page, such as [Gun System asset](systems/gun-system/index.md) |
@@ -72,6 +73,7 @@ How they are built, so a change keeps working:
 | --- | --- | --- |
 | `home/` (`docs_dir`) | `/` | The home page and this page |
 | `Gun Game/` | `/Gun Game/` | Everything about Gun Game |
+| `Christmas Game/` | `/Christmas Game/` | Everything about the Christmas Game (tree lot) |
 | `game-templates/` | `/game-templates/` | The Game Template, new game docs, the CLAUDE.md starter |
 | `systems/` | `/systems/` | Separate systems, one folder each |
 

@@ -1,0 +1,52 @@
+# Attributes
+
+Attributes the game reads or sets, and who owns them.
+
+## On plots and plot parts
+
+| Attribute | On | Set by | Meaning |
+| --- | --- | --- | --- |
+| `ShowWhen`, `HideWhen` | Anything in a plot | You, in Studio | Upgrade conditions ([Plot and upgrades](../PLOT.md#changing-the-plot-for-upgrades)) |
+| `SaveName` | `Workspace.Lots.LotN` | LotService | The lot running there (the plot picker reads it) |
+| `Weather` | the plot | Plot | Today's weather |
+| `LotBaseTransparency`, `LotBaseCollide` | plot parts | Plot | A part's own look, kept while it is hidden |
+| `LotId` | the computer's `ManagerPrompt`; the player | Plot; LotService | Which plot |
+
+## On characters
+
+| Attribute | Set by | Meaning |
+| --- | --- | --- |
+| `CustomerName` | Customers | Shown on the card ("Ava's family") |
+| `WantSpecies`, `WantSize`, `Budget`, `HighDemand` | Customers | What a tree customer wants |
+| `WantTurkey`, `Gold` | Customers | A turkey buyer, and whether the turkey is gold |
+| `Rich` | Customers | A rich customer (RICH badge) |
+| `Family` | Customers | How many are in their family |
+| `BaseLotWalkSpeed` | Plot | Walk speed before the weather |
+
+Family members are models named `CustomerFamily` (no card); customers are named `Customer`.
+
+## On vehicles
+
+| Attribute | On | Meaning |
+| --- | --- | --- |
+| `RideHeight`, `Length` | `Root` | Studs from ground to Root; vehicle length |
+| `BedCenter`, `BedSize` | the truck's `Root` | Where cargo sits on the flatbed |
+| `Order` | a customer's car | The order number it waits for |
+| `CarriedBy` | a customer's car | User id carrying its tree (-1 for a worker); that player's screen makes the car glow |
+
+## On trees, turkeys and decor
+
+| Attribute | On | Meaning |
+| --- | --- | --- |
+| `TreeId`, `Size` | tree models | Which tree; its size (the placement ghost reads it) |
+| `Room` | decor models | Cached room it takes |
+| `DecorIndex` | placed decor | Its index in `save.Decor.Placed` |
+| `Sleeping`, `Perched` | turkeys | What the turkey is doing |
+
+## On UI
+
+| Attribute | On | Meaning |
+| --- | --- | --- |
+| `Sound` | any button | The sound it plays instead of `Click` |
+| `Silent` | any button | No click sound |
+| `Showing` | ViewportFrames | What `Views` last put in it |

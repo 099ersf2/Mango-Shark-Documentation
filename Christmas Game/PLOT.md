@@ -1,0 +1,144 @@
+# Plot and upgrades
+
+The plot itself: what is built on it for the lot's upgrades, where trees may stand, where cars park, which gate
+people use, the road, and the weather. Everything is read from the plot's own parts, so all four plots work the same.
+
+!!! info "Status"
+
+    Current. Last verified: 2026-11-30 in Studio: festive lights hidden on unowned plots (0/144 bulbs) and shown on
+    a lot that bought them (144/144); HQ locks refuse purchases. **Not verified:** the side gate in use (needs parking
+    tier 6).
+
+## At a glance
+
+| Concern | Details |
+| --- | --- |
+| Runtime | Server: `Systems.TreeLot.Plot`. Shared: `Shared.TreeLot.PlotRules`. Client: the Land tab of `Client.TreeLot.Manager` |
+| Tuning | `Content.TreeLot.Land` |
+| Plot parts | `Workspace.Lots.LotN`: `LotExpansions`, `Fences`, `Parking`, `Paths`, `Posts`, `DropOffs`, `HouseFree`, `Regester`, `Computer` |
+| Actions | `BuyExpansion`, `BuyParking`, `UpgradeHq`, `BuyExtra { Id }` |
+
+## Upgrades
+
+Three kinds grow together: each **expansion** and **parking tier** needs an **HQ level**, and each HQ level needs the
+land and parking the one before opened.
+
+| HQ level | Name | Opens | Needs |
+| --- | --- | --- | --- |
+| 1 | Tree Stand | Back Lot; parking tiers 1–3 | — |
+| 2 | Cabin Shop ($15,000) | Deep Back Lot, East Field; parking 4–5 | expansion 1, parking 3, 3.5★, 20 served |
+| 3 | Holiday Lodge ($60,000) | North Field; parking 6–7 | expansion 3, parking 5, 4.0★, 80 served |
+| 4 | Winter Market ($200,000) | — | expansion 4, parking 7, 4.5★, 250 served |
+
+- **Expansions** (`Land.Expansions`) show `LotExpansions.<Part>` and `Fences.<Fence>`, and add delivery storage,
+  turkey room and tree space. Fence pieces named `Removes<N>` open when expansion N is bought.
+- **Parking** (`Land.Parking`) shows `Parking.<Model>` (its `ParkingSpot` parts are spaces). Tier 6 (`5Lot`) opens
+  the side gate (`Posts.Post1`, and fence pieces named `RemovesSlot5`). `Paths.UnlockLot<N>` appears with parking
+  lot N.
+- **HQ levels 2–4** replace the plot's `HouseFree` with the owner's `House1/2/3`; each brings its own registers
+  (one checkout station each) and computer.
+- **Extra upgrades** (`Land.Extras`) are anything else the Land tab sells. See below.
+
+The Land tab shows a locked upgrade as **LOCKED: NEEDS HQ N** with a red line naming the HQ; the server refuses it
+too.
+
+## Changing the plot for upgrades
+
+No code needed. Build the thing anywhere inside a plot and give it a String attribute:
+
+| Attribute | Meaning |
+| --- | --- |
+| `ShowWhen` | Only there while the condition holds |
+| `HideWhen` | Gone while the condition holds |
+
+| Condition | True when |
+| --- | --- |
+| `Parking>=5` | the lot has parking tier 5 or more (also `<=`, `>`, `<`, `==`, `~=`) |
+| `Expansion==3`, `Hq>=2` | the same for expansion level and HQ level |
+| `Lights` | the extra upgrade `Lights` is bought |
+| `!Lights` | it isn't |
+| `Expansion>=2 & Hq>=2` | both |
+
+Join checks with a vertical bar for "either": `Parking>=6 | Hq>=4`. `&` binds tighter than the bar, so
+`A | B & C` means A, or both B and C.
+
+- It works on a part, a model or a folder; everything inside follows. Hidden things go see-through, can't be
+  touched or walked into, and their lights, particles and prompts switch off.
+- These rules sit on top of the built-in ones: what they hide stays hidden whatever else would show it.
+- A typo prints a warning naming the object, for example `"Cars" isn't Expansion, Parking or Hq`.
+- Each plot is its own copy: add the thing to all four.
+
+!!! example "Swap a sign when the HQ grows"
+
+    Give the old sign `HideWhen = "Hq>=2"` and the new sign `ShowWhen = "Hq>=2"`.
+
+### Extra upgrades
+
+One line in `Land.Extras` makes a card in the Land tab, saves the purchase in `save.Land.Extras[Id]` and changes the
+plot through the attributes above.
+
+```lua
+-- Content.TreeLot.Land
+Land.Extras = {
+	{ Id = "Lights", Name = "Festive Lights", Cost = 4000, Hq = 1, Appeal = 8,
+		Text = "Strings of coloured lights along the front fence. Customers love them." },
+	{ Id = "Snowman", Name = "Giant Snowman", Cost = 6000, Hq = 2, Needs = "Expansion>=2", Appeal = 10,
+		Text = "A huge snowman by the gate." },
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `Id` | Used in saves and in `ShowWhen`; no spaces, never rename |
+| `Name`, `Text` | Shown on the card |
+| `Cost`, `Hq` | Price and the HQ level it needs |
+| `Needs` | Optional extra condition (`PlotRules`) |
+| `Appeal` | Lot appeal it adds, like decor ([Customers](CUSTOMERS.md#budgets-and-appeal)) |
+
+The shipped example is **Festive Lights**: 144 bulbs per plot in a `FestiveLights` folder tagged `ShowWhen = "Lights"`.
+
+## Gates
+
+People on foot use the gate nearest their parking space: the front gate (`Posts.PostFree`) or, once parking tier 6
+opens it, the side gate (`Posts.Post1`). Each space keeps its gate as `spot.Gate = { Outside, Entrance }`.
+
+## Where trees may stand
+
+`Display.Room` asks the plot: the point must be on owned land (`Plot.OnLand`) and not blocked (`Plot.Blocked`): clear
+of the HQ, bays and computer by `Land.KEEP_CLEAR`, and off the walkways from the gates to the registers
+(`Land.WALKWAY_WIDTH`). `lot.Slots` is a grid of suggested spots (every `Land.SLOT_SPACING` studs) for Lot Workers
+and FILL. The client's placement ghost checks the same rules from `snapshot.Plot.Blocked`.
+
+## Parking spaces and the road
+
+`Plot` measures the road (every asphalt part in `Workspace.World.Road*`) and gives each lot a lane: the one nearest
+the lot, driven so the lot is on the driver's right (`lot.RoadZ`, `lot.RoadDir`, `lot.RoadStart`, `lot.RoadEnd`).
+Each parking space gets a driving path (along the lane, a smooth quarter turn, straight in), a corner to back out
+to, and a way to leave. See [Vehicles and traffic](VEHICLES.md).
+
+The truck's route (`lot.TruckPath`) goes up the long side lane nearest the bays and backs up to them.
+
+## Weather
+
+Each lot day rolls a weather event (Snow, Snowstorm, Blizzard, Christmas Eve, Clear Skies) that sets snowfall, NPC
+walk speed and customer spawn times (`Plot.GetWeather`, `Plot.NpcSpeedMultiplier`, `snapshot.Weather`). The HUD
+shows it.
+
+## Examples
+
+**Runs on:** server.
+
+```lua
+local Plot = require(game.ServerScriptService.Modules.Systems.TreeLot.Plot)
+local PlotRules = require(game.ReplicatedStorage.Modules.Shared.TreeLot.PlotRules)
+
+print(Plot.Storage(lot), Plot.TurkeyCap(lot), Plot.Hq(lot).Name)
+print(PlotRules.Check("Parking>=5 & Lights", lot.Save.Land))
+print(PlotRules.Problem("Parkng>=5")) -- why it can't be read
+```
+
+## Verify changes
+
+1. Tag something `ShowWhen = "Hq>=2"` on all plots and play: it is hidden on a level-1 lot.
+2. For a quick look at a bought state, mark it on your own test lot's save from a playtest server
+   (`save.Land.Extras.<Id> = true`), then open the lot.

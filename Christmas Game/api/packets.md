@@ -1,0 +1,80 @@
+# Packets and actions
+
+The lot's network messages are the `Lot` group, defined in `ReplicatedStorage.Modules.Shared.Packets.TreeLot` and
+merged into `Shared.Packets`.
+
+```lua
+local Packets = require(game.ReplicatedStorage.Modules.Shared.Packets)
+```
+
+## Packets
+
+| Packet | Direction | Arguments → answer |
+| --- | --- | --- |
+| `Saves` | client asks | → `{ Saves = { summary }, Max, Playing }` |
+| `Create` | client asks | `name, mode` → `{ Ok, Error, SaveId }` |
+| `Rename` | client asks | `saveId, name` → `{ Ok, Error, Name }` |
+| `JoinCode` | client asks | `code` → `{ Ok, Error, SaveId }` |
+| `Start` | client asks | `saveId, plot` (`""` for any) → `{ Ok, Error, Busy }` |
+| `Forget` | client asks | `saveId` → `{ Ok, Error }` |
+| `Follow` | client → server | `saveId`: go to the server running it |
+| `Daily` | client asks | `"Get"` or `"Claim"` → `{ Streak, Next, CanClaim, Rewards, ResetsAt, Ok?, Claimed?, Error? }` |
+| `Action` | client → server | `name, args`: one lot action (below) |
+| `State` | server → client | `snapshot`: the whole lot (below) |
+| `Toast` | server → client | `text, kind` |
+| `Say` | server → client | `character, text` |
+| `Sound` | server → client | `name, at, placed` |
+
+The packets that touch saves and lots (`Saves`, `Create`, `Rename`, `JoinCode`, `Start`, `Forget`, `Daily`) wait up
+to 60 s for an answer; the Packet library's default is 10 s.
+
+## Actions
+
+Send with `State.Action(name, args)` (client); handle with `LotService.Action(name, fn)` (server).
+
+| Action | Args | System |
+| --- | --- | --- |
+| `ToggleOpen` | | LotService |
+| `RenameLot` | `name` | LotService |
+| `ChangeMode` | `{ Mode }` | LotService |
+| `Snapshot` | | LotService (send me a snapshot now) |
+| `Order` | `{ Trees = { { Species, Size, Count } }, Decor = { [id] = count } }` | Supply |
+| `Place` | `{ Size, X, Z, R }` | Display (plant from a bay, or put down a moved tree) |
+| `AutoFill` | `{ Size }` | Display |
+| `CarrySize` | `{ Size }` | Display |
+| `CarryDone` | | Display |
+| `SetPrice` | `{ Species, Price }` | Display |
+| `SellBack` | `{ Bay }` | Display |
+| `BuyExpansion` / `BuyParking` / `UpgradeHq` | | Plot |
+| `BuyExtra` | `{ Id }` | Plot |
+| `Hire` | `{ Role }` | Staff |
+| `Fire` | `{ Id }` | Staff |
+| `Upgrade` | `{ Id, Stat }` | Staff |
+| `Look` | `{ Id, Step }` | Staff |
+| `RenameStaff` | `{ Id, Name }` | Staff |
+| `BuyTurkey` | | Turkeys |
+| `SellTurkey` | `{ Id }` | Turkeys |
+| `OfferAccept` / `OfferDecline` | `{ Id }` | Customers |
+| `PlaceDecor` | `{ Id, X, Z, R }` | DecorService |
+| `PickUpDecor` | `{ Index }` | DecorService |
+| `ClaimQuest` | `{ Index }` | Quests |
+| `ClaimBonus` | | Quests |
+
+Prompts in the world (bays, trees, cars, registers, turkeys, the computer) are `ProximityPrompt`s the server handles
+directly.
+
+## The snapshot
+
+`Packets.Lot.State` carries one table. `State.Get()` returns it.
+
+| From | Fields |
+| --- | --- |
+| LotService | `LotId`, `SaveId`, `Name`, `Code`, `Cash`, `Rating`, `ReviewCount`, `RecentReviews`, `Open`, `Day`, `DayProgress`, `Members`, `MemberIds`, `Owner`, `Mode`, `Online`, `OnlineIds`, `Prices`, `Land`, `Stats`, `RecentOrders`, `InMemory` |
+| Plot | `Plot` (storage, spaces, registers, slots, `Blocked` for the placement ghost, …), `Weather`, `WeatherNpcSpeed`, `WeatherSpawnMin`, `WeatherSpawnMax` |
+| Display | `Bays`, `Stored`, `OnLot`, `Kinds`, `Counts`, `Carry` (by user id) |
+| Supply | `Stock`, `RestockAt`, `Incoming`, `Deliveries`, `NextTruckAt`, `DeliveryAt`, `TruckHere`, `DecorStored` |
+| Customers | `Orders`, `Offers`, `HighDemand`, `QueueLength`, `CustomersHere`, `Appeal`, `AppealBonus`, `RatingEffect` |
+| Staff | `Staff` |
+| Turkeys | `Turkeys`, `TurkeyBuyPrice` |
+| DecorService | `DecorPlaced`, `DecorAppeal` |
+| Quests | `Quests = { List, Bonus, AllDone, EndsAt }` |
