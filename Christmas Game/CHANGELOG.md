@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Fixed creating and renaming lots in live games:** the name filter was called with UserId 0, which only works in
+  Studio, so live servers rejected every name. It now uses the player's UserId. New lots get a default name the server
+  makes (`<DisplayName>'s Trees`, or a shorter form when that's over 20 characters).
 - **Decor anywhere on your land:** like trees, decor can go on paths and overlap trees and other decor.
 
 ## 2026-11-30
