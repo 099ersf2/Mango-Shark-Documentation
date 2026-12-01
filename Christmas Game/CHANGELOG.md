@@ -4,6 +4,7 @@ Every change, newest first.
 
 ## 2026-11-30
 
+- **Order carry:** a sold tree is carried as a bundle again; the real tree still goes on the car's roof.
 - **Real trees:** sold trees are carried as the tree itself and tied on the car's roof. Orders are picked up the
   moment you reach them. Christmas Eve no longer rolls as normal weather, so it ends with its lot day. No recent
   orders list or Pricing tip.
