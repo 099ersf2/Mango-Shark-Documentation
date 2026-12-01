@@ -30,7 +30,7 @@ will pay.
 | Pick up mode | X | X |
 | Done | B | B |
 
-Decor must be on owned land and off the paths; trees keep clear of it.
+Decor only has to be on owned land, the same rule as trees: it can go on paths and overlap trees and other decor.
 
 ## Items
 

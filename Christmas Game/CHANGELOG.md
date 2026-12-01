@@ -2,6 +2,10 @@
 
 Every change, newest first.
 
+## 2026-12-01
+
+- **Decor anywhere on your land:** like trees, decor can go on paths and overlap trees and other decor.
+
 ## 2026-11-30
 
 - **Order carry:** a sold tree is carried as a bundle again; the real tree still goes on the car's roof.
