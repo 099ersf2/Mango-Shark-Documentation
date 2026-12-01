@@ -37,7 +37,9 @@ how they pay, how their tree reaches their car, and how they score the lot's rat
    by the HQ and the rating).
 8. **Pay** at a checkout station, to a Cashier or a player at the station's "Check out" prompt. The tree becomes an
    order; a tip may come (rating Tips chance, a cashier's Charm, always for rich customers).
-9. **Wait at the car** for up to `CAR_PATIENCE`. Someone carries the tree there and uses the car's "Load tree" prompt.
+9. **Wait at the car** for up to `CAR_PATIENCE`. Someone carries the tree there. Players need no prompts: standing
+   within `AUTO_PICKUP_RANGE` (5) of a paid order for `AUTO_PICKUP_DELAY` (0.5 s) picks it up, and coming within
+   `AUTO_LOAD_RANGE` (9) of its car hands it over (the prompts still work).
 10. **Leave** with the tree on the roof, saying their stars.
 
 Leaving early: too pricey or no tree (no score), gave up in line (Checkout 1), gave up at the car (Delivery 1,
@@ -46,7 +48,7 @@ refunded).
 ## Rating
 
 The lot's **rating** (1–5, one decimal, rounded **down**) is the average of four parts (`Economy.RATING_PARTS`), each
-1–5. Clicking RATING on the HUD shows each part's stars.
+1–5. Clicking RATING on the HUD shows each part's stars out of 5.
 
 | Part | How it is scored | 5★ |
 | --- | --- | --- |
@@ -92,7 +94,7 @@ Each lot day picks one size of up to `HIGH_DEMAND_PICKS` species. Customers want
 | | How often | What's different |
 | --- | --- | --- |
 | Family | `FAMILY_CHANCE` (35%) | `FAMILIES`: 1 parent + 1 kid, 2 + 1, 2 + 2. The rest follow the shopper (`Npc.Follow`), kids at `KID_SCALE`, and leave together. The card says "Ava's family" |
-| Rich | `RICH_CHANCE` (8%) | Gold Foil clothes and hat, `RICH_BUDGET` (×2.5) budgets, a `RICH_TIP` (50%) tip, `RICH_TURKEY` (×2.2–3.5) turkey offers, a gold RICH badge |
+| Rich | `RICH_CHANCE` (8%) | The lot gets a message when one arrives. Gold Foil clothes and hat, `RICH_BUDGET` (×2.5) budgets, a `RICH_TIP` (50%) tip, `RICH_TURKEY` (×2.2–3.5) turkey offers, a gold RICH badge |
 
 ## Turkey offers
 

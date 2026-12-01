@@ -37,7 +37,7 @@ Every screen of the tree lot, how they look, and how they fit phones.
 Top right (`Lot.Hud`): CASH, RATING (stars; blue at a perfect 5.0), LOT STATUS (click to open or close), CO-OP
 (opens the Co-op panel), DAY with its progress bar, WEATHER, and HIGH DEMAND. RATING, WEATHER and HIGH DEMAND are
 one row each and open on hover (a tap on touch): the rating's boosts, the weather's effects, today's High Demand
-trees. Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5 with a tip. Bottom right:
+trees. Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5. Bottom right:
 `Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left: ORDERS TO
 LOAD (order chips) and TURKEY OFFERS (accept / decline). Top centre: DELIVERY ARRIVING countdown and toasts. Bottom:
 the DECORATE tile.
@@ -51,16 +51,26 @@ the DECORATE tile.
 | `MenuGrid` | MENU | Daily Rewards, Quests, Co-op, My Lots, Settings |
 | `Quests` | QUESTS | [Quests and daily rewards](QUESTS.md#ui) |
 | `Daily` | DAILY | the 7-day streak |
-| `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots) and the code |
+| `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots) and the code. INVITE FRIENDS opens Roblox's invite window |
 
 Every panel is a `Client.Core.Menus` menu, so one is open at a time.
 
 ### Lot Manager
 
 Opened at the lot's computer. Side tabs with icons: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
-Analytics. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
+Analytics. Pages have a title and no tip line (Pricing keeps its size and price rule). Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
 axes, switchable between trees sold and revenue. The Land tab shows expansion, parking, HQ (with requirements) and a card per extra upgrade, each with its
 lock.
+
+### Decorate
+
+`Lot.Decorate` is a tall panel at the bottom left: the items in storage as a two-column grid, a short status line
+("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE [R], PICK UP and DONE [B] stacked under it.
+
+### World labels
+
+Tree labels show the species, then the size and the price in green (no height). Customers and employees have the
+grey skin of a new Roblox avatar (`Customers.SKIN_COLORS`).
 
 ### Before play
 

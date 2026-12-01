@@ -65,7 +65,8 @@ Shipped species: **Pine** and **Birch** (Common, HQ 1, wholesale $20 / $28 / $40
 
 Spawning (`SPAWN_MIN`/`MAX`, `FIRST_DELAY`), budgets (`BUDGET_MIN`/`MAX`), High Demand (`HIGH_DEMAND_*`), switching and
 settling (`POPULAR_SWITCH`, `SETTLE_SIZE`, `SETTLE_ANY`, `IN_STOCK_WEIGHT`, `OUT_OF_STOCK_WEIGHT`), `SIZE_WEIGHT`,
-`TIP_SHARE`, patience (`QUEUE_PATIENCE`, `FULL_LINE_WAIT`, `CAR_PATIENCE`), browsing (`BROWSE_SECONDS`,
+`TIP_SHARE`, patience (`QUEUE_PATIENCE`, `FULL_LINE_WAIT`, `CAR_PATIENCE`), carrying orders without prompts
+(`AUTO_PICKUP_RANGE`, `AUTO_PICKUP_DELAY`, `AUTO_LOAD_RANGE`), browsing (`BROWSE_SECONDS`,
 `BROWSE_LOOKS`, `SEARCH_SECONDS`, `SEARCH_STEP`), walking and driving (`WALK_SPEED`, `CAR_SPEED`), families
 (`FAMILY_CHANCE`, `FAMILIES`, `KID_SCALE`, `FAMILY_WALK_SPEED`), rich customers (`RICH_CHANCE`, `RICH_BUDGET`,
 `RICH_PICK_BEST`, `RICH_TIP`, `RICH_TURKEY`, `GOLD`, `GOLD_DARK`), traffic (`TRAFFIC_GAP`, `TRAFFIC_MAX`,

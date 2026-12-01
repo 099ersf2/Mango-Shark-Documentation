@@ -4,6 +4,13 @@ Every change, newest first.
 
 ## 2026-11-30
 
+- **Fewer tips:** none on the rating panel, the Manager pages (except Pricing) or the decorate panel.
+- **Orders without prompts:** players pick up a paid order after 0.5 s next to it and hand it over by walking up
+  to the car.
+- **Decorate panel** is tall and on the bottom left. **Invite Friends** button in the Co-op panel.
+- Rich customers are announced. Tree labels drop the height and show the price in green. NPCs have grey skin.
+  The customer card's badges no longer overlap.
+
 - **Rating from four parts:** product variety, delivery speed, checkout speed, decoration; rounded down; click RATING
   for each part's stars; a perfect 5.0 is blue with an extra boost. Price and the customer count are no longer shown
   or counted.
