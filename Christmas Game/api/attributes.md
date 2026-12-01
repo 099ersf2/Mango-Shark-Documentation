@@ -21,6 +21,9 @@ Attributes the game reads or sets, and who owns them.
 | `WantTurkey`, `Gold` | Customers | A turkey buyer, and whether the turkey is gold |
 | `Rich` | Customers | A rich customer (RICH badge) |
 | `Family` | Customers | How many are in their family |
+| `Leader` (ObjectValue, not an attribute) | Customers | On each family member: the customer who leads them (clicks select the leader) |
+| `StaffId`, `Role` | Staff | An employee, and their role's name |
+| `Status`, `Stamina`, `OnBreak`, `Held` | Staff | What they are doing, stamina 0–1, resting, sent on break by a player |
 | `BaseLotWalkSpeed` | Plot | Walk speed before the weather |
 
 Family members are models named `CustomerFamily` (no card); customers are named `Customer`.

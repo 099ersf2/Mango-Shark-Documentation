@@ -1,12 +1,14 @@
 # Customers
 
 Customers from the moment their car turns off the road to the moment it drives away: what they want, how they shop,
-how they pay, how their tree reaches their car, and the review they leave.
+how they pay, how their tree reaches their car, and how they score the lot's rating.
 
 !!! info "Status"
 
     Current. Last verified: 2026-11-30 in Studio: families follow the parent (3.7–6.5 studs), rich customers get gold
-    clothes and ~2.5× budgets, cars park straight. **Not verified:** a rich customer's purchase, tip and turkey offer;
+    clothes and ~2.5× budgets, cars park straight; the four-part rating on a new lot (2.0: variety 1, delivery 3,
+    checkout 3, decor 1) and the employee click card. **Not verified:** a served customer's scores, the customer
+    card from a live click; a rich customer's purchase, tip and turkey offer;
     the new review mix over a long session.
 
 ## At a glance
@@ -14,7 +16,7 @@ how they pay, how their tree reaches their car, and the review they leave.
 | Concern | Details |
 | --- | --- |
 | Runtime | Server: `Systems.TreeLot.Customers`, `Systems.TreeLot.Npc`. Client: `Client.TreeLot.CustomerTags`, `Hud` (orders, offers) |
-| Tuning | `Content.TreeLot.Customers`, `Economy` (`FAST_LOAD`, `SLOW_LOAD`, `CHECKOUT_FAST`, `CHECKOUT_SLOW`, `PRICE_STARS`, `STARS`, `RATING_EFFECTS`, `REVIEW_WINDOW`) |
+| Tuning | `Content.TreeLot.Customers`, `Economy` (`FAST_LOAD`, `SLOW_LOAD`, `CHECKOUT_FAST`, `CHECKOUT_SLOW`, `VARIETY_FULL`, `DECOR_FULL`, `RATING_PARTS`, `GAVE_UP`, `RATING_EFFECTS`, `BLUE_EFFECT`, `REVIEW_WINDOW`) |
 | Actions | `OfferAccept { Id }`, `OfferDecline { Id }` |
 | Character attributes | `CustomerName`, `WantSpecies`, `WantSize`, `Budget`, `HighDemand`, `Rich`, `Family`, `WantTurkey`, `Gold` |
 
@@ -36,34 +38,42 @@ how they pay, how their tree reaches their car, and the review they leave.
 8. **Pay** at a checkout station, to a Cashier or a player at the station's "Check out" prompt. The tree becomes an
    order; a tip may come (rating Tips chance, a cashier's Charm, always for rich customers).
 9. **Wait at the car** for up to `CAR_PATIENCE`. Someone carries the tree there and uses the car's "Load tree" prompt.
-10. **Leave** with the tree on the roof, saying their review.
+10. **Leave** with the tree on the roof, saying their stars.
 
-Leaving early: too pricey (2★), gave up in line (1★), gave up at the car (1★, refunded). Not finding a tree leaves
-no review.
+Leaving early: too pricey or no tree (no score), gave up in line (Checkout 1), gave up at the car (Delivery 1,
+refunded).
 
-## Reviews and rating
+## Rating
 
-A customer who got their tree scores three things and leaves the rounded average (`Economy.Review`):
+The lot's **rating** (1–5, one decimal, rounded **down**) is the average of four parts (`Economy.RATING_PARTS`), each
+1–5. Clicking RATING on the HUD shows each part's stars.
 
-| Part | 5★ | 4★ | 3★ | 2★ | 1★ |
-| --- | --- | --- | --- | --- | --- |
-| Delivery (paid → in the car) | ≤ 30 s | ≤ 60 s | ≤ 90 s | ≤ 135 s | longer |
-| Checkout (joined the line → paid) | ≤ 15 s | ≤ 30 s | ≤ 45 s | ≤ 67 s | longer |
-| Price ÷ fair price | ≤ 0.95 | ≤ 1.1 | ≤ 1.25 | ≤ 1.45 | dearer |
+| Part | How it is scored | 5★ |
+| --- | --- | --- |
+| Product variety | Kinds of products out now: tree species × size on display, plus turkeys and geese (`Customers.Kinds`) | `VARIETY_FULL` (8) kinds |
+| Delivery speed | Average of the last `REVIEW_WINDOW` (40) customers: paid → tree in the car | `FAST_LOAD` (30 s) or quicker; 1★ at `SLOW_LOAD` × 1.5 (135 s) |
+| Checkout speed | The same, for joining the line → paying | `CHECKOUT_FAST` (15 s); 1★ at 67 s |
+| Decoration | Placed decor and extra upgrades' appeal | `DECOR_FULL` (75) appeal |
 
-They say it, for example "★★★☆☆ The line was slow." (the weakest part). Rich customers divide the price by
-`RICH_BUDGET` first, so they don't mind paying more.
+- Time scores blend between 5 and 1 (`Economy.TimeScore`); amount scores are `1 + 4 × amount / full`
+  (`Economy.AmountScore`). Delivery and Checkout start at `START_RATING` (3) until customers score them.
+- Variety and Decoration follow the lot as it is now, eased over `RATING_EASE` (20 s) so they don't jump.
+- Giving up in line scores Checkout 1; giving up at the car scores Delivery 1 (`Economy.GAVE_UP`). Leaving because
+  of price or not finding a tree scores nothing.
+- A served customer says their own stars (Delivery and Checkout averaged, rounded down), for example
+  "★★★☆☆ The line was slow."
+- **Blue stars:** a perfect 5.0 (every part 5) turns the stars blue and uses `Economy.BLUE_EFFECT` instead of 5★.
 
-The lot's **rating** is the average of the last `REVIEW_WINDOW` (40) reviews, 3★ before any. It changes the game
-(`Economy.RATING_EFFECTS`, blended between whole stars):
+What the rating does (`Economy.RATING_EFFECTS`, blended between whole stars):
 
 | Rating | Customers | Budgets | Patience | Extra tip chance |
 | --- | --- | --- | --- | --- |
 | 1★ | ×0.45 | ×0.85 | ×0.75 | 0 |
 | 3★ | ×1 | ×1 | ×1 | 8% |
 | 5★ | ×1.9 | ×1.18 | ×1.25 | 25% |
+| Blue 5.0 | ×2.25 | ×1.25 | ×1.35 | 35% |
 
-The HUD shows it under the stars ("Customers +40% · Budgets +8%"), and a message comes at each new whole star.
+Hovering RATING on the HUD shows these boosts; a message comes at each new whole star and at blue.
 
 ## Budgets and appeal
 
@@ -92,10 +102,12 @@ When the lot has turkeys, a customer may come for one instead (`Turkeys.OFFER_CH
 
 ## Customer cards
 
-A card over a customer (`Templates.WantTag`) shows their name, the tree they want (3D model or the species' picture),
-its size, their budget, and a HIGH DEMAND or RICH badge. It shows while the mouse is over them (gamepad: the customer
-nearest the screen's middle). Clicking selects one customer: the card stays and they get a blue outline. Their
-speech bubbles wait while the card is up. The car waiting for the order you carry glows gold.
+Clicking (or tapping) a customer selects them: a blue circle on the ground under them and the card in the bottom
+right (`Lot.Inspect`) with their name, a 3D view of them, what they want (with the tree or turkey), their budget or
+offer, and RICH / HIGH DEMAND / family badges. Clicking anyone in a family selects the customer who leads it (each
+family member has an ObjectValue `Leader`). One selection at a time; click again or X to clear it. Gamepad: L3
+picks whoever is nearest the screen's middle. Employees work the same way ([Staff](STAFF.md#click-card)). The car
+waiting for the order you carry glows gold.
 
 ## Examples
 
@@ -116,8 +128,9 @@ end
 ```lua
 local Economy = require(game.ReplicatedStorage.Content.TreeLot.Economy)
 
-local stars, parts = Economy.Review(20, 10, 1.0) -- 5, { Delivery = 5, Checkout = 5, Price = 5 }
-local effect = Economy.RatingEffect(4.5)          -- { Customers = 1.65, Budget = 1.13, ... }
+local stars, parts = Economy.Review(20, 10)  -- 5, { Delivery = 5, Checkout = 5 }
+local rating = Economy.RatingOf({ Variety = 5, Delivery = 4.6, Checkout = 5, Decor = 3 }) -- 4.4
+local effect = Economy.RatingEffect(4.5)     -- { Customers = 1.65, Budget = 1.13, ... }
 ```
 
 ## Verify changes

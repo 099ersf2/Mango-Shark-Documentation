@@ -36,7 +36,7 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | --- | --- | --- |
 | `ToggleOpen` | | LotService |
 | `RenameLot` | `name` | LotService |
-| `ChangeMode` | `{ Mode }` | LotService |
+| `MakeCoop` | | LotService (a solo lot becomes co-op) |
 | `Snapshot` | | LotService (send me a snapshot now) |
 | `Order` | `{ Trees = { { Species, Size, Count } }, Decor = { [id] = count } }` | Supply |
 | `Place` | `{ Size, X, Z, R }` | Display (plant from a bay, or put down a moved tree) |
@@ -52,6 +52,7 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | `Upgrade` | `{ Id, Stat }` | Staff |
 | `Look` | `{ Id, Step }` | Staff |
 | `RenameStaff` | `{ Id, Name }` | Staff |
+| `Break` | `{ Id, On }` | Staff (`On` true: break after this job, until taken off; false: back to work now) |
 | `BuyTurkey` | | Turkeys |
 | `SellTurkey` | `{ Id }` | Turkeys |
 | `OfferAccept` / `OfferDecline` | `{ Id }` | Customers |
@@ -69,12 +70,12 @@ directly.
 
 | From | Fields |
 | --- | --- |
-| LotService | `LotId`, `SaveId`, `Name`, `Code`, `Cash`, `Rating`, `ReviewCount`, `RecentReviews`, `Open`, `Day`, `DayProgress`, `Members`, `MemberIds`, `Owner`, `Mode`, `Online`, `OnlineIds`, `Prices`, `Land`, `Stats`, `RecentOrders`, `InMemory` |
+| LotService | `LotId`, `SaveId`, `Name`, `Code`, `Cash`, `Rating`, `RatingParts` (`{ Variety, Delivery, Checkout, Decor }`), `Open`, `Day`, `DayProgress`, `Members`, `MemberIds`, `Owner`, `Mode`, `Online`, `OnlineIds`, `Prices`, `Land`, `Stats`, `RecentOrders`, `InMemory` |
 | Plot | `Plot` (storage, spaces, registers, slots, `Blocked` for the placement ghost, …), `Weather`, `WeatherNpcSpeed`, `WeatherSpawnMin`, `WeatherSpawnMax` |
 | Display | `Bays`, `Stored`, `OnLot`, `Kinds`, `Counts`, `Carry` (by user id) |
 | Supply | `Stock`, `RestockAt`, `Incoming`, `Deliveries`, `NextTruckAt`, `DeliveryAt`, `TruckHere`, `DecorStored` |
 | Customers | `Orders`, `Offers`, `HighDemand`, `QueueLength`, `CustomersHere`, `Appeal`, `AppealBonus`, `RatingEffect` |
-| Staff | `Staff` |
+| Staff | `Staff` (each with `Stamina`, `OnBreak`, `Held`) |
 | Turkeys | `Turkeys`, `TurkeyBuyPrice` |
 | DecorService | `DecorPlaced`, `DecorAppeal` |
 | Quests | `Quests = { List, Bonus, AllDone, EndsAt }` |

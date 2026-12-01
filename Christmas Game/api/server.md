@@ -26,8 +26,10 @@ Runs the lots on this server; every other system plugs into it. Guide: [Lots, sa
 | `Progress(lot, kind, amount?)` | | Quest progress ([Quests](../QUESTS.md)) |
 | `Spend(lot, amount, reason)` | boolean | Takes cash; false (nothing taken) if the lot can't afford it. `reason`: `"Supplier"`, `"Land"`, `"Staff"`, `"Turkeys"`, `"Decor"`, `"Refund"` |
 | `Earn(lot, amount, reason)` | | Gives cash. `"Sale"`, `"Tip"` and `"Turkey"` count as revenue |
-| `Review(lot, stars)` | | Adds a 1–5 star review; announces a new whole-star rating |
-| `Rating(lot)` | number | Average of the last `REVIEW_WINDOW` reviews to one decimal (`START_RATING` before any) |
+| `Score(lot, part, value)` | | A customer's 1–5 score for `"Delivery"` or `"Checkout"` (keeps the last `REVIEW_WINDOW`); announces a new whole star or blue |
+| `SetLive(lot, part, value)` | | Where `"Variety"` or `"Decor"` stands now; the shown value eases toward it |
+| `RatingParts(lot)` | `{ Variety, Delivery, Checkout, Decor }` | Each part 1–5 |
+| `Rating(lot)` | number | `Economy.RatingOf` of the parts: 1–5, rounded down to 0.1; 5 is blue |
 | `GroundY(lot)` | number | The plot's ground height |
 | `SaveSoon(lot)` | | Saves in 3 s (once, however often asked) |
 | `SendToLot(player, lot)` | | Moves the player's character to the lot's gate |

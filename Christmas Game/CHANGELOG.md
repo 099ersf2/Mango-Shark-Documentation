@@ -4,6 +4,18 @@ Every change, newest first.
 
 ## 2026-11-30
 
+- **Rating from four parts:** product variety, delivery speed, checkout speed, decoration; rounded down; click RATING
+  for each part's stars; a perfect 5.0 is blue with an extra boost. Price and the customer count are no longer shown
+  or counted.
+- **HUD:** RATING and HIGH DEMAND open on hover like WEATHER.
+- **Staff:** stamina bar over their heads, breaks by hand (BREAK / BACK TO WORK), LET GO's SURE? goes back after 5 s
+  or on close / tab change.
+- **Analytics:** grouped numbers and a line chart with axes (trees or revenue).
+- **Co-op:** only Solo and Co-op (up to 4); CO-OP asks SURE?, then shows 4 slots and the code. Old Duo / Trio / Quad
+  lots are Co-op.
+- **Click cards:** clicking a customer (any of a family) or an employee shows a card and a blue circle, instead of
+  the billboard over customers.
+
 - **Docs:** this section of the documentation.
 - **Plot changes as data:** `ShowWhen` / `HideWhen` attributes (`Shared.TreeLot.PlotRules`); extra upgrades in
   `Land.Extras` with Land tab cards and `BuyExtra`; Festive Lights as the example. Hidden parts keep their own

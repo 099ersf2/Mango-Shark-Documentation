@@ -64,7 +64,7 @@ Context for Claude working on this project. Read it before doing anything. Read
 
 - **One lot table per open plot.** `LotService.Get(player)` gives it. Other systems add fields to it in `Load`
   hooks and send state to clients in `Snapshot` hooks. See [Lots, saves and co-op](LOTS_AND_SAVES.md).
-- **Money and ratings:** always `LotService.Spend`, `LotService.Earn` and `LotService.Review`, so stats and the HUD
+- **Money and ratings:** always `LotService.Spend`, `LotService.Earn`, and `LotService.Score` / `SetLive` for the rating, so stats and the HUD
   stay right.
 - **Player actions:** `LotService.Action(name, fn)` on the server, `State.Action(name, args)` on the client. The
   full list is in [Packets and actions](api/packets.md).

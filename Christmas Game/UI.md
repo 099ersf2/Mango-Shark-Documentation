@@ -12,7 +12,7 @@ Every screen of the tree lot, how they look, and how they fit phones.
 | Concern | Details |
 | --- | --- |
 | ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio |
-| Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `WantTag`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
+| Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and stamina bar), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
 | Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Sfx` |
 | Data | `Content.TreeLot.Style` (colours), `Content.TreeLot.Icons` (image ids) |
 
@@ -34,8 +34,11 @@ Every screen of the tree lot, how they look, and how they fit phones.
 
 ### HUD
 
-Top right (`Lot.Hud`): CASH, RATING (stars) and the rating's effect line, LOT STATUS (click to open or close), CO-OP
-(opens the Co-op panel), DAY with its progress bar, WEATHER, and HIGH DEMAND TODAY with tree pictures. Left: ORDERS TO
+Top right (`Lot.Hud`): CASH, RATING (stars; blue at a perfect 5.0), LOT STATUS (click to open or close), CO-OP
+(opens the Co-op panel), DAY with its progress bar, WEATHER, and HIGH DEMAND. RATING, WEATHER and HIGH DEMAND are
+one row each and open on hover (a tap on touch): the rating's boosts, the weather's effects, today's High Demand
+trees. Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5 with a tip. Bottom right:
+`Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left: ORDERS TO
 LOAD (order chips) and TURKEY OFFERS (accept / decline). Top centre: DELIVERY ARRIVING countdown and toasts. Bottom:
 the DECORATE tile.
 
@@ -48,14 +51,15 @@ the DECORATE tile.
 | `MenuGrid` | MENU | Daily Rewards, Quests, Co-op, My Lots, Settings |
 | `Quests` | QUESTS | [Quests and daily rewards](QUESTS.md#ui) |
 | `Daily` | DAILY | the 7-day streak |
-| `Coop` | CO-OP tile or HUD pill | the lot's players with avatars and online dots, the co-op code, SOLO / DUO / TRIO / QUAD |
+| `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots) and the code |
 
 Every panel is a `Client.Core.Menus` menu, so one is open at a time.
 
 ### Lot Manager
 
 Opened at the lot's computer. Side tabs with icons: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
-Analytics. The Land tab shows expansion, parking, HQ (with requirements) and a card per extra upgrade, each with its
+Analytics. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
+axes, switchable between trees sold and revenue. The Land tab shows expansion, parking, HQ (with requirements) and a card per extra upgrade, each with its
 lock.
 
 ### Before play

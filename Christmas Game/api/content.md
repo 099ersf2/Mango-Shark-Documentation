@@ -45,17 +45,20 @@ Shipped species: **Pine** and **Birch** (Common, HQ 1, wholesale $20 / $28 / $40
 | `SELL_BACK` | 25% of wholesale |
 | `BAYS` | 4 |
 | `TRUCK_INTERVAL`, `UNLOAD_SECONDS`, `RETURN_TRUCK` | 60 s, 3 s, 20 s |
-| `REVIEW_WINDOW`, `START_RATING` | 40 reviews, 3★ |
+| `REVIEW_WINDOW`, `START_RATING` | 40 customers per time part, 3★ |
 | `FAST_LOAD`, `SLOW_LOAD` | 30 s, 90 s |
 | `CHECKOUT_FAST`, `CHECKOUT_SLOW` | 15 s, 45 s |
-| `PRICE_STARS` | `{ { 0.95, 5 }, { 1.1, 4 }, { 1.25, 3 }, { 1.45, 2 } }` |
-| `STARS` | Walk-out reviews: Pricey 2, Queue 1, Car 1, Turkey (accepted offer) 5 |
-| `RATING_EFFECTS` | By star: Customers, Budget, Patience, Tips ([Customers](../CUSTOMERS.md#reviews-and-rating)) |
+| `VARIETY_FULL`, `DECOR_FULL`, `RATING_EASE` | 8 kinds, 75 appeal, 20 s |
+| `RATING_PARTS` | `{ Id, Name, Tip }`: Variety, Delivery, Checkout, Decor |
+| `GAVE_UP` | Queue → Checkout 1, Car → Delivery 1 |
+| `RATING_EFFECTS`, `BLUE_EFFECT` | By star, and for a perfect 5.0: Customers, Budget, Patience, Tips ([Customers](../CUSTOMERS.md#rating)) |
 | `APPEAL_MAX_BONUS`, `APPEAL_KINDS` | 10%, 6 |
-| `MODES` | Solo 1, Duo 2, Trio 3, Quad 4 players |
-| `MAX_SAVES`, `MAX_LOTS`, `MAX_MEMBERS`, `NAME_MAX` | 3 per mode, 12, 4, 20 |
-| `Review(delivery, checkout, priceRatio)` | stars, `{ Delivery, Checkout, Price }` |
-| `RatingEffect(rating)` | `{ Customers, Budget, Patience, Tips }` |
+| `MODES` | Solo 1, Coop 4 players |
+| `MAX_SAVES`, `MAX_LOTS`, `MAX_MEMBERS`, `NAME_MAX` | 3 per mode, 6, 4, 20 |
+| `Review(delivery, checkout)` | a customer's stars, `{ Delivery, Checkout }` scores |
+| `TimeScore(seconds, fast, slow)`, `AmountScore(amount, full)` | 1–5 |
+| `RatingOf(parts)`, `PartStars(value)` | The rating from its parts; a part's shown stars (both rounded down to 0.1) |
+| `RatingEffect(rating)` | `{ Customers, Budget, Patience, Tips }` (`BLUE_EFFECT` at 5.0) |
 | `Mode(id)`, `ModeOf(save)` | A mode, a save's mode |
 
 ## Customers

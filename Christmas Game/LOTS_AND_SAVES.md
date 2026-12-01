@@ -28,19 +28,17 @@ How a lot save gets onto a plot, who plays it, how it is saved, and the menus a 
 
 ### Modes
 
-Each lot has a **Mode** that caps its players. A player can be in `MAX_SAVES` (3) lots of each mode and `MAX_LOTS`
-(12) in all.
+Each lot is **Solo** or **Co-op**. A player can be in `MAX_SAVES` (3) lots of each mode and `MAX_LOTS` (6) in all.
 
 | Mode | Players | Co-op code |
 | --- | --- | --- |
 | Solo | 1 | none |
-| Duo | 2 | yes |
-| Trio | 3 | yes |
-| Quad | 4 | yes |
+| Coop | up to `MAX_MEMBERS` (4) | yes |
 
-The mode can change later from the Co-op panel (`ChangeMode`), never below the players a lot already has. A Solo
-lot that becomes co-op gets a code (`SaveStore.EnsureCode`). Lots made before modes existed count as the smallest
-co-op mode that fits their members (`Economy.ModeOf`).
+A Solo lot can become co-op from the Co-op panel: CO-OP, then SURE? (it goes back after 5 s or when the panel
+closes), sends `MakeCoop`, and the lot gets a code (`SaveStore.EnsureCode`). It can't go back to solo. The Co-op
+panel then shows 4 slots (players, then open slots) and the code. Duo, Trio and Quad lots from before
+(2026-11-30) and lots from before modes are Coop (`Economy.ModeOf`).
 
 ## Saving
 

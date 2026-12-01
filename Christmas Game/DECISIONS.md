@@ -33,10 +33,16 @@ Vehicles were moved by setting an anchored Root's CFrame every frame, which stut
 Upgrades change the plot through `ShowWhen` / `HideWhen` attributes so that adding scenery for an upgrade is a Studio
 job, not a code change, and the same rules work on all four plots.
 
-## Reviews from three parts
+## A rating from four parts
 
-A single "how fast was the tree loaded" review made the rating hard to raise. Reviews now average delivery speed,
-checkout speed and price, so players can improve each one, and customers who simply found nothing don't review.
+The rating is the average of product variety, delivery speed, checkout speed and decoration, so players can see
+(click RATING) and improve each one. Rounding down and blended time scores make a full 5 a little harder; a perfect
+5.0 turns blue for an extra boost. Price no longer counts: it already decides who walks out.
+
+## Solo or co-op only
+
+Duo, Trio and Quad were one idea split four ways. A lot is now Solo or Co-op (up to 4), and going co-op asks first
+because it can't be undone.
 
 ## Copying reference games
 

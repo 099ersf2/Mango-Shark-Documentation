@@ -77,7 +77,7 @@ end)
 | Rule | Why |
 | --- | --- |
 | Money only through `LotService.Spend` / `Earn` | Stats, quests, analytics and the HUD read from there |
-| Reviews only through `LotService.Review` | The rating is the average of the last `Economy.REVIEW_WINDOW` reviews |
+| Rating changes only through `LotService.Score` / `SetLive` | The rating is the average of four parts (`Economy.RATING_PARTS`) |
 | Quest progress through `LotService.Progress(lot, kind, n)` | `Systems.TreeLot.Quests` listens; nothing else needs to know |
 | Sounds through `LotService.Sound` (server) or `Sfx.Play` (client) | One list of sounds in `Assets.TreeLot.Sounds`, played through the volume groups |
 | Call `LotService.Changed(lot)` after changing anything a client shows | Snapshots are only sent for changed lots, 4 times a second |
