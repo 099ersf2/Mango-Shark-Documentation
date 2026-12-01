@@ -60,6 +60,7 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | `PickUpDecor` | `{ Index }` | DecorService |
 | `ClaimQuest` | `{ Index }` | Quests |
 | `ClaimBonus` | | Quests |
+| `Buy` | `{ Key }` | Shop (opens Roblox's purchase prompt) |
 
 Prompts in the world (bays, trees, cars, registers, turkeys, the computer) are `ProximityPrompt`s the server handles
 directly.
@@ -79,3 +80,4 @@ directly.
 | Turkeys | `Turkeys`, `TurkeyBuyPrice` |
 | DecorService | `DecorPlaced`, `DecorAppeal` |
 | Quests | `Quests = { List, Bonus, AllDone, EndsAt }` |
+| Shop | `Shop = { BoostEnds, BoostBy, Multiplier, Express }` |

@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Shop:** a Robux shop ([Shop](SHOP.md)): the featured 2x CASH boost (15 minutes, stacks time), three cash packs
+  and the Express Delivery pass, opened from a gold SHOP tile in the side menu, MENU and the HUD's 2x CASH pill.
+  Built on Scribe's products, passes and timed fields (`Content.TreeLot.Shop` is a fragment; `Shared.Data` now merges
+  fragment `Products` / `Passes`). Lot income is doubled through `lot.IncomeMultiplier` in `LotService.Earn`, trucks
+  sped up through `lot.TruckIntervalScale` in `Supply`. The Roblox products aren't made yet, so every item says SOON.
 - **Buttons use the Input Action System:** the carry bar, Decorate, DECORATE tile and plot picker buttons are
   `UIButton` bindings on their `InputAction` (`Client.TreeLot.ActionButtons`, from each button's `InputAction`
   attribute), so a button and its keys run one `Pressed` handler; the separate `Activated` handlers are gone. Key

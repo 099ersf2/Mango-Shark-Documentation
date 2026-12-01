@@ -6,10 +6,10 @@ and a header disagree, the header wins, and this page should be fixed in the sam
 
 | Page | Covers |
 | --- | --- |
-| [Server systems](server.md) | `LotService`, `SaveStore`, `Plot`, `Display`, `Customers`, `Supply`, `Staff`, `Turkeys`, `DecorService`, `Quests`, `Npc`, `Traffic` |
-| [Client modules](client.md) | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `Aim`, `CustomerTags`, `Views`, `Sfx`, `Fit`, `Contrast`, `ActionButtons` |
+| [Server systems](server.md) | `LotService`, `SaveStore`, `Plot`, `Display`, `Customers`, `Supply`, `Staff`, `Turkeys`, `DecorService`, `Quests`, `Shop`, `Npc`, `Traffic` |
+| [Client modules](client.md) | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `Aim`, `CustomerTags`, `Views`, `Sfx`, `Fit`, `Contrast`, `ActionButtons`, `Shop` |
 | [Shared modules](shared.md) | `Models`, `PlotRules` |
-| [Content](content.md) | `Trees`, `Land`, `Economy`, `Customers`, `Staff`, `Turkeys`, `Decor`, `Quests`, `Style`, `Icons` |
+| [Content](content.md) | `Trees`, `Land`, `Economy`, `Customers`, `Staff`, `Turkeys`, `Decor`, `Quests`, `Shop`, `Style`, `Icons` |
 | [Packets and actions](packets.md) | The `Lot` packet group, every action, the snapshot |
 | [Attributes](attributes.md) | Attributes on plots, characters, cars and parts |
 

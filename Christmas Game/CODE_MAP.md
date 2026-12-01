@@ -39,6 +39,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Turkeys` | Turkeys: buying, ageing, wandering, selling | [Turkeys](TURKEYS.md) |
 | `DecorService` | Placed decorations | [Decor](DECOR.md) |
 | `Quests` | Hourly quests and daily rewards | [Quests and daily rewards](QUESTS.md) |
+| `Shop` | Robux shop effects: 2x cash boost, Express Delivery, cash packs, `Buy` | [Shop](SHOP.md) |
 | `Npc` | Characters (customers, staff), walking, following; vehicles and driving | [Vehicles and traffic](VEHICLES.md) |
 | `Traffic` | Cars that drive past on the road | [Vehicles and traffic](VEHICLES.md#background-traffic) |
 
@@ -57,6 +58,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `CustomerTags` | Customer cards (hover, select), the selected customer's outline, the glowing car for your order | [Customers](CUSTOMERS.md#customer-cards) |
 | `Views` | 3D models or pictures in ViewportFrames | [UI](UI.md) |
 | `Sfx` | Every sound | [Sound](SOUND.md) |
+| `Shop` | The shop panel, SHOP tiles, the HUD 2x CASH pill, confetti | [Shop](SHOP.md) |
 | `Fit` | Scales every screen to the device | [UI](UI.md#phones-and-small-screens) |
 | `Contrast` | Keeps every label readable (Color3 contrast methods) | [UI](UI.md#contrast) |
 | `ActionButtons` | Buttons fire their InputAction (UIButton bindings); key labels, none on touch | [UI](UI.md#action-buttons-and-key-hints) |
@@ -81,6 +83,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Turkeys` | Stages, values, gold turkeys, offers, wandering |
 | `Decor` | Catalog items, appeal |
 | `Quests` | Quest pool, goals and rewards, bonus, daily rewards |
+| `Shop` | Shop items and ids, boost numbers; Scribe fragment (`CashBoostEnds`, `ShopCash`, products, passes) |
 | `Style` | Lot UI colours |
 | `Icons` | Image ids for UI icons |
 

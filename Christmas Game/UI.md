@@ -15,7 +15,7 @@ Every screen of the tree lot, how they look, and how they fit phones.
 | --- | --- |
 | ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio; the template's `Main` (Settings, Notice, Tooltip, settings button) |
 | Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and stamina bar), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
-| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `ActionButtons`, `Sfx` |
+| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `ActionButtons`, `Shop`, `Sfx` |
 | Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Lucide icons), `Content.Theme` (the template's screens, same palette) |
 | Edit-time | `ServerStorage.TreeLotUIRestyle` rebuilds every screen on the style; `ServerStorage.UIBackup_2026_12_01` is the UI before the redo |
 
@@ -105,11 +105,13 @@ the DECORATE tile.
 
 ### Side tiles and panels
 
-`Lot.SideMenu` (top left, while playing): MENU, QUESTS, DAILY, CO-OP tiles; a red "!" marks something to claim.
+`Lot.SideMenu` (top left, while playing, three across): a gold SHOP tile, then MENU, QUESTS, DAILY, CO-OP; a red "!"
+marks something to claim.
 
 | Panel | Opens from | Shows |
 | --- | --- | --- |
-| `MenuGrid` | MENU | Daily Rewards, Quests, Co-op, My Lots, Settings |
+| `MenuGrid` | MENU | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings |
+| `Shop` | SHOP tile, MENU → SHOP, HUD 2x CASH pill | [Shop](SHOP.md#screens) |
 | `Quests` | QUESTS | [Quests and daily rewards](QUESTS.md#ui) |
 | `Daily` | DAILY | the 7-day streak |
 | `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots) and the code. INVITE FRIENDS opens Roblox's invite window |

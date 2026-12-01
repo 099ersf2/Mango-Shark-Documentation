@@ -72,7 +72,7 @@ settling (`POPULAR_SWITCH`, `SETTLE_SIZE`, `SETTLE_ANY`, `IN_STOCK_WEIGHT`, `OUT
 `RICH_PICK_BEST`, `RICH_TIP`, `RICH_TURKEY`, `GOLD`, `GOLD_DARK`), traffic (`TRAFFIC_GAP`, `TRAFFIC_MAX`,
 `TRAFFIC_SPEED`), `CAR_COLORS`, `SHIRT_COLORS`, `SKIN_COLORS`, `NAMES`, and `Lines` (everything customers say).
 
-## Staff, Turkeys, Decor, Quests
+## Staff, Turkeys, Decor, Quests, Shop
 
 | Module | Members |
 | --- | --- |
@@ -80,6 +80,7 @@ settling (`POPULAR_SWITCH`, `SETTLE_SIZE`, `SETTLE_ANY`, `IN_STOCK_WEIGHT`, `OUT
 | `Turkeys` | `Stages`, `GOLD_CHANCE`, `GOLD_VALUE`, `OFFER_CHANCE`, `OFFER_RANGE`, `OFFER_PATIENCE`, `WANDER_RADIUS`, `WANDER_PAUSE`, `WALK_SPEED`, `BuyPrice`, `Stage(age)`, `Value(age, gold)`, `Scale(age)` |
 | `Decor` | `Items` (`{ Id, Name, Category, Cost, Appeal }`), `APPEAL_FULL`, `MAX_PLACED`, `Get(id)` |
 | `Quests` | `COUNT`, `HOUR`, `POOL`, `BONUS_SHARE`, `DAILY`, `Get(kind)` |
+| `Shop` | `Items` (`{ Key, Kind, Id, Price, Section, Name, Icon, Cash?, Ribbon?, Text? }`), `BOOST_SECONDS`, `BOOST_MULTIPLIER`, `BOOST_MAX_SECONDS`, `EXPRESS_INTERVAL`, `Get(key)`; Scribe fragment: `Template` (`CashBoostEnds`, `ShopCash`), `Products`, `Passes` ([Shop](../SHOP.md)) |
 
 ## Style and Icons
 

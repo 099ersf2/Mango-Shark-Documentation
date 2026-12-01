@@ -138,7 +138,7 @@ Guide: [Customers](../CUSTOMERS.md).
 
 Actions: `OfferAccept { Id }`, `OfferDecline { Id }`.
 
-## Supply, Staff, Turkeys, DecorService, Quests
+## Supply, Staff, Turkeys, DecorService, Quests, Shop
 
 | Module | Public API | Actions |
 | --- | --- | --- |
@@ -147,6 +147,7 @@ Actions: `OfferAccept { Id }`, `OfferDecline { Id }`.
 | `Turkeys` | `All(lot)` → `{ [id] = turkey }`; `Get(lot, id)`; `Take(lot, id)` (removes without paying, returns it) | `BuyTurkey`, `SellTurkey { Id }` |
 | `DecorService` | (hooks only) | `PlaceDecor { Id, X, Z, R }`, `PickUpDecor { Index }` |
 | `Quests` | `Packets.Lot.Daily` handler | `ClaimQuest { Index }`, `ClaimBonus` |
+| `Shop` | (hooks only; sets `lot.IncomeMultiplier`, `lot.TruckIntervalScale`, `lot.BoostEnds`) | `Buy { Key }` ([Shop](../SHOP.md)) |
 
 ## Npc
 
