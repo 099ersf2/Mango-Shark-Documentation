@@ -30,6 +30,9 @@ will pay.
 | Pick up mode | X | X |
 | Done | B | B |
 
+While decorating, trees can't be picked up: their **Move tree** and **Carry to car** prompts are off on that
+player's screen (`Client.TreeLot.Decorate` sets their `MaxActivationDistance` to 0 locally) until DONE.
+
 Decor only has to be on owned land, the same rule as trees: it can go on paths and overlap trees and other decor.
 
 ## Items

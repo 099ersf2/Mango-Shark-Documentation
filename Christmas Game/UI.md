@@ -14,8 +14,8 @@ Every screen of the tree lot, how they look, and how they fit phones.
 | Concern | Details |
 | --- | --- |
 | ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio; the template's `Main` (Settings, Notice, Tooltip, settings button) |
-| Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and stamina bar), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
-| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `ActionButtons`, `Shop`, `Sfx` |
+| Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and cold meter), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
+| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `ActionButtons`, `Shop`, `LotName`, `Sfx` |
 | Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Lucide icons), `Content.Theme` (the template's screens, same palette) |
 | Edit-time | `ServerStorage.TreeLotUIRestyle` rebuilds every screen on the style; `ServerStorage.UIBackup_2026_12_01` is the UI before the redo |
 
@@ -110,7 +110,8 @@ marks something to claim.
 
 | Panel | Opens from | Shows |
 | --- | --- | --- |
-| `MenuGrid` | MENU | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings |
+| `MenuGrid` | MENU | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings, Lot Name |
+| `LotName` | MENU → LOT NAME, the pencil or name in the Lot Manager's header | Rename the lot ([Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing)) |
 | `Shop` | SHOP tile, MENU → SHOP, HUD 2x CASH pill | [Shop](SHOP.md#screens) |
 | `Quests` | QUESTS | [Quests and daily rewards](QUESTS.md#ui) |
 | `Daily` | DAILY | the 7-day streak |
@@ -120,7 +121,7 @@ Every panel is a `Client.Core.Menus` menu, so one is open at a time.
 
 ### Lot Manager
 
-Opened at the lot's computer, 980 × 410. A rail of icon tabs on the left: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
+Opened at the lot's computer, 980 × 410. The header shows the lot's name with a pencil to rename it. A rail of icon tabs on the left: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
 Analytics. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
 axes, switchable between trees sold and revenue. The Land tab shows expansion, parking, HQ (with requirements) and a card per extra upgrade, each with its
 lock.
@@ -129,7 +130,7 @@ lock.
 
 `Lot.Decorate` is a tall panel on the left, beside the side menu (clear of a phone's thumbstick): the items in storage
 as a two-column grid, a short status line ("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE, PICK UP and
-DONE as icon tiles under it (R, X and B still work).
+DONE as icon tiles under it (R, X and B still work). Trees can't be picked up while decorating.
 
 ### World labels
 

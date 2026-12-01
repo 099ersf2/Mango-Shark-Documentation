@@ -4,7 +4,8 @@ Employees who run the lot while players do other things.
 
 !!! info "Status"
 
-    Current. Last verified: 2026-11-30 in Studio (break by hand and back to work, stamina bar, click card, LET GO
+    Current. The cold meter (2026-12-01) is **not verified** on a running lot; only its labels were checked in a
+    playtest. Last verified: 2026-11-30 in Studio (break by hand and back to work, stamina bar, click card, LET GO
     reverting after 5 s and on tab change); 2026-11-29 (cashier checkout, worker loading and stocking). 2026-11-30 changes
     (sidewalk route, giving way to players) are **not verified** in play.
 
@@ -15,32 +16,34 @@ Employees who run the lot while players do other things.
 | Runtime | Server: `Systems.TreeLot.Staff`. Client: Employees tab of `Client.TreeLot.Manager` |
 | Tuning | `Content.TreeLot.Staff`; how many at once: `Land.Hq[level].Staff` and one cashier per register |
 | Actions | `Hire { Role }`, `Fire { Id }`, `Upgrade { Id, Stat }`, `Look { Id, Step }`, `RenameStaff { Id, Name }`, `Break { Id, On }` |
-| Model attributes | `StaffId`, `Role`, `Status`, `Stamina` (0–1), `OnBreak`, `Held` |
+| Model attributes | `StaffId`, `Role`, `Status`, `Stamina` (0–1, warmth left), `Cold` (0–1), `OnBreak` (warming up), `Held` |
 | Saved | `save.Staff`: `{ { Id, Role, Name, Look, Levels = { [stat] = level } } }` |
 
 ## Roles
 
 | Role | Hire | Does | Stats |
 | --- | --- | --- | --- |
-| Cashier | see `Staff.Roles.Cashier.Hire` | Stands behind one checkout station and checks out the customer there | Quick checkout (seconds per customer), Stamina, Recovery, Charm (tip chance) |
-| Lot Worker | $1,800 | Brings paid orders to cars first (by order number), otherwise stocks trees from the fullest bay onto free spots | Speed, Stamina, Recovery, Quick hands |
+| Cashier | see `Staff.Roles.Cashier.Hire` | Stands behind one checkout station and checks out the customer there | Quick checkout (seconds per customer), Cold resistance, Warm-up, Charm (tip chance) |
+| Lot Worker | $1,800 | Brings paid orders to cars first (by order number), otherwise stocks trees from the fullest bay onto free spots | Speed, Cold resistance, Warm-up, Quick hands |
 
 - A stat's value at level L is `Base + PerLevel × L`, up to `MAX_LEVEL` (5). The next level costs
   `UpgradeBase × (L + 1) × UPGRADE_GROWTH ^ L`.
-- Each job uses stamina (**Stamina** jobs from full). At empty they take a break behind the stand and stamina
-  refills over **Recovery** seconds; the break ends when it is full.
-- **Breaks by hand:** BREAK (Employees tab or the click card) sends them on break after their current job; they stay
-  on break, refilling, until BACK TO WORK. BACK TO WORK also ends an automatic break early (with at least one job
-  of stamina).
-- **Stamina bar:** over every employee's head, above their name (template `NameTag`): green, yellow under 50%, red
-  under 20%, blue with "BREAK" while resting.
+- **Cold meter:** working outside makes them cold. Each job fills the meter a little; it is full after **Cold
+  resistance** jobs (stat id `Stamina`). Then they go behind the stand to warm up, and the meter empties over
+  **Warm-up** seconds (stat id `Recovery`); they go back to work when it is empty. The ids are unchanged so saved
+  levels keep working; on the server the meter is still `member.Jobs` (warmth left), and `Cold = 1 − Stamina`.
+- **Warming up by hand:** WARM UP (Employees tab or the click card) sends them to warm up after their current job;
+  they stay until BACK TO WORK. BACK TO WORK also ends an automatic warm-up early (with room for at least one job).
+- **The meter:** over every employee's head, above their name (template `NameTag`, frame still named `Stamina`):
+  frosty light blue when warm, deep blue as it fills, orange with "WARMING UP" while warming up. The Employees tab and
+  the click card show "COLD 40%" or "WARMING UP · COLD 40%".
 - **LET GO** asks SURE?; it goes back to LET GO after 5 s, or when the window closes or another tab opens.
 - Looks (`Staff.Looks`: Elf, Lumberjack, Snow Day, Cocoa) only change their clothes.
 
 ## Click card
 
 Clicking an employee selects them (blue circle under them) and shows the card in the bottom right: name, 3D view,
-role, what they are doing, the stamina bar and BREAK / BACK TO WORK. See
+role, what they are doing, the cold meter and WARM UP / BACK TO WORK. See
 [Customers](CUSTOMERS.md#customer-cards).
 
 ## How a Lot Worker delivers
@@ -61,4 +64,4 @@ State.Action("Upgrade", { Id = staffId, Stat = "Speed" })
 State.Action("Break", { Id = staffId, On = true })   -- false: back to work
 ```
 
-`snapshot.Staff` lists every employee with their stats, status text, stamina, `OnBreak` and `Held`.
+`snapshot.Staff` lists every employee with their stats, status text, `Stamina`, `Cold`, `OnBreak` and `Held`.

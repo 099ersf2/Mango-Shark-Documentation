@@ -35,7 +35,7 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | Action | Args | System |
 | --- | --- | --- |
 | `ToggleOpen` | | LotService |
-| `RenameLot` | `name` | LotService |
+| `RenameLot` | `name` | LotService (same as `Rename` for the lot you're on; the LOT NAME window uses `Rename` for its answer) |
 | `MakeCoop` | | LotService (a solo lot becomes co-op) |
 | `Snapshot` | | LotService (send me a snapshot now) |
 | `Order` | `{ Trees = { { Species, Size, Count } }, Decor = { [id] = count } }` | Supply |
@@ -76,7 +76,7 @@ directly.
 | Display | `Bays`, `Stored`, `OnLot`, `Kinds`, `Counts`, `Carry` (by user id) |
 | Supply | `Stock`, `RestockAt`, `Incoming`, `Deliveries`, `NextTruckAt`, `DeliveryAt`, `TruckHere`, `DecorStored` |
 | Customers | `Orders`, `Offers`, `HighDemand`, `QueueLength`, `CustomersHere`, `Appeal`, `AppealBonus`, `RatingEffect` |
-| Staff | `Staff` (each with `Stamina`, `OnBreak`, `Held`) |
+| Staff | `Staff` (each with `Stamina`, `Cold`, `OnBreak`, `Held`) |
 | Turkeys | `Turkeys`, `TurkeyBuyPrice` |
 | DecorService | `DecorPlaced`, `DecorAppeal` |
 | Quests | `Quests = { List, Bonus, AllDone, EndsAt }` |

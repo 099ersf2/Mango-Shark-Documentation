@@ -32,7 +32,8 @@ next and stops at the last:
 
 A bought turkey is gold with `GOLD_CHANCE` (8%) and worth `GOLD_VALUE` (×3).
 
-Each turkey has a label with its stage and price and a prompt to sell it. Turkeys wander within `WANDER_RADIUS`, and
+Each turkey has a label with its stage and price and a prompt to sell it (**F**; the prompt has `FixedKey`, so
+`Client.Interact.CustomPrompts` never moves it to E when another bird's prompt shows). Turkeys wander within `WANDER_RADIUS`, and
 may sleep or perch (attributes `Sleeping`, `Perched`; the `TreePickedUp` hook lets a perched turkey hop off a tree
 that is picked up).
 

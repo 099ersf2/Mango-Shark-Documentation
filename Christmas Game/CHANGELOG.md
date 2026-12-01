@@ -4,6 +4,17 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Rename the lot while playing:** MENU → LOT NAME, or the pencil by the name in the Lot Manager, opens a LOT NAME
+  window (`Client.TreeLot.LotName`). Any member can rename; everyone on the lot is told. Fixed the `RenameLot` action,
+  which called the name filter without the player and never renamed anything (it now goes through the same path as
+  `Packets.Lot.Rename`).
+- **Cold meter instead of stamina:** staff get cold as they work and go warm up when the meter is full. Stats are
+  shown as Cold resistance and Warm-up (ids still `Stamina` / `Recovery`); BREAK is now WARM UP; bars fill blue and
+  turn orange while warming up. Staff models and the snapshot gain `Cold`.
+- **Selling a bird is always F:** the sell prompt has `FixedKey`, so the prompt system no longer moves it to E when two
+  birds stand together.
+- **No picking up trees while decorating:** the Move tree and Carry to car prompts are off on your screen in decorate
+  mode.
 - **Shop:** a Robux shop ([Shop](SHOP.md)): the featured 2x CASH boost (15 minutes, stacks time), three cash packs
   and the Express Delivery pass, opened from a gold SHOP tile in the side menu, MENU and the HUD's 2x CASH pill.
   Built on Scribe's products, passes and timed fields (`Content.TreeLot.Shop` is a fragment; `Shared.Data` now merges
