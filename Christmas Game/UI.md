@@ -15,7 +15,7 @@ Every screen of the tree lot, how they look, and how they fit phones.
 | --- | --- |
 | ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio; the template's `Main` (Settings, Notice, Tooltip, settings button) |
 | Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and stamina bar), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
-| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `KeyHints`, `Sfx` |
+| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `ActionButtons`, `Sfx` |
 | Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Lucide icons), `Content.Theme` (the template's screens, same palette) |
 | Edit-time | `ServerStorage.TreeLotUIRestyle` rebuilds every screen on the style; `ServerStorage.UIBackup_2026_12_01` is the UI before the redo |
 
@@ -49,23 +49,39 @@ Text must reach **4.5:1** (WCAG AA) against what is behind it, measured with Rob
   color. `ContrastSkip` on a label turns this off; colors inside rich text are never changed, so pick them from
   `Style` (`GoodOnFrame`, `BadOnFrame` on dark fills, `GoodText`, `BadText` on light ones).
 
-### Key hints
+### Action buttons and key hints
 
-Buttons never spell keys in their text ("SIZE", not "SIZE [F]"). `Client.TreeLot.KeyHints` shows the key as a
-picture, for the device in use (Roblox's `PreferredInput`, else the last input). The picture is Roblox's
-**InputActionLabel** (the object the `GetImageForKeyCode` docs recommend), pointed at the button's `InputAction`:
+On-screen buttons that do the same thing as a key use Roblox's **Input Action System** instead of their own click
+handlers. `Client.TreeLot.ActionButtons` does it from one attribute:
+
+1. A button names its action: `InputAction = "Context.Action"`, an `InputAction` under `ReplicatedStorage.Inputs`
+   (for example `"TreeLotCarry.Size"`). On start the module adds an `InputBinding` named `Button_<name>` to that
+   action with `UIButton` set to the button, so tapping or clicking it fires the action's `Pressed` like its keys.
+   Code listens only to `InputAction.Pressed`, and the action's `InputContext.Enabled` turns the button's input on
+   and off together with its keys.
+2. The button shows the action's key with Roblox's **InputActionLabel**, inside Roblox's keycap (a copy of
+   `Templates.KeyHint`). The label draws the action's `PreferredBinding` for the player's `PreferredInput` and redraws
+   itself when the device or binding changes:
 
 | Device | Shows |
 | --- | --- |
-| Gamepad | `GetImageForKeyCode`'s picture of the controller button (Xbox or PlayStation), drawn by the label |
-| Keyboard and mouse | The label asks `GetImageForKeyCode` too; Roblox has no keyboard pictures today, so it draws the key's name (`GetStringForKeyCode`, follows the keyboard layout) on Roblox's keycap (`rbxasset://textures/ui/Controls/key_single.png`). The keycap hides whenever the label draws a picture. Mouse-only actions show nothing |
-| Touch | Nothing: the button is the control |
+| Gamepad | `GetImageForKeyCode`'s picture of the controller button (Xbox or PlayStation) |
+| Keyboard and mouse | The key's name (`GetStringForKeyCode`, follows the keyboard layout) on the keycap; Roblox has no keyboard pictures, so the label falls back to text. Mouse-only actions show nothing |
+| Touch | Nothing: `PreferredBinding` is the button itself |
 
-The keys come from the bindings in `ReplicatedStorage.Inputs`. A button opts in with `KeyAction = "Context.Action"`
-(comma-separate several; for example DONE in Decorate is `"TreeLotDecorate.Exit, TreeLot.Decorate"`), and
-`KeyHintPlace = "Below"` or `"Right"` moves the picture from the top-right corner (a `"Right"` button keeps its right
-padding free for it). The picture is a copy of `Templates.KeyHint` (the keycap, with the InputActionLabel `Label` inside). Used on: the carry bar, Decorate, the DECORATE
-tile, and the plot picker's arrows and SELECT (which replaced the "A / D to browse" line).
+Keys live only in `ReplicatedStorage.Inputs`; no script names a key. To add a button for an action, set its
+`InputAction` attribute. `KeyHintPlace = "Below"` or `"Right"` moves the key from the top-right corner (a `"Right"`
+button keeps its right padding free for it).
+
+| Button | Action |
+| --- | --- |
+| Carry bar SIZE, FILL, DONE, ROTATE, PLACE | `TreeLotCarry.Size`, `.Fill`, `.Done`, `.Rotate`, `.Place` |
+| Decorate ROTATE, PICK UP | `TreeLotDecorate.Rotate`, `.PickUp` |
+| DECORATE tile, Decorate DONE | `TreeLot.Decorate` (toggles) |
+| Plot picker arrows, SELECT | `TreeLotPlotPicker.Prev`, `.Next`, `.Select` |
+
+`PLACE` also has the mouse binding, so its handler uses `Aim.OverButton(placeButton)`: a click on other UI is not a
+placement, a click on PLACE is.
 
 ### Phone layout
 

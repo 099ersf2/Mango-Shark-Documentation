@@ -4,9 +4,11 @@ Every change, newest first.
 
 ## 2026-12-01
 
-- Key hints are Roblox's **InputActionLabel**, which draws `GetImageForKeyCode`'s picture for the binding (or the
-  key's name when Roblox has no picture, on the keycap) and redraws itself when the device changes. The hand-picked
-  key pictures are gone.
+- **Buttons use the Input Action System:** the carry bar, Decorate, DECORATE tile and plot picker buttons are
+  `UIButton` bindings on their `InputAction` (`Client.TreeLot.ActionButtons`, from each button's `InputAction`
+  attribute), so a button and its keys run one `Pressed` handler; the separate `Activated` handlers are gone. Key
+  hints are Roblox's InputActionLabel showing the action's `PreferredBinding`. `KeyHints` is replaced by
+  `ActionButtons`; `KeyAction` attributes are now `InputAction`. Decorate's DONE uses `TreeLot.Decorate`.
 - **Key hints by device:** keys show as Roblox's keycap picture on keyboard, the controller's button picture on
   gamepad, and not at all on touch (`Client.TreeLot.KeyHints`), read from the real input bindings. No more "[F]" in
   button text or "A / D to browse" line.

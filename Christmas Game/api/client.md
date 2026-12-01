@@ -36,7 +36,7 @@ The lot as the server last described it. Every screen reads from here.
 | `Carry` | (none) | Planting and moving ghost, carry bar |
 | `Fit` | (none) | Scales every screen ([UI](../UI.md#phones-and-small-screens)) |
 | `Contrast` | `Readable(color, bg, minimum?)`, `Watch(root)` | Keeps text at 4.5:1 against its fill ([UI](../UI.md#contrast)) |
-| `KeyHints` | `Device()`, `Keys(spec)`, `Image(key)` (GetImageForKeyCode, nil when empty); the hints are InputActionLabels | Key pictures on buttons for the device in use ([UI](../UI.md#key-hints)) |
+| `ActionButtons` | `Action(button)` | Binds buttons with an `InputAction` attribute to that action (`InputBinding.UIButton`) and shows its key with an InputActionLabel ([UI](../UI.md#action-buttons-and-key-hints)) |
 
 ## Helpers
 
@@ -44,7 +44,7 @@ The lot as the server last described it. Every screen reads from here.
 | --- | --- | --- | --- |
 | `Aim` | `Point(groundY)` | Vector3? | Where the player points on the ground |
 | `Aim` | `UsingMouse()` | boolean | Last input was mouse or keyboard |
-| `Aim` | `OverButton()` | boolean | The mouse is over a visible button |
+| `Aim` | `OverButton(own?)` | boolean | The mouse is over a visible button other than `own` |
 | `Views` | `Tree(viewport, species, size)` | | A tree model (or its picture) in a ViewportFrame |
 | `Views` | `Turkey(viewport, gold?)` | | A turkey |
 | `Views` | `Model(viewport, model, key?)` | | Any model |
