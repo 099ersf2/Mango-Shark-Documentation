@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-11-30
 
+- **Real trees:** sold trees are carried as the tree itself and tied on the car's roof. Orders are picked up the
+  moment you reach them. Christmas Eve no longer rolls as normal weather, so it ends with its lot day. No recent
+  orders list or Pricing tip.
 - **Fewer tips:** none on the rating panel, the Manager pages (except Pricing) or the decorate panel.
 - **Orders without prompts:** players pick up a paid order after 0.5 s next to it and hand it over by walking up
   to the car.

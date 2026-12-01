@@ -159,11 +159,11 @@ Characters and vehicles. No `Init`; other systems call it. Guide: [Vehicles and 
 | `WalkTo(model, point, timeout?, keepGoing?)` | boolean | Pathfinding walk; `keepGoing()` asked at each waypoint can call it off |
 | `Follow(model, leader, offset)` | | Keeps following another character (families) |
 | `Face(model, point)` | | Turns to face a point |
-| `Hold(model, prop?)` | | Holds a prop on the shoulder (nil drops it) |
+| `Hold(model, prop?, upright?)` | | Holds a bundle on the shoulder, or with `upright` a whole tree standing at their side (nil drops it) |
 | `Vehicle(kind, parent)` | Model | `"Car"` or `"Truck"`, physics-driven |
 | `PlaceVehicle(model, point, facing)` | | Places it and hands it to physics |
 | `Drive(model, points, speed, reverse?, facing?)` | | Drives through the points (yields); `facing` straightens up at the end |
-| `RoofLoad(car, bundle)` | | Welds a tree bundle on a car's roof |
+| `RoofLoad(car, tree)` | | Lays a sold tree on a car's roof, tip forward, shrunk to fit, welded |
 
 ## Traffic
 

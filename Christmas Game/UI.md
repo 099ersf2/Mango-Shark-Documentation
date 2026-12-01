@@ -58,7 +58,7 @@ Every panel is a `Client.Core.Menus` menu, so one is open at a time.
 ### Lot Manager
 
 Opened at the lot's computer. Side tabs with icons: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
-Analytics. Pages have a title and no tip line (Pricing keeps its size and price rule). Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
+Analytics. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
 axes, switchable between trees sold and revenue. The Land tab shows expansion, parking, HQ (with requirements) and a card per extra upgrade, each with its
 lock.
 

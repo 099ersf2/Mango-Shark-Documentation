@@ -120,8 +120,9 @@ The truck's route (`lot.TruckPath`) goes up the long side lane nearest the bays 
 
 ## Weather
 
-Each lot day rolls a weather event (Snow, Snowstorm, Blizzard, Christmas Eve, Clear Skies) that sets snowfall, NPC
-walk speed and customer spawn times (`Plot.GetWeather`, `Plot.NpcSpeedMultiplier`, `snapshot.Weather`). The HUD
+Each lot day rolls a weather event (Snow, Snowstorm, Blizzard, Clear Skies) that sets snowfall, NPC walk speed and
+customer spawn times. **Christmas Eve** is an hourly event: it only comes on the first new lot day after each real
+hour and lasts that one lot day (the daily roll never picks it) (`Plot.GetWeather`, `Plot.NpcSpeedMultiplier`, `snapshot.Weather`). The HUD
 shows it.
 
 ## Examples

@@ -58,7 +58,8 @@ The Pricing tab sets each species' **Medium** price (`save.Prices[species]`). Sm
 ## Sold trees
 
 When a customer pays, their tree gets an **order number**, a gold highlight and a "Carry to car" prompt
-(`Display.MarkOrder`). A player or a Lot Worker picks it up (`Display.PickUpOrder`) and carries it as a bundle; the
+(`Display.MarkOrder`). A player or a Lot Worker picks it up (`Display.PickUpOrder`) and carries the real tree, standing at their side
+(`Npc.Hold(…, true)`); it goes on the car's roof lying down, tip forward (`Npc.RoofLoad`). The
 car waiting for it glows for the carrier. A player can take an order a worker is walking to: the worker stops.
 
 | Tree field | Meaning |

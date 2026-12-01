@@ -38,7 +38,7 @@ how they pay, how their tree reaches their car, and how they score the lot's rat
 8. **Pay** at a checkout station, to a Cashier or a player at the station's "Check out" prompt. The tree becomes an
    order; a tip may come (rating Tips chance, a cashier's Charm, always for rich customers).
 9. **Wait at the car** for up to `CAR_PATIENCE`. Someone carries the tree there. Players need no prompts: standing
-   within `AUTO_PICKUP_RANGE` (5) of a paid order for `AUTO_PICKUP_DELAY` (0.5 s) picks it up, and coming within
+   within `AUTO_PICKUP_RANGE` (5) of a paid order picks it up at once (`AUTO_PICKUP_DELAY` 0), and coming within
    `AUTO_LOAD_RANGE` (9) of its car hands it over (the prompts still work).
 10. **Leave** with the tree on the roof, saying their stars.
 
