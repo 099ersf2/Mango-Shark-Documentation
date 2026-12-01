@@ -52,12 +52,13 @@ Text must reach **4.5:1** (WCAG AA) against what is behind it, measured with Rob
 ### Key hints
 
 Buttons never spell keys in their text ("SIZE", not "SIZE [F]"). `Client.TreeLot.KeyHints` shows the key as a
-picture, for the device in use (Roblox's `PreferredInput`, else the last input):
+picture, for the device in use (Roblox's `PreferredInput`, else the last input). Every picture is asked from
+`UserInputService:GetImageForKeyCode` first (`KeyHints.Image`):
 
 | Device | Shows |
 | --- | --- |
-| Keyboard and mouse | Roblox's keycap (`rbxasset://textures/ui/Controls/key_single.png`, the one proximity prompts use) with the key on it (`GetStringForKeyCode`, so it follows the keyboard layout); Enter, Space, Shift, Tab and Backspace get Roblox's own key picture on the keycap. Mouse-only actions show nothing |
-| Gamepad | The controller's button picture (`GetImageForKeyCode`: Xbox or PlayStation) |
+| Gamepad | `GetImageForKeyCode`'s picture of the controller button (Xbox or PlayStation) |
+| Keyboard and mouse | `GetImageForKeyCode`'s picture of the key. Roblox returns `""` for keyboard keys today (it only has gamepad pictures), so until it has one the key shows on Roblox's keycap (`rbxasset://textures/ui/Controls/key_single.png`, the one proximity prompts use) with its letter (`GetStringForKeyCode`, so it follows the keyboard layout); Enter, Space, Shift, Tab and Backspace get Roblox's own key picture on the keycap. Mouse-only actions show nothing |
 | Touch | Nothing: the button is the control |
 
 The keys come from the bindings in `ReplicatedStorage.Inputs`. A button opts in with `KeyAction = "Context.Action"`
