@@ -36,7 +36,7 @@ The lot as the server last described it. Every screen reads from here.
 | `Carry` | (none) | Planting and moving ghost, carry bar |
 | `Fit` | (none) | Scales every screen ([UI](../UI.md#phones-and-small-screens)) |
 | `Contrast` | `Readable(color, bg, minimum?)`, `Watch(root)` | Keeps text at 4.5:1 against its fill ([UI](../UI.md#contrast)) |
-| `KeyHints` | `Device()`, `Keys(spec)`, `Image(key)` (GetImageForKeyCode, nil when empty) | Key pictures on buttons for the device in use ([UI](../UI.md#key-hints)) |
+| `KeyHints` | `Device()`, `Keys(spec)`, `Image(key)` (GetImageForKeyCode, nil when empty); the hints are InputActionLabels | Key pictures on buttons for the device in use ([UI](../UI.md#key-hints)) |
 
 ## Helpers
 

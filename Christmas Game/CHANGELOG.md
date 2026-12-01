@@ -4,8 +4,9 @@ Every change, newest first.
 
 ## 2026-12-01
 
-- Key hints ask `UserInputService:GetImageForKeyCode` for every key's picture, keyboard included (`KeyHints.Image`).
-  Roblox only has gamepad pictures today, so keyboard keys fall back to the keycap until it returns one.
+- Key hints are Roblox's **InputActionLabel**, which draws `GetImageForKeyCode`'s picture for the binding (or the
+  key's name when Roblox has no picture, on the keycap) and redraws itself when the device changes. The hand-picked
+  key pictures are gone.
 - **Key hints by device:** keys show as Roblox's keycap picture on keyboard, the controller's button picture on
   gamepad, and not at all on touch (`Client.TreeLot.KeyHints`), read from the real input bindings. No more "[F]" in
   button text or "A / D to browse" line.
