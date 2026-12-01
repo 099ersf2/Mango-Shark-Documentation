@@ -58,6 +58,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Views` | 3D models or pictures in ViewportFrames | [UI](UI.md) |
 | `Sfx` | Every sound | [Sound](SOUND.md) |
 | `Fit` | Scales every screen to the device | [UI](UI.md#phones-and-small-screens) |
+| `Contrast` | Keeps every label readable (Color3 contrast methods) | [UI](UI.md#contrast) |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`
 

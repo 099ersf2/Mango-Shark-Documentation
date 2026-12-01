@@ -4,6 +4,16 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Every screen redone ("Evergreen"):** one style (`Content.TreeLot.Style`) for the HUD, side menu, Lot Manager,
+  Menu, Quests, Daily Rewards, Co-op, rating breakdown, popup, plot picker, Your Lots, carry bar, Decorate, click card,
+  every row and card template and the template's Settings window (`Content.Theme` moved to the same palette).
+  Builder Sans throughout, pine panels with cream cards, Lucide icons from the Creator Store on every button and tab
+  (`Content.Icons` gained 64 names) in place of the old picture icons.
+- **Phones:** screens are designed for a 1000 × 430 phone area, so `Fit` scales them by 0.75 on a phone instead of
+  0.42 (text about 1.8× bigger). The bottom corners stay free for the thumbstick and jump button.
+- **Contrast:** every label reaches 4.5:1, checked with Roblox's new Color3 contrast methods when the screens are
+  built and again at runtime (`Client.TreeLot.Contrast`).
+- Rebuild script `ServerStorage.TreeLotUIRestyle`; the old UI is kept in `ServerStorage.UIBackup_2026_12_01`.
 - **Fixed creating and renaming lots in live games:** the name filter was called with UserId 0, which only works in
   Studio, so live servers rejected every name. It now uses the player's UserId. New lots get a default name the server
   makes (`<DisplayName>'s Trees`, or a shorter form when that's over 20 characters).

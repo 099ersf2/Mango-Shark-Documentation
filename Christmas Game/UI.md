@@ -4,31 +4,58 @@ Every screen of the tree lot, how they look, and how they fit phones.
 
 !!! info "Status"
 
-    Current. Last verified: 2026-11-30 in Studio at 800×600 (Fit scale 0.59): HUD icons, side tiles, Decorate tile.
-    **Not verified:** a real phone; the Quests, Daily and Co-op panels opened by hand.
+    Current. Rebuilt 2026-12-01 ("Evergreen"). Last verified: 2026-12-01 in Studio's phone emulation (750 × 382,
+    Fit scale 0.75): plot picker and Your Lots in a playtest, with every visible label at 4.5:1 or better; every other
+    screen as an edit-time preview at the same scale. **Not verified:** a real phone, and the in-lot screens filled in
+    by their code in a playtest (there was no test lot to open).
 
 ## At a glance
 
 | Concern | Details |
 | --- | --- |
-| ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio |
+| ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio; the template's `Main` (Settings, Notice, Tooltip, settings button) |
 | Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and stamina bar), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
-| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Sfx` |
-| Data | `Content.TreeLot.Style` (colours), `Content.TreeLot.Icons` (image ids) |
+| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `Sfx` |
+| Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Lucide icons), `Content.Theme` (the template's screens, same palette) |
+| Edit-time | `ServerStorage.TreeLotUIRestyle` rebuilds every screen on the style; `ServerStorage.UIBackup_2026_12_01` is the UI before the redo |
 
 ## The look
 
-- **Font:** FredokaOne everywhere. White text has a dark `UIStroke` named `TextOutline`.
-- **Panels:** cream (`250,244,228`) with a 5–6px wood-brown border (`122,70,30`) and rounded corners; panel headers
-  are dark green (`24,66,48`) with an icon, a title and a red close button.
-- **Buttons:** green for go, gold for secondary, red for close and leave, grey when locked.
-- **Icons:** `Content.TreeLot.Icons`, from free Creator Store decals: Book, Calendar, Cash, Chart, Close, Gear, Gift,
-  Menu, Players, Scroll, Shovel, Star, Tag, Tree, Truck, Wreath. White ones are tinted with `ImageColor3`.
+`Content.TreeLot.Style` ("Evergreen") is the one style for every screen. It was picked from common conventions for
+Roblox and mobile UI:
 
-!!! note "Decal ids are not image ids"
+- **Panels:** deep pine green (`Style.Frame`) with a thin lighter edge (`FrameLine`), 18px corners; content on a cream
+  card (`Card`) or as rows on the panel. Every dialog shares one frame: icon and title top left, info, close (X) top
+  right, body under it.
+- **Font:** Roblox's Builder Sans: ExtraBold for titles and numbers, Bold for buttons, Medium for sentences.
+  Nothing smaller than `TEXT.Small` (16 design px, 12px on a phone).
+- **Buttons:** red (`Action`) for the one main action on a screen, green (`Go`) for other yes buttons, blue
+  (`Info`) for neutral ones, orange (`Warn`) for a second "SURE?", dark (`Tab`) for the rest. Buttons are at least
+  44 design px tall. The open tab is gold (`TabOn`) with dark text.
+- **Money:** gold (`Gold`) on dark fills, dark gold (`GoldInk`) on light fills.
+- **Icons:** white Lucide line icons (`Content.Icons`; the Creator Store "Lucide Icons" module mapped the sprite
+  sheets), tinted like the text beside them. An icon inside a button or label is an `ImageLabel` named `Icon` with
+  the `TintWithText` attribute. The old picture icons (`Content.TreeLot.Icons`) are no longer used.
 
-    An `ImageLabel` needs the image's id, not the decal's. Get it with
-    `game:GetService("InsertService"):LoadAsset(decalId)` in the command bar and read the `Decal.Texture`.
+### Contrast
+
+Text must reach **4.5:1** (WCAG AA) against what is behind it, measured with Roblox's Color3 contrast methods
+(`GetContrastRatio`, `GetContrastingColor`, November 2026):
+
+- `TreeLotUIRestyle` checks every label on a solid fill when it builds the screens and moves any that fall short.
+- `Client.TreeLot.Contrast` checks again at runtime, every time code changes a text color or a fill, in
+  `PlayerGui` and the lot's world labels. A color under `Style.MIN_CONTRAST` is moved, keeping its hue, toward
+  white or `Style.Ink`, whichever contrasts more. Text over the 3D world gets a thin outline in the contrasting
+  color. `ContrastSkip` on a label turns this off; colors inside rich text are never changed, so pick them from
+  `Style` (`GoodOnFrame`, `BadOnFrame` on dark fills, `GoodText`, `BadText` on light ones).
+
+### Phone layout
+
+- The design area is **1000 × 430**: a phone in landscape inside Roblox's top bar. No panel is bigger.
+- The HUD is top right, the side menu top left, Decorate and the carry bar bottom centre, so the bottom corners stay
+  free for the thumbstick and the jump button. Orders and turkey offers sit left under the side menu, the click card
+  bottom centre above Decorate.
+- The settings button is top right before play and hides on a lot (Settings is a tile in MENU).
 
 ## Screens
 
@@ -57,15 +84,16 @@ Every panel is a `Client.Core.Menus` menu, so one is open at a time.
 
 ### Lot Manager
 
-Opened at the lot's computer. Side tabs with icons: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
+Opened at the lot's computer, 980 × 410. A rail of icon tabs on the left: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
 Analytics. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
 axes, switchable between trees sold and revenue. The Land tab shows expansion, parking, HQ (with requirements) and a card per extra upgrade, each with its
 lock.
 
 ### Decorate
 
-`Lot.Decorate` is a tall panel at the bottom left: the items in storage as a two-column grid, a short status line
-("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE [R], PICK UP and DONE [B] stacked under it.
+`Lot.Decorate` is a tall panel on the left, beside the side menu (clear of a phone's thumbstick): the items in storage
+as a two-column grid, a short status line ("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE, PICK UP and
+DONE as icon tiles under it (R, X and B still work).
 
 ### World labels
 
@@ -92,14 +120,18 @@ applied to the camera) and CONTROLS (Interact and the Settings key; hidden on to
 `Client.TreeLot.Fit` gives every top-level piece of `PlayerGui.Lot` (and the Settings window) a `UIScale` named
 `Fit`:
 
-`scale = clamp(min(width / 1366, height / 800), 0.42, 1.15)`
+`scale = clamp(min(width / 1000, height / 430), 0.5, 1.25)`
 
-Full-screen frames (the plot picker) scale their children instead. Build new screens at that 1366 × 800 size with
-offsets and they shrink with everything else.
+A phone in landscape gets about 0.75, a 1366 × 768 desktop 1.25. Full-screen frames (the plot picker) scale their
+children instead. Build new screens at most 1000 × 430 with offsets and they scale with everything else. A GUI
+object uses only one `UIScale`, so a fitted panel must not have another (the Settings window's pop-in `Feel` scale
+was removed for this).
 
 ## Example: a new panel
 
-1. Build a frame in `ReplicatedFirst.UILoader.Lot`, hidden, with a `Header` (with `Close`) and a `Body`.
+1. Build a frame in `ReplicatedFirst.UILoader.Lot`, hidden, with a `Header` (with `Close`) and a `Body`, then run
+   `require(ServerStorage.TreeLotUIRestyle).dialog(frame, width, height, iconName)` from the command bar (clone the
+   module first: the command bar keeps old copies) to give it the shared frame.
 2. In a client module:
 
 ```lua

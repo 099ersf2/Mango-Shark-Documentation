@@ -104,11 +104,12 @@ the lot save.
 The screens are built in Studio. A script that needs a new piece of UI either finds one built in Studio or clones a
 template from `Assets.TreeLot.Templates`. New panels:
 
-1. Build the frame in `ReplicatedFirst.UILoader.Lot` (cream panel, 6px brown `UIStroke`, dark green header; see
-   [UI](UI.md#the-look)).
+1. Build the frame in `ReplicatedFirst.UILoader.Lot` on `Content.TreeLot.Style` (see [UI](UI.md#the-look)):
+   `ServerStorage.TreeLotUIRestyle` has `dialog`, `tile`, `icon`, `closeButton` and `contrast` for this.
 2. Register it with `Menus.Register(name, frame)` so only one panel is open at a time.
-3. Fonts are `FredokaOne`; white text gets a dark `UIStroke` named `TextOutline`.
-4. `Client.TreeLot.Fit` scales it for phones automatically.
+3. At most 1000 × 430 design px; `Client.TreeLot.Fit` scales it for phones automatically.
+4. Colors come from `Style`; text must reach 4.5:1 (`Client.TreeLot.Contrast` corrects it at runtime, but pick
+   readable colors first). Icons come from `Content.Icons` (Lucide), never emoji or new decals.
 
 ## Verify a change
 

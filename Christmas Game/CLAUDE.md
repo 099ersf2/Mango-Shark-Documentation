@@ -54,7 +54,7 @@ Context for Claude working on this project. Read it before doing anything. Read
 | Area | Where |
 | --- | --- |
 | Server systems | `ServerScriptService.Modules.Systems.TreeLot.*`: LotService, SaveStore, Plot, Display, Supply, Customers, Staff, Turkeys, DecorService, Quests, Npc, Traffic |
-| Client | `ReplicatedStorage.Modules.Client.TreeLot.*`: State, Hud, Saves, Manager, Panels, Carry, Decorate, Aim, CustomerTags, Views, Sfx, Fit |
+| Client | `ReplicatedStorage.Modules.Client.TreeLot.*`: State, Hud, Saves, Manager, Panels, Carry, Decorate, Aim, CustomerTags, Views, Sfx, Fit, Contrast |
 | Shared | `ReplicatedStorage.Modules.Shared.TreeLot.*`: Models, PlotRules; `Shared.Packets.TreeLot` |
 | Content | `ReplicatedStorage.Content.TreeLot.*`: Trees, Land, Economy, Customers, Staff, Turkeys, Decor, Quests, Style, Icons |
 | UI | `ReplicatedFirst.UILoader.Lot`, `ReplicatedStorage.Assets.TreeLot.Templates`, `ReplicatedStorage.Assets.TreeLot.Sounds` |
