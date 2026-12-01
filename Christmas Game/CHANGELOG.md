@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Key hints by device:** keys show as Roblox's keycap picture on keyboard, the controller's button picture on
+  gamepad, and not at all on touch (`Client.TreeLot.KeyHints`), read from the real input bindings. No more "[F]" in
+  button text or "A / D to browse" line.
+- The Lot Manager's open tab is white on green instead of dark on gold (also the SOLO / CO-OP tabs). The delivery
+  bar's truck icon is bigger and centred with its title.
 - **Every screen redone ("Evergreen"):** one style (`Content.TreeLot.Style`) for the HUD, side menu, Lot Manager,
   Menu, Quests, Daily Rewards, Co-op, rating breakdown, popup, plot picker, Your Lots, carry bar, Decorate, click card,
   every row and card template and the template's Settings window (`Content.Theme` moved to the same palette).

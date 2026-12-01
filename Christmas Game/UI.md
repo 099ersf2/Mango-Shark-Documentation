@@ -15,7 +15,7 @@ Every screen of the tree lot, how they look, and how they fit phones.
 | --- | --- |
 | ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio; the template's `Main` (Settings, Notice, Tooltip, settings button) |
 | Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and stamina bar), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
-| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `Sfx` |
+| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `KeyHints`, `Sfx` |
 | Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Lucide icons), `Content.Theme` (the template's screens, same palette) |
 | Edit-time | `ServerStorage.TreeLotUIRestyle` rebuilds every screen on the style; `ServerStorage.UIBackup_2026_12_01` is the UI before the redo |
 
@@ -31,7 +31,7 @@ Roblox and mobile UI:
   Nothing smaller than `TEXT.Small` (16 design px, 12px on a phone).
 - **Buttons:** red (`Action`) for the one main action on a screen, green (`Go`) for other yes buttons, blue
   (`Info`) for neutral ones, orange (`Warn`) for a second "SURE?", dark (`Tab`) for the rest. Buttons are at least
-  44 design px tall. The open tab is gold (`TabOn`) with dark text.
+  44 design px tall. The open tab is green (`TabSelected`) with white text, like every other tab's text.
 - **Money:** gold (`Gold`) on dark fills, dark gold (`GoldInk`) on light fills.
 - **Icons:** white Lucide line icons (`Content.Icons`; the Creator Store "Lucide Icons" module mapped the sprite
   sheets), tinted like the text beside them. An icon inside a button or label is an `ImageLabel` named `Icon` with
@@ -48,6 +48,23 @@ Text must reach **4.5:1** (WCAG AA) against what is behind it, measured with Rob
   white or `Style.Ink`, whichever contrasts more. Text over the 3D world gets a thin outline in the contrasting
   color. `ContrastSkip` on a label turns this off; colors inside rich text are never changed, so pick them from
   `Style` (`GoodOnFrame`, `BadOnFrame` on dark fills, `GoodText`, `BadText` on light ones).
+
+### Key hints
+
+Buttons never spell keys in their text ("SIZE", not "SIZE [F]"). `Client.TreeLot.KeyHints` shows the key as a
+picture, for the device in use (Roblox's `PreferredInput`, else the last input):
+
+| Device | Shows |
+| --- | --- |
+| Keyboard and mouse | Roblox's keycap (`rbxasset://textures/ui/Controls/key_single.png`, the one proximity prompts use) with the key on it (`GetStringForKeyCode`, so it follows the keyboard layout); Enter, Space, Shift, Tab and Backspace get Roblox's own key picture on the keycap. Mouse-only actions show nothing |
+| Gamepad | The controller's button picture (`GetImageForKeyCode`: Xbox or PlayStation) |
+| Touch | Nothing: the button is the control |
+
+The keys come from the bindings in `ReplicatedStorage.Inputs`. A button opts in with `KeyAction = "Context.Action"`
+(comma-separate several; for example DONE in Decorate is `"TreeLotDecorate.Exit, TreeLot.Decorate"`), and
+`KeyHintPlace = "Below"` or `"Right"` moves the picture from the top-right corner (a `"Right"` button keeps its right
+padding free for it). The picture is a copy of `Templates.KeyHint`. Used on: the carry bar, Decorate, the DECORATE
+tile, and the plot picker's arrows and SELECT (which replaced the "A / D to browse" line).
 
 ### Phone layout
 

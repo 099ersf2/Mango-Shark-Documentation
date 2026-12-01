@@ -59,6 +59,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Sfx` | Every sound | [Sound](SOUND.md) |
 | `Fit` | Scales every screen to the device | [UI](UI.md#phones-and-small-screens) |
 | `Contrast` | Keeps every label readable (Color3 contrast methods) | [UI](UI.md#contrast) |
+| `KeyHints` | Keycap / controller pictures on buttons, none on touch | [UI](UI.md#key-hints) |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`
 
