@@ -40,7 +40,10 @@ land and parking the one before opened.
 - **Extra upgrades** (`Land.Extras`) are anything else the Land tab sells. See below.
 
 The Land tab shows a locked upgrade as **LOCKED: NEEDS HQ N** with a red line naming the HQ; the server refuses it
-too.
+too. The whole card gets a gray see-through cover with a lock badge above its button (the `LandCard` template's
+`Locked` frame, built by `TreeLotUIRestyle.lockedCards`). The same goes for extras whose other needs aren't met and for
+Player Upgrades cards whose next level needs a higher HQ. The HQ card itself is never covered, because its checklist
+shows what's missing. Owned, maxed or affordable cards stay clear.
 
 ## Changing the plot for upgrades
 
