@@ -19,7 +19,7 @@ Attributes the game reads or sets, and who owns them.
 | `CustomerName` | Customers | Shown on the card ("Ava's family") |
 | `WantSpecies`, `WantSize`, `Budget`, `HighDemand` | Customers | What a tree customer wants |
 | `WantTurkey`, `Gold` | Customers | A turkey buyer, and whether the turkey is gold |
-| `Rich` | Customers | A rich customer (RICH badge) |
+| `Rich` | Customers | A rich customer (gold gem badge) |
 | `Family` | Customers | How many are in their family |
 | `Leader` (ObjectValue, not an attribute) | Customers | On each family member: the customer who leads them (clicks select the leader) |
 | `StaffId`, `Role` | Staff | An employee, and their role's name |

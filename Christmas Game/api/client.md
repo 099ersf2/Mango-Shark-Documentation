@@ -36,7 +36,9 @@ The lot as the server last described it. Every screen reads from here.
 | `Carry` | (none) | Planting and moving ghost, carry bar |
 | `Fit` | (none) | Scales every screen ([UI](../UI.md#phones-and-small-screens)) |
 | `Contrast` | `Readable(color, bg, minimum?)`, `Edge(fill)`, `Watch(root)` | Keeps text at 4.5:1 against its fill; button edges with `EdgeFromFill` follow the fill ([UI](../UI.md#contrast)) |
-| `Shop` | `Open()` | The Robux shop, its tiles and the HUD 2x CASH pill ([Shop](../SHOP.md)) |
+| `Shop` | `Open()` | The Robux shop and its tiles ([Shop](../SHOP.md)) |
+| `Boosts` | (none) | The boost badges in the bottom-left corner ([Shop](../SHOP.md)) |
+| `Tooltip` | `Set(object, text?, title?)` | Tooltips on icons in `PlayerGui.Lot` ([UI](../UI.md#tooltips)) |
 | `Invites` | `Open()` | INVITE FRIENDS window and the CO-OP INVITE popup ([Inviting friends](../LOTS_AND_SAVES.md#inviting-friends)) |
 | `LotName` | `Open()` | The LOT NAME window: any member renames the lot while playing ([Lots and saves](../LOTS_AND_SAVES.md#renaming-while-playing)) |
 | `ActionButtons` | `Action(button)` | Binds buttons with an `InputAction` attribute to that action (`InputBinding.UIButton`) and shows its key with an InputActionLabel ([UI](../UI.md#action-buttons-and-key-hints)) |

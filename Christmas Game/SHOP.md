@@ -31,7 +31,12 @@ The shop sells Robux items that help a lot earn and grow:
     - right, **CASH PACKS** (three cards, ribbons on two) and **GAME PASSES** (one row per pass).
 - **Price buttons:** green with the Robux sign; **SOON** (grey) until the item has an id; **OWNED** for an owned pass.
 - **A purchase going through:** confetti bursts from the card, it pops, and the Reward sound plays.
-- **HUD pill:** `Hud.Boost`, under RATING: the time left (h:mm:ss over an hour). The bolt shakes in the last minute.
+- **Boost badges:** active boosts show as round badges in the bottom-left corner (`Lot.Boosts`,
+  `Client.TreeLot.Boosts`), away from cash, stars and weather. **2x CASH** has a gold ring and a lightning bolt, with
+  the time left over its bottom edge (h:mm:ss over an hour); the bolt shakes in the last minute. **EXPRESS DELIVERY**
+  has a blue ring and a truck, and no timer because it's a pass. Hovering (or tapping) a badge shows a tooltip saying
+  what it does, and who started the boost. Clicking one opens the shop. On touch screens the tray sits higher, clear
+  of the thumbstick. The old `Hud.Boost` pill is gone.
 
 ## How it works
 
@@ -91,7 +96,7 @@ Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items
 
 | Input | How |
 | --- | --- |
-| Mouse / touch | SHOP tile, MENU → SHOP, the 2x CASH pill; price buttons |
+| Mouse / touch | SHOP tile, MENU → SHOP, a boost badge; price buttons |
 | Gamepad | The same buttons, with the selection cursor |
 
 ## Where things are
@@ -103,7 +108,8 @@ Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items
 | Boost, Express Delivery, cash deposits, `Buy` | `ServerScriptService.Modules.Systems.TreeLot.Shop` |
 | 2x in earnings | `LotService.Earn` (`lot.IncomeMultiplier`) |
 | Faster trucks | `Supply` (`lot.TruckIntervalScale`) |
-| Panel, tiles, pill, confetti | `ReplicatedStorage.Modules.Client.TreeLot.Shop` → `Lot.Shop`, `SideMenu.Shop`, `MenuGrid.Body.Shop`, `Hud.Boost` |
+| Panel, tiles, confetti | `ReplicatedStorage.Modules.Client.TreeLot.Shop` → `Lot.Shop`, `SideMenu.Shop`, `MenuGrid.Body.Shop` |
+| Boost badges | `ReplicatedStorage.Modules.Client.TreeLot.Boosts` → `Lot.Boosts`, template `BoostBadge` |
 | Edit-time builder | `ServerStorage.TreeLotUIRestyle` → `R.shop` |
 
 ## Changes

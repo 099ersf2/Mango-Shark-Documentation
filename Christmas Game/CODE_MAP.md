@@ -59,7 +59,9 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `CustomerTags` | Customer cards (hover, select), the selected customer's outline, the glowing car for your order | [Customers](CUSTOMERS.md#customer-cards) |
 | `Views` | 3D models or pictures in ViewportFrames | [UI](UI.md) |
 | `Sfx` | Every sound | [Sound](SOUND.md) |
-| `Shop` | The shop panel, SHOP tiles, the HUD 2x CASH pill, confetti | [Shop](SHOP.md) |
+| `Shop` | The shop panel, SHOP tiles, confetti | [Shop](SHOP.md) |
+| `Boosts` | The boost badges and their timers, bottom left | [Shop](SHOP.md) |
+| `Tooltip` | Tooltips on icons (mouse and touch) | [UI](UI.md#tooltips) |
 | `Invites` | INVITE FRIENDS window, the invite popup | [Lots and saves](LOTS_AND_SAVES.md#inviting-friends) |
 | `LotName` | The LOT NAME window (rename the lot while playing) | [Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing) |
 | `Fit` | Scales every screen to the device | [UI](UI.md#phones-and-small-screens) |

@@ -108,7 +108,8 @@ Top right (`Lot.Hud`): CASH, RATING (stars; blue at a perfect 5.0), LOT STATUS (
 one row each and open on hover (a tap on touch): the rating's boosts, the weather's effects, today's High Demand
 trees. Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5. Bottom right:
 `Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left: ORDERS TO
-LOAD (order chips, up to 5) and TURKEY OFFERS (accept / decline), placed under however many chips show. Top centre: DELIVERY ARRIVING countdown and toasts. Bottom:
+LOAD (order chips, up to 5) and TURKEY OFFERS (accept / decline), placed under however many chips show. Bottom left:
+the boost badges (`Lot.Boosts`: 2x CASH with its timer, EXPRESS DELIVERY; [Shop](SHOP.md)). Top centre: DELIVERY ARRIVING countdown and toasts. Bottom:
 the DECORATE tile.
 
 ### Side tiles and panels
@@ -120,14 +121,14 @@ marks something to claim.
 | --- | --- | --- |
 | `MenuGrid` | MENU | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings, Lot Name |
 | `LotName` | MENU → LOT NAME, the pencil or name in the Lot Manager's header | Rename the lot ([Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing)) |
-| `Shop` | SHOP tile, MENU → SHOP, HUD 2x CASH pill | [Shop](SHOP.md#screens) |
+| `Shop` | SHOP tile, MENU → SHOP, a boost badge | [Shop](SHOP.md#screens) |
 | `Quests` | QUESTS | [Quests and daily rewards](QUESTS.md#ui) |
 | `Daily` | DAILY | the 7-day streak |
 | `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots: dark rows with cream text and an empty + ring, so they read on the dark panel) and the code. Teammates who aren't on the lot get an airplane button (`Send`, Lucide `send`) that invites them back. INVITE FRIENDS opens the `Invites` window, which also opens when the lot is full if a teammate is away |
 | `Invites` | INVITE FRIENDS in `Coop` | Online friends (avatar, name, where they are) with INVITE / SENT / ON YOUR LOT / LOT FULL (away teammates can always be invited); MORE FRIENDS for Roblox's invite window ([Inviting friends](LOTS_AND_SAVES.md#inviting-friends)) |
 | `InvitePopup` | an invite arrives | Top centre, gold edge: who invited you to which lot (or "YOUR TEAM NEEDS YOU" for a teammate nudge), ACCEPT and NO THANKS |
 
-Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile (and the HUD's CO-OP and 2x CASH pills) toggles: clicking it again closes its panel.
+Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile (and the HUD's CO-OP pill) toggles: clicking it again closes its panel.
 
 ### Lot Manager
 
@@ -205,3 +206,24 @@ Menus.Open("LotMyPanel")
 
 Buttons click automatically (`Sfx`); give one the attribute `Sound = "Reward"` for another sound or `Silent = true`
 for none.
+
+## Tooltips
+
+*Added 2026-12-01.* `Client.TreeLot.Tooltip`. An icon with no words beside it gets a tooltip: a small dark box with
+a gold edge, a gold title and a line or two saying what the icon means. Anything in `PlayerGui.Lot` with a `Tooltip`
+attribute (and optionally `TooltipTitle`) has one, or code calls `Tooltip.Set(object, text, title)`.
+
+- **Mouse:** shows while the pointer is over the icon, beside the pointer, and stays on screen.
+- **Touch:** a tap shows it above the icon for 3 seconds; tapping anywhere else hides it.
+- **Size:** scaled like the rest of the UI (the same rule as `Fit`).
+- **Rule:** no tooltip where a label already explains the thing (the HUD rows, buttons with words).
+- **The rest of the game** (`PlayerGui.Main`, such as the settings button) keeps `Client.Core.Tooltip`, mouse
+  only. It skips `PlayerGui.Lot`, so the two boxes never show together.
+
+| Where | Icon | Tooltip |
+| --- | --- | --- |
+| Boost badges | 2x CASH, EXPRESS DELIVERY | What the boost does, who started it |
+| Customer card | gold gem, orange flame, people with a number | Rich customer, High Demand, family size ([Customers](CUSTOMERS.md#customer-cards)) |
+| Catalog size rows | the flame on the tree picture | High Demand: customers want it today and pay more |
+| Co-op rows | the airplane | Invite back |
+

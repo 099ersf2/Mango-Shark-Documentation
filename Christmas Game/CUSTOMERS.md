@@ -94,7 +94,7 @@ Each lot day picks one size of up to `HIGH_DEMAND_PICKS` species. Customers want
 | | How often | What's different |
 | --- | --- | --- |
 | Family | `FAMILY_CHANCE` (35%) | `FAMILIES`: 1 parent + 1 kid, 2 + 1, 2 + 2. The rest follow the shopper (`Npc.Follow`), kids at `KID_SCALE`, and leave together. The card says "Ava's family" |
-| Rich | `RICH_CHANCE` (8%) | The lot gets a message when one arrives. Gold Foil clothes and hat, `RICH_BUDGET` (×2.5) budgets, a `RICH_TIP` (50%) tip, `RICH_TURKEY` (×2.2–3.5) turkey offers, a gold RICH badge |
+| Rich | `RICH_CHANCE` (8%) | The lot gets a message when one arrives. Gold Foil clothes and hat, `RICH_BUDGET` (×2.5) budgets, a `RICH_TIP` (50%) tip, `RICH_TURKEY` (×2.2–3.5) turkey offers, a gold gem badge on their card |
 
 ## Turkey offers
 
@@ -106,7 +106,8 @@ When the lot has turkeys, a customer may come for one instead (`Turkeys.OFFER_CH
 
 Clicking (or tapping) a customer selects them: a blue circle on the ground under them and the card in the bottom
 right (`Lot.Inspect`) with their name, a 3D view of them, what they want (with the tree or turkey), their budget or
-offer, and RICH / HIGH DEMAND / family badges. Clicking anyone in a family selects the customer who leads it (each
+offer, and round icon badges instead of words, each with a tooltip ([UI](UI.md#tooltips)): a gold gem for a rich
+customer, an orange flame when they want a High Demand tree, and people with a number for a family. Clicking anyone in a family selects the customer who leads it (each
 family member has an ObjectValue `Leader`). One selection at a time; click again or X to clear it. Gamepad: L3
 picks whoever is nearest the screen's middle. Employees work the same way ([Staff](STAFF.md#click-card)). The car
 waiting for the order you carry glows gold.

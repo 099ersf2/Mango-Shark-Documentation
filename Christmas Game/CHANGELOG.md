@@ -4,6 +4,17 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Boosts moved to the corner as badges:** active boosts are now round badges in the bottom-left corner instead of
+  a pill by cash, stars and weather. 2x CASH has a gold ring and lightning with its time left over the bottom edge.
+  Express Delivery shows as a blue truck badge while someone on the lot owns it. Clicking a badge opens the shop
+  (`Client.TreeLot.Boosts`, `Lot.Boosts`, `BoostBadge`; `Hud.Boost` removed).
+- **Tooltips on icons:** a new tooltip (`Client.TreeLot.Tooltip`, mouse and touch, with a title) explains icons that
+  have no words beside them: the boost badges, the High Demand flame on catalog rows, the co-op airplane, and the
+  customer card's badges. Icons that already have a label get none. The older mouse-only tooltip now leaves the
+  tree-lot screen alone, so only one box shows.
+- **Customer card uses icons:** RICH, HIGH DEMAND and "Family of N" are now a gold gem, an orange flame and a
+  people badge with the number, each with a tooltip saying what it means.
+
 - **Invite teammates back to the lot:** players who are already on your lot but not there right now can be invited
   too, even when the lot is full, so you can nudge them to come back or show a friend on another server where you
   are. Teammates who are away have a new airplane button on their row in the co-op window that sends the invite
