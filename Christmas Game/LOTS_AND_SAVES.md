@@ -107,7 +107,15 @@ not.
 - **Checks:**
   - the lot must be co-op and not full;
   - joining respects the mode's player cap and `MAX_SAVES`, through `SaveStore.AddMember`, the same as a code;
-  - the friend can't already be a member.
+  - someone already on the lot right now can't be invited.
+- **Inviting teammates back:** members of the lot who aren't on it right now can be invited too, as a nudge to come
+  back (or to show a friend on another server where you are). This works even when the lot is full, and they don't
+  need to be your friend. Their popup reads "YOUR TEAM NEEDS YOU: *name* wants you back on *lot*". Send it with
+  INVITE in the friends list, or the **airplane** on their row in the co-op window (shown for teammates who aren't
+  here). Accepting puts them on the lot without adding them again.
+- **When the player isn't in the game:** the server that shows a cross-server invite answers `Delivered`. If no
+  server answers within 4 s, the inviter's client is told (`Undelivered`). For a friend it opens Roblox's invite
+  window, and for anyone else it says they aren't in the game.
 - **Expiry:** an invite lasts 15 minutes, which gives a friend time to start the game. The popup hides after 90 s.
   A new invite to the same friend replaces the old one.
 - **Use:** one friend, one use. NO THANKS tells the inviter.

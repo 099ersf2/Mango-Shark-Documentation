@@ -39,7 +39,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Turkeys` | Turkeys: buying, ageing, wandering, selling | [Turkeys](TURKEYS.md) |
 | `DecorService` | Placed decorations | [Decor](DECOR.md) |
 | `Quests` | Hourly quests and daily rewards | [Quests and daily rewards](QUESTS.md) |
-| `Invites` | Friend invites: same server, other servers (MessagingService), Roblox invite launch data; accept adds and teleports | [Lots and saves](LOTS_AND_SAVES.md#inviting-friends) |
+| `Invites` | Friend invites: same server, other servers (MessagingService), Roblox invite launch data; accept adds and teleports; teammates can be invited back | [Lots and saves](LOTS_AND_SAVES.md#inviting-friends) |
 | `Shop` | Robux shop effects: 2x cash boost, Express Delivery, cash packs, `Buy` | [Shop](SHOP.md) |
 | `Npc` | Characters (customers, staff), walking, following; vehicles and driving | [Vehicles and traffic](VEHICLES.md) |
 | `Traffic` | Cars that drive past on the road | [Vehicles and traffic](VEHICLES.md#background-traffic) |
@@ -72,6 +72,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | --- | --- |
 | `TreeLot.Models` | Ready copies of the owner's models: trees, bundles, turkeys, houses, car, truck, crate |
 | `TreeLot.PlotRules` | The `ShowWhen` / `HideWhen` condition language |
+| `TreeLot.DecorFit` | Where decor fits: the overlap check shared by the decorate ghost and `DecorService` ([Decor](DECOR.md#where-decor-can-go)) |
 | `Packets.TreeLot` | The `Lot` packet group ([Packets and actions](api/packets.md)) |
 
 ## Content: `ReplicatedStorage.Content.TreeLot`

@@ -19,8 +19,8 @@ local Packets = require(game.ReplicatedStorage.Modules.Shared.Packets)
 | `Forget` | client asks | `saveId` → `{ Ok, Error }` |
 | `Follow` | client → server | `saveId`: go to the server running it |
 | `Daily` | client asks | `"Get"` or `"Claim"` → `{ Streak, Next, CanClaim, Rewards, ResetsAt, Ok?, Claimed?, Error? }` |
-| `Invite` | client asks | `userId` (0 = any friend) → `{ Ok, Error, Id, LaunchData }` |
-| `Invited` | server → client | `{ Id, FromId, FromName, LotName, Players, Job }`, or `{ Cancel = id, FromName }` |
+| `Invite` | client asks | `userId` (0 = any friend; a member who isn't on the lot = invite back) → `{ Ok, Error, Id, LaunchData }` |
+| `Invited` | server → client | `{ Id, FromId, FromName, LotName, Players, Job, Member }`, `{ Cancel = id, FromName }`, or `{ Undelivered = id, ToId }` (no server had that player) |
 | `Answer` | client asks | `id, accept` → `{ Ok, Error, Teleporting? }` |
 | `Action` | client → server | `name, args`: one lot action (below) |
 | `State` | server → client | `snapshot`: the whole lot (below) |
