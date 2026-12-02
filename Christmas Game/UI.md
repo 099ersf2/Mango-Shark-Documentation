@@ -103,7 +103,8 @@ placement, a click on PLACE is.
 - **Keeping the main screen clear (phones first):** the side menu is a 2-wide grid of 58 × 54 tiles: the burger
   (HIDE / SHOW) and SHOP, then MENU and QUESTS, then DAILY and CO-OP. The burger folds the tiles away; then the offers
   and orders move left beside it. On a phone with a notch, Roblox's safe area leaves a strip down the left side, so
-  `Hud` moves the side menu into it, 10 screen px from the real edge (`Fit.LeftInset` measures the strip). The offers
+  `Hud` moves the side menu into it, 10 screen px from the real edge (`Fit.LeftInset` measures the strip). `Lot` has
+  `ClipToDeviceSafeArea` off (set by `Fit` and the builder) so the strip isn't cut away. The offers
   and orders column starts at the top, right of the side menu (x 142; folded x 78). The delivery bar and the toasts sit in
   the gap between that column and the HUD (`Hud` centres them there for any screen width). The column only uses the
   room down to the thumbstick on touch screens (`TOUCH_RESERVE`, 120 screen px from the bottom) or to the boost tray
