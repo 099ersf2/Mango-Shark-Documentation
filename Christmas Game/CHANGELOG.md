@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Double tap to select on phones:** on touch screens a customer or employee's card now opens on a double tap
+  (two taps on the same person within 0.4 s), so a single tap while moving the camera doesn't open it. Mouse
+  clicks and the gamepad's L3 are unchanged (`CustomerTags`, `DOUBLE_TAP`).
 - **Boosts moved to the corner as badges:** active boosts are now round badges in the bottom-left corner instead of
   a pill by cash, stars and weather. 2x CASH has a gold ring and lightning with its time left over the bottom edge.
   Express Delivery shows as a blue truck badge while someone on the lot owns it. Clicking a badge opens the shop

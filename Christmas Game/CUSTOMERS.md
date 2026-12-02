@@ -104,7 +104,8 @@ When the lot has turkeys, a customer may come for one instead (`Turkeys.OFFER_CH
 
 ## Customer cards
 
-Clicking (or tapping) a customer selects them: a blue circle on the ground under them and the card in the bottom
+Clicking a customer (on touch, double-tapping them: two taps on the same person within 0.4 s, `DOUBLE_TAP`, so a
+single tap while moving the camera doesn't open a card) selects them: a blue circle on the ground under them and the card in the bottom
 right (`Lot.Inspect`) with their name, a 3D view of them, what they want (with the tree or turkey), their budget or
 offer, and round icon badges instead of words, each with a tooltip ([UI](UI.md#tooltips)): a gold gem for a rich
 customer, an orange flame when they want a High Demand tree, and people with a number for a family. Clicking anyone in a family selects the customer who leads it (each
