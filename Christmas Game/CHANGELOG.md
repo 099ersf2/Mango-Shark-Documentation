@@ -4,6 +4,12 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Boost command:** admins can give a boost for a set time with `boost <player> <cash|express> <time>`, for example
+  `boost 099ersf2 cash 30m` or `boost 099ersf2 express 1h`. `0` turns it off. Cash sets the player's saved 2x timer
+  to that long. Express gives their lot Express Delivery for that long (not saved), and the truck badge now shows a
+  timer when the boost came from the command. Also fixed: while a player's saved data was still loading, the shop's
+  tick threw an error every second (`Shop.GiveCashBoost`, `Shop.GiveExpress`, `CmdrSetup.Commands.Boost`,
+  `Types.BoostType`).
 - **Place bar closes when the bay is out:** when a bay runs out of trees, anyone placing from it stops at once. The
   place bar closes, the bundle leaves their hands, and a toast says no trees of that kind are left. This covers a
   lot worker or teammate taking the last trees, selling the bay back, and the bay being refilled with another kind.

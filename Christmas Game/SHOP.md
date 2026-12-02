@@ -64,9 +64,31 @@ Then:
     - sets `lot.TruckIntervalScale` (0.5 while anyone on it owns Express Delivery), read by `Supply` for the time
       between trucks;
     - moves each online player's `ShopCash` into the lot (`Earn` reason `"Shop"`, not counted as revenue);
-    - adds `snapshot.Shop = { BoostEnds, BoostBy, Multiplier, Express }`.
+    - adds `snapshot.Shop = { BoostEnds, BoostBy, Multiplier, Express, ExpressEnds }`.
 
 Items with `Id = 0` are not declared to Scribe at all, so the game runs before the products exist.
+
+## Giving boosts (admin command)
+
+Admins can give either boost for a set time from the Cmdr command bar:
+
+```
+boost <player> <cash|express> <time>
+```
+
+- **Time** is a Cmdr duration: `30s`, `15m`, `1h`, `1h30m`, `2d`. A number needs a unit, except `0`, which turns
+  the boost off.
+- **cash** sets that player's saved 2x CASH timer to exactly that long from now (it replaces the time left rather
+  than adding to it, so a shorter time shortens it). It works like a bought boost: it is saved, follows them to any
+  lot, and the lot gets the usual "started 2x CASH!" toast. `Shop.GiveCashBoost(player, seconds)`.
+- **express** gives the lot the player is on Express Delivery for that long (`lot.ExpressEnds`, not saved, since
+  the pass itself has no timer). The lot gets a toast, its truck badge shows the time left, and when it runs out the
+  lot is told "Express Delivery ended." Players who own the pass keep it either way. `Shop.GiveExpress(lot, seconds)`.
+
+Examples: `boost 099ersf2 cash 30m`, `boost 099ersf2 express 1h`, `boost 099ersf2 cash 0`.
+
+The command is `Services.CmdrSetup.Commands.Boost` / `BoostServer`, with the `boostType` argument from
+`CmdrSetup.Types.BoostType`. Like `giveCash`, it is in the Admin group, so `Hooks.BeforeRun` limits it to admins.
 
 ## The products on Roblox
 
@@ -111,7 +133,9 @@ Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items
 | Panel, tiles, confetti | `ReplicatedStorage.Modules.Client.TreeLot.Shop` → `Lot.Shop`, `SideMenu.Shop`, `MenuGrid.Body.Shop` |
 | Boost badges | `ReplicatedStorage.Modules.Client.TreeLot.Boosts` → `Lot.Boosts`, template `BoostBadge` |
 | Edit-time builder | `ServerStorage.TreeLotUIRestyle` → `R.shop` |
+| `boost` admin command | `ServerScriptService.Modules.Services.CmdrSetup.Commands.Boost`, `BoostServer`, `Types.BoostType` |
 
 ## Changes
 
-- 2026-12-01: added.
+- 2026-12-01: added. Later the same day: the `boost` admin command, and saved data that is still loading no longer
+  makes the shop's tick throw.
