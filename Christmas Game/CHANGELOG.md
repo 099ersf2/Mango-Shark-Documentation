@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Decor can't overlap things any more:** not trees, the house, fences, bays, the campfire or other decor (paths and
+  other floors are still fine). The see-through copy turns red where it doesn't fit and PLACE says what's in the way;
+  the server checks the same (new `Shared.TreeLot.DecorFit`). The copy now turns the same way the placed item will.
 - **Button edges match their buttons:** the old UI gave most buttons one brown edge whatever their color. Now each
   edge is a shade of its own button (dark green on PLAY, dark red on LEAVE, tan on cream buttons, lighter on dark
   ones) and follows it when the button changes color (`EdgeFromFill`, `Contrast.Edge`, `TreeLotUIRestyle.edges`).

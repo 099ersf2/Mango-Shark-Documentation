@@ -42,3 +42,14 @@ local land = { Expansion = 2, Parking = 5, Hq = 2, Extras = { Lights = true } }
 print(PlotRules.Check("Parking>=5 & Lights", land)) -- true
 print(PlotRules.Problem("Cars>=2"))                  -- "Cars" isn't Expansion, Parking or Hq
 ```
+
+## DecorFit
+
+Where decor fits ([Decor](../DECOR.md#where-decor-can-go)). Used by `Systems.TreeLot.DecorService` and
+`Client.TreeLot.Decorate`.
+
+| Function | Returns | Does |
+| --- | --- | --- |
+| `Blocked(plot, template, pivot, ignore?)` | string? | What a decoration would overlap there: `"a tree"`, `"other decor"`, `"the building"`, `"the fence"`, `"a storage bay"`, `"the campfire"`, `"the bus stop"` or `"something"`; nil when clear |
+| `Origin(plot, groundY)` | CFrame | The plot's decor frame (its main starting land, facing its own way) |
+| `Pivot(origin, x, z, r, template)` | CFrame | Where a decoration's pivot goes (`x`, `z` in origin space, `r` degrees, `GroundOffset` added) |

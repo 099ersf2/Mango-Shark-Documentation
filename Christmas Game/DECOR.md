@@ -33,7 +33,25 @@ will pay.
 While decorating, trees can't be picked up: their **Move tree** and **Carry to car** prompts are off on that
 player's screen (`Client.TreeLot.Decorate` sets their `MaxActivationDistance` to 0 locally) until DONE.
 
-Decor only has to be on owned land, the same rule as trees: it can go on paths and overlap trees and other decor.
+### Where decor can go
+
+Decor has to be on owned land, and it **can't overlap anything standing on the plot**: trees, the house, fences
+and posts, storage bays, the campfire, the bus stop or other decor. Floors are fine: land, paths, snow, parking lines.
+
+- **While aiming:** the see-through copy turns **red** where it doesn't fit. PLACE then says what's in the way
+  ("That would overlap the fence. Find a clear spot.") and doesn't place it.
+- **On the server:** `DecorService` checks the same spot again, with the position and turn it will save, and
+  refuses it with the same message.
+- **How it's checked** (`Shared.TreeLot.DecorFit.Blocked`): a box query of the decoration's bounding box, only
+  inside the plot's folder.
+  - The box starts `LIFT` (0.5) studs above the ground, so floors never count; every floor part is within 0.4 studs.
+  - It's `SHRINK` (85%) as wide, so things that only touch are fine.
+  - Invisible parts (hidden upgrades, markers) and characters don't block.
+  - Models standing straight in the plot folder (the house) count as solid boxes of their visible parts, so the
+    empty room inside the house is blocked too.
+- **Same turn as the server:** the copy is turned relative to the plot (`DecorFit.Origin`, `DecorFit.Pivot`), the
+  same way the server places it. Before, it turned by world angles, so on a plot facing the other way the placed
+  item could face differently from its copy.
 
 ## Items
 

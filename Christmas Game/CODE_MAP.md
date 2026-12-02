@@ -15,7 +15,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
  └──────────────────────────┘  Toast / Say / Sound  │ Turkeys DecorService Quests Traffic       │
             │                                       │ SaveStore (DataStore)   Npc (characters,  │
             ▼                                       │                          vehicles)        │
- Content.TreeLot.* (data)  Shared.TreeLot.* (Models, PlotRules)  Assets (models, UI templates, sounds)
+ Content.TreeLot.* (data)  Shared.TreeLot.* (Models, PlotRules, DecorFit)  Assets (models, UI templates, sounds)
 ```
 
 - The client never changes the lot. It sends an action name and arguments; the system that registered that action
