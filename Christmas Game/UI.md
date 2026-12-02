@@ -49,6 +49,11 @@ Text must reach **4.5:1** (WCAG AA) against what is behind it, measured with Rob
   color. `ContrastSkip` on a label turns this off; colors inside rich text are never changed, so pick them from
   `Style` (`GoodOnFrame`, `BadOnFrame` on dark fills, `GoodText`, `BadText` on light ones).
 
+**Button edges** are a shade of the button's own fill: 30% darker on a light or bright fill, 22% lighter on a dark
+one (`Contrast.Edge`). A button's `UIStroke` with `EdgeFromFill` follows its fill at runtime, so a button whose
+color changes (SOLO / CO-OP tabs, PLAY, LEAVE) keeps a matching edge. `TreeLotUIRestyle.edges` tags them; it
+replaced one brown edge (60,40,20 or 28,22,16) the old UI gave every button whatever its color.
+
 ### Action buttons and key hints
 
 On-screen buttons that do the same thing as a key use Roblox's **Input Action System** instead of their own click

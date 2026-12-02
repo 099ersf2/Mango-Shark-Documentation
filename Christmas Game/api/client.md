@@ -35,7 +35,7 @@ The lot as the server last described it. Every screen reads from here.
 | `CustomerTags` | `Showing(character)` | True while that customer's card is up |
 | `Carry` | (none) | Planting and moving ghost, carry bar |
 | `Fit` | (none) | Scales every screen ([UI](../UI.md#phones-and-small-screens)) |
-| `Contrast` | `Readable(color, bg, minimum?)`, `Watch(root)` | Keeps text at 4.5:1 against its fill ([UI](../UI.md#contrast)) |
+| `Contrast` | `Readable(color, bg, minimum?)`, `Edge(fill)`, `Watch(root)` | Keeps text at 4.5:1 against its fill; button edges with `EdgeFromFill` follow the fill ([UI](../UI.md#contrast)) |
 | `Shop` | `Open()` | The Robux shop, its tiles and the HUD 2x CASH pill ([Shop](../SHOP.md)) |
 | `Invites` | `Open()` | INVITE FRIENDS window and the CO-OP INVITE popup ([Inviting friends](../LOTS_AND_SAVES.md#inviting-friends)) |
 | `LotName` | `Open()` | The LOT NAME window: any member renames the lot while playing ([Lots and saves](../LOTS_AND_SAVES.md#renaming-while-playing)) |

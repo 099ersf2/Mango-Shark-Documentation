@@ -52,5 +52,6 @@ Family members are models named `CustomerFamily` (no card); customers are named 
 | --- | --- | --- |
 | `Sound` | any button | The sound it plays instead of `Click` |
 | `Silent` | any button | No click sound |
+| `EdgeFromFill` | a button's `UIStroke` | Its color follows the button's fill (`Contrast.Edge`) |
 | `HintKey` | a button with `InputAction` | Which of the action's keyboard keys its keycap shows (`KeyCode` name, e.g. `D`) |
 | `Showing` | ViewportFrames | What `Views` last put in it |

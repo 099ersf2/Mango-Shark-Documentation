@@ -4,6 +4,14 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Button edges match their buttons:** the old UI gave most buttons one brown edge whatever their color. Now each
+  edge is a shade of its own button (dark green on PLAY, dark red on LEAVE, tan on cream buttons, lighter on dark
+  ones) and follows it when the button changes color (`EdgeFromFill`, `Contrast.Edge`, `TreeLotUIRestyle.edges`).
+- **Client start no longer waits on save data:** the shop's pass check (`ObserveOwned`) waited for the player's data
+  inside `Shop:Start`, which held up every client module after it for up to a minute once the shop had real ids, so
+  the plot picker opened late. It now runs alongside.
+- **Plot picker A / D / ENTER restored:** the `ActionButtons` part of the key fix and SELECT's `HintKey` were lost
+  when Studio reopened without saving; put back.
 - **Invite friends to your lot from anywhere:** INVITE FRIENDS now lists your online friends with an INVITE each. A
   friend on this server or another server gets a CO-OP INVITE popup; ACCEPT adds them to the lot and takes them
   there (teleporting across servers). Friends not in the game get Roblox's invite, and starting the game from it puts
