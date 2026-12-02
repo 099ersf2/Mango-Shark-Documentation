@@ -4,6 +4,8 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Plot picker keys:** the arrows show A and D instead of "Right" (and the left one's arrow-key name), and SELECT
+  THIS PLOT shows ENTER that fits its keycap. Set with the new `HintKey` button attribute, which `ActionButtons` reads.
 - **Menu buttons toggle:** clicking a side tile (SHOP, MENU, QUESTS, DAILY, CO-OP) or the HUD's CO-OP / 2x CASH pill
   again closes its panel.
 - **Keyboard keys show:** the key hints were blank on keyboard (Roblox's InputActionLabel gave no text for keys);
