@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Co-op open slots readable:** they were the cream member card at half transparency, which went muddy grey with
+  grey text on the dark panel. Now they are dark green rows with cream "Open slot", a light WAITING and an empty ring
+  with a + where the avatar goes (`Client.TreeLot.Panels`).
 - **Shop products are live:** the four dev products (2x CASH, Stack / Bag / Vault of Cash) and the Express Delivery
   pass now exist on Roblox, with round badge icons uploaded from `C:/SiegeBadges/TreeLotShop/`. Their ids are in
   `Content.TreeLot.Shop`, so the cards show prices instead of SOON (ids in [Shop](SHOP.md#the-products-on-roblox)).

@@ -118,7 +118,7 @@ marks something to claim.
 | `Shop` | SHOP tile, MENU → SHOP, HUD 2x CASH pill | [Shop](SHOP.md#screens) |
 | `Quests` | QUESTS | [Quests and daily rewards](QUESTS.md#ui) |
 | `Daily` | DAILY | the 7-day streak |
-| `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots) and the code. INVITE FRIENDS opens Roblox's invite window |
+| `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots: dark rows with cream text and an empty + ring, so they read on the dark panel) and the code. INVITE FRIENDS opens Roblox's invite window |
 
 Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile (and the HUD's CO-OP and 2x CASH pills) toggles: clicking it again closes its panel.
 
