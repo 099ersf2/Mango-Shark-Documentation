@@ -50,6 +50,7 @@ Where decor fits ([Decor](../DECOR.md#where-decor-can-go)). Used by `Systems.Tre
 
 | Function | Returns | Does |
 | --- | --- | --- |
+| `Check(plot, ground, template, pivot, ignore?)` | string? | Why a decoration can't go there, as a sentence for the player (tree rules, then `Blocked`); nil when it fits. `ground` = `{ Blocked = snapshot.Plot.Blocked or lot.BlockedInfo, Expansion, Trees = { { Position, Size, Species } } }` |
 | `Blocked(plot, template, pivot, ignore?)` | string? | What a decoration would overlap there: `"a tree"`, `"other decor"`, `"the building"`, `"the fence"`, `"a storage bay"`, `"the campfire"`, `"the bus stop"` or `"something"`; nil when clear |
 | `Origin(plot, groundY)` | CFrame | The plot's decor frame (its main starting land, facing its own way) |
 | `Pivot(origin, x, z, r, template)` | CFrame | Where a decoration's pivot goes (`x`, `z` in origin space, `r` degrees, `GroundOffset` added) |

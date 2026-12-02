@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Decor follows the tree rules:** decor now has to be on owned land, clear of the HQ, the bays and the
+  computer, off the walkways, and as far from trees as a tree would be, the same as planting trees (checked at its
+  middle and footprint corners). It still can't overlap anything. The see-through copy is green where it fits and
+  red where it doesn't, like the tree ghost, and PLACE on red says why (`DecorFit.Check`, used by `Decorate` and
+  `DecorService`).
 - **Locked upgrades look locked:** on the Land and Player Upgrades tabs, an upgrade you can't buy yet (it needs a
   higher HQ or something else first) is covered with a gray tint and a lock badge in the middle of the card. Its reason stays
   readable underneath (`LandCard.Locked`, `Manager` `setLocked`).

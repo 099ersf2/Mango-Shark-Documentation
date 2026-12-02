@@ -35,14 +35,26 @@ player's screen (`Client.TreeLot.Decorate` sets their `MaxActivationDistance` to
 
 ### Where decor can go
 
-Decor has to be on owned land, and it **can't overlap anything standing on the plot**: trees, the house, fences
-and posts, storage bays, the campfire, the bus stop or other decor. Floors are fine: land, paths, snow, parking lines.
+Decor follows **the same rules as planting trees**, and on top of that it **can't overlap anything standing on
+the plot**. All of it is checked by `Shared.TreeLot.DecorFit.Check`, in this order:
 
-- **While aiming:** the see-through copy turns **red** where it doesn't fit. PLACE then says what's in the way
-  ("That would overlap the fence. Find a clear spot.") and doesn't place it.
-- **On the server:** `DecorService` checks the same spot again, with the position and turn it will save, and
-  refuses it with the same message.
-- **How it's checked** (`Shared.TreeLot.DecorFit.Blocked`): a box query of the decoration's bounding box, only
+| Rule | Same as trees | Message |
+| --- | --- | --- |
+| On the lot's own land (starting land and bought expansions) | `Plot.OnLand` | Decor has to go on your own land. |
+| `Land.KEEP_CLEAR` away from the HQ, the bays and the computer (the no-go boxes) | `Plot.Blocked` | Keep decor clear of the HQ, the bays and the computer. |
+| Off the walkways (`Land.WALKWAY_WIDTH`; the side walk too once the side gate is open) | `Plot.Blocked` | Decor can't go on a walkway. |
+| As far from a tree as a tree would be: (its radius + the tree's) × `Land.TREE_GAP` | `Display.Room` | Too close to a tree. Leave the same room a tree would need. |
+| Not overlapping the house, fences and posts, bays, the campfire, the bus stop or other decor | (decor only) | That would overlap the fence. Find a clear spot. |
+
+The land, no-go and walkway rules are checked at the decoration's middle **and the four corners of its footprint**,
+so a big item can't hang over a walkway. Its radius for the tree gap is half its footprint's longer side.
+
+- **While aiming:** the see-through copy is **green** where it fits and **red** where it doesn't, the same colors
+  as the tree ghost. PLACE on red says why (the message above) and doesn't place it.
+- **On the server:** `DecorService` checks the same spot again, with the position and turn it will save, using
+  `lot.BlockedInfo` and `lot.Trees`, and refuses it with the same message. The client uses the same no-go zones
+  from `snapshot.Plot.Blocked` and the trees in `Runtime.Trees`.
+- **How overlaps are checked** (`DecorFit.Blocked`): a box query of the decoration's bounding box, only
   inside the plot's folder.
   - The box starts `LIFT` (0.5) studs above the ground, so floors never count; every floor part is within 0.4 studs.
   - It's `SHRINK` (85%) as wide, so things that only touch are fine.
