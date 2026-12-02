@@ -76,7 +76,8 @@ handlers. `Client.TreeLot.ActionButtons` does it from one attribute:
 
 Keys live only in `ReplicatedStorage.Inputs`; no script names a key. To add a button for an action, set its
 `InputAction` attribute. `KeyHintPlace = "Below"` or `"Right"` moves the key from the top-right corner (a `"Right"`
-button keeps its right padding free for it).
+button keeps its right padding free for it). In the top-right corner the key is 22 × 24 and sits 2 px in from the
+button's own corner, with the button's padding taken back out, so it stays clear of the icon and the words.
 `HintKey` (a `KeyCode` name) picks which of the action's own keyboard keys the keycap shows, and the label always
 uses `KeyText` for it. The plot picker uses it: Prev shows A, Next shows D and Select shows ENTER, not the arrow
 keys or Roblox's "Enter" (which ran off the keycap). Names over 4 letters drop to 9 pt so they fit.

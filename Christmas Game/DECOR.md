@@ -50,7 +50,12 @@ The land, no-go and walkway rules are checked at the decoration's middle **and t
 so a big item can't hang over a walkway. Its radius for the tree gap is half its footprint's longer side.
 
 - **While aiming:** the see-through copy is **green** where it fits and **red** where it doesn't, the same colors
-  as the tree ghost. PLACE on red says why (the message above) and doesn't place it.
+  as the tree ghost. Each part's own color is tinted 65% toward green or red, with a faint outline of the same
+  color. Textures are left off the copy so they don't hide the tint. The copy is in the workspace, not the camera,
+  because a Highlight doesn't draw on a model inside the camera. PLACE on red says why (the message above) and
+  doesn't place it.
+- **Item chips:** 110 × 100, with the picture, name and count all inside. The list has 5 px of padding, so the
+  selected chip's red outline isn't clipped.
 - **On the server:** `DecorService` checks the same spot again, with the position and turn it will save, using
   `lot.BlockedInfo` and `lot.Trees`, and refuses it with the same message. The client uses the same no-go zones
   from `snapshot.Plot.Blocked` and the trees in `Runtime.Trees`.

@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Decorate fixes:** the see-through copy now really turns green or red. It used to sit inside the camera, where its
+  highlight never drew; now it's in the workspace and its parts are tinted like the tree ghost. The item chips fit
+  their count inside (it hung past the bottom, under the outline), and the list has padding so the selected outline
+  isn't cut off (`TreeLotUIRestyle.decorChips`). Key pictures sit tighter in the buttons' top-right corners, a bit
+  smaller (`ActionButtons`).
 - **Decor follows the tree rules:** decor now has to be on owned land, clear of the HQ, the bays and the
   computer, off the walkways, and as far from trees as a tree would be, the same as planting trees (checked at its
   middle and footprint corners). It still can't overlap anything. The see-through copy is green where it fits and
