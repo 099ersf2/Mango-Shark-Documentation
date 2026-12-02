@@ -5,7 +5,7 @@ Every change, newest first.
 ## 2026-12-01
 
 - **Locked upgrades look locked:** on the Land and Player Upgrades tabs, an upgrade you can't buy yet (it needs a
-  higher HQ or something else first) is covered with a gray tint and a lock badge above its button. Its reason stays
+  higher HQ or something else first) is covered with a gray tint and a lock badge in the middle of the card. Its reason stays
   readable underneath (`LandCard.Locked`, `Manager` `setLocked`).
 - **Double tap to select on phones:** on touch screens a customer or employee's card now opens on a double tap
   (two taps on the same person within 0.4 s), so a single tap while moving the camera doesn't open it. Mouse
