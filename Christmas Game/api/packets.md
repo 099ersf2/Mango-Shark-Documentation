@@ -50,6 +50,8 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | `SellBack` | `{ Bay }` | Display |
 | `BuyExpansion` / `BuyParking` / `UpgradeHq` | | Plot |
 | `BuyExtra` | `{ Id }` | Plot |
+| `BuySign` | `{ Id }` | Marketing (a sign from `Content.TreeLot.Marketing.Signs`) |
+| `BuyAd` | `{ Id }` | Marketing (runs or adds time to an ad) |
 | `Hire` | `{ Role }` | Staff |
 | `Fire` | `{ Id }` | Staff |
 | `Upgrade` | `{ Id, Stat }` | Staff |

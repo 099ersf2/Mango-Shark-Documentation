@@ -26,7 +26,7 @@ Shipped species: **Pine** and **Birch** (Common, HQ 1, wholesale $20 / $28 / $40
 | --- | --- |
 | `Expansions` | `{ Name, Part, Fence, Cost, Storage, Turkeys, Hq }` in order |
 | `Parking` | `{ Model, Cost, Spaces, Hq, Opens?, Post? }` in order; tier 1 is free |
-| `Hq` | `{ Name, Cost, Staff, Patience, Needs = { Expansion, Parking, Rating, Served } }` |
+| `Hq` | `{ Name, Cost, Staff, Patience, Market, Customers, Needs = { Expansion, Parking, Rating, Served } }`; `Market` multiplies sale earnings, `Customers` how often cars come |
 | `Extras` | Extra upgrades `{ Id, Name, Text, Cost, Hq, Needs?, Appeal? }` ([Plot and upgrades](../PLOT.md#extra-upgrades)) |
 | `Extra(id)` | One extra or nil |
 | `SLOT_SPACING`, `SLOT_EDGE` | Suggested tree spot grid |
@@ -71,6 +71,16 @@ settling (`POPULAR_SWITCH`, `SETTLE_SIZE`, `SETTLE_ANY`, `IN_STOCK_WEIGHT`, `OUT
 (`FAMILY_CHANCE`, `FAMILIES`, `KID_SCALE`, `FAMILY_WALK_SPEED`), rich customers (`RICH_CHANCE`, `RICH_BUDGET`,
 `RICH_PICK_BEST`, `RICH_TIP`, `RICH_TURKEY`, `GOLD`, `GOLD_DARK`), traffic (`TRAFFIC_GAP`, `TRAFFIC_MAX`,
 `TRAFFIC_SPEED`), `CAR_COLORS`, `SHIRT_COLORS`, `SKIN_COLORS`, `NAMES`, and `Lines` (everything customers say).
+
+## Marketing
+
+| Member | Meaning |
+| --- | --- |
+| `PEDESTRIAN_GAP`, `PEDESTRIAN_MAX`, `WALK_SPEED` | People on the sidewalk: seconds apart, at once, walk speed range |
+| `WALK_IN_CHANCE`, `WALK_IN_MAX`, `WALK_IN_BUDGET`, `WALK_IN_SIZES` | Walk-ins: chance per passer-by on the lot's side, at once, budget scale, sizes they buy |
+| `MAX_AD_SECONDS` | Most ad time that can be left |
+| `Signs`, `Ads` | `{ Id, Name, Cost, Hq, Text, Foot, WalkIn, Customers, Bus }`; ads also `Seconds` |
+| `Get(id)`, `IsAd(id)`, `AdCost(ad, market)`, `Bonus(save)` | Lookups, an ad's price at an HQ, everything owned and running added up |
 
 ## Staff, Turkeys, Decor, Quests, Shop
 

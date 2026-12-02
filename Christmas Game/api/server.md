@@ -139,6 +139,9 @@ Guide: [Customers](../CUSTOMERS.md).
 
 Actions: `OfferAccept { Id }`, `OfferDecline { Id }`.
 
+Also runs the people on the sidewalk and walk-ins (`lot.Sidewalks`, `lot.WalkInSpot`, `customer.OnFoot`,
+`customer.CarriesOwn` for bus shoppers and walk-ins): [Marketing and foot traffic](../MARKETING.md).
+
 ## Supply, Staff, Turkeys, DecorService, Quests, Shop
 
 | Module | Public API | Actions |
@@ -150,6 +153,7 @@ Actions: `OfferAccept { Id }`, `OfferDecline { Id }`.
 | `Quests` | `Packets.Lot.Daily` handler | `ClaimQuest { Index }`, `ClaimBonus` |
 | `Invites` | (packets `Invite`, `Answer`; `Leave` hook; MessagingService `TreeLotInvites`) | — ([Inviting friends](../LOTS_AND_SAVES.md#inviting-friends)) |
 | `Shop` | (hooks only; sets `lot.IncomeMultiplier`, `lot.TruckIntervalScale`, `lot.BoostEnds`) | `Buy { Key }` ([Shop](../SHOP.md)) |
+| `Marketing` | (hooks only; ad timers, `Snapshot.Marketing`) | `BuySign { Id }`, `BuyAd { Id }` ([Marketing](../MARKETING.md)) |
 
 ## Npc
 

@@ -23,12 +23,16 @@ people use, the road, and the weather. Everything is read from the plot's own pa
 Three kinds grow together: each **expansion** and **parking tier** needs an **HQ level**, and each HQ level needs the
 land and parking the one before opened.
 
-| HQ level | Name | Opens | Needs |
-| --- | --- | --- | --- |
-| 1 | Tree Stand | Back Lot; parking tiers 1–3 | — |
-| 2 | Cabin Shop ($15,000) | Deep Back Lot, East Field; parking 4–5 | expansion 1, parking 3, 3.5★, 20 served |
-| 3 | Holiday Lodge ($60,000) | North Field; parking 6–7 | expansion 3, parking 5, 4.0★, 80 served |
-| 4 | Winter Market ($200,000) | — | expansion 4, parking 7, 4.5★, 250 served |
+| HQ level | Name | Opens | Sales bonus | Cars | Needs |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Tree Stand | Back Lot; parking tiers 1–3 | ×1 | ×1 | — |
+| 2 | Cabin Shop ($15,000) | Deep Back Lot, East Field; parking 4–5 | ×1.5 | ×1.25 | expansion 1, parking 3, 3.5★, 20 served |
+| 3 | Holiday Lodge ($40,000) | North Field; parking 6–7 | ×2.25 | ×1.5 | expansion 3, parking 5, 4.0★, 80 served |
+| 4 | Winter Market ($75,000) | Bus Stop; parking 8–9 | ×3.5 | ×2 | expansion 4, parking 7, 4.5★, 250 served |
+
+- **Sales bonus** (`Land.Hq` `Market`): every tree sale earns its price × this (on top of Tree Quality). Prices and
+  budgets don't change; the Pricing tab and the HQ card show it.
+- **Cars** (`Land.Hq` `Customers`): cars come this many times as often.
 
 - **Expansions** (`Land.Expansions`) show `LotExpansions.<Part>` and `Fences.<Fence>`, and add delivery storage,
   turkey room and tree space. Fence pieces named `Removes<N>` open when expansion N is bought.

@@ -4,6 +4,21 @@ Every change, newest first.
 
 ## 2026-12-02
 
+- **Balance: bigger HQs earn more.** Each HQ level multiplies what every tree sale earns (×1, ×1.5, ×2.25, ×3.5) and
+  brings cars more often (×1, ×1.25, ×1.5, ×2) (`Land.Hq` `Market` and `Customers`). The HQ card and the Pricing tab
+  show it. Before, a tree earned about the same all game while upgrades cost about 19 times more.
+- **Balance: tree prices.** Spruce now sells for 140 / 180 / 220 (wholesale 40 / 60 / 75), Cedar for 170 / 220 / 280
+  (55 / 70 / 90), and Gingerbread for 340 / 450 / 600 (110 / 150 / 200), so each HQ's trees earn more than the last
+  (Cedar was "Rare" but earned less than Pine). Saves still on the old default prices move to the new ones.
+- **People on the sidewalk and walk-ins.** People walk both sidewalks in front of the lot. Some on the lot's side come
+  in on foot: no parking needed, Small or Medium trees only, a slightly smaller budget. They carry their tree to the
+  register and out as a bundle, and score checkout only.
+- **Marketing tab:** signs bought once (Sidewalk Sign, Roadside Sign, Billboard, Lit Billboard) and ads that run for
+  a few minutes (Phone, Online, TV). They bring more people, more walk-ins, more cars and more bus shoppers
+  (`Content.TreeLot.Marketing`, `Systems.TreeLot.Marketing`, [Marketing and foot traffic](MARKETING.md)). Signs have
+  no models yet: build one with `ShowWhen = "<Id>"`.
+- **Docs:** the HQ table now has the real costs (Holiday Lodge $40,000, Winter Market $75,000).
+
 - **Fixed: side buttons cut off on notched phones.** The lot screen still clipped everything to Roblox's safe area,
   so the side menu that moved into the strip by the notch showed only half its tiles. The screen no longer clips to
   the safe area (`Lot.ClipToDeviceSafeArea` off, in `Fit` and `TreeLotUIRestyle.sideColumn`).

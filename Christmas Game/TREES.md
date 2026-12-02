@@ -57,6 +57,20 @@ back where it stood. Customers ignore a tree while it is being carried.
 
 ## Prices
 
+| Species | HQ | Sell (S / M / L) | Wholesale (S / M / L) |
+| --- | --- | --- | --- |
+| Pine | 1 | 85 / 95 / 125 | 25 / 30 / 45 |
+| Birch | 1 | 80 / 100 / 125 | 25 / 30 / 45 |
+| Maple | 1 | 95 / 125 / 150 | 30 / 42 / 55 |
+| Spruce | 2 | 140 / 180 / 220 | 40 / 60 / 75 |
+| Cedar | 2 | 170 / 220 / 280 | 55 / 70 / 90 |
+| Gingerbread Tree | 3 | 340 / 450 / 600 | 110 / 150 / 200 |
+
+Each HQ level's species earn more per tree than the last. A save still on a species' old default Medium price
+(Spruce 125, Cedar 105, Gingerbread 300) moves to the new one when the lot loads. What a sale earns is also multiplied
+by the HQ sales bonus ([Plot and upgrades](PLOT.md#upgrades)).
+
+
 The Pricing tab sets each species' **Medium** price (`save.Prices[species]`). Small and Large follow by
 `Trees.SIZE_PRICE` (×0.75 and ×1.4): `Trees.RetailPrice(medium, size)`. A species' fair price is
 `Trees.TypicalPrice(species)` (wholesale × `TYPICAL_MARKUP`); customers' budgets and price reviews compare against it.

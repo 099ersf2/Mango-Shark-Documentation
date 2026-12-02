@@ -154,7 +154,7 @@ Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile
 
 Opened at the lot's computer, 980 × 410. The header shows the lot's name with a pencil to rename it. A rail of icon tabs on the left: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
 Analytics. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
-axes, switchable between trees sold and revenue. The Land tab shows expansion, parking, HQ (with requirements) and a card per extra upgrade, each with its
+axes, switchable between trees sold and revenue. The Marketing tab (after Land) has a card per sign and ad ([Marketing](MARKETING.md)); with nine tabs each tab is 32 px tall. The Land tab shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
 lock.
 
 ### Decorate

@@ -23,7 +23,9 @@ how they pay, how their tree reaches their car, and how they score the lot's rat
 ## A tree customer's visit
 
 1. **Arrive.** While the lot is open and a space is free, a car comes every `SPAWN_MIN`–`SPAWN_MAX` seconds, divided
-   by the rating's Customers effect (and the weather). It drives the lane and turns into its space.
+   by the rating's Customers effect, the HQ's Customers (`Land.Hq`: ×1, ×1.25, ×1.5, ×2) and `1 +` the marketing
+   Customers bonus (weather's own gap is divided by the HQ and marketing too). It drives the lane and turns into its
+   space. People walking past may also come in on foot: see [Marketing and foot traffic](MARKETING.md#walk-ins).
 2. **Walk in.** The customer (and family) walks along the sidewalk and in through the gate nearest the space.
 3. **Want.** A species and a size, weighted by rarity and size, ×`HIGH_DEMAND_WEIGHT` for High Demand trees, and
    ×`IN_STOCK_WEIGHT` for kinds the lot has on sale (×`OUT_OF_STOCK_WEIGHT` for kinds it has none of).
@@ -35,7 +37,8 @@ how they pay, how their tree reaches their car, and how they score the lot's rat
    pick again. Nothing fits: they keep looking for `SEARCH_SECONDS`, then leave.
 7. **Line up.** A full line (8): they wait `FULL_LINE_WAIT` for room. In line they wait `QUEUE_PATIENCE` (stretched
    by the HQ and the rating).
-8. **Pay** at a checkout station, to a Cashier or a player at the station's "Check out" prompt. The tree becomes an
+8. **Pay** at a checkout station, to a Cashier or a player at the station's "Check out" prompt. The lot earns the price
+   × Tree Quality × the HQ sales bonus (`Land.Hq` Market: ×1, ×1.5, ×2.25, ×3.5). The tree becomes an
    order; a tip may come (rating Tips chance, a cashier's Charm, always for rich customers).
 9. **Wait at the car** for up to `CAR_PATIENCE`. Someone carries the tree there. Players need no prompts: standing
    within `AUTO_PICKUP_RANGE` (5) of a paid order picks it up at once (`AUTO_PICKUP_DELAY` 0), and coming within
@@ -80,6 +83,7 @@ Hovering RATING on the HUD shows these boosts; a message comes at each new whole
 ## Budgets and appeal
 
 `budget = fair price × random(BUDGET_MIN, BUDGET_MAX) × (1 + appeal × APPEAL_MAX_BONUS) × High Demand × rich × rating`
+(× `Marketing.WALK_IN_BUDGET` for walk-ins)
 
 Lot **appeal** (0–1, `Customers.Appeal`) is 40% fullness, 40% variety (species × sizes on sale), 20% decor (placed
 decor and extra upgrades, out of `Decor.APPEAL_FULL`).
