@@ -2,6 +2,14 @@
 
 Every change, newest first.
 
+## 2026-12-02
+
+- **Side menu as a 2-by-2 grid, nearer the left edge:** the burger and SHOP, MENU and QUESTS, DAILY and CO-OP now sit
+  two to a row in the top left corner. The burger reads HIDE, or SHOW when the tiles are folded. On phones with a
+  notch, Roblox's safe area left a wide empty strip down the left side; the side menu now moves into it, 10 px from
+  the screen's real edge, and the offers and orders follow it. The boost badges went back to the bottom left corner
+  on computers (`Client.TreeLot.Hud`, `Fit.LeftInset`, `Panels`, `Boosts`, `TreeLotUIRestyle.sideColumn`).
+
 ## 2026-12-01
 
 - **Side menu as a column with a burger, smaller UI on phones:** the side tiles (SHOP, MENU, QUESTS, DAILY, CO-OP) are

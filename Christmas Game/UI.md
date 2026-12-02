@@ -97,12 +97,14 @@ placement, a click on PLACE is.
 - The design area is **1000 × 430**: a phone in landscape inside Roblox's top bar. No panel is bigger.
 - **Small on phones:** touch screens without a keyboard get the fitted scale times 0.78 (`Fit`'s `TOUCH`), so the UI
   sits small like other phone games and more of the lot shows. A phone in landscape lands around 0.6 to 0.7.
-- The HUD is top right, the side menu a slim column down the left edge, Decorate and the carry bar bottom centre, so
+- The HUD is top right, the side menu a small grid in the top left corner, Decorate and the carry bar bottom centre, so
   the bottom corners stay free for the thumbstick and the jump button. Turkey offers and orders sit right of the side
   menu, the click card bottom centre above Decorate.
-- **Keeping the main screen clear (phones first):** the side menu is a burger button and five 60 × 56 tiles stacked
-  down the left edge. The burger folds the tiles away; then the offers and orders move to the edge under it. The
-  offers and orders column starts at the top (x 80, y 8; folded x 12, y 52). The delivery bar and the toasts sit in
+- **Keeping the main screen clear (phones first):** the side menu is a 2-wide grid of 58 × 54 tiles: the burger
+  (HIDE / SHOW) and SHOP, then MENU and QUESTS, then DAILY and CO-OP. The burger folds the tiles away; then the offers
+  and orders move left beside it. On a phone with a notch, Roblox's safe area leaves a strip down the left side, so
+  `Hud` moves the side menu into it, 10 screen px from the real edge (`Fit.LeftInset` measures the strip). The offers
+  and orders column starts at the top, right of the side menu (x 142; folded x 78). The delivery bar and the toasts sit in
   the gap between that column and the HUD (`Hud` centres them there for any screen width). The column only uses the
   room down to the thumbstick on touch screens (`TOUCH_RESERVE`, 120 screen px from the bottom) or to the boost tray
   elsewhere. At most 2 toasts show on
@@ -123,14 +125,14 @@ the side menu (or under its burger when folded): TURKEY OFFERS first (they run o
 a "+N more offers waiting" line; then ORDERS TO LOAD (order chips, up to 5) with whatever room is left and a "+N more"
 line. When there's no room for a chip (a phone with offers up), the orders fold to just their title with the count.
 SHOW / HIDE on the right of the title opens or folds them by hand. The boost badges (`Lot.Boosts`: 2x CASH with its
-timer, EXPRESS DELIVERY; [Shop](SHOP.md)) are bottom left right of the side menu (x 80), or on touch screens just under the HUD, lined up with its
+timer, EXPRESS DELIVERY; [Shop](SHOP.md)) are bottom left, or on touch screens just under the HUD, lined up with its
 left edge (clear of the jump button). Top, between the offers/orders column and the HUD: DELIVERY ARRIVING countdown and
 toasts. Bottom: the DECORATE tile.
 
 ### Side tiles and panels
 
-`Lot.SideMenu` (left edge, while playing, a column): a burger button (three lines), then a gold SHOP tile, MENU,
-QUESTS, DAILY, CO-OP. A red "!" marks something to claim. The burger folds the tiles away and back
+`Lot.SideMenu` (top left, while playing, a 2-wide grid): a burger button (three lines over HIDE, or SHOW when
+folded) and a gold SHOP tile, then MENU and QUESTS, then DAILY and CO-OP. A red "!" marks something to claim. The burger folds the tiles away and back
 (`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
 tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 
@@ -156,7 +158,7 @@ lock.
 
 ### Decorate
 
-`Lot.Decorate` is a tall panel at the top, right of the orders list (342, 8) (clear of a phone's thumbstick): the items in storage
+`Lot.Decorate` is a tall panel at the top, right of the orders list (400, 8) (clear of a phone's thumbstick): the items in storage
 as a two-column grid, a short status line ("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE, PICK UP and
 DONE as icon tiles under it (R, X and B still work). Trees can't be picked up while decorating.
 
