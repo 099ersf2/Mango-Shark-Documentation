@@ -63,14 +63,29 @@ Then:
 
 Items with `Id = 0` are not declared to Scribe at all, so the game runs before the products exist.
 
-## Setting up the products
+## The products on Roblox
 
-Each item needs a dev product or game pass on Roblox, with its id in `Content.TreeLot.Shop.Items`:
+Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items`:
 
-1. Creator Hub → the game → **Monetization** → **Developer Products** (or **Passes**) → create it, with the name and
-   price from the table above.
-2. Copy its id into the item's `Id`.
-3. Publish. Until then the card says SOON.
+| Key | Kind | Roblox id | Icon asset |
+| --- | --- | --- | --- |
+| `CashBoost` | Dev product | 3738342800 | 118409802290855 |
+| `CashSmall` | Dev product | 3738342847 | 105798625724975 |
+| `CashMedium` | Dev product | 3738342861 | 88138170495115 |
+| `CashLarge` | Dev product | 3738342866 | 112364557086003 |
+| `ExpressDelivery` | Game pass | 2107402577 | 74465087714000 |
+
+- **Icons:** round badges (dark disc, coloured ring, symbol, label), the same style as the game's other badges. The
+  source PNGs (512 × 512) are in `C:/SiegeBadges/TreeLotShop/`, the folder approved for Open Cloud uploads.
+- **Prices and icons** can be changed in Creator Hub → the game → **Monetization** without code; the shop reads
+  Roblox's price.
+- **The creator owns every pass,** so in Studio Express Delivery shows OWNED for the game's owner.
+
+### Adding another item
+
+1. Creator Hub → **Monetization** → **Developer Products** (or **Passes**) → create it with an icon and price.
+2. Add it to `Content.TreeLot.Shop.Items` with its id, and a card in `Lot.Shop` named after its `Key`.
+3. Publish. An item with `Id = 0` shows SOON.
 
 ## Controls
 

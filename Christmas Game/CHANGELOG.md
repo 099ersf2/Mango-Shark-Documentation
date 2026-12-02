@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Shop products are live:** the four dev products (2x CASH, Stack / Bag / Vault of Cash) and the Express Delivery
+  pass now exist on Roblox, with round badge icons uploaded from `C:/SiegeBadges/TreeLotShop/`. Their ids are in
+  `Content.TreeLot.Shop`, so the cards show prices instead of SOON (ids in [Shop](SHOP.md#the-products-on-roblox)).
 - **Plot picker keys:** the arrows show A and D instead of "Right" (and the left one's arrow-key name), and SELECT
   THIS PLOT shows ENTER that fits its keycap. Set with the new `HintKey` button attribute, which `ActionButtons` reads.
 - **Menu buttons toggle:** clicking a side tile (SHOP, MENU, QUESTS, DAILY, CO-OP) or the HUD's CO-OP / 2x CASH pill
