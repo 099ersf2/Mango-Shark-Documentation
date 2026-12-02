@@ -19,7 +19,8 @@ Buying trees and decor, and the truck that brings them.
 ## The supplier
 
 The supplier has a limited stock of each species and size, refilled every `SUPPLY_REFRESH` seconds (between the
-species' `Supply` min and max; large trees a few fewer). Species above the lot's HQ level are locked.
+species' `Supply` min and max; large trees a few fewer). Species above the lot's HQ level are locked. The refill
+is silent: there's no toast for it, since nothing was delivered.
 
 An order is paid at once and must fit:
 
@@ -39,6 +40,9 @@ A truck run is scheduled every `TRUCK_INTERVAL` seconds. When it is time to leav
 The runs keep their schedule in the background, but players only see a countdown while an order is on its way: the
 HUD's DELIVERY ARRIVING bar and the cart's "Your order arrives in …" (from `snapshot.DeliveryAt`). With nothing
 ordered the cart just says "Arrives within 01:00 of ordering".
+
+When a truck unloads, the lot gets one toast saying what came, such as "Your delivery arrived: 12 trees and a decor
+crate." A stop with nothing ordered says nothing.
 
 Unloading moves each order from `save.Pending` into the bays (`Display.AddToBays`) and decor into a crate
 (`Display.AddCrate`; with no free bay the decor goes straight to storage). A lot that reopens with orders still on

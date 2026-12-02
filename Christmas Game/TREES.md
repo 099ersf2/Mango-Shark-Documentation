@@ -40,6 +40,12 @@ prompt reads "Take trees" or "Unpack decor". A bay of trees can be sold back fro
 | Fill nearby free spots with this size | G | X |
 | Done | Q | B |
 
+When the bay runs out of trees, whoever is placing from it stops: the place bar closes and the bundle leaves their
+hands, with the toast "No trees of that kind left in the bay." That happens however it ran out: planting the last
+tree, a lot worker or teammate taking the last ones, selling the bay back, or the bay being refilled with another
+kind (`Display.RefreshBays` checks every carrier; the carry remembers its `Species`). If only the chosen size runs out,
+the bar switches to a size the bay still has.
+
 The server places it with `Display.Place(lot, species, size, point, degrees)`; the tree gets a random height for its
 size (`Trees.HEIGHT`) and a label with its species, size, height and price.
 

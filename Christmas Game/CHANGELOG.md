@@ -4,6 +4,13 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Place bar closes when the bay is out:** when a bay runs out of trees, anyone placing from it stops at once. The
+  place bar closes, the bundle leaves their hands, and a toast says no trees of that kind are left. This covers a
+  lot worker or teammate taking the last trees, selling the bay back, and the bay being refilled with another kind.
+  Before, the bar stayed open with an empty bundle (`Display.RefreshBays`, carry `Species`, `Client.TreeLot.Carry`).
+- **No false "restocked" toast:** the "The tree supplier restocked." toast every 5 minutes is gone. It showed even
+  when nothing had been ordered. The supplier's stock still refills quietly. When a truck really unloads, the toast
+  now says what came: "Your delivery arrived: 12 trees and a decor crate." (`Systems.TreeLot.Supply`).
 - **Decorate fixes:** the see-through copy now really turns green or red. It used to sit inside the camera, where its
   highlight never drew; now it's in the workspace and its parts are tinted like the tree ghost. The item chips fit
   their count inside (it hung past the bottom, under the outline), and the list has padding so the selected outline
