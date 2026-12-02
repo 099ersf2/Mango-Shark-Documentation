@@ -44,7 +44,7 @@ Shipped species: **Pine** and **Birch** (Common, HQ 1, wholesale $20 / $28 / $40
 | `SUPPLY_REFRESH` | 300 s |
 | `SELL_BACK` | 25% of wholesale |
 | `BAYS` | 4 |
-| `TRUCK_INTERVAL`, `UNLOAD_SECONDS`, `RETURN_TRUCK` | 60 s, 3 s, 20 s |
+| `TRUCK_INTERVAL`, `UNLOAD_SECONDS`, `RETURN_TRUCK` | 60 s, 3 s (no longer used: the truck unloads when it parks), 20 s |
 | `REVIEW_WINDOW`, `START_RATING` | 40 customers per time part, 3★ |
 | `FAST_LOAD`, `SLOW_LOAD` | 30 s, 90 s |
 | `CHECKOUT_FAST`, `CHECKOUT_SLOW` | 15 s, 45 s |

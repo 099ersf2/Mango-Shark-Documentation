@@ -128,7 +128,7 @@ lock.
 
 ### Decorate
 
-`Lot.Decorate` is a tall panel on the left, beside the side menu (clear of a phone's thumbstick): the items in storage
+`Lot.Decorate` is a tall panel on the left, right of the side menu and the orders list (x 270) (clear of a phone's thumbstick): the items in storage
 as a two-column grid, a short status line ("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE, PICK UP and
 DONE as icon tiles under it (R, X and B still work). Trees can't be picked up while decorating.
 
@@ -163,6 +163,15 @@ A phone in landscape gets about 0.75, a 1366 × 768 desktop 1.25. Full-screen fr
 children instead. Build new screens at most 1000 × 430 with offsets and they scale with everything else. A GUI
 object uses only one `UIScale`, so a fitted panel must not have another (the Settings window's pop-in `Feel` scale
 was removed for this).
+
+`Fit` also scales the pixel part of each piece's `Position` (a `UIScale` makes a frame bigger but doesn't move it), so
+pieces laid out side by side in design pixels stay apart at every scale: before this the side menu, Decorate and the
+orders list, and the HUD and the rating card, ran into each other on a desktop (scale 1.25). The design position is
+kept in the `DesignPosition` attribute; code that moves a top-level piece sets `Position` in design pixels and `Fit`
+rescales it.
+
+Buttons that pop (a `Feel` `UIScale`, `Client.Core.UIFeel`) are anchored at their centre, so they grow from the
+middle: `TreeLotUIRestyle.centerFeel` re-anchors every such button not placed by a layout (or by code, like the popup's).
 
 ## Example: a new panel
 

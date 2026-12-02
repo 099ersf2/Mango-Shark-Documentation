@@ -4,6 +4,14 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Overlaps fixed:** `Fit` now scales positions as well as sizes, so on a desktop the side menu, Decorate, the
+  orders list, the HUD and the rating card no longer run into each other; Decorate moved right of the 3-wide side
+  menu. The catalog's HIGH DEMAND tag is a flame badge on the tree picture (it covered the − button). The order cart
+  fits inside its card (one-line "Room 0/40 · Bays 0/4", icon inside the title). Save cards are taller, so the co-op
+  code has its own line, and RENAME is wider. INVITE FRIENDS has a dark blue edge instead of brown. Quest numbers are
+  gold tabs. Buttons pop from their centre instead of a corner (`TreeLotUIRestyle.centerFeel`).
+- **Truck:** no countdown when nothing is ordered (the cart says "Arrives within 01:00 of ordering"), and a parked
+  truck unloads straight away instead of after `UNLOAD_SECONDS`.
 - **Rename the lot while playing:** MENU → LOT NAME, or the pencil by the name in the Lot Manager, opens a LOT NAME
   window (`Client.TreeLot.LotName`). Any member can rename; everyone on the lot is told. Fixed the `RenameLot` action,
   which called the name filter without the player and never renamed anything (it now goes through the same path as
