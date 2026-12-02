@@ -95,13 +95,17 @@ placement, a click on PLACE is.
 ### Phone layout
 
 - The design area is **1000 × 430**: a phone in landscape inside Roblox's top bar. No panel is bigger.
-- The HUD is top right, the side menu top left, Decorate and the carry bar bottom centre, so the bottom corners stay
-  free for the thumbstick and the jump button. Turkey offers and orders sit left under the side menu, the click card
-  bottom centre above Decorate.
-- **Keeping the main screen clear (phones first):** the side menu is one row of five tiles (ends at y 82), so the
-  left column starts at y 90. The delivery bar and the toasts sit in the gap between the side menu and the HUD
-  (`Hud` centres them there for any screen width). The left column only uses the room down to the thumbstick on touch
-  screens (`TOUCH_RESERVE`, 140 design px from the bottom) or to the boost tray elsewhere. At most 2 toasts show on
+- **Small on phones:** touch screens without a keyboard get the fitted scale times 0.78 (`Fit`'s `TOUCH`), so the UI
+  sits small like other phone games and more of the lot shows. A phone in landscape lands around 0.6 to 0.7.
+- The HUD is top right, the side menu a slim column down the left edge, Decorate and the carry bar bottom centre, so
+  the bottom corners stay free for the thumbstick and the jump button. Turkey offers and orders sit right of the side
+  menu, the click card bottom centre above Decorate.
+- **Keeping the main screen clear (phones first):** the side menu is a burger button and five 60 × 56 tiles stacked
+  down the left edge. The burger folds the tiles away; then the offers and orders move to the edge under it. The
+  offers and orders column starts at the top (x 80, y 8; folded x 12, y 52). The delivery bar and the toasts sit in
+  the gap between that column and the HUD (`Hud` centres them there for any screen width). The column only uses the
+  room down to the thumbstick on touch screens (`TOUCH_RESERVE`, 120 screen px from the bottom) or to the boost tray
+  elsewhere. At most 2 toasts show on
   touch screens and 3 elsewhere, and a message already showing counts up ("x2") instead of adding another box. The
   server no longer sends toasts that repeat what a card already shows (a new order, a turkey offer).
 - The settings button is top right before play and hides on a lot (Settings is a tile in MENU).
@@ -114,19 +118,21 @@ Top right (`Lot.Hud`): CASH, RATING (stars; blue at a perfect 5.0), LOT STATUS (
 (opens the Co-op panel), DAY with its progress bar, WEATHER, and HIGH DEMAND. RATING, WEATHER and HIGH DEMAND are
 one row each and open on hover (a tap on touch): the rating's boosts, the weather's effects, today's High Demand
 trees. Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5. Bottom right:
-`Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left, under
-the side menu: TURKEY OFFERS first (they run out), soonest to run out on top, as many cards as fit (at least one) and
+`Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left, right of
+the side menu (or under its burger when folded): TURKEY OFFERS first (they run out), soonest to run out on top, as many cards as fit (at least one) and
 a "+N more offers waiting" line; then ORDERS TO LOAD (order chips, up to 5) with whatever room is left and a "+N more"
 line. When there's no room for a chip (a phone with offers up), the orders fold to just their title with the count.
 SHOW / HIDE on the right of the title opens or folds them by hand. The boost badges (`Lot.Boosts`: 2x CASH with its
-timer, EXPRESS DELIVERY; [Shop](SHOP.md)) are bottom left, or on touch screens just under the HUD, lined up with its
-left edge (clear of the jump button). Top, between the side menu and the HUD: DELIVERY ARRIVING countdown and
+timer, EXPRESS DELIVERY; [Shop](SHOP.md)) are bottom left right of the side menu (x 80), or on touch screens just under the HUD, lined up with its
+left edge (clear of the jump button). Top, between the offers/orders column and the HUD: DELIVERY ARRIVING countdown and
 toasts. Bottom: the DECORATE tile.
 
 ### Side tiles and panels
 
-`Lot.SideMenu` (top left, while playing, one row of five): a gold SHOP tile, then MENU, QUESTS, DAILY, CO-OP; a red "!"
-marks something to claim.
+`Lot.SideMenu` (left edge, while playing, a column): a burger button (three lines), then a gold SHOP tile, MENU,
+QUESTS, DAILY, CO-OP. A red "!" marks something to claim. The burger folds the tiles away and back
+(`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
+tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 
 | Panel | Opens from | Shows |
 | --- | --- | --- |
@@ -150,7 +156,7 @@ lock.
 
 ### Decorate
 
-`Lot.Decorate` is a tall panel on the left, under the side menu and right of the orders list (270, 90) (clear of a phone's thumbstick): the items in storage
+`Lot.Decorate` is a tall panel at the top, right of the orders list (342, 8) (clear of a phone's thumbstick): the items in storage
 as a two-column grid, a short status line ("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE, PICK UP and
 DONE as icon tiles under it (R, X and B still work). Trees can't be picked up while decorating.
 
@@ -179,9 +185,10 @@ applied to the camera) and CONTROLS (Interact and the Settings key; hidden on to
 `Client.TreeLot.Fit` gives every top-level piece of `PlayerGui.Lot` (and the Settings window) a `UIScale` named
 `Fit`:
 
-`scale = clamp(min(width / 1000, height / 430), 0.5, 1.25)`
+`scale = clamp(min(width / 1000, height / 430) × (touch ? 0.78 : 1), 0.5, 1.25)`
 
-A phone in landscape gets about 0.75, a 1366 × 768 desktop 1.25. Full-screen frames (the plot picker) scale their
+A phone in landscape gets about 0.6 to 0.7, a 1366 × 768 desktop 1.25. A smaller scale gives a phone more design px to
+lay out in (about 1250 × 550), so pieces placed from the screen size (the HUD's column, the toasts) spread out. Full-screen frames (the plot picker) scale their
 children instead. Build new screens at most 1000 × 430 with offsets and they scale with everything else. A GUI
 object uses only one `UIScale`, so a fitted panel must not have another (the Settings window's pop-in `Feel` scale
 was removed for this).

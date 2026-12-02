@@ -4,6 +4,13 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Side menu as a column with a burger, smaller UI on phones:** the side tiles (SHOP, MENU, QUESTS, DAILY, CO-OP) are
+  now stacked down the left edge as small 60 × 56 tiles under a burger button. The burger folds them away and back,
+  and shows a red dot while folded if a tile has its "!". The offers and orders column moved up beside the tiles (to
+  the edge under the burger when folded), with the delivery bar and toasts between it and the HUD. On touch screens
+  the whole UI is drawn at 0.78 of its old size, so it sits small like other phone games and more of the lot shows.
+  The thumbstick room is now kept in screen pixels, and Decorate's panel moved to the top beside the orders
+  (`Client.TreeLot.Panels`, `Hud`, `Boosts`, `Fit`, `TreeLotUIRestyle.sideColumn`).
 - **Less cramped main screen, mainly on phones:** the side menu is now one row of five tiles, and the delivery bar
   and toasts moved into the gap between it and the HUD. Turkey offers come first in the left column, soonest to run
   out on top, with only as many cards as fit and a "+N more offers waiting" line. They used to be pushed off the
