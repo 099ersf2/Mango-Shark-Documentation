@@ -96,8 +96,14 @@ placement, a click on PLACE is.
 
 - The design area is **1000 × 430**: a phone in landscape inside Roblox's top bar. No panel is bigger.
 - The HUD is top right, the side menu top left, Decorate and the carry bar bottom centre, so the bottom corners stay
-  free for the thumbstick and the jump button. Orders and turkey offers sit left under the side menu, the click card
+  free for the thumbstick and the jump button. Turkey offers and orders sit left under the side menu, the click card
   bottom centre above Decorate.
+- **Keeping the main screen clear (phones first):** the side menu is one row of five tiles (ends at y 82), so the
+  left column starts at y 90. The delivery bar and the toasts sit in the gap between the side menu and the HUD
+  (`Hud` centres them there for any screen width). The left column only uses the room down to the thumbstick on touch
+  screens (`TOUCH_RESERVE`, 140 design px from the bottom) or to the boost tray elsewhere. At most 2 toasts show on
+  touch screens and 3 elsewhere, and a message already showing counts up ("x2") instead of adding another box. The
+  server no longer sends toasts that repeat what a card already shows (a new order, a turkey offer).
 - The settings button is top right before play and hides on a lot (Settings is a tile in MENU).
 
 ## Screens
@@ -108,14 +114,18 @@ Top right (`Lot.Hud`): CASH, RATING (stars; blue at a perfect 5.0), LOT STATUS (
 (opens the Co-op panel), DAY with its progress bar, WEATHER, and HIGH DEMAND. RATING, WEATHER and HIGH DEMAND are
 one row each and open on hover (a tap on touch): the rating's boosts, the weather's effects, today's High Demand
 trees. Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5. Bottom right:
-`Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left: ORDERS TO
-LOAD (order chips, up to 5) and TURKEY OFFERS (accept / decline), placed under however many chips show. Bottom left:
-the boost badges (`Lot.Boosts`: 2x CASH with its timer, EXPRESS DELIVERY; [Shop](SHOP.md)). Top centre: DELIVERY ARRIVING countdown and toasts. Bottom:
-the DECORATE tile.
+`Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left, under
+the side menu: TURKEY OFFERS first (they run out), soonest to run out on top, as many cards as fit (at least one) and
+a "+N more offers waiting" line; then ORDERS TO LOAD (order chips, up to 5) with whatever room is left and a "+N more"
+line. When there's no room for a chip (a phone with offers up), the orders fold to just their title with the count.
+SHOW / HIDE on the right of the title opens or folds them by hand. The boost badges (`Lot.Boosts`: 2x CASH with its
+timer, EXPRESS DELIVERY; [Shop](SHOP.md)) are bottom left, or on touch screens just under the HUD, lined up with its
+left edge (clear of the jump button). Top, between the side menu and the HUD: DELIVERY ARRIVING countdown and
+toasts. Bottom: the DECORATE tile.
 
 ### Side tiles and panels
 
-`Lot.SideMenu` (top left, while playing, three across): a gold SHOP tile, then MENU, QUESTS, DAILY, CO-OP; a red "!"
+`Lot.SideMenu` (top left, while playing, one row of five): a gold SHOP tile, then MENU, QUESTS, DAILY, CO-OP; a red "!"
 marks something to claim.
 
 | Panel | Opens from | Shows |
@@ -140,7 +150,7 @@ lock.
 
 ### Decorate
 
-`Lot.Decorate` is a tall panel on the left, right of the side menu and the orders list (x 270) (clear of a phone's thumbstick): the items in storage
+`Lot.Decorate` is a tall panel on the left, under the side menu and right of the orders list (270, 90) (clear of a phone's thumbstick): the items in storage
 as a two-column grid, a short status line ("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE, PICK UP and
 DONE as icon tiles under it (R, X and B still work). Trees can't be picked up while decorating.
 

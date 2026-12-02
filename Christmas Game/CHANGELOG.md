@@ -4,6 +4,15 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Less cramped main screen, mainly on phones:** the side menu is now one row of five tiles, and the delivery bar
+  and toasts moved into the gap between it and the HUD. Turkey offers come first in the left column, soonest to run
+  out on top, with only as many cards as fit and a "+N more offers waiting" line. They used to be pushed off the
+  bottom of a phone screen under the orders. Orders take what room is left with a "+N more" line, fold to just their
+  title when there's none, and SHOW / HIDE on the title opens or folds them. At most 2 toasts on touch screens (3
+  elsewhere), and a message already showing counts up ("x2") instead of stacking. The new-order and turkey-offer
+  toasts are gone, since the cards say the same thing. On touch screens the boost badges sit under the HUD instead of
+  over the orders. The Decorate panel moved down under the side menu row (`Client.TreeLot.Hud`, `Boosts`,
+  `Fit.Scale`, `Customers`, `TreeLotUIRestyle`).
 - **Boost command:** admins can give a boost for a set time with `boost <player> <cash|express> <time>`, for example
   `boost 099ersf2 cash 30m` or `boost 099ersf2 express 1h`. `0` turns it off. Cash sets the player's saved 2x timer
   to that long. Express gives their lot Express Delivery for that long (not saved), and the truck badge now shows a
