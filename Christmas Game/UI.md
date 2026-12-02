@@ -66,7 +66,7 @@ handlers. `Client.TreeLot.ActionButtons` does it from one attribute:
 | Device | Shows |
 | --- | --- |
 | Gamepad | `GetImageForKeyCode`'s picture of the controller button (Xbox or PlayStation) |
-| Keyboard and mouse | The key's name (`GetStringForKeyCode`, follows the keyboard layout) on the keycap; Roblox has no keyboard pictures, so the label falls back to text. Mouse-only actions show nothing |
+| Keyboard and mouse | The key's name in white with a dark outline on the keycap (`KeyText`, from `GetStringForKeyCode`, so it follows the keyboard layout; ENTER, arrows, SHIFT, ESC, SPACE are shortened). InputActionLabel's own `ResolvedText` stayed empty for keyboard keys in testing, so `ActionButtons` writes the name itself. Mouse-only actions show nothing |
 | Touch | Nothing: `PreferredBinding` is the button itself |
 
 Keys live only in `ReplicatedStorage.Inputs`; no script names a key. To add a button for an action, set its
@@ -100,7 +100,7 @@ Top right (`Lot.Hud`): CASH, RATING (stars; blue at a perfect 5.0), LOT STATUS (
 one row each and open on hover (a tap on touch): the rating's boosts, the weather's effects, today's High Demand
 trees. Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5. Bottom right:
 `Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left: ORDERS TO
-LOAD (order chips) and TURKEY OFFERS (accept / decline). Top centre: DELIVERY ARRIVING countdown and toasts. Bottom:
+LOAD (order chips, up to 5) and TURKEY OFFERS (accept / decline), placed under however many chips show. Top centre: DELIVERY ARRIVING countdown and toasts. Bottom:
 the DECORATE tile.
 
 ### Side tiles and panels
@@ -117,7 +117,7 @@ marks something to claim.
 | `Daily` | DAILY | the 7-day streak |
 | `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots) and the code. INVITE FRIENDS opens Roblox's invite window |
 
-Every panel is a `Client.Core.Menus` menu, so one is open at a time.
+Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile (and the HUD's CO-OP and 2x CASH pills) toggles: clicking it again closes its panel.
 
 ### Lot Manager
 

@@ -4,6 +4,12 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Menu buttons toggle:** clicking a side tile (SHOP, MENU, QUESTS, DAILY, CO-OP) or the HUD's CO-OP / 2x CASH pill
+  again closes its panel.
+- **Keyboard keys show:** the key hints were blank on keyboard (Roblox's InputActionLabel gave no text for keys);
+  `ActionButtons` now writes the key's name on the keycap in white with a dark outline.
+- **Turkey offers sit below the orders list:** their position follows how many order chips show (up to 5) instead of
+  a fixed 130 px, so they no longer cover orders.
 - **Overlaps fixed:** `Fit` now scales positions as well as sizes, so on a desktop the side menu, Decorate, the
   orders list, the HUD and the rating card no longer run into each other; Decorate moved right of the 3-wide side
   menu. The catalog's HIGH DEMAND tag is a flame badge on the tree picture (it covered the − button). The order cart
