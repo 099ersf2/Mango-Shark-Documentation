@@ -39,6 +39,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Turkeys` | Turkeys: buying, ageing, wandering, selling | [Turkeys](TURKEYS.md) |
 | `DecorService` | Placed decorations | [Decor](DECOR.md) |
 | `Quests` | Hourly quests and daily rewards | [Quests and daily rewards](QUESTS.md) |
+| `Invites` | Friend invites: same server, other servers (MessagingService), Roblox invite launch data; accept adds and teleports | [Lots and saves](LOTS_AND_SAVES.md#inviting-friends) |
 | `Shop` | Robux shop effects: 2x cash boost, Express Delivery, cash packs, `Buy` | [Shop](SHOP.md) |
 | `Npc` | Characters (customers, staff), walking, following; vehicles and driving | [Vehicles and traffic](VEHICLES.md) |
 | `Traffic` | Cars that drive past on the road | [Vehicles and traffic](VEHICLES.md#background-traffic) |
@@ -59,6 +60,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Views` | 3D models or pictures in ViewportFrames | [UI](UI.md) |
 | `Sfx` | Every sound | [Sound](SOUND.md) |
 | `Shop` | The shop panel, SHOP tiles, the HUD 2x CASH pill, confetti | [Shop](SHOP.md) |
+| `Invites` | INVITE FRIENDS window, the invite popup | [Lots and saves](LOTS_AND_SAVES.md#inviting-friends) |
 | `LotName` | The LOT NAME window (rename the lot while playing) | [Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing) |
 | `Fit` | Scales every screen to the device | [UI](UI.md#phones-and-small-screens) |
 | `Contrast` | Keeps every label readable (Color3 contrast methods) | [UI](UI.md#contrast) |

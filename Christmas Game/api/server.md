@@ -66,7 +66,8 @@ Lot saves in DataStore `TreeLotSaves_v1`. Guide: [Lots, saves and co-op](../LOTS
 | `NewSave(name, userId, mode?)` | save | A fresh save table |
 | `ListFor(userId)` | `{ { Id, Mode, Name, Day, Cash, Members, Code, Owner, Busy } }` | Summaries of the player's lots |
 | `Create(userId, name, mode?)` | saveId?, error? | Makes a lot (respects `MAX_SAVES` per mode, `MAX_LOTS`); co-op modes get a code |
-| `JoinCode(userId, code)` | saveId?, error? | Joins a lot by its code (checks the mode's cap) |
+| `JoinCode(userId, code)` | saveId?, error? | Joins a lot by its code (`AddMember`) |
+| `AddMember(userId, saveId)` | saveId?, error? | Adds a member (checks the mode's cap and `MAX_SAVES`); codes and accepted invites use it |
 | `Load(saveId, userId)` | save?, error?, busyLock? | Loads and locks a lot; `busyLock` when another server has it |
 | `Save(saveId, save, release?)` | members? | Writes a running lot (keeps stored `Members`, `Code`, `Owner`); `release` drops the lock |
 | `Forget(userId, saveId)` | ok, error? | Leaves a lot; deletes it when nobody is left |
@@ -147,6 +148,7 @@ Actions: `OfferAccept { Id }`, `OfferDecline { Id }`.
 | `Turkeys` | `All(lot)` → `{ [id] = turkey }`; `Get(lot, id)`; `Take(lot, id)` (removes without paying, returns it) | `BuyTurkey`, `SellTurkey { Id }` |
 | `DecorService` | (hooks only) | `PlaceDecor { Id, X, Z, R }`, `PickUpDecor { Index }` |
 | `Quests` | `Packets.Lot.Daily` handler | `ClaimQuest { Index }`, `ClaimBonus` |
+| `Invites` | (packets `Invite`, `Answer`; `Leave` hook; MessagingService `TreeLotInvites`) | — ([Inviting friends](../LOTS_AND_SAVES.md#inviting-friends)) |
 | `Shop` | (hooks only; sets `lot.IncomeMultiplier`, `lot.TruckIntervalScale`, `lot.BoostEnds`) | `Buy { Key }` ([Shop](../SHOP.md)) |
 
 ## Npc

@@ -79,6 +79,41 @@ panel then shows 4 slots (players, then open slots) and the code. Duo, Trio and 
 puts them straight into that lot. If nobody has it open any more, it opens on the player's own server. In Studio
 it only shows a message.
 
+### Inviting friends
+
+*Added 2026-12-01.* `Systems.TreeLot.Invites` (server), `Client.TreeLot.Invites` (client).
+
+On a co-op lot with room, CO-OP → **INVITE FRIENDS** lists the player's online friends:
+1. on this server;
+2. selling trees on another server;
+3. playing another game;
+4. online.
+
+Each friend has an **INVITE** button. **MORE FRIENDS** opens Roblox's own invite window, for any friend, online or
+not.
+
+| Friend is | What they get | When they accept |
+| --- | --- | --- |
+| On this server | The CO-OP INVITE popup | Added to the lot's members and put on the lot |
+| In the game on another server | The popup, through MessagingService (topic `TreeLotInvites`) | Added, then teleported to the inviter's server (`{ JoinLot = saveId }`, like following) |
+| Not in this game | Roblox's invite for just them; its `LaunchData` carries the invite | Starting the game from it accepts it: added, and teleported if Roblox put them on another server |
+
+**Rules:**
+- **Who can be invited:** friends only (`Player:IsFriendsWith`). A MORE FRIENDS invite is for anyone and is checked
+  as a friendship when it's used.
+- **Where an invite lives:** on the inviter's server. It is only good while the inviter is on that lot.
+- **Cancelling:** leaving or switching plots, or leaving the game, cancels every invite sent for it, and the
+  friend's popup closes ("… left that lot, so their invite was cancelled."). Accepting checks again.
+- **Checks:**
+  - the lot must be co-op and not full;
+  - joining respects the mode's player cap and `MAX_SAVES`, through `SaveStore.AddMember`, the same as a code;
+  - the friend can't already be a member.
+- **Expiry:** an invite lasts 15 minutes, which gives a friend time to start the game. The popup hides after 90 s.
+  A new invite to the same friend replaces the old one.
+- **Use:** one friend, one use. NO THANKS tells the inviter.
+- **Everyone on the lot is told:** "*name* accepted the invite and joined *lot*!"
+- **In Studio:** teleports don't work there, so a cross-server accept adds the friend and then says so.
+
 ## The menus before play
 
 === "Plot picker"

@@ -4,6 +4,13 @@ Every change, newest first.
 
 ## 2026-12-01
 
+- **Invite friends to your lot from anywhere:** INVITE FRIENDS now lists your online friends with an INVITE each. A
+  friend on this server or another server gets a CO-OP INVITE popup; ACCEPT adds them to the lot and takes them
+  there (teleporting across servers). Friends not in the game get Roblox's invite, and starting the game from it puts
+  them on the lot. Invites only work while the inviter is on that lot: leaving or switching plots cancels them.
+  MORE FRIENDS keeps Roblox's own window. New `Systems.TreeLot.Invites`, `Client.TreeLot.Invites`,
+  `SaveStore.AddMember`, `LotService.StartSave` / `ForSave`, packets `Invite`, `Invited`, `Answer`
+  ([Inviting friends](LOTS_AND_SAVES.md#inviting-friends)).
 - **Co-op open slots readable:** they were the cream member card at half transparency, which went muddy grey with
   grey text on the dark panel. Now they are dark green rows with cream "Open slot", a light WAITING and an empty ring
   with a + where the avatar goes (`Client.TreeLot.Panels`).

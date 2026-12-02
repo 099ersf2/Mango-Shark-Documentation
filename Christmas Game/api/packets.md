@@ -19,13 +19,16 @@ local Packets = require(game.ReplicatedStorage.Modules.Shared.Packets)
 | `Forget` | client asks | `saveId` → `{ Ok, Error }` |
 | `Follow` | client → server | `saveId`: go to the server running it |
 | `Daily` | client asks | `"Get"` or `"Claim"` → `{ Streak, Next, CanClaim, Rewards, ResetsAt, Ok?, Claimed?, Error? }` |
+| `Invite` | client asks | `userId` (0 = any friend) → `{ Ok, Error, Id, LaunchData }` |
+| `Invited` | server → client | `{ Id, FromId, FromName, LotName, Players, Job }`, or `{ Cancel = id, FromName }` |
+| `Answer` | client asks | `id, accept` → `{ Ok, Error, Teleporting? }` |
 | `Action` | client → server | `name, args`: one lot action (below) |
 | `State` | server → client | `snapshot`: the whole lot (below) |
 | `Toast` | server → client | `text, kind` |
 | `Say` | server → client | `character, text` |
 | `Sound` | server → client | `name, at, placed` |
 
-The packets that touch saves and lots (`Saves`, `Create`, `Rename`, `JoinCode`, `Start`, `Forget`, `Daily`) wait up
+The packets that touch saves and lots (`Saves`, `Create`, `Rename`, `JoinCode`, `Start`, `Forget`, `Daily`, `Invite`, `Answer`) wait up
 to 60 s for an answer; the Packet library's default is 10 s.
 
 ## Actions
