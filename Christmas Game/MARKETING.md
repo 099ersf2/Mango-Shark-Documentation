@@ -7,14 +7,15 @@ more cars and bus shoppers).
 
     Current. Last verified: 2026-12-02 in Studio on a throwaway test lot: people walk both sidewalks; walk-ins come
     along the sidewalk, in through the front gate, look around, leave through the gate and walk off down the sidewalk;
-    BuyAd takes the money, starts the timer and turns on the bonuses. **Not verified:** a walk-in buying and carrying
-    out a bundle (the test lot had no trees out), the Marketing tab on screen, signs (no sign models in the plot yet).
+    the Marketing window on screen; RUN takes the money, starts the timer, the total updates and a badge with the
+    timer shows bottom left; buying again stacks the time (2:56 went to 5:42). **Not verified:** a walk-in buying
+    and carrying a bundle (the test lot had no trees out), signs (no sign models in the plot yet).
 
 ## At a glance
 
 | Concern | Details |
 | --- | --- |
-| Runtime | Server: `Systems.TreeLot.Marketing` (purchases, ad timers), `Systems.TreeLot.Customers` (people, walk-ins). Client: `Client.TreeLot.Manager` (Marketing tab) |
+| Runtime | Server: `Systems.TreeLot.Marketing` (purchases, ad timers), `Systems.TreeLot.Customers` (people, walk-ins). Client: `Client.TreeLot.Marketing` (the window), `Client.TreeLot.Boosts` (ad badges) |
 | Tuning | `Content.TreeLot.Marketing` |
 | Actions | `BuySign { Id }`, `BuyAd { Id }` |
 | Save | Signs: `save.Land.Extras[id] = true`. Ads: `save.Marketing.Ads[id] = seconds left` |
@@ -35,8 +36,9 @@ bonuses, up to `WALK_IN_MAX` (3) on the lot at once. A walk-in:
 1. walks along the sidewalk to the front gate and in, with no car and no parking space needed;
 2. shops like any customer, but only for **Small or Medium** trees (`WALK_IN_SIZES`), with a budget of
    `WALK_IN_BUDGET` (×0.9). So they leave without buying more often than drivers;
-3. carries the tree to the register themselves (like bus shoppers);
-4. once paid, carries it out **as a bundle** through the gate and off down the sidewalk.
+3. carries the tree to the register themselves, already **bundled** (`Display.BeginCheckoutCarry(tree, model, true)`;
+   bus shoppers carry theirs upright);
+4. once paid, carries the bundle out through the gate and off down the sidewalk.
 
 They are never rich, never bring family and never make turkey offers. A served walk-in scores **Checkout** only (no
 car, so no delivery score) and counts as served.
@@ -57,11 +59,24 @@ car, so no delivery score) and counts as served.
 - **Signs** are bought once. They are saved in `save.Land.Extras`, so a sign model anywhere in the plot with the
   attribute `ShowWhen = "<Id>"` (for example `ShowWhen = "Billboard"`) shows once it is bought, like
   [extra upgrades](PLOT.md#extra-upgrades). There are no sign models yet: the signs work without one.
-- **Ads** count down only while the lot is open. Buying a running ad adds its time again, up to `MAX_AD_SECONDS`
-  (15 min) left. Its price is `Cost × the HQ's Market` (`Marketing.AdCost`), so it stays worth buying as the lot grows.
+- **Ads** count down only while the lot is open. Buying a running ad **stacks**: it adds its time again, up to
+  `MAX_AD_SECONDS` (15 min) left; past that the button says FULL. Its price is `Cost × the HQ's Market` (`Marketing.AdCost`), so it stays worth buying as the lot grows.
 - Cars: the time between cars is divided by `(1 + Customers)`. More cars only help while parking spaces are free;
   walk-ins need none.
 - Bus shoppers: each bus brings `BUS_SHOPPERS + Bus` (at most 10).
+
+## The Marketing window
+
+The MARKETING tile (a phone, beside DECORATE at the bottom of the screen) opens `Lot.Marketing`
+(`Client.TreeLot.Marketing`), scaled to fill 90% of the screen. It replaced the Lot Manager's Marketing tab.
+
+- **Left, MARKETING NOW:** what everything running and owned adds together (`snapshot.Marketing.Bonus`), each
+  running ad with its time left, signs owned out of 4, and a note when the lot is closed (timers paused).
+- **Right:** ADS then SIGNS, one card each: name, length or description, what it adds (one line per effect), its state
+  (RUNNING with time left, UP ON THE LOT, Needs HQ level N) and its button (RUN 3:00 · $400, ADD 3:00 · $400,
+  FULL · 15:00 MAX, BUY · $2,500, OWNED, NEEDS HQ N).
+- **Bottom-left badges:** each running ad also shows in the boost tray with its timer (Phone: bell, Online: share,
+  TV: monitor). `Marketing.AdLeft(id)` counts down smoothly between snapshots.
 
 ## Examples
 
@@ -73,5 +88,6 @@ Make walk-ins more common: raise `WALK_IN_CHANCE` or lower `PEDESTRIAN_GAP`.
 ## Verify changes
 
 1. Playtest on a test lot (not a real save). Watch the sidewalk in front of the lot: people walk both sides.
-2. Buy Phone Ads in the Marketing tab: cash drops by its price, the card shows the time left, and cars come more often.
-3. Put Small trees out and wait for a walk-in: they buy one and carry a bundle down the sidewalk.
+2. Open MARKETING (the phone beside DECORATE) and run Phone Ads: cash drops by its price, the card and the badge
+   bottom left show the time left, and NOW lists the bonus. Run it again: the time adds up.
+3. Put Small trees out and wait for a walk-in: they carry a bundle to the line, pay, and carry it down the sidewalk.

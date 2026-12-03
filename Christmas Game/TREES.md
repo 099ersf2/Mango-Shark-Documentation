@@ -15,7 +15,7 @@ car.
 | Runtime | Server: `Systems.TreeLot.Display`. Client: `Client.TreeLot.Carry`, `Client.TreeLot.Aim` |
 | Tuning | `Content.TreeLot.Trees` (species, sizes, prices), `Content.TreeLot.Land` (`TREE_GAP`, `ROTATE_STEP`, `KEEP_CLEAR`) |
 | Models | `Assets.Models.Trees.SPineTree` / `M…` / `L…` and `Assets.Models.TreeBundles.Pine.SPineBundle` / `M…` / `L…` (one per species shape), via `Shared.TreeLot.Models` |
-| Actions | `Place`, `AutoFill`, `CarrySize`, `CarryDone`, `SetPrice`, `SellBack` |
+| Actions | `Place`, `AutoFill`, `CarrySize`, `CarryDone`, `SellBack` |
 | Saved | `save.Bays`, `save.Display` (each tree: species, size, height, position relative to the plot, turn) |
 
 ## Bays
@@ -66,13 +66,13 @@ back where it stood. Customers ignore a tree while it is being carried.
 | Cedar | 2 | 170 / 220 / 280 | 55 / 70 / 90 |
 | Gingerbread Tree | 3 | 340 / 450 / 600 | 110 / 150 / 200 |
 
-Each HQ level's species earn more per tree than the last. A save still on a species' old default Medium price
-(Spruce 125, Cedar 105, Gingerbread 300) moves to the new one when the lot loads. What a sale earns is also multiplied
+Each HQ level's species earn more per tree than the last. What a sale earns is also multiplied
 by the HQ sales bonus ([Plot and upgrades](PLOT.md#upgrades)).
 
 
-The Pricing tab sets each species' **Medium** price (`save.Prices[species]`). Small and Large follow by
-`Trees.SIZE_PRICE` (×0.75 and ×1.4): `Trees.RetailPrice(medium, size)`. A species' fair price is
+Players don't set prices. Every lot sells at the species' fair **Medium** price (`Trees.TypicalPrice`), and Small and
+Large follow by `Trees.SIZE_PRICE` (×0.75 and ×1.4): `Trees.RetailPrice(medium, size)` (`Display.Price` adds weather
+and damage). Old saves still have `save.Prices`, but nothing reads it. A species' fair price is
 `Trees.TypicalPrice(species)` (wholesale × `TYPICAL_MARKUP`); customers' budgets and price reviews compare against it.
 
 ## Sold trees

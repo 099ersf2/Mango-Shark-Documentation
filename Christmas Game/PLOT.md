@@ -31,7 +31,7 @@ land and parking the one before opened.
 | 4 | Winter Market ($75,000) | Bus Stop; parking 8–9 | ×3.5 | ×2 | expansion 4, parking 7, 4.5★, 250 served |
 
 - **Sales bonus** (`Land.Hq` `Market`): every tree sale earns its price × this (on top of Tree Quality). Prices and
-  budgets don't change; the Pricing tab and the HQ card show it.
+  budgets don't change; the HQ card shows it.
 - **Cars** (`Land.Hq` `Customers`): cars come this many times as often.
 
 - **Expansions** (`Land.Expansions`) show `LotExpansions.<Part>` and `Fences.<Fence>`, and add delivery storage,

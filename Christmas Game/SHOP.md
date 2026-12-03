@@ -23,7 +23,7 @@ The shop sells Robux items that help a lot earn and grow:
 
 ## Screens
 
-- **Opening it:** the gold **SHOP** tile, first in the side menu (now three across); the **SHOP** tile in MENU; the
+- **Opening it:** the gold **SHOP** tile, in the side menu; the
   HUD's gold **2x CASH** pill while a boost runs.
 - **The panel** (`Lot.Shop`, 900 × 400 like the other dialogs):
     - left, the featured 2x CASH card: gold, a light sweep across it every few seconds, the bolt bobbing in its badge,
@@ -118,7 +118,7 @@ Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items
 
 | Input | How |
 | --- | --- |
-| Mouse / touch | SHOP tile, MENU → SHOP, a boost badge; price buttons |
+| Mouse / touch | SHOP tile, a boost badge; price buttons |
 | Gamepad | The same buttons, with the selection cursor |
 
 ## Where things are

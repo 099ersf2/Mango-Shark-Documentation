@@ -122,7 +122,7 @@ Guide: [Trees and bays](../TREES.md).
 | `PlayTreeImpact(origin, delivery?)` | | The landing sound and dust |
 | `Money(n)` | string | `"$1,234"` |
 
-Actions: `Place`, `AutoFill`, `CarrySize`, `CarryDone`, `SetPrice`, `SellBack`.
+Actions: `Place`, `AutoFill`, `CarrySize`, `CarryDone`, `SellBack`.
 
 ## Customers
 
@@ -137,7 +137,7 @@ Guide: [Customers](../CUSTOMERS.md).
 | `WaitingOrders(lot)` | `{ customer }` | Paid, at their car, nobody bringing their tree yet (oldest first) |
 | `Deliver(lot, who, customer)` | boolean | Hands over the carried tree; true if it was theirs |
 
-Actions: `OfferAccept { Id }`, `OfferDecline { Id }`.
+Actions: `OfferAccept { Id }`, `OfferDecline { Id }`, `SetOfferRules { Accept, Decline }`.
 
 Also runs the people on the sidewalk and walk-ins (`lot.Sidewalks`, `lot.WalkInSpot`, `customer.OnFoot`,
 `customer.CarriesOwn` for bus shoppers and walk-ins): [Marketing and foot traffic](../MARKETING.md).

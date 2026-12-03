@@ -4,17 +4,19 @@ Turkeys roam the lot and are worth more the older they get.
 
 !!! info "Status"
 
-    Current. Last verified: 2026-11-29 in Studio (buying, selling, an accepted offer). Ageing over long sessions is
+    Current. Last verified: 2026-11-29 in Studio (buying, selling, an accepted offer); offer settings on 2026-12-02
+    (an offer at 84% of value was taken automatically with auto-accept at 80%). Ageing over long sessions is
     **not verified**.
 
 ## At a glance
 
 | Concern | Details |
 | --- | --- |
-| Runtime | Server: `Systems.TreeLot.Turkeys` (offers in `Systems.TreeLot.Customers`). Client: Turkeys tab, HUD offer cards |
+| Runtime | Server: `Systems.TreeLot.Turkeys` (offers in `Systems.TreeLot.Customers`). Client: the Lot Manager's Birds tab, HUD offer cards |
 | Tuning | `Content.TreeLot.Turkeys`; how many: `Land.BASE_TURKEYS` + each expansion's `Turkeys` (`Plot.TurkeyCap`) |
 | Models | `Assets.Models.Turkeys.Turkey`, `GoldTurkey` |
-| Actions | `BuyTurkey`, `SellTurkey { Id }`, and `OfferAccept` / `OfferDecline` for offers |
+| Actions | `BuyTurkey`, `SellTurkey { Id }`, and `OfferAccept` / `OfferDecline` / `SetOfferRules { Accept, Decline }` for offers |
+| Saved | `save.OfferRules`: `{ Accept, Decline }` (fractions of a bird's value; missing = off) |
 | Saved | `save.Turkeys`: `{ { Id, Age (minutes), Gold } }` |
 
 ## Growing up
@@ -41,6 +43,19 @@ that is picked up).
 
 Customers may come for a turkey instead of a tree (see [Customers](CUSTOMERS.md#turkey-offers)). Rich customers offer
 2.2–3.5× as much.
+
+### Offer settings
+
+Birds → OFFER SETTINGS in the Lot Manager has two sliders, shared by everyone on the lot (`save.OfferRules`, sent
+with `SetOfferRules` when a slider is let go):
+
+| Slider | Range | Does |
+| --- | --- | --- |
+| Auto-accept offers at or above | OFF, then 80%–200% (`Turkeys.AUTO_ACCEPT`) | An offer this share of the bird's value or more is sold at once, with a toast ("Auto-sold a turkey for $802 (84% of its value)!") |
+| Auto-decline offers below | OFF, then 50%–120% (`Turkeys.AUTO_DECLINE`) | An offer under this share is turned down at once, with a toast |
+
+All the way left is OFF. Values snap to 5%. If both match, the offer is accepted (`Turkeys.AutoDecision`). Any
+other offer shows ACCEPT and DECLINE as usual. The snapshot carries `OfferRules`.
 
 ## Example
 

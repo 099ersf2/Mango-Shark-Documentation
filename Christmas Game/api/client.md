@@ -30,14 +30,15 @@ The lot as the server last described it. Every screen reads from here.
 | `Hud` | `Toast(text, kind?)` | The always-on HUD; holds speech bubbles back while a customer's card is up |
 | `Saves` | `Open()`, `Close()`, `Render()` | Plot picker and lots panel; `Close` only works once the player is on a lot |
 | `Panels` | `Open(menuName)`, `RenderCoop()` | Menu names: `LotMenu`, `LotQuests`, `LotDaily`, `LotCoop` |
-| `Manager` | `Show(tab?)`, `Close()`, `IsOpen()` | Tabs: `Supplier`, `Catalog`, `Pricing`, `Employees`, `Land`, `Turkeys`, `Analytics` |
+| `Manager` | `Show(tab?)`, `Close()`, `IsOpen()` | Tabs: `Supplier`, `Catalog`, `Employees`, `Land` (Upgrades: pages `Land`, `PlayerUpgrades`), `Turkeys` (Birds: pages `Turkeys`, `BirdSettings`), `Analytics` |
+| `Marketing` | `Open()`, `AdLeft(id)`, `EffectLines(info)`, `Clock(seconds)` | The Marketing window and ad timers ([Marketing](../MARKETING.md#the-marketing-window)) |
 | `Decorate` | `Set(on)` | Decorate mode on or off |
 | `CustomerTags` | `Showing(character)` | True while that customer's card is up |
 | `Carry` | (none) | Planting and moving ghost, carry bar |
 | `Fit` | (none) | Scales every screen ([UI](../UI.md#phones-and-small-screens)) |
 | `Contrast` | `Readable(color, bg, minimum?)`, `Edge(fill)`, `Watch(root)` | Keeps text at 4.5:1 against its fill; button edges with `EdgeFromFill` follow the fill ([UI](../UI.md#contrast)) |
 | `Shop` | `Open()` | The Robux shop and its tiles ([Shop](../SHOP.md)) |
-| `Boosts` | (none) | The boost badges in the bottom-left corner ([Shop](../SHOP.md)) |
+| `Boosts` | (none) | The boost badges in the bottom-left corner ([Shop](../SHOP.md)), and one per running ad |
 | `Tooltip` | `Set(object, text?, title?)` | Tooltips on icons in `PlayerGui.Lot` ([UI](../UI.md#tooltips)) |
 | `Invites` | `Open()` | INVITE FRIENDS window and the CO-OP INVITE popup ([Inviting friends](../LOTS_AND_SAVES.md#inviting-friends)) |
 | `LotName` | `Open()` | The LOT NAME window: any member renames the lot while playing ([Lots and saves](../LOTS_AND_SAVES.md#renaming-while-playing)) |

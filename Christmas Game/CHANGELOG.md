@@ -4,6 +4,25 @@ Every change, newest first.
 
 ## 2026-12-02
 
+- **Side menu: SETTINGS replaces MENU.** The tiles are now HIDE and SETTINGS, SHOP and QUESTS, DAILY and CO-OP.
+  SETTINGS opens the Settings window. My Lots moved to a MY LOTS button in the Lot Manager's header; renaming is the
+  pencil there.
+- **Bigger Lot Manager.** It's designed at 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`, read by
+  `Client.TreeLot.Fit`), instead of a fixed 980 × 410 box.
+- **No more custom prices.** The Pricing tab and the `SetPrice` action are gone. Every lot sells at the species' fair
+  price (`Trees.TypicalPrice`). The snapshot no longer has `Prices`.
+- **Upgrades tab.** Land and Player Upgrades are one tab with a LAND / PLAYER bar.
+- **Fixed: hire button text running out of the button** ("STAFF FULL · UPGRADE HQ"). It now says STAFF FULL or
+  REGISTERS FULL, and the Employees title says to upgrade the HQ.
+- **Marketing window.** The Lot Manager's Marketing tab moved to its own window, opened by a phone tile beside
+  DECORATE. It shows each ad and sign with what it adds, plus the lot's total of everything running and owned.
+  Running ads show as badges with timers bottom left, next to the boosts. Buying a running ad stacks its time (up to
+  15 minutes; the button then says FULL).
+- **Bird offer settings.** Birds → OFFER SETTINGS has auto-accept (80–200% of value) and auto-decline (50–120%)
+  sliders, off by default and shared by the lot (`save.OfferRules`, `SetOfferRules`). Offers between the two still
+  show ACCEPT and DECLINE.
+- **Walk-ins carry a bundle to the line**, not an upright tree.
+
 - **Balance: bigger HQs earn more.** Each HQ level multiplies what every tree sale earns (×1, ×1.5, ×2.25, ×3.5) and
   brings cars more often (×1, ×1.25, ×1.5, ×2) (`Land.Hq` `Market` and `Customers`). The HQ card and the Pricing tab
   show it. Before, a tree earned about the same all game while upgrades cost about 19 times more.

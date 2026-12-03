@@ -101,7 +101,7 @@ placement, a click on PLACE is.
   the bottom corners stay free for the thumbstick and the jump button. Turkey offers and orders sit right of the side
   menu, the click card bottom centre above Decorate.
 - **Keeping the main screen clear (phones first):** the side menu is a 2-wide grid of 58 × 54 tiles: the burger
-  (HIDE / SHOW) and SHOP, then MENU and QUESTS, then DAILY and CO-OP. The burger folds the tiles away; then the offers
+  (HIDE / SHOW) and SETTINGS, then SHOP and QUESTS, then DAILY and CO-OP. The burger folds the tiles away; then the offers
   and orders move left beside it. On a phone with a notch, Roblox's safe area leaves a strip down the left side, so
   `Hud` moves the side menu into it, 10 screen px from the real edge (`Fit.LeftInset` measures the strip). `Lot` has
   `ClipToDeviceSafeArea` off (set by `Fit` and the builder) so the strip isn't cut away. The offers
@@ -111,7 +111,9 @@ placement, a click on PLACE is.
   elsewhere. At most 2 toasts show on
   touch screens and 3 elsewhere, and a message already showing counts up ("x2") instead of adding another box. The
   server no longer sends toasts that repeat what a card already shows (a new order, a turkey offer).
-- The settings button is top right before play and hides on a lot (Settings is a tile in MENU).
+- The settings button is top right before play and hides on a lot (SETTINGS is a side tile there).
+- **Big windows:** the Lot Manager and Marketing have a `FillScreen` attribute (0.94 and 0.9): `Fit` scales them to
+  fill that share of the screen's width or height, whichever runs out first, instead of the usual scale.
 
 ## Screens
 
@@ -126,22 +128,26 @@ the side menu (or under its burger when folded): TURKEY OFFERS first (they run o
 a "+N more offers waiting" line; then ORDERS TO LOAD (order chips, up to 5) with whatever room is left and a "+N more"
 line. When there's no room for a chip (a phone with offers up), the orders fold to just their title with the count.
 SHOW / HIDE on the right of the title opens or folds them by hand. The boost badges (`Lot.Boosts`: 2x CASH with its
-timer, EXPRESS DELIVERY; [Shop](SHOP.md)) are bottom left, or on touch screens just under the HUD, lined up with its
+timer, EXPRESS DELIVERY; [Shop](SHOP.md); and one per running ad, Phone, Online or TV, with its time left,
+paused while the lot is closed; clicking an ad badge opens Marketing) are bottom left, or on touch screens just under the HUD, lined up with its
 left edge (clear of the jump button). Top, between the offers/orders column and the HUD: DELIVERY ARRIVING countdown and
-toasts. Bottom: the DECORATE tile.
+toasts. Bottom: the DECORATE and MARKETING tiles (MARKETING has a phone drawn from frames; the icon set has no phone).
 
 ### Side tiles and panels
 
 `Lot.SideMenu` (top left, while playing, a 2-wide grid): a burger button (three lines over HIDE, or SHOW when
-folded) and a gold SHOP tile, then MENU and QUESTS, then DAILY and CO-OP. A red "!" marks something to claim. The burger folds the tiles away and back
+folded) and SETTINGS (opens the Settings window), then a gold SHOP tile and QUESTS, then DAILY and CO-OP. There is no MENU
+tile any more: My Lots is MY LOTS in the Lot Manager's header, and the lot name is renamed from the pencil there. A red "!" marks something to claim. The burger folds the tiles away and back
 (`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
 tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 
 | Panel | Opens from | Shows |
 | --- | --- | --- |
-| `MenuGrid` | MENU | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings, Lot Name |
-| `LotName` | MENU → LOT NAME, the pencil or name in the Lot Manager's header | Rename the lot ([Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing)) |
-| `Shop` | SHOP tile, MENU → SHOP, a boost badge | [Shop](SHOP.md#screens) |
+| `MenuGrid` | nothing (the MENU tile was removed) | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings, Lot Name. Kept because `Shop` and `LotName` still wire its tiles |
+| `Settings` | SETTINGS tile | The game's Settings window (`Menus.Toggle("Settings")`) |
+| `Marketing` | MARKETING tile (bottom, beside DECORATE), an ad badge | Ads and signs with what each adds, and the lot's total ([Marketing](MARKETING.md#the-marketing-window)) |
+| `LotName` | the pencil or name in the Lot Manager's header | Rename the lot ([Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing)) |
+| `Shop` | SHOP tile, a boost badge | [Shop](SHOP.md#screens) |
 | `Quests` | QUESTS | [Quests and daily rewards](QUESTS.md#ui) |
 | `Daily` | DAILY | the 7-day streak |
 | `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots: dark rows with cream text and an empty + ring, so they read on the dark panel) and the code. Teammates who aren't on the lot get an airplane button (`Send`, Lucide `send`) that invites them back. INVITE FRIENDS opens the `Invites` window, which also opens when the lot is full if a teammate is away |
@@ -152,9 +158,14 @@ Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile
 
 ### Lot Manager
 
-Opened at the lot's computer, 980 × 410. The header shows the lot's name with a pencil to rename it. A rail of icon tabs on the left: Tree Supplier, Catalog, Pricing, Employees, Land, Turkeys,
-Analytics. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
-axes, switchable between trees sold and revenue. The Marketing tab (after Land) has a card per sign and ad ([Marketing](MARKETING.md)); with nine tabs each tab is 32 px tall. The Land tab shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
+Opened at the lot's computer. Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The header shows
+the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left: Tree
+Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
+and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages,
+[Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees' hire
+buttons say STAFF FULL or REGISTERS FULL (short enough to fit); the page title says to upgrade the HQ when staff is
+full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
+axes, switchable between trees sold and revenue. Marketing has its own window ([Marketing](MARKETING.md#the-marketing-window)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
 lock.
 
 ### Decorate

@@ -142,12 +142,12 @@ not.
 
     `Lot.Popup`: typing a code or a new name, and "MAKING YOUR LOT" / "OPENING YOUR LOT" while the server works.
 
-While a lot runs, Menu → My Lots opens the lots panel without the plot step.
+While a lot runs, MY LOTS in the Lot Manager's header opens the lots panel without the plot step.
 
 ### Renaming while playing
 
-Any member of the lot can rename it while playing: **MENU → LOT NAME**, or the pencil (or the name) in the Lot
-Manager's header, opens the **LOT NAME** window (`Lot.LotName`, `Client.TreeLot.LotName`): the name in a box with a
+Any member of the lot can rename it while playing: the pencil (or the name) in the Lot
+Manager's header opens the **LOT NAME** window (`Lot.LotName`, `Client.TreeLot.LotName`): the name in a box with a
 count (up to `Economy.NAME_MAX`, 20), and SAVE (or Enter). It sends `Packets.Lot.Rename(saveId, name)`; the server
 filters the name, renames the running lot, saves it with the lot, and tells everyone on it ("*name* named the lot …").
 Errors show under the box.

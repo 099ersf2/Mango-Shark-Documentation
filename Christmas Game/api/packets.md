@@ -46,7 +46,6 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | `AutoFill` | `{ Size }` | Display |
 | `CarrySize` | `{ Size }` | Display |
 | `CarryDone` | | Display |
-| `SetPrice` | `{ Species, Price }` | Display |
 | `SellBack` | `{ Bay }` | Display |
 | `BuyExpansion` / `BuyParking` / `UpgradeHq` | | Plot |
 | `BuyExtra` | `{ Id }` | Plot |
@@ -61,6 +60,7 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | `BuyTurkey` | | Turkeys |
 | `SellTurkey` | `{ Id }` | Turkeys |
 | `OfferAccept` / `OfferDecline` | `{ Id }` | Customers |
+| `SetOfferRules` | `{ Accept, Decline }` (fractions of value, `false` = off) | Customers |
 | `PlaceDecor` | `{ Id, X, Z, R }` | DecorService |
 | `PickUpDecor` | `{ Index }` | DecorService |
 | `ClaimQuest` | `{ Index }` | Quests |
@@ -76,11 +76,11 @@ directly.
 
 | From | Fields |
 | --- | --- |
-| LotService | `LotId`, `SaveId`, `Name`, `Code`, `Cash`, `Rating`, `RatingParts` (`{ Variety, Delivery, Checkout, Decor }`), `Open`, `Day`, `DayProgress`, `Members`, `MemberIds`, `Owner`, `Mode`, `Online`, `OnlineIds`, `Prices`, `Land`, `Stats`, `RecentOrders`, `InMemory` |
+| LotService | `LotId`, `SaveId`, `Name`, `Code`, `Cash`, `Rating`, `RatingParts` (`{ Variety, Delivery, Checkout, Decor }`), `Open`, `Day`, `DayProgress`, `Members`, `MemberIds`, `Owner`, `Mode`, `Online`, `OnlineIds`, `Land`, `Stats`, `RecentOrders`, `InMemory` |
 | Plot | `Plot` (storage, spaces, registers, slots, `Blocked` for the placement ghost, …), `Weather`, `WeatherNpcSpeed`, `WeatherSpawnMin`, `WeatherSpawnMax` |
 | Display | `Bays`, `Stored`, `OnLot`, `Kinds`, `Counts`, `Carry` (by user id) |
 | Supply | `Stock`, `RestockAt`, `Incoming`, `Deliveries`, `NextTruckAt`, `DeliveryAt`, `TruckHere`, `DecorStored` |
-| Customers | `Orders`, `Offers`, `HighDemand`, `QueueLength`, `CustomersHere`, `Appeal`, `AppealBonus`, `RatingEffect` |
+| Customers | `Orders`, `Offers`, `HighDemand`, `QueueLength`, `CustomersHere`, `Appeal`, `AppealBonus`, `RatingEffect`, `OfferRules` |
 | Staff | `Staff` (each with `Stamina`, `Cold`, `OnBreak`, `Held`) |
 | Turkeys | `Turkeys`, `TurkeyBuyPrice` |
 | DecorService | `DecorPlaced`, `DecorAppeal` |
