@@ -26,7 +26,9 @@ how they pay, how their tree reaches their car, and how they score the lot's rat
    by the rating's Customers effect, the HQ's Customers (`Land.Hq`: ×1, ×1.25, ×1.5, ×2) and `1 +` the marketing
    Customers bonus (weather's own gap is divided by the HQ and marketing too). It drives the lane and turns into its
    space. People walking past may also come in on foot: see [Marketing and foot traffic](MARKETING.md#walk-ins).
-2. **Walk in.** The customer (and family) walks along the sidewalk and in through the gate nearest the space.
+2. **Walk in.** The customer (and family) walks along the sidewalk and in through the gate nearest the space. Every
+   customer crosses the gate itself in a straight line through its middle (`Npc.WalkLine`), so they don't catch on
+   the posts.
 3. **Want.** A species and a size, weighted by rarity and size, ×`HIGH_DEMAND_WEIGHT` for High Demand trees, and
    ×`IN_STOCK_WEIGHT` for kinds the lot has on sale (×`OUT_OF_STOCK_WEIGHT` for kinds it has none of).
 4. **Browse.** They look at `BROWSE_LOOKS` trees first.

@@ -8,8 +8,11 @@ more cars and bus shoppers).
     Current. Last verified: 2026-12-02 in Studio on a throwaway test lot: people walk both sidewalks; walk-ins come
     along the sidewalk, in through the front gate, look around, leave through the gate and walk off down the sidewalk;
     the Marketing window on screen; RUN takes the money, starts the timer, the total updates and a badge with the
-    timer shows bottom left; buying again stacks the time (2:56 went to 5:42). **Not verified:** a walk-in buying
-    and carrying a bundle (the test lot had no trees out), signs (no sign models in the plot yet).
+    timer shows bottom left; buying again stacks the time (2:56 went to 5:42). Straight-line sidewalk and gate routes
+    verified 2026-12-03 on a test lot: walk-ins crossed from the gate to the sidewalk in about 2 seconds with no
+    stall, walked off along the middle of the sidewalk, and stayed inside the fence while looking around.
+    **Not verified:** a walk-in buying and carrying a bundle (the test lots had no trees out), signs (no sign models
+    in the plot yet).
 
 ## At a glance
 
@@ -25,20 +28,27 @@ more cars and bus shoppers).
 
 The sidewalks are the concrete parts of `Workspace.World.Road*` that run along the road. Each lot uses the stretch
 within 75 studs of its front gate, on both sides of the road (`lot.Sidewalks`). Someone sets off from one end every
-`PEDESTRIAN_GAP` seconds (5–9, shorter with Foot bonuses), at most `PEDESTRIAN_MAX` (8) at once, and walks to the other
-end. They show while the lot is loaded, open or closed.
+`PEDESTRIAN_GAP` seconds (5–9, shorter with Foot bonuses), at most `PEDESTRIAN_MAX` (8) at once, and walks straight
+along the middle of the sidewalk to the other end (`Npc.WalkLine`, no pathfinding). They show while the lot is loaded, open or closed.
 
 ## Walk-ins
 
 While the lot is open, someone on the lot's side of the road comes in with `WALK_IN_CHANCE` (0.15) plus the WalkIn
 bonuses, up to `WALK_IN_MAX` (3) on the lot at once. A walk-in:
 
-1. walks along the sidewalk to the front gate and in, with no car and no parking space needed;
+1. walks along the middle of the sidewalk to the front gate's path, then straight up the path and through the middle
+   of the gate (`Npc.WalkLine`), with no car and no parking space needed;
 2. shops like any customer, but only for **Small or Medium** trees (`WALK_IN_SIZES`), with a budget of
    `WALK_IN_BUDGET` (×0.9). So they leave without buying more often than drivers;
 3. carries the tree to the register themselves, already **bundled** (`Display.BeginCheckoutCarry(tree, model, true)`;
    bus shoppers carry theirs upright);
-4. once paid, carries the bundle out through the gate and off down the sidewalk.
+4. once paid, carries the bundle out through the middle of the gate, straight down the path to the sidewalk, and
+   along the middle of the sidewalk to the end they were heading for, then is gone.
+
+The way out and back is straight lines, not pathfinding: pathfinding through the 5.5-stud gate kept bumping the posts
+and stalled walk-ins at the entrance, and wandered on the sidewalk. A walk-in that makes no headway for about 1.5
+seconds is moved onto the point it was heading for. While looking around a lot with no trees out, customers pick
+spots just inside the gate, never outside the fence.
 
 They are never rich, never bring family and never make turkey offers. A served walk-in scores **Checkout** only (no
 car, so no delivery score) and counts as served.

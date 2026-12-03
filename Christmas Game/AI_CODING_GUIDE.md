@@ -85,7 +85,7 @@ end)
 | Check `lot.Closed` after every yield | The lot can close (everyone left) while a customer is walking or a truck is driving |
 | Long jobs run in `task.spawn` with `pcall` | A failing customer or truck must not stop the lot |
 | Plot changes for upgrades use attributes | `ShowWhen` / `HideWhen` ([Plot and upgrades](PLOT.md#changing-the-plot-for-upgrades)), not code |
-| NPCs walk with `Npc.WalkTo` and vehicles drive with `Npc.Drive` | They handle pathfinding, stuck characters and smooth physics |
+| NPCs walk with `Npc.WalkTo` (or `Npc.WalkLine` for known clear straight routes: sidewalks, through a gate) and vehicles drive with `Npc.Drive` | They handle pathfinding, stuck characters and smooth physics |
 
 ## Saved data
 

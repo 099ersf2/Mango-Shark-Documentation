@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Fixed: walk-ins lost outside the lot.** Customers stalled in the front gate (pathfinding kept bumping the gate
+  posts) and walk-ins with no trees to look at wandered outside the fence. Customers now cross the gate in a straight
+  line through its middle; walk-ins walk straight between the gate and the sidewalk and along the middle of the
+  sidewalk (`Npc.WalkLine`), and so do passers-by. Looking-around spots stay inside the gate.
 - **Offer settings per bird.** Birds → OFFER SETTINGS has a TURKEYS / GEESE picker; each kind keeps its own
   auto-accept and auto-decline (`save.OfferRules = { Turkey = {...}, Goose = {...} }`, `SetOfferRules { Kind, ... }`).
   Older saves' single rule still applies to both until changed.

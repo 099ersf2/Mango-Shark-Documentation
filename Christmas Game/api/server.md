@@ -164,6 +164,7 @@ Characters and vehicles. No `Init`; other systems call it. Guide: [Vehicles and 
 | `Character(colors, parent, name?)` | Model | An R15 character. `colors = { Skin, Shirt, Pants, Hat?, Gold? }` |
 | `Place(model, point, look?)` | | Stands a character at a ground point |
 | `WalkTo(model, point, timeout?, keepGoing?)` | boolean | Pathfinding walk; `keepGoing()` asked at each waypoint can call it off |
+| `WalkLine(model, points, keepGoing?)` | boolean | Straight walk through each point, no pathfinding (sidewalks, through a gate); no headway for ~1.5 s moves it onto the point |
 | `Follow(model, leader, offset)` | | Keeps following another character (families) |
 | `Face(model, point)` | | Turns to face a point |
 | `Hold(model, prop?, upright?)` | | Holds a bundle on the shoulder, or with `upright` a whole tree standing at their side (nil drops it); nothing uses `upright` now |
