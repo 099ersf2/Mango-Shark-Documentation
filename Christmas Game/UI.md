@@ -159,7 +159,8 @@ Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile
 ### Lot Manager
 
 Opened at the lot's computer. Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The header shows
-the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left: Tree
+the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left, stretched to fill the whole column (its
+`UIListLayout.VerticalFlex = Fill`, 8 apart, 44 tall at least): Tree
 Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
 and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, a green `+#%` accept slider and a red `-#%` decline slider,
 [Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees' hire
@@ -247,7 +248,10 @@ attribute (and optionally `TooltipTitle`) has one, or code calls `Tooltip.Set(ob
 
 - **Mouse:** shows while the pointer is over the icon, beside the pointer, and stays on screen.
 - **Touch:** a tap shows it above the icon for 3 seconds; tapping anywhere else hides it.
-- **Size:** scaled like the rest of the UI (the same rule as `Fit`).
+- **Size:** scaled like the rest of the UI (the same rule as `Fit`). The text's width is measured
+  (`TextService:GetTextSize`, Builder Sans) and set, up to 260 wide, then it wraps. It isn't left to
+  `AutomaticSize`: an automatic width shrinks to the room left before the screen's edge, which squeezed the
+  ad badges' tooltips on phones to one letter per line.
 - **Rule:** no tooltip where a label already explains the thing (the HUD rows, buttons with words).
 - **The rest of the game** (`PlayerGui.Main`, such as the settings button) keeps `Client.Core.Tooltip`, mouse
   only. It skips `PlayerGui.Lot`, so the two boxes never show together.

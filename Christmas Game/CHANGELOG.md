@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Fixed: tooltips squeezed on phones.** By the right-hand ad badges the tooltip wrapped one letter per line. Its
+  width is now measured from the text (up to 260) instead of automatic.
+- **Lot Manager tabs fill their column.** The tab rail's list layout stretches the six tabs to its full height
+  (`VerticalFlex = Fill`).
 - **Fixed: walk-ins lost outside the lot.** Customers stalled in the front gate (pathfinding kept bumping the gate
   posts) and walk-ins with no trees to look at wandered outside the fence. Customers now cross the gate in a straight
   line through its middle; walk-ins walk straight between the gate and the sidewalk and along the middle of the
