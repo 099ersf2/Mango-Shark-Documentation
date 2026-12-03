@@ -165,7 +165,7 @@ Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / 
 and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, a green `+#%` accept slider and a red `-#%` decline slider,
 [Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees' hire
 buttons say STAFF FULL or REGISTERS FULL (short enough to fit); the page title says to upgrade the HQ when staff is
-full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now; Your lot now also shows decor tip chance, line patience and car wait patience) and a line chart of the last 7 days with
+full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now; Your lot now also shows decor tip chance, line patience and car wait patience; the groups are 258 tall and the chart starts at 270) and a line chart of the last 7 days with
 axes, switchable between trees sold and revenue. Marketing has its own window ([Marketing](MARKETING.md#the-marketing-window)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
 lock.
 

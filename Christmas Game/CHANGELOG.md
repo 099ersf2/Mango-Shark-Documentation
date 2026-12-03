@@ -4,6 +4,8 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Fixed: Analytics groups ran into the chart.** The three new Your lot now rows made the groups taller (196 → 258)
+  but the chart stayed at y 208; it now starts at y 270 (template `Analytics`, 582 tall).
 - **Tooltip numbers stand out.** Numbers in lot tooltips are bold and colored: money green, minuses red, the rest gold.
 - **Cashier Quick checkout buffed.** 0.9 s less a level (was 0.8): 1.5 s per customer at level 5 (was 2).
 - **Decor abilities.** Some decor now buffs one thing, capped across the lot: Generous Tippers (tip chance, up to
