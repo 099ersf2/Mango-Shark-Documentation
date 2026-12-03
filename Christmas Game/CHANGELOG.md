@@ -2,6 +2,14 @@
 
 Every change, newest first.
 
+## 2026-12-03
+
+- **Offer settings per bird.** Birds → OFFER SETTINGS has a TURKEYS / GEESE picker; each kind keeps its own
+  auto-accept and auto-decline (`save.OfferRules = { Turkey = {...}, Goose = {...} }`, `SetOfferRules { Kind, ... }`).
+  Older saves' single rule still applies to both until changed.
+- **Offer sliders restyled and re-ranged.** Auto-accept reads in green as `+#%` and runs 15%–250% of the bird's value;
+  auto-decline reads in red as `-#%`, with a red fill, and runs 0%–150%.
+
 ## 2026-12-02
 
 - **Side menu: SETTINGS replaces MENU.** The tiles are now HIDE and SETTINGS, SHOP and QUESTS, DAILY and CO-OP.

@@ -161,7 +161,7 @@ Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile
 Opened at the lot's computer. Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The header shows
 the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left: Tree
 Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
-and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages,
+and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, a green `+#%` accept slider and a red `-#%` decline slider,
 [Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees' hire
 buttons say STAFF FULL or REGISTERS FULL (short enough to fit); the page title says to upgrade the HQ when staff is
 full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with

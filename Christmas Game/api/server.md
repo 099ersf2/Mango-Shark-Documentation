@@ -137,7 +137,7 @@ Guide: [Customers](../CUSTOMERS.md).
 | `WaitingOrders(lot)` | `{ customer }` | Paid, at their car, nobody bringing their tree yet (oldest first) |
 | `Deliver(lot, who, customer)` | boolean | Hands over the carried tree; true if it was theirs |
 
-Actions: `OfferAccept { Id }`, `OfferDecline { Id }`, `SetOfferRules { Accept, Decline }`.
+Actions: `OfferAccept { Id }`, `OfferDecline { Id }`, `SetOfferRules { Kind, Accept, Decline }` (one set of rules per kind of bird).
 
 Also runs the people on the sidewalk and walk-ins (`lot.Sidewalks`, `lot.WalkInSpot`, `customer.OnFoot`,
 `customer.CarriesOwn` for bus shoppers and walk-ins): [Marketing and foot traffic](../MARKETING.md).

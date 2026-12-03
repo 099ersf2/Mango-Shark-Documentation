@@ -87,7 +87,7 @@ settling (`POPULAR_SWITCH`, `SETTLE_SIZE`, `SETTLE_ANY`, `IN_STOCK_WEIGHT`, `OUT
 | Module | Members |
 | --- | --- |
 | `Staff` | `Roles` (`Cashier`, `LotWorker`: `Name`, `Hire`, `UpgradeBase`, `Stats`), `ROLE_ORDER`, `MAX_LEVEL`, `UPGRADE_GROWTH`, `FIRE_REFUND`, `Looks`, `NAMES`, `StatValue(info, level)`, `UpgradeCost(role, level)` |
-| `Turkeys` | `Stages`, `GOLD_CHANCE`, `GOLD_VALUE`, `OFFER_CHANCE`, `OFFER_RANGE`, `OFFER_PATIENCE`, `AUTO_ACCEPT`, `AUTO_DECLINE`, `AutoDecision(rules, amount, value)`, `WANDER_RADIUS`, `WANDER_PAUSE`, `WALK_SPEED`, `BuyPrice`, `Stage(age)`, `Value(age, gold)`, `Scale(age)` |
+| `Turkeys` | `Stages`, `GOLD_CHANCE`, `GOLD_VALUE`, `OFFER_CHANCE`, `OFFER_RANGE`, `OFFER_PATIENCE`, `BIRDS`, `AUTO_ACCEPT` (15–250%), `AUTO_DECLINE` (0–150%), `RulesFor(rules, kind)`, `AutoDecision(rules, kind, amount, value)`, `WANDER_RADIUS`, `WANDER_PAUSE`, `WALK_SPEED`, `BuyPrice`, `Stage(age)`, `Value(age, gold)`, `Scale(age)` |
 | `Decor` | `Items` (`{ Id, Name, Category, Cost, Appeal }`), `APPEAL_FULL`, `MAX_PLACED`, `Get(id)` |
 | `Quests` | `COUNT`, `HOUR`, `POOL`, `BONUS_SHARE`, `DAILY`, `Get(kind)` |
 | `Shop` | `Items` (`{ Key, Kind, Id, Price, Section, Name, Icon, Cash?, Ribbon?, Text? }`), `BOOST_SECONDS`, `BOOST_MULTIPLIER`, `BOOST_MAX_SECONDS`, `EXPRESS_INTERVAL`, `Get(key)`; Scribe fragment: `Template` (`CashBoostEnds`, `ShopCash`), `Products`, `Passes` ([Shop](../SHOP.md)) |

@@ -60,7 +60,7 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | `BuyTurkey` | | Turkeys |
 | `SellTurkey` | `{ Id }` | Turkeys |
 | `OfferAccept` / `OfferDecline` | `{ Id }` | Customers |
-| `SetOfferRules` | `{ Accept, Decline }` (fractions of value, `false` = off) | Customers |
+| `SetOfferRules` | `{ Kind, Accept, Decline }` (Kind `"Turkey"` or `"Goose"`; fractions of value, `false` = off) | Customers |
 | `PlaceDecor` | `{ Id, X, Z, R }` | DecorService |
 | `PickUpDecor` | `{ Index }` | DecorService |
 | `ClaimQuest` | `{ Index }` | Quests |
