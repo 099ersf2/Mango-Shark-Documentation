@@ -4,6 +4,14 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Tooltip numbers stand out.** Numbers in lot tooltips are bold and colored: money green, minuses red, the rest gold.
+- **Cashier Quick checkout buffed.** 0.9 s less a level (was 0.8): 1.5 s per customer at level 5 (was 2).
+- **Decor abilities.** Some decor now buffs one thing, capped across the lot: Generous Tippers (tip chance, up to
+  +15%), Line Comfort (line patience, up to +50%) and Cozy Wait (patience at the car, up to +50%). The extra patience
+  also eases how slow waits are scored, so stars drop less. Catalog tiles have a tooltip with each item's ability;
+  Analytics → Your lot now shows the totals.
+- **Patient Lines upgrade.** A new player upgrade: +15% line patience a level (3 levels: $3,000, $8,000, $18,000).
+  Customers wait longer in line, and slow lines cost fewer Checkout stars.
 - **Fixed: tooltips squeezed on phones.** By the right-hand ad badges the tooltip wrapped one letter per line. Its
   width is now measured from the text (up to 260) instead of automatic.
 - **Lot Manager tabs fill their column.** The tab rail's list layout stretches the six tabs to its full height

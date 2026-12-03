@@ -38,17 +38,29 @@ how they pay, how their tree reaches their car, and how they score the lot's rat
 6. **Reserve.** They walk to it and reserve it only when they are standing at it; if someone took or moved it, they
    pick again. Nothing fits: they keep looking for `SEARCH_SECONDS`, then leave.
 7. **Line up.** A full line (8): they wait `FULL_LINE_WAIT` for room. In line they wait `QUEUE_PATIENCE` (stretched
-   by the HQ and the rating).
+   by the HQ, the rating and the line bonus; see [Patience](#patience)).
 8. **Pay** at a checkout station, to a Cashier or a player at the station's "Check out" prompt. The lot earns the price
    × Tree Quality × the HQ sales bonus (`Land.Hq` Market: ×1, ×1.5, ×2.25, ×3.5). The tree becomes an
-   order; a tip may come (rating Tips chance, a cashier's Charm, always for rich customers).
-9. **Wait at the car** for up to `CAR_PATIENCE`. Someone carries the tree there. Players need no prompts: standing
+   order; a tip may come (rating Tips chance, a cashier's Charm, decor's Generous Tippers, always for rich customers).
+9. **Wait at the car** for up to `CAR_PATIENCE` (stretched the same way, with decor's Cozy Wait). Someone carries the tree there. Players need no prompts: standing
    within `AUTO_PICKUP_RANGE` (5) of a paid order picks it up at once (`AUTO_PICKUP_DELAY` 0), and coming within
    `AUTO_LOAD_RANGE` (9) of its car hands it over (the prompts still work).
 10. **Leave** with the tree on the roof, saying their stars.
 
 Leaving early: too pricey or no tree (no score), gave up in line (Checkout 1), gave up at the car (Delivery 1,
 refunded).
+
+## Patience
+
+*Added 2026-12-03.* How long customers wait is the base (`QUEUE_PATIENCE`, `CAR_PATIENCE`) × (1 + the HQ's
+Patience) × the rating's Patience × (1 + a bonus):
+
+| Bonus | From | Also |
+| --- | --- | --- |
+| Line (`lineBonus`) | The **Patient Lines** player upgrade (Upgrades → PLAYER: +15% a level, 3 levels, $3,000 / $8,000 / $18,000) plus decor's Line Comfort ([Decor](DECOR.md#abilities)) | A paying customer's line wait is scored as wait ÷ (1 + bonus), so slow lines cost fewer Checkout stars |
+| Car (`carBonus`) | Decor's Cozy Wait | Their delivery time is scored as time ÷ (1 + bonus) for Delivery stars (the Fast quest still counts the real time) |
+
+Giving up still scores 1. `snapshot.LineBonus` is the line bonus.
 
 ## Rating
 

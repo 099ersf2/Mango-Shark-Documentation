@@ -23,7 +23,7 @@ Employees who run the lot while players do other things.
 
 | Role | Hire | Does | Stats |
 | --- | --- | --- | --- |
-| Cashier | see `Staff.Roles.Cashier.Hire` | Stands behind one checkout station and checks out the customer there | Quick checkout (seconds per customer), Cold resistance, Warm-up, Charm (tip chance) |
+| Cashier | see `Staff.Roles.Cashier.Hire` | Stands behind one checkout station and checks out the customer there | Quick checkout (seconds per customer: 6, then 0.9 less a level, 1.5 at level 5), Cold resistance, Warm-up, Charm (tip chance) |
 | Lot Worker | $1,800 | Brings paid orders to cars first (by order number), otherwise stocks trees from the fullest bay onto free spots | Speed, Cold resistance, Warm-up, Quick hands |
 
 - A stat's value at level L is `Base + PerLevel × L`, up to `MAX_LEVEL` (5). The next level costs

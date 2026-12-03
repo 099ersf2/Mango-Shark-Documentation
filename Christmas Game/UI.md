@@ -165,7 +165,7 @@ Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / 
 and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, a green `+#%` accept slider and a red `-#%` decline slider,
 [Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees' hire
 buttons say STAFF FULL or REGISTERS FULL (short enough to fit); the page title says to upgrade the HQ when staff is
-full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now) and a line chart of the last 7 days with
+full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now; Your lot now also shows decor tip chance, line patience and car wait patience) and a line chart of the last 7 days with
 axes, switchable between trees sold and revenue. Marketing has its own window ([Marketing](MARKETING.md#the-marketing-window)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
 lock.
 
@@ -252,6 +252,10 @@ attribute (and optionally `TooltipTitle`) has one, or code calls `Tooltip.Set(ob
   (`TextService:GetTextSize`, Builder Sans) and set, up to 260 wide, then it wraps. It isn't left to
   `AutomaticSize`: an automatic width shrinks to the room left before the screen's edge, which squeezed the
   ad badges' tooltips on phones to one letter per line.
+- **Numbers stand out** (*2026-12-03*): numbers in the text are bold and colored. Money (`$1,200`) is green, a
+  minus (`-20%`) red, any other number (`+15%`, `2x`, `×1.5`, `30`) gold. A sign counts only at the start of a
+  word, a trailing `x` only when it ends the word, and digits inside a word (`R2`) stay plain. Widths are measured
+  piece by piece, numbers in bold.
 - **Rule:** no tooltip where a label already explains the thing (the HUD rows, buttons with words).
 - **The rest of the game** (`PlayerGui.Main`, such as the settings button) keeps `Client.Core.Tooltip`, mouse
   only. It skips `PlayerGui.Lot`, so the two boxes never show together.
@@ -262,4 +266,5 @@ attribute (and optionally `TooltipTitle`) has one, or code calls `Tooltip.Set(ob
 | Customer card | gold gem, orange flame, people with a number | Rich customer, High Demand, family size ([Customers](CUSTOMERS.md#customer-cards)) |
 | Catalog size rows | the flame on the tree picture | High Demand: customers want it today and pay more |
 | Co-op rows | the airplane | Invite back |
+| Catalog decor tiles | the tile | Its appeal and its ability ([Decor](DECOR.md#abilities)) |
 

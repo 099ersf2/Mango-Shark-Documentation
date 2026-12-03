@@ -12,7 +12,7 @@ will pay.
 | Concern | Details |
 | --- | --- |
 | Runtime | Server: `Systems.TreeLot.DecorService` (and `Supply` for orders, `Display` for crates). Client: Catalog tab, `Client.TreeLot.Decorate` |
-| Tuning | `Content.TreeLot.Decor`: items, `APPEAL_FULL` (60), `MAX_PLACED` (80) |
+| Tuning | `Content.TreeLot.Decor`: items, `APPEAL_FULL` (60), `MAX_PLACED` (80), `ABILITIES` ([abilities](#abilities)) |
 | Models | `ReplicatedStorage.Assets.TreeLot.Decor.<Id>` |
 | Actions | `PlaceDecor { Id, X, Z, R }`, `PickUpDecor { Index }` (ordering is the supplier's `Order`) |
 | Saved | `save.Decor = { Stored = { [id] = count }, Placed = { { Id, X, Z, R } } }` (positions relative to the plot) |
@@ -81,3 +81,21 @@ so a big item can't hang over a walkway. Its radius for the tree gap is half its
 
 Each has an `Appeal`; the lot's decor appeal is their total (`snapshot.DecorAppeal`), plus extra upgrades'
 ([Plot and upgrades](PLOT.md#extra-upgrades)).
+
+## Abilities
+
+*Added 2026-12-03.* Some decor also buffs one thing (an item's `Ability = { Kind, Amount }` in `Content.TreeLot.Decor`).
+Every placed item adds its amount to its kind, up to the kind's cap (`Decor.ABILITIES`). `DecorService` keeps the
+totals in `lot.DecorAbilities` (`Decor.Abilities(placed)`); `Systems.TreeLot.Customers` reads them.
+
+| Ability | Kind | Cap | What it does | Items |
+| --- | --- | --- | --- | --- |
+| Generous Tippers | `Tips` | +15% | Added to the chance a customer tips at checkout | GiftPile +1.5%, CandyCane +1%, LightedEvergreen +2%, Snowman +2%, DecoratedTree +3% |
+| Line Comfort | `Line` | +50% | Customers wait that much longer in the checkout line, and a slow line costs fewer Checkout stars (the wait is scored as wait ÷ (1 + bonus)) | Firewood +3%, LightPole +3%, LampPost +5%, Bench +6%, WreathPost +6% |
+| Cozy Wait | `Car` | +50% | The same at their car: longer before giving up, and Delivery stars scored as time ÷ (1 + bonus) | HayBale +3%, WoodenCrate +3%, Barrel +4% |
+
+RailFence has no ability. The [Patient Lines](CUSTOMERS.md#patience) player upgrade adds to Line Comfort.
+
+- **Catalog:** each tile has a tooltip with its appeal and its ability (`Decor.AbilityText`).
+- **Analytics → Your lot now:** Decor tip chance, Line patience (Patient Lines plus decor) and Car wait patience
+  (`snapshot.DecorAbilities`, `snapshot.LineBonus`).

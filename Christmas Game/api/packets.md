@@ -84,5 +84,6 @@ directly.
 | Staff | `Staff` (each with `Stamina`, `Cold`, `OnBreak`, `Held`) |
 | Turkeys | `Turkeys`, `TurkeyBuyPrice` |
 | DecorService | `DecorPlaced`, `DecorAppeal` |
+| Customers (patience) | `DecorAbilities` (`{ Tips, Line, Car }`), `LineBonus` (Patient Lines plus decor) |
 | Quests | `Quests = { List, Bonus, AllDone, EndsAt }` |
 | Shop | `Shop = { BoostEnds, BoostBy, Multiplier, Express }` |
