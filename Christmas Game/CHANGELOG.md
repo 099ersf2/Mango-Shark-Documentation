@@ -4,6 +4,20 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **Playtest fixes.**
+  - **Customers and tree / decor orders work again.** They stopped with `attempt to call a nil value` because the
+    running copy of `Content.TreeLot.Trees` had no `Trees.Available`. The saved Trees module has it; the playtest was
+    started before that version was in. Checked: a Pine order and a Hay Bale order both went through and customers came.
+  - **Hiring is its own screen** (Figma): Your team with HIRE STAFF, and Hire staff with a back arrow. Hire buttons
+    show a full-size icon beside the words.
+  - **Birds:** the flock fills the page, three birds to a row; offer settings open from OFFER SETTINGS with a back
+    arrow instead of always showing.
+  - **No MY LOTS button** in the Lot Manager.
+  - **Decorate:** ROTATE, PICK UP and DONE are shorter (60 px).
+  - **Co-op hover:** INVITE FRIENDS (and the window's other buttons) grow from their center; the online friends'
+    INVITE buttons now grow on hover; teammate and friend rows are only rebuilt when they change, so a hovered
+    invite button stays hovered.
+
 - **UI fixes from playtest feedback.**
   - **HIDE** is now the first side tile, at the very top.
   - **Birds:** bird rows no longer overlap. Each row is the name, the info line and a full-width SELL; with an

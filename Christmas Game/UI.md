@@ -205,7 +205,7 @@ then the area tile: the picture and name of the area you're in (TREE LOT), which
 `Lot.SideMenu` (top left, while playing, a 2-wide grid): the burger button first, at the very top (three lines
 over HIDE, or SHOW when folded), and SETTINGS (opens the Settings window), then a gold SHOP tile and UPGRADES (the whole lot's upgrades), then
 QUESTS and DAILY, then CO-OP. UPGRADES is made by `Panels` from the QUESTS tile when it starts. There is no MENU
-tile any more: My Lots is MY LOTS in the Lot Manager's header, and the lot name is renamed from the pencil there. A red "!" marks something to claim. The burger folds the tiles away and back
+tile any more: Your Lots opens from the plot picker (there is no MY LOTS button), and the lot name is renamed from the pencil there. A red "!" marks something to claim. The burger folds the tiles away and back
 (`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
 tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 
@@ -243,19 +243,22 @@ One window, opened three ways, each with only some tabs (the badge top left says
 | --- | --- | --- |
 | The tree lot's `PurchaseComputer` (prompt "Buy Trees & Decor") | BUY STOCK | Tree Supplier, Catalog |
 | The bottom bar's area tile | the area's name | its `Menu`: Employees, Upgrades, Birds, Analytics for the Tree Lot |
-| The UPGRADES side tile | none | Just the cash, the close button and an UPGRADES page: player upgrades for every area (Walk Speed) and an OPEN card per area not open yet. No badge, lot name, MY LOTS or tab rail; the page takes the whole width |
+| The UPGRADES side tile | none | Just the cash, the close button and an UPGRADES page: player upgrades for every area (Walk Speed) and an OPEN card per area not open yet. No badge, lot name or tab rail; the page takes the whole width |
 
 In an area's menu, Employees shows only that area's roles and staff and counts its own cap, and Upgrades shows only
 its own cards: LAND / PLAYER for the Tree Lot (PLAYER is Tree Quality, Order Reach and Patient Lines), UPGRADES for
 another area, without PLAYER when it has no player upgrades.
 
 Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The header shows
-the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left, each 54 tall and 8 apart from the top
+the lot's name with a pencil to rename it. A rail of icon tabs on the left, each 54 tall and 8 apart from the top
 (they don't stretch, so two or three tabs stay button-sized): Tree
 Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
-and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, age chips for which ages take offers, a green auto-accept slider from $1,000 to $10,000 and a decline slider from -$5,000 to +$5,000 of the bird's value, OFF at $0, red left of it and green right,
-[Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees is cards three to a row (a wrapping `UIListLayout`, so rows can differ in height): a
-card per role to hire (`HireRow`: name, what they handle, a full-width HIRE button), then a card per employee
+and `PlayerUpgrades` pages); Birds opens on "Your flock" (the `Turkeys` page: BUY TURKEY and BUY GOOSE side by side, then the birds three to a row in a wrapping list); OFFER SETTINGS at its top right opens "Offer settings" as its own screen with a back arrow (the `BirdSettings` page; it has a TURKEYS / GEESE picker, age chips for which ages take offers, a green auto-accept slider from $1,000 to $10,000 and a decline slider from -$5,000 to +$5,000 of the bird's value, OFF at $0, red left of it and green right,
+[Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees has two screens, like Figma. **Your team** (an `n / cap STAFF` pill and HIRE STAFF top right; "Nobody works
+here yet" when empty) shows a card per employee; **Hire staff** (HIRE STAFF opens it, the back arrow returns; opening
+the window or another tab goes back to Your team) shows a card per role to hire (`HireRow`: name, what they handle, a
+full-width HIRE button with its icon beside the words). Both are cards three to a row (a wrapping `UIListLayout`, so
+rows can differ in height). The employee cards
 (`StaffCard`: name box, role, status, cold meter, look picker, WARM UP and LET GO, and UPGRADES). UPGRADES drops the
 card down to show each stat (`StatRow`: name, value, the level squares and its own upgrade button), making that card
 longer than the rest; HIDE UPGRADES folds it back (`STAFF_TOP` 246, `STAT_ROW` 100 per stat). Hire buttons say STAFF
@@ -272,7 +275,7 @@ so its text stays readable, and lists what it still needs one line each, ticked 
 
 `Lot.Decorate` is a 620 × 178 strip at the bottom middle (12 px up, over the bottom tiles): the title and a status
 line top right ("Pick an item", "Placing Wreath", "No decor yet"), the items in storage as one row that scrolls
-sideways (108 px tiles), and ROTATE, PICK UP and DONE as icon tiles on the right (R, X and B still work). Trees can't be picked up while decorating.
+sideways (108 px tiles), and ROTATE, PICK UP and DONE as 60 px tall icon tiles on the bottom right (R, X and B still work). Trees can't be picked up while decorating.
 
 ### World labels
 
