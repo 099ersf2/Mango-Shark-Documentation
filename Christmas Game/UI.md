@@ -137,6 +137,15 @@ keys or Roblox's "Enter" (which ran off the keycap). Names over 4 letters drop t
 `PLACE` also has the mouse binding, so its handler uses `Aim.OverButton(placeButton)`: a click on other UI is not a
 placement, a click on PLACE is.
 
+### Button icons
+
+A button whose `Icon` child should sit right before its centered words gets the `CenterIcon` tag (CollectionService).
+`Content.Icons` watches the tag on the client: it sets the button's `UIPadding` left to the icon's width plus 6 px
+and anchors the icon at the middle, half the text's width to the left, so icon and words are centered together.
+It redoes this when the text, the button's size or the icon's `Visible` changes; a hidden icon gets no room. The
+tag is on the action buttons of the plot picker, lots panel, popups, Lot Manager cards, quests, daily rewards and
+co-op. Code only sets the text and picks the icon (`Icons.Apply`); it never positions the icon itself.
+
 ### Phone layout
 
 - The design area is **1000 × 430**: a phone in landscape inside Roblox's top bar. No panel is bigger.
@@ -266,6 +275,21 @@ grey skin of a new Roblox avatar (`Customers.SKIN_COLORS`).
 ### Before play
 
 The plot picker, the lots panel and the popup: [Lots, saves and co-op](LOTS_AND_SAVES.md#the-menus-before-play).
+
+### Popups
+
+- **Popup** (`Lot.Popup`): a 420 wide dark card with a snow cap, a round badge (icon and color by kind: JOIN and
+  CODE blue, NAME gold, errors and LEAVE red, otherwise a green tree), a Fredoka title, the body, an optional cream
+  input and CANCEL / OK.
+- **Invite** (`Lot.InvitePopup`): the same card with a red gift badge, "Duo Invite" (2 players), "Co-op Invite" or
+  "Your team needs you", and NO THANKS / ACCEPT (`Client.TreeLot.Invites`).
+- **Now entering** (`Client.TreeLot.AreaTracker`): a dark pill with a gold edge and a snow cap, the area's round tile,
+  a gold NOW ENTERING caption and the area's name; it grows with the name.
+- **YOUR RATING** (`Lot.RatingInfo`, opened from the HUD's rating row): one row per rating part with its stars.
+- **Staff and customer card** (`Lot.Inspect`, `Client.TreeLot.CustomerTags`): a round portrait, the name, a gold caps
+  line (the role, or what the customer wants), a status line with a check (or the budget with a coin). Staff also
+  get the cold meter and a full-width WARM UP (red) or BACK TO WORK (green); customers get the tree they want and
+  their badges.
 
 ### Over the world
 

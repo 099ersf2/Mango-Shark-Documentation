@@ -4,6 +4,23 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **Screens matched to Figma (two passes).** Every screen, menu and popup was compared with the Figma renders and
+  restyled to match:
+  - **Plot picker:** a small dark title card ("Choose your plot", `PLOT 1 OF 2 · NORTH SIDE OF THE ROAD`), round dark
+    arrows with gold chevrons, page dots (the current one a gold pill) and a green SELECT THIS PLOT button.
+  - **Lots panel:** flat dark header (no sheen), PLAY with a plus on the top lot and a chevron on the others, the code
+    hidden from the card, and the round-badge popup (JOIN, NAME, LEAVE and error looks; sentence-case titles).
+  - **Lot Manager:** Fredoka title and gold info line in the header ("Supply Shop · ORDERS COME ON THE NEXT TRUCK",
+    "Lot Manager", "Upgrades"); "Hire staff" with an `n OF cap HIRED` pill; title-case upgrade cards; Birds shows
+    the flock and the offer settings side by side; the cart is dark with a gold total.
+  - **Locked upgrade cards** stay cream with a small lock badge; only the button greys out.
+  - **Carry bar:** one centered gold line (`MOVING Species · size`, `CARRYING ...`) over four colored buttons.
+  - **Popups:** the co-op invite ("Duo Invite", red gift badge, NO THANKS / ACCEPT), the "Now entering" banner (a
+    dark pill with a gold edge, snow cap and the area's round tile), YOUR RATING (star rows, no numbers) and the
+    staff card (name, gold role, a checked status line, the cold meter and a red WARM UP).
+  - **Settings:** larger row labels and values.
+- **Button icons sit beside the words.** Buttons tagged `CenterIcon` keep their icon just left of the centered text,
+  so icon and words are centered together like in Figma (`Content.Icons`, UI.md "Button icons").
 - **Figma art.** Buttons, side and action tiles, the delivery pill, tabs, chips, toasts and cards now wear the
   static art from the Figma redesign (bevels, shadows and strokes), exported at 1.5x with the text hidden. Text,
   icons, bars and counts are still drawn live by the code (`Client.TreeLot.Art`, UI.md "Figma art").
