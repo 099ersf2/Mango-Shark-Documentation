@@ -42,6 +42,12 @@ Every sound in the tree lot, and what plays it.
 
 The same sound never plays twice within 0.06 s. 3D sounds are heard from 12 to 140 studs.
 
+## HQ Radio
+
+The radio in the HQ (a prompt with the `TreeLotRadio` attribute) opens **HQ Radio** (`Client.Core.Music`): a now
+playing card (gold disc, NOW PLAYING / PAUSED, the song name on up to two lines, a progress bar, back / play-pause /
+next and a volume slider) and the playlist (the playing song green). The playlist loops; only you hear it.
+
 ## Examples
 
 **Runs on:** server.

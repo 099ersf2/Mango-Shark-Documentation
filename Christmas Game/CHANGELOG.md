@@ -4,6 +4,19 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Solid icons.** Every icon is now a white solid icon (Heroicons 2 solid, plus tree, turkey, pumpkin, snowflake,
+  coffee and wreath drawn to match) on one new sprite sheet; the Lucide line icons are gone.
+- **Cash icon.** Money is a pile of green bills everywhere: the HUD cash, the 2x CASH badge and the cash packs.
+- **Green main buttons.** The main action color (`Style.Action`) is green; red (`Style.Danger`) is kept for
+  decline, cancel, fire, leave, close, alerts and ribbons.
+- **Fredoka titles.** Window and page titles and shop prices use Fredoka One.
+- **Shop refresh.** 2x CASH has a glass cash badge with a red 2× tag; cash packs show bill piles; EXPRESS DELIVERY
+  is blue.
+- **Employee level badge.** Each employee card shows `LV n` in a tier color (copper, frost, holly, gold ★,
+  cranberry ★).
+- **HQ Radio redone.** New radio window with a now playing card, controls, volume slider and playlist; long song
+  names wrap to two lines.
+
 - **UPGRADES window trimmed.** The UPGRADES side tile's window shows only the cash, the close button and an
   UPGRADES page across the whole width (no badge, lot name, MY LOTS or tab rail).
 - **Fixed: locked OPEN cards.** The lock moved to the card's corner so it no longer covers the text, and what a card

@@ -16,7 +16,7 @@ Every screen of the tree lot, how they look, and how they fit phones.
 | ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio; the template's `Main` (Settings, Notice, Tooltip, settings button) |
 | Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and cold meter), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
 | Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `ActionButtons`, `Shop`, `LotName`, `Sfx` |
-| Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Lucide icons), `Content.Theme` (the template's screens, same palette) |
+| Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Heroicons solid, plus the green cash icon), `Content.Theme` (the template's screens, same palette) |
 | Edit-time | `ServerStorage.TreeLotUIRestyle` rebuilds every screen on the style; `ServerStorage.UIBackup_2026_12_01` is the UI before the redo |
 
 ## The look
@@ -27,14 +27,20 @@ Roblox and mobile UI:
 - **Panels:** deep pine green (`Style.Frame`) with a thin lighter edge (`FrameLine`), 18px corners; content on a cream
   card (`Card`) or as rows on the panel. Every dialog shares one frame: icon and title top left, info, close (X) top
   right, body under it.
-- **Font:** Roblox's Builder Sans: ExtraBold for titles and numbers, Bold for buttons, Medium for sentences.
+- **Font:** Fredoka One (`Style.Heading`, `Style.Title`) for window titles, page titles and shop prices; Roblox's
+  Builder Sans for the rest: ExtraBold for numbers, Bold for buttons, Medium for sentences.
   Nothing smaller than `TEXT.Small` (16 design px, 12px on a phone).
-- **Buttons:** red (`Action`) for the one main action on a screen, green (`Go`) for other yes buttons, blue
+- **Buttons:** green (`Action`, since 2026-12-03) for the one main action on a screen and for other yes buttons
+  (`Go`); red (`Danger`) only for decline, cancel, fire, leave and close, and for alerts and ribbons; blue
   (`Info`) for neutral ones, orange (`Warn`) for a second "SURE?", dark (`Tab`) for the rest. Buttons are at least
   44 design px tall. The open tab is green (`TabSelected`) with white text, like every other tab's text.
 - **Money:** gold (`Gold`) on dark fills, dark gold (`GoldInk`) on light fills.
-- **Icons:** white Lucide line icons (`Content.Icons`; the Creator Store "Lucide Icons" module mapped the sprite
-  sheets), tinted like the text beside them. An icon inside a button or label is an `ImageLabel` named `Icon` with
+- **Icons:** white solid icons (`Content.Icons`): Heroicons 2 solid (MIT licence), plus tree, turkey, pumpkin,
+  snowflake, coffee and wreath drawn to match, on one 1024 px sprite sheet of 64 px cells (rbxassetid://91273201487340),
+  tinted like the text beside them. The sheet is built by `solid/build.py` (resvg + PIL) and uploaded with Studio.
+- **Cash icon:** the game's money is a pile of glossy green bills (`cash`, also used for `coin`). It is in
+  `COLORED`, so it is never tinted. It is the HUD cash icon, the 2x CASH badge and the cash-pack piles (1, 3 and 5
+  bills) in the Shop. An icon inside a button or label is an `ImageLabel` named `Icon` with
   the `TintWithText` attribute. The old picture icons (`Content.TreeLot.Icons`) are no longer used.
 
 ### Contrast

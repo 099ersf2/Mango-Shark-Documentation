@@ -26,9 +26,11 @@ The shop sells Robux items that help a lot earn and grow:
 - **Opening it:** the gold **SHOP** tile, in the side menu; the
   HUD's gold **2x CASH** pill while a boost runs.
 - **The panel** (`Lot.Shop`, 900 × 400 like the other dialogs):
-    - left, the featured 2x CASH card: gold, a light sweep across it every few seconds, the bolt bobbing in its badge,
+    - left, the featured 2x CASH card: gold, a light sweep across it every few seconds, a white glass badge with the
+      green cash bills and a red "2×" tag bobbing,
       **ACTIVE 12:34 LEFT** while it runs;
-    - right, **CASH PACKS** (three cards, ribbons on two) and **GAME PASSES** (one row per pass).
+    - right, **CASH PACKS** (three cards, ribbons on two; each shows a pile of 1, 3 or 5 cash bills and its amount in
+      Fredoka) and **GAME PASSES** (one row per pass; EXPRESS DELIVERY is blue with a white truck badge).
 - **Price buttons:** green with the Robux sign; **SOON** (grey) until the item has an id; **OWNED** for an owned pass.
 - **A purchase going through:** confetti bursts from the card, it pops, and the Reward sound plays.
 - **Boost badges:** active boosts show as round badges in the bottom-left corner (`Lot.Boosts`,

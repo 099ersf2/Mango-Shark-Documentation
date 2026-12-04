@@ -38,6 +38,9 @@ Employees who run the lot while players do other things.
   frosty light blue when warm, deep blue as it fills, orange with "WARMING UP" while warming up. The Employees tab and
   the click card show "COLD 40%" or "WARMING UP · COLD 40%".
 - **LET GO** asks SURE?; it goes back to LET GO after 5 s, or when the window closes or another tab opens.
+- **Level badge:** each employee card has an `LV n` pill (template `StaffCard.Level`), n = 1 + every stat level.
+  Its color shows the tier: copper (1-2), frost blue (3-4), holly green (5-6), gold ★ (7-8), cranberry ★ (9+)
+  (`Manager.LEVEL_TIERS`).
 - Looks (`Staff.Looks`: Elf, Lumberjack, Snow Day, Cocoa) only change their clothes.
 
 ## Click card
