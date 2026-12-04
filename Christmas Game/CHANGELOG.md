@@ -2,6 +2,17 @@
 
 Every change, newest first.
 
+## 2026-12-04
+
+- **Figma art.** Buttons, side and action tiles, the delivery pill, tabs, chips, toasts and cards now wear the
+  static art from the Figma redesign (bevels, shadows and strokes), exported at 1.5x with the text hidden. Text,
+  icons, bars and counts are still drawn live by the code (`Client.TreeLot.Art`, UI.md "Figma art").
+- **Fixed: Marketing overlap.** TV ADS wrapped under the SIGNS heading; ad and sign cards are now a third of the
+  list's width each, three to a row, and each grid grows with its rows.
+- **LAND / PLAYER switch.** The open page's button is the green Figma tab, the other the plain button.
+- **Fixed: Daily timer.** "Next reward in" shows hours (7:53:01) instead of minutes past 60 (477:50).
+- **Toasts fit their text.** A toast's width is measured from its message, so the art behind it sits right.
+
 ## 2026-12-03
 
 - **Solid icons.** Every icon is now a white solid icon (Heroicons 2 solid, plus tree, turkey, pumpkin, snowflake,

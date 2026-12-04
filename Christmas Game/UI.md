@@ -4,7 +4,8 @@ Every screen of the tree lot, how they look, and how they fit phones.
 
 !!! info "Status"
 
-    Current. Rebuilt 2026-12-01 ("Evergreen"). Last verified: 2026-12-01 in Studio's phone emulation (750 × 382,
+    Current. Rebuilt 2026-12-01 ("Evergreen"); Figma art added 2026-12-04, checked in a playtest on a test lot:
+    HUD, Shop, Upgrades, Quests, Daily, Co-op, Settings, Marketing, the Tree Lot window and toasts. Earlier note: Last verified: 2026-12-01 in Studio's phone emulation (750 × 382,
     Fit scale 0.75): plot picker and Your Lots in a playtest, with every visible label at 4.5:1 or better; every other
     screen as an edit-time preview at the same scale. **Not verified:** a real phone, and the in-lot screens filled in
     by their code in a playtest (there was no test lot to open).
@@ -15,7 +16,7 @@ Every screen of the tree lot, how they look, and how they fit phones.
 | --- | --- |
 | ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio; the template's `Main` (Settings, Notice, Tooltip, settings button) |
 | Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and cold meter), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
-| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `ActionButtons`, `Shop`, `LotName`, `Sfx` |
+| Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `Art`, `ActionButtons`, `Shop`, `LotName`, `Sfx` |
 | Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Heroicons solid, plus the green cash icon), `Content.Theme` (the template's screens, same palette) |
 | Edit-time | `ServerStorage.TreeLotUIRestyle` rebuilds every screen on the style; `ServerStorage.UIBackup_2026_12_01` is the UI before the redo |
 
@@ -59,6 +60,44 @@ Text must reach **4.5:1** (WCAG AA) against what is behind it, measured with Rob
 one (`Contrast.Edge`). A button's `UIStroke` with `EdgeFromFill` follows its fill at runtime, so a button whose
 color changes (SOLO / CO-OP tabs, PLAY, LEAVE) keeps a matching edge. `TreeLotUIRestyle.edges` tags them; it
 replaced one brown edge (60,40,20 or 28,22,16) the old UI gave every button whatever its color.
+
+### Figma art
+
+Since 2026-12-04 the buttons, tiles, pills, chips, toasts and cards wear static art from the Figma file
+"Sell Trees For $ — UI Redesign". Every piece was exported at 1.5x with its text hidden (opacity 0, so auto-layout
+keeps its size), cut into an icon-free 9-slice **shell** (bevel, inner and drop shadow, stroke) and uploaded. Text,
+icons, bars, counts and badges stay live and are drawn by the code on top, so nothing about how a screen works
+changed. The full export (1,342 PNGs, `<layer>__<node-id>.png`) is kept outside the place.
+
+`Client.TreeLot.Art` puts a shell under each matching `Frame` or `GuiButton` in `PlayerGui`, as an `ImageLabel`
+named `FigmaArt` at ZIndex -100. It is pushed out by the shell's shadow and by the object's `UIPadding`, and its
+slice scale follows the object's corner radius. The object keeps its own fill, so `Contrast` still reads the right
+color, and the shell follows when code recolors it (HIRE / NEED $X, CLAIM, tabs, SOLO / CO-OP).
+
+| Shell | Figma node | Put under |
+| --- | --- | --- |
+| `BtnRed`, `BtnGreen`, `BtnBlue`, `BtnDark`, `BtnPlain`, `BtnDisabled` | 6:109, 6:121, 6:131, 6:141, 6:151, 6:161 | Buttons and icon tiles, by fill (`c8303b`, `22834e`, `2f6fd0`, `1d4630`, `e9dfca`, `8b918c`) |
+| `SideTile` | 7:61 | Side menu tiles (SHOP, UPGRADES, …) |
+| `ActionTile` | 7:52 | DECORATE, MARKETING, TREE LOT |
+| `StatPill` | 7:42 | The delivery circle |
+| `CashChip` | 7:73 | (forced with `ArtKind`) |
+| `TabOn`, `TabOff` | 6:180, 6:173 | Buttons in a `Tabs` frame (green open, dark closed); the open button of a `Switch` bar (LAND / PLAYER) |
+| `ChipOn`, `ChipOff` | 6:194, 6:196 | Round (pill) buttons, green or plain |
+| `ToastGood`, `ToastBad`, `ToastInfo` | 6:212, 6:217, 6:224 | Toasts, by edge color; the art fades with the toast |
+| `Card`, `CardLocked` | 7:81, 7:107 | Cream cards with the beige line (hire, staff, land, save, upgrade cards); the locked surface ones |
+
+Rules worth knowing:
+
+- **Skipped:** anything more than 5% see-through (except toasts), `ScrollingFrame`s, other round buttons (title
+  badges, close circles), and anything with the `ArtSkip` attribute. `ArtKind = "<shell>"` forces a shell.
+- **Text on buttons:** a child always draws over its parent's text, so a `TextButton` with art gets an `ArtText`
+  label on top that copies its text, font, size, color and alignment as they change. The button's own text stays
+  at `TextTransparency` 1; what code asked for is kept in the `ArtAsked` attribute, which `Content.Icons` and
+  `Contrast` read so a button's icon still shows. A button cloned from one that had art drops the stale `ArtText`.
+- **Auto-sized frames:** an `AutomaticSize` frame grows to fit the art's shadow, so such frames get a fixed size
+  from their own code (`Hud.Toast` measures its text with `TextService:GetTextBoundsAsync`).
+- **Adding a screen:** use the palette fills above and a `UICorner`, and the art comes for free. Use `ArtSkip` for a
+  fill that should stay flat.
 
 ### Action buttons and key hints
 
