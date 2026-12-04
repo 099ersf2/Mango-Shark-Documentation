@@ -4,6 +4,19 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **UI fixes from playtest feedback.**
+  - **HIDE** is now the first side tile, at the very top.
+  - **Birds:** bird rows no longer overlap. Each row is the name, the info line and a full-width SELL; with an
+    offer, the amount and ACCEPT / DECLINE (half width each) take the place of SELL.
+  - **Can't afford = red.** Price buttons you can't pay for yet are red instead of grey (Lot Manager, cart, Marketing).
+  - **Icon gaps and long labels.** Button icons sit 8 px from the words (11 for cash, e.g. REVENUE), and text
+    shrinks to fit, so BACK TO WORK stays inside the staff card's button.
+  - **Decorate** is a strip at the bottom middle with items scrolling sideways, instead of a tall panel at the top.
+  - **Boosts / effects** on touch screens line up with the HUD's real edge, the offers stop above them and they draw
+    under windows, so they no longer cover frames.
+  - **Quests:** the `0 / 30` count sits right after the bar on every quest.
+  - **Shadows:** windows, panels, side tiles and cards cast a soft `UIShadow`, like in Figma.
+
 - **Screens matched to Figma (two passes).** Every screen, menu and popup was compared with the Figma renders and
   restyled to match:
   - **Plot picker:** a small dark title card ("Choose your plot", `PLOT 1 OF 2 · NORTH SIDE OF THE ROAD`), round dark

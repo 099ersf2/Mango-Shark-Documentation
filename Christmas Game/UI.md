@@ -35,6 +35,10 @@ Roblox and mobile UI:
   (`Go`); red (`Danger`) only for decline, cancel, fire, leave and close, and for alerts and ribbons; blue
   (`Info`) for neutral ones, orange (`Warn`) for a second "SURE?", dark (`Tab`) for the rest. Buttons are at least
   44 design px tall. The open tab is green (`TabSelected`) with white text, like every other tab's text.
+  A price button the player can't afford yet (disabled, with a `$` in its text) is red (`c8303b`) instead of
+  grey, in the Lot Manager, the order cart and Marketing; locked buttons stay grey.
+- **Shadows:** like Figma, windows and panels cast a soft `UIShadow` (named `Shadow`, color `06140d`): windows blur
+  18 with an 8 px drop at 0.5, side tiles and plot picker pieces 10 / 4 / 0.6, cards 8 / 3 / 0.75.
 - **Money:** gold (`Gold`) on dark fills, dark gold (`GoldInk`) on light fills.
 - **Icons:** white solid icons (`Content.Icons`): Heroicons 2 solid (MIT licence), plus tree, turkey, pumpkin,
   snowflake, coffee and wreath drawn to match, on one 1024 px sprite sheet of 64 px cells (rbxassetid://91273201487340),
@@ -142,6 +146,8 @@ placement, a click on PLACE is.
 A button whose `Icon` child should sit right before its centered words gets the `CenterIcon` tag (CollectionService).
 `Content.Icons` watches the tag on the client: it sets the button's `UIPadding` left to the icon's width plus 6 px
 and anchors the icon at the middle, half the text's width to the left, so icon and words are centered together.
+The gap is 8 px, 11 for the full-color cash icon. If the words and icon don't fit, the text shrinks (down to 10)
+until they do, so long labels like BACK TO WORK stay inside the button.
 It redoes this when the text, the button's size or the icon's `Visible` changes; a hidden icon gets no room. The
 tag is on the action buttons of the plot picker, lots panel, popups, Lot Manager cards, quests, daily rewards and
 co-op. Code only sets the text and picks the icon (`Icons.Apply`); it never positions the icon itself.
@@ -187,16 +193,17 @@ a "+N more offers waiting" line; then ORDERS TO LOAD (order chips, up to 5) with
 line. When there's no room for a chip (a phone with offers up), the orders fold to just their title with the count.
 SHOW / HIDE on the right of the title opens or folds them by hand. The boost badges (`Lot.Boosts`: 2x CASH with its
 timer, EXPRESS DELIVERY; [Shop](SHOP.md); and one per running ad, Phone, Online or TV, with its time left,
-paused while the lot is closed; clicking an ad badge opens Marketing) are bottom left, or on touch screens just under the HUD, lined up with its
-left edge (clear of the jump button). Top, between the offers/orders column and the HUD: DELIVERY ARRIVING countdown and
+paused while the lot is closed; clicking an ad badge opens Marketing) are bottom left, or on touch screens just under the HUD, lined up with the
+HUD's real left edge (clear of the jump button). On touch the offers column also stops above the tray, and the tray
+draws under the windows (`ZIndex` 0), so it never covers a frame. Top, between the offers/orders column and the HUD: DELIVERY ARRIVING countdown and
 toasts. Bottom: the DECORATE and MARKETING tiles (MARKETING has a phone drawn from frames; the icon set has no phone),
 then the area tile: the picture and name of the area you're in (TREE LOT), which opens that area's menu
 ([Where you are](#where-you-are)).
 
 ### Side tiles and panels
 
-`Lot.SideMenu` (top left, while playing, a 2-wide grid): a burger button (three lines over HIDE, or SHOW when
-folded) and SETTINGS (opens the Settings window), then a gold SHOP tile and UPGRADES (the whole lot's upgrades), then
+`Lot.SideMenu` (top left, while playing, a 2-wide grid): the burger button first, at the very top (three lines
+over HIDE, or SHOW when folded), and SETTINGS (opens the Settings window), then a gold SHOP tile and UPGRADES (the whole lot's upgrades), then
 QUESTS and DAILY, then CO-OP. UPGRADES is made by `Panels` from the QUESTS tile when it starts. There is no MENU
 tile any more: My Lots is MY LOTS in the Lot Manager's header, and the lot name is renamed from the pencil there. A red "!" marks something to claim. The burger folds the tiles away and back
 (`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
@@ -263,9 +270,9 @@ so its text stays readable, and lists what it still needs one line each, ticked 
 
 ### Decorate
 
-`Lot.Decorate` is a tall panel at the top, right of the orders list (400, 8) (clear of a phone's thumbstick): the items in storage
-as a two-column grid, a short status line ("Pick an item", "Placing Wreath", "No decor yet"), and ROTATE, PICK UP and
-DONE as icon tiles under it (R, X and B still work). Trees can't be picked up while decorating.
+`Lot.Decorate` is a 620 × 178 strip at the bottom middle (12 px up, over the bottom tiles): the title and a status
+line top right ("Pick an item", "Placing Wreath", "No decor yet"), the items in storage as one row that scrolls
+sideways (108 px tiles), and ROTATE, PICK UP and DONE as icon tiles on the right (R, X and B still work). Trees can't be picked up while decorating.
 
 ### World labels
 
