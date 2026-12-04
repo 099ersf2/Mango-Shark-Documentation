@@ -162,7 +162,7 @@ Opened at the lot's computer. Designed 1060 × 500 and scaled to fill 94% of the
 the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left, stretched to fill the whole column (its
 `UIListLayout.VerticalFlex = Fill`, 8 apart, 44 tall at least): Tree
 Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
-and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, a green `+#%` accept slider and a red `-#%` decline slider,
+and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, a green `+#%` accept slider and a red decline slider from -100% to +15% of the bird's value,
 [Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees' hire
 buttons say STAFF FULL or REGISTERS FULL (short enough to fit); the page title says to upgrade the HQ when staff is
 full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now; Your lot now also shows decor tip chance, line patience and car wait patience; the groups are 258 tall and the chart starts at 270) and a line chart of the last 7 days with

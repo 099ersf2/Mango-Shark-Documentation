@@ -54,10 +54,11 @@ Each kind has its own rules, shared by everyone on the lot (`save.OfferRules`, s
 | Slider | Shows | Range | Does |
 | --- | --- | --- | --- |
 | Auto-accept offers at or above | green `+130%` | OFF, then 15%–250% (`Turkeys.AUTO_ACCEPT`) | An offer this share of the bird's value or more is sold at once, with a toast ("Auto-sold a turkey for $802 (84% of its value)!") |
-| Auto-decline offers below | red `-60%` | OFF, then 0%–150% (`Turkeys.AUTO_DECLINE`) | An offer under this share is turned down at once, with a toast |
+| Auto-decline offers below | red `-20%` | OFF, then -100% to +15% vs the bird's value (shares 0%–115%, `Turkeys.AUTO_DECLINE`) | An offer under this share is turned down at once, with a toast |
 
-The number is the share of the bird's value (`+130%` = offers of 130% of its value or more; `-60%` = offers under 60%
-of its value). The decline slider's fill is red. All the way left is OFF. Values snap to 5%. If both match, the
+Auto-accept's number is the share of the bird's value (`+130%` = offers of 130% of its value or more). Auto-decline's
+number is above or below the bird's value (`-20%` = offers under 80% of its value, `0%` = under its value, `+15%`, the
+top, = under 115%); a saved decline above 115% counts as 115%. The decline slider's fill is red. All the way left is OFF. Values snap to 5%. If both match, the
 offer is accepted (`Turkeys.AutoDecision(rules, kind, amount, value)`). Any other offer shows ACCEPT and DECLINE as
 usual. The snapshot carries `OfferRules`. Saves from before 2026-12-03 have one flat `{ Accept, Decline }` for every
 bird; `Turkeys.RulesFor` still reads it, and the first change copies it to each kind.

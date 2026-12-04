@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Auto-decline goes to +15%.** The bird offer decline slider now reads above or below the bird's value, from
+  -100% up to +15% (decline offers under 115% of value). `Turkeys.AUTO_DECLINE` is 0–1.15; older settings above that
+  count as 115%.
 - **Fixed: Analytics groups ran into the chart.** The three new Your lot now rows made the groups taller (196 → 258)
   but the chart stayed at y 208; it now starts at y 270 (template `Analytics`, 582 tall).
 - **Tooltip numbers stand out.** Numbers in lot tooltips are bold and colored: money green, minuses red, the rest gold.
