@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Decline slider centered on 0%.** OFF is now the 0% spot (the bird's value, with a tick), where the knob rests.
+  Left of it the bar is red (decline offers under value), right of it green (up to +15%), and the fill runs from 0% to
+  the knob in that color.
 - **Auto-decline goes to +15%.** The bird offer decline slider now reads above or below the bird's value, from
   -100% up to +15% (decline offers under 115% of value). `Turkeys.AUTO_DECLINE` is 0–1.15; older settings above that
   count as 115%.
