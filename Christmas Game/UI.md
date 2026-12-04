@@ -182,24 +182,30 @@ One window, opened three ways, each with only some tabs (the badge top left says
 | --- | --- | --- |
 | The tree lot's `PurchaseComputer` (prompt "Buy Trees & Decor") | BUY STOCK | Tree Supplier, Catalog |
 | The bottom bar's area tile | the area's name | its `Menu`: Employees, Upgrades, Birds, Analytics for the Tree Lot |
-| The UPGRADES side tile | LOT UPGRADES | Upgrades only: player upgrades for every area (Walk Speed), and an OPEN card per area not open yet |
+| The UPGRADES side tile | none | Just the cash, the close button and an UPGRADES page: player upgrades for every area (Walk Speed) and an OPEN card per area not open yet. No badge, lot name, MY LOTS or tab rail; the page takes the whole width |
 
 In an area's menu, Employees shows only that area's roles and staff and counts its own cap, and Upgrades shows only
 its own cards: LAND / PLAYER for the Tree Lot (PLAYER is Tree Quality, Order Reach and Patient Lines), UPGRADES for
 another area, without PLAYER when it has no player upgrades.
 
 Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The header shows
-the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left, stretched to fill the whole column (its
-`UIListLayout.VerticalFlex = Fill`, 8 apart, 44 tall at least): Tree
+the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left, each 54 tall and 8 apart from the top
+(they don't stretch, so two or three tabs stay button-sized): Tree
 Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
-and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, age chips for which ages take offers, a green auto-accept slider from $1,000 to $10,000 and a decline slider from -$5,000 to +$1,000 of the bird's value, OFF at $0, red left of it and green right,
-[Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees' hire
-buttons say STAFF FULL or REGISTERS FULL (short enough to fit); the page title says to upgrade the HQ when staff is
-full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now; Your lot now also shows decor tip chance, line patience and car wait patience; the groups are 258 tall and the chart starts at 270) and a line chart of the last 7 days with
+and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, age chips for which ages take offers, a green auto-accept slider from $1,000 to $10,000 and a decline slider from -$5,000 to +$5,000 of the bird's value, OFF at $0, red left of it and green right,
+[Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees is cards three to a row (a wrapping `UIListLayout`, so rows can differ in height): a
+card per role to hire (`HireRow`: name, what they handle, a full-width HIRE button), then a card per employee
+(`StaffCard`: name box, role, status, cold meter, look picker, WARM UP and LET GO, and UPGRADES). UPGRADES drops the
+card down to show each stat (`StatRow`: name, value, the level squares and its own upgrade button), making that card
+longer than the rest; HIDE UPGRADES folds it back (`STAFF_TOP` 246, `STAT_ROW` 100 per stat). Hire buttons say STAFF
+FULL or REGISTERS FULL; the page title says to upgrade the HQ when staff is full. Pages have a title and no tip line. The order cart (YOUR ORDER) is a card inside the page, 8 px in
+from its top, right and bottom, beside Tree Supplier and Catalog; it has no recent-orders list. Analytics has three groups (Today, All time, Your lot now; Your lot now also shows decor tip chance, line patience and car wait patience; the groups are 258 tall and the chart starts at 270) and a line chart of the last 7 days with
 axes, switchable between trees sold and revenue. Marketing has its own window ([Marketing](MARKETING.md#the-marketing-window)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
 lock. Upgrade cards (Land, PLAYER, an area's cards and LOT UPGRADES) are tiles three to a row like Marketing's
 (`UIGridLayout`, cells a third wide and 220 tall; the `LandCard` template is laid out as a tile: name, three lines,
-a full-width buy button along the bottom).
+a full-width buy button along the bottom). A locked card is grayed with a small lock in its top right corner,
+so its text stays readable, and lists what it still needs one line each, ticked when met: "HQ 4 (now 1)",
+"Lot Expansions 5 (now 2)", "Pumpkin Patch open".
 
 ### Decorate
 

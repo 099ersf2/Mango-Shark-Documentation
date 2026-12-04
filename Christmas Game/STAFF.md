@@ -13,7 +13,7 @@ Employees who run the lot while players do other things.
 
 | Concern | Details |
 | --- | --- |
-| Runtime | Server: `Systems.TreeLot.Staff`. Client: Employees tab of `Client.TreeLot.Manager` |
+| Runtime | Server: `Systems.TreeLot.Staff`. Client: Employees tab of `Client.TreeLot.Manager` (a card per employee; UPGRADES drops it down to their stats, [UI](UI.md#lot-manager)) |
 | Tuning | `Content.TreeLot.Staff`; how many at once: `Land.Hq[level].Staff` and one cashier per register |
 | Actions | `Hire { Role }`, `Fire { Id }`, `Upgrade { Id, Stat }`, `Look { Id, Step }`, `RenameStaff { Id, Name }`, `Break { Id, On }` |
 | Model attributes | `StaffId`, `Role`, `Status`, `Stamina` (0–1, warmth left), `Cold` (0–1), `OnBreak` (warming up), `Held` |

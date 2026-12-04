@@ -58,7 +58,7 @@ is clicked):
 | --- | --- | --- | --- |
 | Offers for | one chip per age (POULT … PRIZE), green = on | on by default | An age switched off gets no offers at all: customers come for another bird, or a tree. Use it for a bird you're saving to grow |
 | Auto-accept offers of at least | green `$5,300` | OFF, then $1,000–$10,000 (`Turkeys.ACCEPT_AT`) | An offer of this many dollars or more is sold at once, with a toast ("Auto-sold a turkey for $6,000!") |
-| Auto-decline offers under its value | `-$2,100` in red, `+$500` in green | -$5,000 to +$1,000 vs the bird's value, OFF at $0 (`Turkeys.DECLINE_BY`) | An offer under the bird's value plus this is turned down at once, with no toast |
+| Auto-decline offers under its value | `-$2,100` in red, `+$500` in green | -$5,000 to +$5,000 vs the bird's value, OFF at $0 (`Turkeys.DECLINE_BY`) | An offer under the bird's value plus this is turned down at once, with no toast |
 
 Auto-accept is a flat amount (OFF all the way left). Auto-decline is measured from the bird's value: `-$2,100` turns
 down offers more than $2,100 under it, `+$500` offers under value + $500. Its OFF is the $0 spot, marked with a tick;

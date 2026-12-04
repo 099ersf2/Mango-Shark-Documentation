@@ -4,6 +4,15 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **UPGRADES window trimmed.** The UPGRADES side tile's window shows only the cash, the close button and an
+  UPGRADES page across the whole width (no badge, lot name, MY LOTS or tab rail).
+- **Fixed: locked OPEN cards.** The lock moved to the card's corner so it no longer covers the text, and what a card
+  needs is written out one line each, ticked when met ("HQ 4 (now 1)") instead of the raw rule.
+- **Tabs stay button-sized.** The Lot Manager's tab rail no longer stretches its tabs to fill the column.
+- **Order panel inset.** YOUR ORDER sits inside the page instead of running into the window's edge.
+- **Auto-decline up to +$5,000** over a bird's value (was +$1,000).
+- **Employee cards.** Employees is cards three to a row: one per role to hire, one per employee. UPGRADES drops an
+  employee's card down to show each stat with its level squares and upgrade button.
 - **Offer settings in dollars.** Auto-accept is an offer amount, $1,000 to $10,000; auto-decline is measured from
   the bird's value, -$5,000 to +$1,000, OFF at $0. Both snap to $100. Older share-of-value settings reset to OFF.
 - **Choose which ages take offers.** OFFER SETTINGS has a chip per age (Poult to Prize); an age switched off gets no
