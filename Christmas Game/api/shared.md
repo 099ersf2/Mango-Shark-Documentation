@@ -36,7 +36,6 @@ The `ShowWhen` / `HideWhen` condition language ([Plot and upgrades](../PLOT.md#c
 | `AreaOf(instance)` | string | The area an instance on a plot belongs to (its area folder or `Area` attribute; else `TreeLot`) |
 | `AreaFolder(instance)` | Instance?, string? | The plot's area folder it is in, and that area's id |
 | `Problem(condition, area?)` | string? | Why a condition can't be read |
-| `Problem(condition)` | string? | Why a condition can't be read; nil when it's fine |
 
 ```lua
 local PlotRules = require(game.ReplicatedStorage.Modules.Shared.TreeLot.PlotRules)
@@ -44,6 +43,21 @@ local land = { Expansion = 2, Parking = 5, Hq = 2, Extras = { Lights = true } }
 
 print(PlotRules.Check("Parking>=5 & Lights", land)) -- true
 print(PlotRules.Problem("Cars>=2"))                  -- "Cars" isn't Expansion, Parking or Hq
+```
+
+## PlotLayout
+
+Finds things in a plot's folders ([how Lot1 is laid out](../PLOT.md#how-lot1-is-laid-out)).
+
+| Function | Returns | Does |
+| --- | --- | --- |
+| `FOLDERS` | `{ "TreeLot", "Shared" }` | The folders searched after the plot itself |
+| `Find(plot, name)` | Instance? | A child named `name` of the plot, else of `TreeLot`, else of `Shared` |
+| `Loose(plot)` | `{ Instance }` | The plot's children plus those of `TreeLot` and `Shared` (for loops over a plot's things) |
+
+```lua
+local PlotLayout = require(game.ReplicatedStorage.Modules.Shared.TreeLot.PlotLayout)
+local computer = PlotLayout.Find(workspace.Lots.Lot1, "Computer") -- Lot1.TreeLot.Computer
 ```
 
 ## DecorFit

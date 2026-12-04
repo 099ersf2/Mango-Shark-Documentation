@@ -120,6 +120,23 @@ starts, `Systems.TreeLot.Plot` fills each one with a copy of Lot1 moved by its O
 on every plot. To add a plot, add another such Folder. The hand-built Lot2 from before 2026-12-03 is kept in
 `ServerStorage.PlotBackup_2026_12_03`.
 
+## How Lot1 is laid out
+
+Each business has its own folder, so it is clear where a new thing goes:
+
+| Folder | Holds |
+| --- | --- |
+| `Shared` | Things every business uses: `Parking`, `Paths`, `Posts`, `Snow` |
+| `TreeLot` | The tree business: `LotExpansions`, `Fences`, `DropOffs`, `HouseFree`, `Regester`, `Computer`, `Radio`, the campfires, `FestiveLights`, `BusStopLot1` |
+| `PumpkinPatch` | The pumpkin patch (`PumkinPatch3`, `PumkinPatchFence`) |
+| `Cafe` | The Cafe building |
+| `Mall` | Empty, for the mall |
+
+`PumpkinPatch`, `Cafe` and `Mall` are area folders: hidden until that area is enabled and unlocked
+([Areas](AREAS.md)). Code finds things by name with `PlotLayout.Find(plot, name)` (the plot, then `TreeLot`, then
+`Shared`), so moving something between `TreeLot` and `Shared` needs no code change. Put new tree lot things in
+`TreeLot`, things for every business in `Shared`, and a business's own things in its folder.
+
 ## Gates
 
 People on foot use the gate nearest their parking space: the front gate (`Posts.PostFree`) or, once parking tier 6

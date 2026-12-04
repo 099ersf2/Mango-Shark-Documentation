@@ -22,7 +22,7 @@ Shipped species: **Pine** and **Birch** (Common, HQ 1, wholesale $20 / $28 / $40
 
 ## Areas
 
-`Content.Areas` and one module per area (`TreeLot`, `PumpkinPatch`, `Mall`). See [Areas](../AREAS.md).
+`Content.Areas` and one module per area (`TreeLot`, `PumpkinPatch`, `Cafe`, `Mall`). See [Areas](../AREAS.md).
 
 | Name | Meaning |
 | --- | --- |

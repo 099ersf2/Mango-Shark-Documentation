@@ -4,6 +4,14 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Lot1 sorted into folders.** Lot1's top level is now `Shared` (parking, paths, posts, snow), `TreeLot` (everything
+  for the tree business), `PumpkinPatch`, `Cafe` and `Mall`. Code finds things through `PlotLayout.Find`, so moving
+  them between folders needs no code change. The pumpkin patch fence moved from `Fences` into `PumpkinPatch`. See
+  [how Lot1 is laid out](PLOT.md#how-lot1-is-laid-out).
+- **Cafe area (switched off).** Opens once the tree lot is finished ($100,000); no upgrades or employees, the player
+  runs it. The Cafe building and the pumpkin patch now stay hidden until their areas are on and unlocked.
+- **Fixed: Lot2's bus stop.** The copied plot now finds its bus stop (`BusStopLot1` inside the copy).
+- **Decor checks every folder.** Where decor may stand now counts solids in `TreeLot` and `Shared` too.
 - **Areas: room for a pumpkin patch and a mall.** The plot now runs businesses as areas (`Content.Areas`): the Tree
   Lot, the Pumpkin Patch and the Mall (the last two switched off until they are filled in). Each has its own unlock,
   leveled upgrades (tracks), extras and staff cap, described in one file; the Land tab builds their cards and the
