@@ -113,7 +113,11 @@ placement, a click on PLACE is.
   server no longer sends toasts that repeat what a card already shows (a new order, a turkey offer).
 - The settings button is top right before play and hides on a lot (SETTINGS is a side tile there).
 - **Big windows:** the Lot Manager and Marketing have a `FillScreen` attribute (0.94 and 0.9): `Fit` scales them to
-  fill that share of the screen's width or height, whichever runs out first, instead of the usual scale.
+  fill that share of the screen's width or height, whichever runs out first, instead of the usual scale. On a
+  computer (no touch screen) that is times 0.8 (`PC_FILL`) and never more than the window's design size, so the menus
+  don't swamp a big monitor.
+- **Lists and their scrollbar:** every Lot Manager list has right padding of its scrollbar plus 8 px, so cards and the
+  Analytics chart's TREES / REVENUE buttons aren't cut off under it.
 
 ## Screens
 
@@ -163,11 +167,12 @@ Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile
 
 `Client.TreeLot.AreaTracker` checks every 0.3 seconds which area ([Areas](AREAS.md)) the player stands in: the
 bounds of the area's `Zone` folder on their plot (the Tree Lot's is `Lot1.TreeLot`), or an `AreaZone` part in it.
-The world streams in, so it measures again every 3 seconds. Walking into another area pops up `Lot.AreaPopup` at the
-top: the area's picture on a tile in its `Color` with a dark edge, and its name in big outlined letters, for 2.4
+The world streams in, so it measures again every 3 seconds. Walking into a *different* area pops up `Lot.AreaPopup`
+just under the toasts (so a toast never covers it); stepping off every area and back into the same one doesn't. It
+shows the area's picture on a tile in its `Color` with a dark edge, and its name in big outlined letters, for 2.4
 seconds. The bottom bar's area tile (`Actions.Area`, a copy of MARKETING) shows the same picture and name and opens
-that area's menu. Off every area it keeps the last one. The picture is the area's `Icon`: a turning model from
-`Assets.Models` (the Tree Lot's medium pine), an image, or an icon.
+that area's menu. Off every area it keeps the last one. The picture is the area's `Icon`, flat and still: an icon
+from the icon set (the Tree Lot's `tree`), an image (the Pumpkin Patch's white outline pumpkin), or a still model.
 
 ### Lot Manager
 
@@ -187,12 +192,14 @@ Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The he
 the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left, stretched to fill the whole column (its
 `UIListLayout.VerticalFlex = Fill`, 8 apart, 44 tall at least): Tree
 Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
-and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, a green `+#%` accept slider and a decline slider from -100% to +15% of the bird's value, OFF at 0%, red left of it and green right,
+and `PlayerUpgrades` pages); Birds has BIRDS / OFFER SETTINGS (the `Turkeys` and `BirdSettings` pages; OFFER SETTINGS has a TURKEYS / GEESE picker, age chips for which ages take offers, a green auto-accept slider from $1,000 to $10,000 and a decline slider from -$5,000 to +$1,000 of the bird's value, OFF at $0, red left of it and green right,
 [Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees' hire
 buttons say STAFF FULL or REGISTERS FULL (short enough to fit); the page title says to upgrade the HQ when staff is
 full. Pages have a title and no tip line. The order cart has no recent-orders list. Analytics has three groups (Today, All time, Your lot now; Your lot now also shows decor tip chance, line patience and car wait patience; the groups are 258 tall and the chart starts at 270) and a line chart of the last 7 days with
 axes, switchable between trees sold and revenue. Marketing has its own window ([Marketing](MARKETING.md#the-marketing-window)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
-lock.
+lock. Upgrade cards (Land, PLAYER, an area's cards and LOT UPGRADES) are tiles three to a row like Marketing's
+(`UIGridLayout`, cells a third wide and 220 tall; the `LandCard` template is laid out as a tile: name, three lines,
+a full-width buy button along the bottom).
 
 ### Decorate
 

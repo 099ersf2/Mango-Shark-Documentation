@@ -6,7 +6,9 @@ Turkeys roam the lot and are worth more the older they get.
 
     Current. Last verified: 2026-11-29 in Studio (buying, selling, an accepted offer); offer settings on 2026-12-02
     (an offer at 84% of value was taken automatically with auto-accept at 80%); separate turkey and goose rules
-    on 2026-12-03 (each kept its own values on the server and on screen). Ageing over long sessions is
+    on 2026-12-03 (each kept its own values on the server and on screen); dollar sliders and ages on 2026-12-03
+    (auto-accept $5,300 and auto-decline -$2,100 saved with Grown and Prize switched off; the server accepted a $6,000
+    offer, declined $800 on a $3,000 bird, left $2,500 alone, and ignored Grown turkeys). Ageing over long sessions is
     **not verified**.
 
 ## At a glance
@@ -16,8 +18,8 @@ Turkeys roam the lot and are worth more the older they get.
 | Runtime | Server: `Systems.TreeLot.Turkeys` (offers in `Systems.TreeLot.Customers`). Client: the Lot Manager's Birds tab, HUD offer cards |
 | Tuning | `Content.TreeLot.Turkeys`; how many: `Land.BASE_TURKEYS` + each expansion's `Turkeys` (`Plot.TurkeyCap`) |
 | Models | `Assets.Models.Turkeys.Turkey`, `GoldTurkey` |
-| Actions | `BuyTurkey`, `SellTurkey { Id }`, and `OfferAccept` / `OfferDecline` / `SetOfferRules { Kind, Accept, Decline }` for offers |
-| Saved | `save.OfferRules`: `{ Turkey = { Accept, Decline }, Goose = { Accept, Decline } }` (fractions of a bird's value; missing = off) |
+| Actions | `BuyTurkey`, `SellTurkey { Id }`, and `OfferAccept` / `OfferDecline` / `SetOfferRules { Kind, AcceptAt, DeclineBy, Ages }` for offers |
+| Saved | `save.OfferRules`: `{ Turkey = { AcceptAt, DeclineBy, Ages }, Goose = { ... } }` (dollars; missing = off; `Ages[stage] = false` = no offers for that age) |
 | Saved | `save.Turkeys`: `{ { Id, Age (minutes), Gold } }` |
 
 ## Growing up
@@ -47,23 +49,23 @@ Customers may come for a turkey instead of a tree (see [Customers](CUSTOMERS.md#
 
 ### Offer settings
 
-Birds → OFFER SETTINGS in the Lot Manager has a TURKEYS / GEESE picker and two sliders for the picked kind of bird.
-Each kind has its own rules, shared by everyone on the lot (`save.OfferRules`, sent with
-`SetOfferRules { Kind, Accept, Decline }` when a slider is let go):
+Birds → OFFER SETTINGS in the Lot Manager has a TURKEYS / GEESE picker, an **Offers for** row of age chips and two
+dollar sliders for the picked kind of bird. Each kind has its own rules, shared by everyone on the lot
+(`save.OfferRules`, sent with `SetOfferRules { Kind, AcceptAt, DeclineBy, Ages }` when a slider is let go or a chip
+is clicked):
 
-| Slider | Shows | Range | Does |
+| Setting | Shows | Range | Does |
 | --- | --- | --- | --- |
-| Auto-accept offers at or above | green `+130%` | OFF, then 15%–250% (`Turkeys.AUTO_ACCEPT`) | An offer this share of the bird's value or more is sold at once, with a toast ("Auto-sold a turkey for $802 (84% of its value)!") |
-| Auto-decline offers below | `-20%` in red, `+15%` in green | -100% to +15% vs the bird's value, OFF at 0% (shares 0%–115%, `Turkeys.AUTO_DECLINE`) | An offer under this share is turned down at once, with a toast |
+| Offers for | one chip per age (POULT … PRIZE), green = on | on by default | An age switched off gets no offers at all: customers come for another bird, or a tree. Use it for a bird you're saving to grow |
+| Auto-accept offers of at least | green `$5,300` | OFF, then $1,000–$10,000 (`Turkeys.ACCEPT_AT`) | An offer of this many dollars or more is sold at once, with a toast ("Auto-sold a turkey for $6,000!") |
+| Auto-decline offers under its value | `-$2,100` in red, `+$500` in green | -$5,000 to +$1,000 vs the bird's value, OFF at $0 (`Turkeys.DECLINE_BY`) | An offer under the bird's value plus this is turned down at once, with no toast |
 
-Auto-accept's number is the share of the bird's value (`+130%` = offers of 130% of its value or more). Auto-decline's
-number is above or below the bird's value (`-20%` = offers under 80% of its value, `0%` = under its value, `+15%`, the
-top, = under 115%); a saved decline above 115% counts as 115%. The decline slider's OFF is its 0% spot (the bird's
-value, marked with a tick), where the knob rests; the bar is red left of 0% and green right of it, and the fill runs
-from 0% to the knob in that side's color. A drag near 0% snaps to OFF, and a saved decline of exactly 100% is OFF. Auto-accept's OFF is all the way left. Values snap to 5%. If both match, the
-offer is accepted (`Turkeys.AutoDecision(rules, kind, amount, value)`). Any other offer shows ACCEPT and DECLINE as
-usual. The snapshot carries `OfferRules`. Saves from before 2026-12-03 have one flat `{ Accept, Decline }` for every
-bird; `Turkeys.RulesFor` still reads it, and the first change copies it to each kind.
+Auto-accept is a flat amount (OFF all the way left). Auto-decline is measured from the bird's value: `-$2,100` turns
+down offers more than $2,100 under it, `+$500` offers under value + $500. Its OFF is the $0 spot, marked with a tick;
+the bar is red left of it and green right. Values snap to $100 (`Turkeys.RULE_STEP`). If both match, the offer is
+accepted (`Turkeys.AutoDecision(rules, kind, amount, value)`); `Turkeys.Listens(rules, kind, stage)` says whether an
+age takes offers. Any other offer shows ACCEPT and DECLINE as usual. The snapshot carries `OfferRules`. Rules saved
+as shares of value (before 2026-12-03) are no longer read, so those lots start with both sliders OFF.
 
 ## Example
 

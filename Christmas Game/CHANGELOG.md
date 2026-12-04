@@ -4,6 +4,17 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Offer settings in dollars.** Auto-accept is an offer amount, $1,000 to $10,000; auto-decline is measured from
+  the bird's value, -$5,000 to +$1,000, OFF at $0. Both snap to $100. Older share-of-value settings reset to OFF.
+- **Choose which ages take offers.** OFFER SETTINGS has a chip per age (Poult to Prize); an age switched off gets no
+  offers, so a bird you're growing isn't bothered.
+- **No toast for a declined offer.** Auto-declines are quiet; auto-sold is "Auto-sold a turkey for $X!".
+- **Area popup.** Shows only when you walk into a different area, and sits under the toasts. Area pictures are flat
+  and still: a tree icon for the Tree Lot, an outline pumpkin for the Pumpkin Patch.
+- **Smaller menus on computers.** The Lot Manager and Marketing fill 80% of what they did and never exceed their
+  design size; phones are unchanged.
+- **Upgrades as a grid.** Upgrade cards are three to a row, like Marketing.
+- **Fixed: cut-off Analytics.** Lists leave room for their scrollbar, and the TREES / REVENUE buttons are wider.
 - **Where you are.** Walking into an area of the plot pops up its picture and name (a turning pine on a green tile:
   TREE LOT). A new tile in the bottom bar, after MARKETING, shows the area you're in and opens its menu: Employees,
   Upgrades, Birds and Analytics, each only for that area (`Client.TreeLot.AreaTracker`).

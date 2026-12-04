@@ -118,7 +118,9 @@ Each lot day picks one size of up to `HIGH_DEMAND_PICKS` species. Customers want
 
 When the lot has turkeys, a customer may come for one instead (`Turkeys.OFFER_CHANCE`): they walk up to it and offer
 `OFFER_RANGE` of its value. Accept or decline on the turkey's prompts or the HUD's offer card; it waits
-`OFFER_PATIENCE` seconds. An accepted offer is a 5★ review.
+`OFFER_PATIENCE` seconds. An accepted offer is a 5★ review. Birds whose age is switched off in the offer settings
+get no offers; when every bird is switched off, the customer shops for a tree instead. An auto-declined offer is
+turned down quietly (no toast).
 
 ## Customer cards
 

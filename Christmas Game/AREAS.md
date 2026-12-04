@@ -59,7 +59,7 @@ return {
 | `Extras` | `Id`, `Name`, `Text`, `Cost`, optional `Needs` and `Appeal` (lot appeal, like decor) |
 | `StaffCap(state)` | How many of this area's employees may work at once |
 | `Zone` | The plot folder that counts as standing in the area (default `Folder`). An `AreaZone` part inside sets it exactly |
-| `Icon` | The popup and area tile picture: `{ Model = "Trees.MPineTree" }` (under `Assets.Models`), `{ Image = "rbxassetid://..." }` or `{ Glyph = "sprout" }` |
+| `Icon` | The popup and area tile picture, flat and still: `{ Glyph = "tree" }` (an icon from the icon set), `{ Image = "rbxassetid://..." }` or `{ Model = "Trees.MPineTree" }` (under `Assets.Models`, shown still) |
 | `Color` | The popup tile's color |
 | `Menu` | The area tile's tabs, in order, from `"Employees"`, `"Upgrades"`, `"Birds"`, `"Analytics"`. Empty: no tile |
 
@@ -141,7 +141,7 @@ every other area at its starting state. Snapshots still carry `Land` (the Tree L
 
 1. Fill in its unlock, tracks, extras and staff cap; add its roles.
 2. Build its things in `Lot1.<Folder>` with `ShowWhen` / `HideWhen`.
-3. Give it an `Icon` (a model in `Assets.Models`), a `Color` and a `Menu`.
+3. Give it an `Icon` (a flat icon or image), a `Color` and a `Menu`.
 4. Set `Enabled = true`. UPGRADES shows an OPEN card; once open, walking in pops up its name and its area tile
    shows its track and extra cards.
 
