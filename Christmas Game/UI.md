@@ -131,12 +131,15 @@ SHOW / HIDE on the right of the title opens or folds them by hand. The boost bad
 timer, EXPRESS DELIVERY; [Shop](SHOP.md); and one per running ad, Phone, Online or TV, with its time left,
 paused while the lot is closed; clicking an ad badge opens Marketing) are bottom left, or on touch screens just under the HUD, lined up with its
 left edge (clear of the jump button). Top, between the offers/orders column and the HUD: DELIVERY ARRIVING countdown and
-toasts. Bottom: the DECORATE and MARKETING tiles (MARKETING has a phone drawn from frames; the icon set has no phone).
+toasts. Bottom: the DECORATE and MARKETING tiles (MARKETING has a phone drawn from frames; the icon set has no phone),
+then the area tile: the picture and name of the area you're in (TREE LOT), which opens that area's menu
+([Where you are](#where-you-are)).
 
 ### Side tiles and panels
 
 `Lot.SideMenu` (top left, while playing, a 2-wide grid): a burger button (three lines over HIDE, or SHOW when
-folded) and SETTINGS (opens the Settings window), then a gold SHOP tile and QUESTS, then DAILY and CO-OP. There is no MENU
+folded) and SETTINGS (opens the Settings window), then a gold SHOP tile and UPGRADES (the whole lot's upgrades), then
+QUESTS and DAILY, then CO-OP. UPGRADES is made by `Panels` from the QUESTS tile when it starts. There is no MENU
 tile any more: My Lots is MY LOTS in the Lot Manager's header, and the lot name is renamed from the pencil there. A red "!" marks something to claim. The burger folds the tiles away and back
 (`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
 tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
@@ -156,9 +159,31 @@ tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 
 Every panel is a `Client.Core.Menus` menu, so one is open at a time. A side tile (and the HUD's CO-OP pill) toggles: clicking it again closes its panel.
 
+### Where you are
+
+`Client.TreeLot.AreaTracker` checks every 0.3 seconds which area ([Areas](AREAS.md)) the player stands in: the
+bounds of the area's `Zone` folder on their plot (the Tree Lot's is `Lot1.TreeLot`), or an `AreaZone` part in it.
+The world streams in, so it measures again every 3 seconds. Walking into another area pops up `Lot.AreaPopup` at the
+top: the area's picture on a tile in its `Color` with a dark edge, and its name in big outlined letters, for 2.4
+seconds. The bottom bar's area tile (`Actions.Area`, a copy of MARKETING) shows the same picture and name and opens
+that area's menu. Off every area it keeps the last one. The picture is the area's `Icon`: a turning model from
+`Assets.Models` (the Tree Lot's medium pine), an image, or an icon.
+
 ### Lot Manager
 
-Opened at the lot's computer. Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The header shows
+One window, opened three ways, each with only some tabs (the badge top left says which):
+
+| Opened by | Badge | Tabs |
+| --- | --- | --- |
+| The tree lot's `PurchaseComputer` (prompt "Buy Trees & Decor") | BUY STOCK | Tree Supplier, Catalog |
+| The bottom bar's area tile | the area's name | its `Menu`: Employees, Upgrades, Birds, Analytics for the Tree Lot |
+| The UPGRADES side tile | LOT UPGRADES | Upgrades only: player upgrades for every area (Walk Speed), and an OPEN card per area not open yet |
+
+In an area's menu, Employees shows only that area's roles and staff and counts its own cap, and Upgrades shows only
+its own cards: LAND / PLAYER for the Tree Lot (PLAYER is Tree Quality, Order Reach and Patient Lines), UPGRADES for
+another area, without PLAYER when it has no player upgrades.
+
+Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The header shows
 the lot's name with a pencil to rename it, and MY LOTS (opens Your Lots). A rail of icon tabs on the left, stretched to fill the whole column (its
 `UIListLayout.VerticalFlex = Fill`, 8 apart, 44 tall at least): Tree
 Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`

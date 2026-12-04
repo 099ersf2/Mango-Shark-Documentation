@@ -4,6 +4,16 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Where you are.** Walking into an area of the plot pops up its picture and name (a turning pine on a green tile:
+  TREE LOT). A new tile in the bottom bar, after MARKETING, shows the area you're in and opens its menu: Employees,
+  Upgrades, Birds and Analytics, each only for that area (`Client.TreeLot.AreaTracker`).
+- **Purchase computer.** The tree lot's `PurchaseComputer` opens BUY STOCK: Tree Supplier and Catalog only.
+- **UPGRADES side tile.** Upgrades for the whole lot (Walk Speed) and an OPEN card for each area not open yet. Tree
+  Quality, Order Reach and Patient Lines moved to the Tree Lot's menu (Upgrades → PLAYER). Player upgrades have an
+  `Area` (none: whole lot).
+- **Marketing is for the whole plot.** Signs are saved in `save.Marketing.Signs` (moved from the Tree Lot's extras on
+  load) and their models go in `Lot1.Shared`; ads and signs count for every area.
+- **Bus stop moved to `Lot1.Shared`.**
 - **Lot1 sorted into folders.** Lot1's top level is now `Shared` (parking, paths, posts, snow), `TreeLot` (everything
   for the tree business), `PumpkinPatch`, `Cafe` and `Mall`. Code finds things through `PlotLayout.Find`, so moving
   them between folders needs no code change. The pumpkin patch fence moved from `Fences` into `PumpkinPatch`. See

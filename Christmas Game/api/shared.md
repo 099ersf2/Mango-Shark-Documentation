@@ -57,7 +57,7 @@ Finds things in a plot's folders ([how Lot1 is laid out](../PLOT.md#how-lot1-is-
 
 ```lua
 local PlotLayout = require(game.ReplicatedStorage.Modules.Shared.TreeLot.PlotLayout)
-local computer = PlotLayout.Find(workspace.Lots.Lot1, "Computer") -- Lot1.TreeLot.Computer
+local computer = PlotLayout.Find(workspace.Lots.Lot1, "PurchaseComputer") -- Lot1.TreeLot.PurchaseComputer
 ```
 
 ## DecorFit

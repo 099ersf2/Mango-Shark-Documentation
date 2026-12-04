@@ -24,7 +24,7 @@ roam the lot and sell for more as they grow. Upgrades grow the land, the parking
 
 1. **Pick a plot, then a lot.** The plot picker flies the camera over each plot; the lots panel lists the player's
    Solo and Co-op lots. See [Lots, saves and co-op](LOTS_AND_SAVES.md).
-2. **Order trees** at the lot's computer (Lot Manager → Tree Supplier). The truck brings them as bundles to the
+2. **Order trees** at the tree lot's purchase computer (BUY STOCK → Tree Supplier). The truck brings them as bundles to the
    drop-off bays. See [Supplier and delivery truck](SUPPLY.md).
 3. **Put trees out** from a bay anywhere on owned land, at any angle. Move them later. See
    [Trees and bays](TREES.md).

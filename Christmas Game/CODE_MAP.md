@@ -52,7 +52,8 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Saves` | Plot picker, lots panel, popups | [Lots, saves and co-op](LOTS_AND_SAVES.md#the-menus-before-play) |
 | `Hud` | Cash, rating, status, co-op, day, weather, High Demand, orders, offers, delivery countdown, toasts | [UI](UI.md#hud) |
 | `Panels` | Side tiles, Menu, Quests, Daily Rewards, Co-op panels | [UI](UI.md#side-tiles-and-panels) |
-| `Manager` | The Lot Manager at the computer: supplier, catalog, pricing, employees, land, turkeys, analytics | [UI](UI.md#lot-manager) |
+| `Manager` | The Lot Manager: the shop at the purchase computer, an area's menu, and the whole lot's upgrades | [UI](UI.md#lot-manager) |
+| `AreaTracker` | Which area the player is in: the popup and the bottom bar's area tile | [UI](UI.md#where-you-are) |
 | `Carry` | Planting and moving trees (the green/red ghost), carrying orders | [Trees and bays](TREES.md) |
 | `Decorate` | Decorate mode | [Decor](DECOR.md) |
 | `Aim` | Where the player points on the ground (mouse, or in front of the character) | [Trees and bays](TREES.md) |

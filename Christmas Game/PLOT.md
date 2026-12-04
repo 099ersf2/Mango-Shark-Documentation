@@ -43,7 +43,7 @@ land and parking the one before opened.
   the side gate (`Posts.Post1`, and fence pieces named `RemovesSlot5`). `Paths.UnlockLot<N>` appears with parking
   lot N.
 - **HQ levels 2–4** replace the plot's `HouseFree` with the owner's `House1/2/3`; each brings its own registers
-  (one checkout station each) and computer.
+  (one checkout station each) and computer (`Computer`), which takes over from `PurchaseComputer`.
 - **Extra upgrades** (`Land.Extras`) are anything else the Land tab sells. See below.
 
 The Land tab shows a locked upgrade as **LOCKED: NEEDS HQ N** with a red line naming the HQ; the server refuses it
@@ -126,8 +126,8 @@ Each business has its own folder, so it is clear where a new thing goes:
 
 | Folder | Holds |
 | --- | --- |
-| `Shared` | Things every business uses: `Parking`, `Paths`, `Posts`, `Snow` |
-| `TreeLot` | The tree business: `LotExpansions`, `Fences`, `DropOffs`, `HouseFree`, `Regester`, `Computer`, `Radio`, the campfires, `FestiveLights`, `BusStopLot1` |
+| `Shared` | Things every business uses: `Parking`, `Paths`, `Posts`, `Snow`, `BusStopLot1`, marketing signs |
+| `TreeLot` | The tree business: `LotExpansions`, `Fences`, `DropOffs`, `HouseFree`, `Regester`, `PurchaseComputer` (opens the shop: trees and decor), `Radio`, the campfires, `FestiveLights` |
 | `PumpkinPatch` | The pumpkin patch (`PumkinPatch3`, `PumkinPatchFence`) |
 | `Cafe` | The Cafe building |
 | `Mall` | Empty, for the mall |
