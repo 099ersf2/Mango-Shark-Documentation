@@ -65,3 +65,10 @@ State.Action("Break", { Id = staffId, On = true })   -- false: back to work
 ```
 
 `snapshot.Staff` lists every employee with their stats, status text, `Stamina`, `Cold`, `OnBreak` and `Held`.
+
+## Employees for other areas
+
+A role with `Area = "<Id>"` works in that [area](AREAS.md): it can be hired once the area is open, counts against
+that area's own staff cap (the Tree Lot's cap counts only tree roles), and spawns at the area's `StaffSpot` part.
+Its work comes from `Staff.AddJob(roleId, fn)`; with none it waits at its spot. See
+[Areas: employees](AREAS.md#employees).

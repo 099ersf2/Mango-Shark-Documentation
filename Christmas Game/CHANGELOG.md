@@ -4,6 +4,21 @@ Every change, newest first.
 
 ## 2026-12-03
 
+- **Areas: room for a pumpkin patch and a mall.** The plot now runs businesses as areas (`Content.Areas`): the Tree
+  Lot, the Pumpkin Patch and the Mall (the last two switched off until they are filled in). Each has its own unlock,
+  leveled upgrades (tracks), extras and staff cap, described in one file; the Land tab builds their cards and the
+  server their purchases (`UnlockArea`, `BuyAreaLevel`, `BuyExtra { Area }`). See [Areas](AREAS.md).
+- **Saves per area.** Progress is saved in `save.Areas`. Older saves convert when they load: `save.Land` becomes
+  `save.Areas.TreeLot`, and the old table is kept as `save.LandBackup`.
+- **Area-aware ShowWhen / HideWhen.** Inside an area's folder, rules name that area's tracks and extras
+  (`Size>=2`, `HayMaze`); `TreeLot.Hq>=3` and `PumpkinPatch` (unlocked) work anywhere. An area's folder is hidden
+  until it is unlocked.
+- **One plot template.** Lot1 is the plot you build; Lot2 is now an empty folder (`CopyOf = "Lot1"`, `Offset`)
+  filled with a copy of Lot1 when the server starts, so Lot2 gains the Cafe and pumpkin patch it was missing. The old
+  Lot2 is in `ServerStorage.PlotBackup_2026_12_03`.
+- **Staff per area.** Roles can have an `Area` and `Needs`; each area has its own staff cap. Other systems give a
+  role its work with `Staff.AddJob`; a role without one waits at its area's `StaffSpot`. Unknown roles no longer
+  fall into the Lot Worker's job.
 - **Decline slider centered on 0%.** OFF is now the 0% spot (the bird's value, with a tick), where the knob rests.
   Left of it the bar is red (decline offers under value), right of it green (up to +15%), and the fill runs from 0% to
   the knob in that color.

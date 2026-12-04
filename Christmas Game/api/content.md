@@ -20,6 +20,21 @@ Data modules in `ReplicatedStorage.Content.TreeLot`. Change numbers here, not in
 
 Shipped species: **Pine** and **Birch** (Common, HQ 1, wholesale $20 / $28 / $40).
 
+## Areas
+
+`Content.Areas` and one module per area (`TreeLot`, `PumpkinPatch`, `Mall`). See [Areas](../AREAS.md).
+
+| Name | Meaning |
+| --- | --- |
+| `List` | Every enabled area, by `Order` |
+| `Get(id)` | An area (enabled or not) or nil |
+| `State(save, id)` / `Ensure(save, id)` | An area's saved state (read; or made and stored) |
+| `Unlocked(save, id)`, `Level(save, id, track)` | Progress, from a save or snapshot |
+| `Track(area, id)`, `Extra(area, id)` | One track or extra |
+| `AreaOfRole(role)`, `StaffCap(save, id)` | A Staff role's area; that area's staff cap |
+| `Default(id)`, `Upgrade(save)` | A fresh state; converts `save.Land` to `save.Areas` |
+| Area fields | `Id, Name, Order, Enabled, Folder, Unlock = { Cost, Needs?, Text }, Tracks = { { Id, Name, Start, Levels, Custom? } }, Extras, StaffCap(state)` |
+
 ## Land
 
 | Member | Meaning |

@@ -48,7 +48,9 @@ Send with `State.Action(name, args)` (client); handle with `LotService.Action(na
 | `CarryDone` | | Display |
 | `SellBack` | `{ Bay }` | Display |
 | `BuyExpansion` / `BuyParking` / `UpgradeHq` | | Plot |
-| `BuyExtra` | `{ Id }` | Plot |
+| `BuyExtra` | `{ Id, Area? }` (no Area = Tree Lot) | Plot |
+| `UnlockArea` | `{ Area }` | Plot |
+| `BuyAreaLevel` | `{ Area, Track }` | Plot |
 | `BuySign` | `{ Id }` | Marketing (a sign from `Content.TreeLot.Marketing.Signs`) |
 | `BuyAd` | `{ Id }` | Marketing (runs or adds time to an ad) |
 | `Hire` | `{ Role }` | Staff |

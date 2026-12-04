@@ -31,7 +31,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | --- | --- | --- |
 | `LotService` | Opens lots on plots, co-op, hooks, actions, snapshots, money, reviews, rating, saving, following friends | [Lots, saves and co-op](LOTS_AND_SAVES.md) |
 | `SaveStore` | Lot saves, player lot lists and co-op codes in DataStore `TreeLotSaves_v1`, with a session lock | [Lots, saves and co-op](LOTS_AND_SAVES.md) |
-| `Plot` | Land, fences, parking, HQ models, gates, `ShowWhen`/`HideWhen`, slots, parking spaces, the road, the truck's route, weather, upgrade actions | [Plot and upgrades](PLOT.md) |
+| `Plot` | Plot copies of Lot1, land, fences, parking, HQ models, gates, `ShowWhen`/`HideWhen`, area folders, slots, parking spaces, the road, the truck's route, weather, upgrade and area actions | [Plot and upgrades](PLOT.md), [Areas](AREAS.md) |
 | `Display` | Trees on the lot, bays, planting, moving, carrying, prices, selling back | [Trees and bays](TREES.md) |
 | `Supply` | Supplier stock, orders, the delivery truck | [Supplier and delivery truck](SUPPLY.md) |
 | `Customers` | Customers and families, wants, the line, checkout, delivery, reviews, High Demand, turkey offers | [Customers](CUSTOMERS.md) |
@@ -85,7 +85,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Land` | Expansions, parking tiers, HQ levels and needs, extra upgrades, placement rules |
 | `Economy` | Start cash, day length, supplier, truck, reviews and rating effects, appeal, lot modes and limits |
 | `Customers` | Spawning, budgets, patience, High Demand, settling, families, rich customers, traffic, colours, names, speech |
-| `Staff` | Roles, stats, upgrade costs, looks, names |
+| `Staff` | Roles (each with an optional `Area`), stats, upgrade costs, looks, names |
 | `Turkeys` | Stages, values, gold turkeys, offers, wandering |
 | `Decor` | Catalog items, appeal |
 | `Quests` | Quest pool, goals and rewards, bonus, daily rewards |

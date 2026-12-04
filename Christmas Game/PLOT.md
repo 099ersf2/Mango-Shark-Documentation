@@ -1,7 +1,9 @@
 # Plot and upgrades
 
 The plot itself: what is built on it for the lot's upgrades, where trees may stand, where cars park, which gate
-people use, the road, and the weather. Everything is read from the plot's own parts, so all four plots work the same.
+people use, the road, and the weather. Everything is read from the plot's own parts. Lot1 is the one plot you build;
+the others are copies of it ([one plot template](#one-plot-template)). Other businesses on the plot (pumpkin patch,
+mall) are [areas](AREAS.md).
 
 !!! info "Status"
 
@@ -16,7 +18,8 @@ people use, the road, and the weather. Everything is read from the plot's own pa
 | Runtime | Server: `Systems.TreeLot.Plot`. Shared: `Shared.TreeLot.PlotRules`. Client: the Land tab of `Client.TreeLot.Manager` |
 | Tuning | `Content.TreeLot.Land` |
 | Plot parts | `Workspace.Lots.LotN`: `LotExpansions`, `Fences`, `Parking`, `Paths`, `Posts`, `DropOffs`, `HouseFree`, `Regester`, `Computer` |
-| Actions | `BuyExpansion`, `BuyParking`, `UpgradeHq`, `BuyExtra { Id }` |
+| Actions | `BuyExpansion`, `BuyParking`, `UpgradeHq`, `BuyExtra { Id, Area? }`, `UnlockArea { Area }`, `BuyAreaLevel { Area, Track }` ([Areas](AREAS.md)) |
+| Save | `save.Areas.TreeLot = { Expansion, Parking, Hq, Extras }` (was `save.Land`, kept as `LandBackup`) |
 
 ## Upgrades
 
@@ -65,6 +68,11 @@ No code needed. Build the thing anywhere inside a plot and give it a String attr
 | `Lights` | the extra upgrade `Lights` is bought |
 | `!Lights` | it isn't |
 | `Expansion>=2 & Hq>=2` | both |
+| `PumpkinPatch` | that area is unlocked |
+| `TreeLot.Hq>=3`, `PumpkinPatch.HayMaze` | another area's track or extra |
+
+Bare names mean the area the thing is in: inside an area's folder (`Lot1.PumpkinPatch`) that area's tracks and
+extras, everywhere else the Tree Lot's. See [Areas](AREAS.md#placing-things-that-come-and-go).
 
 Join checks with a vertical bar for "either": `Parking>=6 | Hq>=4`. `&` binds tighter than the bar, so
 `A | B & C` means A, or both B and C.
@@ -72,8 +80,8 @@ Join checks with a vertical bar for "either": `Parking>=6 | Hq>=4`. `&` binds ti
 - It works on a part, a model or a folder; everything inside follows. Hidden things go see-through, can't be
   touched or walked into, and their lights, particles and prompts switch off.
 - These rules sit on top of the built-in ones: what they hide stays hidden whatever else would show it.
-- A typo prints a warning naming the object, for example `"Cars" isn't Expansion, Parking or Hq`.
-- Each plot is its own copy: add the thing to all four.
+- A typo prints a warning naming the object, for example `"Cars" isn't one of TreeLot's tracks (Expansion, Parking, Hq)`.
+- Build it in Lot1 only: the other plots are copies of it.
 
 !!! example "Swap a sign when the HQ grows"
 
@@ -81,7 +89,7 @@ Join checks with a vertical bar for "either": `Parking>=6 | Hq>=4`. `&` binds ti
 
 ### Extra upgrades
 
-One line in `Land.Extras` makes a card in the Land tab, saves the purchase in `save.Land.Extras[Id]` and changes the
+One line in `Land.Extras` makes a card in the Land tab, saves the purchase in `save.Areas.TreeLot.Extras[Id]` and changes the
 plot through the attributes above.
 
 ```lua
@@ -103,6 +111,14 @@ Land.Extras = {
 | `Appeal` | Lot appeal it adds, like decor ([Customers](CUSTOMERS.md#budgets-and-appeal)) |
 
 The shipped example is **Festive Lights**: 144 bulbs per plot in a `FestiveLights` folder tagged `ShowWhen = "Lights"`.
+
+## One plot template
+
+`Workspace.Lots.Lot1` is the plot you build. Every other plot (`Lot2`...) is an empty Folder with two attributes:
+`CopyOf = "Lot1"` and `Offset` (a Vector3, how far it sits from Lot1; Lot2's is 295.25, 0, 0). When the server
+starts, `Systems.TreeLot.Plot` fills each one with a copy of Lot1 moved by its Offset, so anything placed in Lot1 is
+on every plot. To add a plot, add another such Folder. The hand-built Lot2 from before 2026-12-03 is kept in
+`ServerStorage.PlotBackup_2026_12_03`.
 
 ## Gates
 
@@ -141,12 +157,13 @@ local Plot = require(game.ServerScriptService.Modules.Systems.TreeLot.Plot)
 local PlotRules = require(game.ReplicatedStorage.Modules.Shared.TreeLot.PlotRules)
 
 print(Plot.Storage(lot), Plot.TurkeyCap(lot), Plot.Hq(lot).Name)
-print(PlotRules.Check("Parking>=5 & Lights", lot.Save.Land))
+print(PlotRules.Check("Parking>=5 & Lights", lot.Save))
+print(PlotRules.Check("Size>=1", lot.Save, "PumpkinPatch")) -- bare names in another area
 print(PlotRules.Problem("Parkng>=5")) -- why it can't be read
 ```
 
 ## Verify changes
 
-1. Tag something `ShowWhen = "Hq>=2"` on all plots and play: it is hidden on a level-1 lot.
+1. Tag something `ShowWhen = "Hq>=2"` in Lot1 and play: it is hidden on a level-1 lot, on every plot.
 2. For a quick look at a bought state, mark it on your own test lot's save from a playtest server
-   (`save.Land.Extras.<Id> = true`), then open the lot.
+   (`save.Areas.TreeLot.Extras.<Id> = true`), then open the lot.

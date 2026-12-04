@@ -31,8 +31,11 @@ The `ShowWhen` / `HideWhen` condition language ([Plot and upgrades](../PLOT.md#c
 
 | Function | Returns | Does |
 | --- | --- | --- |
-| `Check(condition, land)` | boolean | Evaluates a condition against `save.Land` (`{ Expansion, Parking, Hq, Extras }`) |
-| `Shown(instance, land)` | boolean | An instance's `ShowWhen` and `HideWhen` together |
+| `Check(condition, progress, area?)` | boolean | Evaluates a condition against a save or snapshot; bare names mean `area` (default `TreeLot`). An older bare Tree Lot state still works |
+| `Shown(instance, progress)` | boolean | An instance's `ShowWhen` and `HideWhen` together, in the instance's own area |
+| `AreaOf(instance)` | string | The area an instance on a plot belongs to (its area folder or `Area` attribute; else `TreeLot`) |
+| `AreaFolder(instance)` | Instance?, string? | The plot's area folder it is in, and that area's id |
+| `Problem(condition, area?)` | string? | Why a condition can't be read |
 | `Problem(condition)` | string? | Why a condition can't be read; nil when it's fine |
 
 ```lua

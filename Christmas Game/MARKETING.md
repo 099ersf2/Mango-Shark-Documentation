@@ -21,7 +21,7 @@ more cars and bus shoppers).
 | Runtime | Server: `Systems.TreeLot.Marketing` (purchases, ad timers), `Systems.TreeLot.Customers` (people, walk-ins). Client: `Client.TreeLot.Marketing` (the window), `Client.TreeLot.Boosts` (ad badges) |
 | Tuning | `Content.TreeLot.Marketing` |
 | Actions | `BuySign { Id }`, `BuyAd { Id }` |
-| Save | Signs: `save.Land.Extras[id] = true`. Ads: `save.Marketing.Ads[id] = seconds left` |
+| Save | Signs: `save.Areas.TreeLot.Extras[id] = true`. Ads: `save.Marketing.Ads[id] = seconds left` |
 | Snapshot | `Marketing = { Ads = { [id] = seconds left }, Bonus = { Foot, WalkIn, Customers, Bus } }` |
 
 ## People on the sidewalk
@@ -66,7 +66,7 @@ car, so no delivery score) and counts as served.
 | TV Ads | ad, 5 min | $3,000 × HQ sales bonus | 3 | +100% | +15 | +100% | +3 |
 
 - Everything owned and running adds up (`Marketing.Bonus(save)`).
-- **Signs** are bought once. They are saved in `save.Land.Extras`, so a sign model anywhere in the plot with the
+- **Signs** are bought once. They are saved in `save.Areas.TreeLot.Extras`, so a sign model anywhere in the plot with the
   attribute `ShowWhen = "<Id>"` (for example `ShowWhen = "Billboard"`) shows once it is bought, like
   [extra upgrades](PLOT.md#extra-upgrades). There are no sign models yet: the signs work without one.
 - **Ads** count down only while the lot is open. Buying a running ad **stacks**: it adds its time again, up to
@@ -91,7 +91,7 @@ The MARKETING tile (a phone, beside DECORATE at the bottom of the screen) opens 
 ## Examples
 
 Add a sign: add an entry to `Marketing.Signs` (`Id`, `Name`, `Cost`, `Hq`, `Text`, `Foot`, `WalkIn`, `Customers`,
-`Bus`), then build its model in each plot with `ShowWhen = "<Id>"`.
+`Bus`), then build its model in Lot1 with `ShowWhen = "<Id>"`.
 
 Make walk-ins more common: raise `WALK_IN_CHANCE` or lower `PEDESTRIAN_GAP`.
 

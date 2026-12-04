@@ -1,0 +1,136 @@
+# Areas: more businesses on one plot
+
+The plot can run several businesses side by side: the **Tree Lot**, the **Pumpkin Patch** and the **Mall**. Each is
+an *area* with its own unlock, upgrades, extras and employees, all on the same plot and the same save, with shared
+cash.
+
+!!! info "Status"
+
+    New 2026-12-03. Verified in Studio: older saves convert (land kept, old copy as `LandBackup`), a new lot gets
+    every area, Lot2 is built as a copy of Lot1 (2,084 parts, offset exactly 295.25), a disabled area's folder is
+    hidden, and the rule language passes its checks (area-local names, `TreeLot.Hq>=2`, area unlocked, typos warned).
+    With the pumpkin patch switched on for a test (then off again): `UnlockArea` showed its folder on that plot only,
+    `BuyAreaLevel` showed a part tagged `ShowWhen = "Size>=1"`, and a level whose `Needs` wasn't met was refused.
+    **Not verified yet:** the Land tab's area cards and an area role's hire on screen.
+
+## At a glance
+
+| Concern | Details |
+| --- | --- |
+| Content | `ReplicatedStorage.Content.Areas` (registry) and one ModuleScript per area under it: `TreeLot`, `PumpkinPatch`, `Mall` |
+| Save | `save.Areas[AreaId] = { Unlocked, <track> = level, Extras = { [id] = true } }` |
+| Plot | `Workspace.Lots.Lot1` is the template. An area's things live in its folder there (`Lot1.PumpkinPatch`) |
+| Rules | `ShowWhen` / `HideWhen` ([Plot and upgrades](PLOT.md#changing-the-plot-for-upgrades)), area-aware |
+| Staff | Roles in `Content.TreeLot.Staff` with `Area = "<Id>"`; each area has its own staff cap |
+| Actions | `UnlockArea { Area }`, `BuyAreaLevel { Area, Track }`, `BuyExtra { Area, Id }` |
+| UI | Upgrades → LAND lists every enabled area's cards; Employees shows each role with its area |
+
+## How an area is described
+
+One ModuleScript per area under `Content.Areas`. Nothing else needs to change to add one.
+
+```lua
+-- Content.Areas.PumpkinPatch
+return {
+	Id = "PumpkinPatch",          -- save key; never rename
+	Name = "Pumpkin Patch",
+	Order = 2,                    -- where it sits in lists
+	Enabled = false,              -- true puts it in the game
+	Folder = "PumpkinPatch",      -- its folder in Lot1
+	Unlock = { Cost = 25000, Needs = "TreeLot.Hq>=2", Text = "Open a pumpkin patch beside the tree lot." },
+	Tracks = {                    -- upgrades bought one level at a time
+		{ Id = "Size", Name = "Patch Size", Start = 0, Levels = {
+			{ Name = "More Rows", Cost = 8000, Text = "More room for pumpkins." },
+			{ Name = "Back Field", Cost = 20000, Needs = "TreeLot.Hq>=3" },
+		} },
+	},
+	Extras = {                    -- one-off upgrades
+		{ Id = "HayMaze", Name = "Hay Maze", Cost = 12000, Needs = "Size>=1", Appeal = 10, Text = "..." },
+	},
+	StaffCap = function(state) return 2 + 2 * (state.Size or 0) end,
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `Unlock` | Price, an optional `Needs` rule and card text. Leave it out for an area that is open from the start |
+| `Tracks` | Level N means levels 1..N are bought. `Start` is the level a new lot has (0 for most) |
+| `Levels[i]` | `Name`, `Cost`, optional `Needs` and `Text`; any other fields are yours to read in code |
+| `Extras` | `Id`, `Name`, `Text`, `Cost`, optional `Needs` and `Appeal` (lot appeal, like decor) |
+| `StaffCap(state)` | How many of this area's employees may work at once |
+
+The Tree Lot is an area too (`Content.Areas.TreeLot`): its tracks are the existing expansions, parking and HQ
+(`Content.TreeLot.Land`, marked `Custom` because the Land tab buys them with their own actions), its extras are
+`Land.Extras`, and its staff cap is the HQ's `Staff`.
+
+## Placing things that come and go
+
+Build in **Lot1 only**; every other plot is a copy made when the server starts ([one template](PLOT.md#one-plot-template)).
+
+1. Put the area's things anywhere inside its folder (`Lot1.PumpkinPatch`). The whole folder stays hidden until the
+   area is unlocked.
+2. Give a part, model or folder a String attribute:
+    - `ShowWhen = "Size>=2"`: there from Patch Size level 2.
+    - `ShowWhen = "HayMaze"`: there once the Hay Maze extra is bought.
+    - `HideWhen = "Size>=1"`: the old fence that goes when the first upgrade is bought.
+3. Inside an area's folder, bare names mean that area. Name another area to look at it: `TreeLot.Hq>=3`,
+   `PumpkinPatch.HayMaze`. An area's id alone means "unlocked": `ShowWhen = "Mall"`.
+
+Things outside any area folder belong to the Tree Lot, so `Hq>=2` there still means the tree lot's HQ. A typo
+prints a warning naming the object, for example `"Sise" isn't one of PumpkinPatch's tracks (Size)`.
+
+## Employees
+
+Add a role to `Content.TreeLot.Staff.Roles` with `Area = "PumpkinPatch"` and add it to `ROLE_ORDER`:
+
+```lua
+PumpkinPicker = {
+	Name = "Pumpkin Picker", Area = "PumpkinPatch", Needs = "Size>=1",
+	Handles = "Picks pumpkins and stocks the stand",
+	Hire = 1500, UpgradeBase = 700,
+	Stats = {
+		{ Id = "Speed", Name = "Speed", Text = "Walk speed", Base = 10, PerLevel = 2 },
+		{ Id = "Stamina", Name = "Cold resistance", Text = "Jobs before warming up", Base = 8, PerLevel = 3 },
+		{ Id = "Recovery", Name = "Warm-up", Text = "Seconds to warm up", Base = 30, PerLevel = -4 },
+	},
+},
+```
+
+- Hiring checks the area is open, the role's `Needs`, and that area's own `StaffCap`. The Tree Lot's cap counts only
+  tree roles.
+- They spawn at a part named `StaffSpot` inside the area's folder (else the lot's staff spot).
+- Hiring, firing, stat upgrades, looks and the cold meter work as they are. What they *do* is code: a system calls
+  `Staff.AddJob("PumpkinPicker", function(lot, member) ... end)` and loops while `Staff.Alive(lot, member)`,
+  calling `Staff.BreakIfAsked` and `Staff.SpendStamina` between jobs. A role with no job waits at its spot.
+
+## Reacting in code
+
+`Systems.TreeLot.Plot` runs these LotService hooks after a purchase, so a pumpkin system can react:
+
+| Hook | Arguments |
+| --- | --- |
+| `AreaUnlocked` | `lot, areaId` |
+| `AreaLevel` | `lot, areaId, trackId, level` |
+| `AreaExtra` | `lot, areaId, extraId` |
+
+Read progress with `Content.Areas`: `Areas.Unlocked(save, id)`, `Areas.Level(save, id, track)`,
+`Areas.State(save, id).Extras`. These take a save or a snapshot.
+
+## Saves
+
+`save.Areas` holds every area's progress. Saves from before areas had `save.Land`; when one loads,
+`Areas.Upgrade` copies it to `save.Areas.TreeLot`, keeps the old table untouched as `save.LandBackup`, and adds
+every other area at its starting state. Snapshots still carry `Land` (the Tree Lot's state) for the client, and
+`Areas` for all of them.
+
+## Switching an area on
+
+1. Fill in its unlock, tracks, extras and staff cap; add its roles.
+2. Build its things in `Lot1.<Folder>` with `ShowWhen` / `HideWhen`.
+3. Set `Enabled = true`. The Land tab shows an OPEN card, then its track and extra cards.
+
+## Verify changes
+
+1. Play, open a test lot: the area's folder is hidden on every plot.
+2. Open the area from Upgrades → LAND, buy a level: things tagged for it appear on that plot only.
+3. Hire one of its roles: it walks to the area's `StaffSpot`.

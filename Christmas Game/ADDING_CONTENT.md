@@ -23,18 +23,34 @@ Old saves get its fair price automatically. Never rename an `Id`.
 ## A land, parking or HQ level
 
 Add an entry to `Land.Expansions`, `Land.Parking` or `Land.Hq` with the same fields as its neighbours, and build its
-parts in every plot with the names it lists. Give expansions and parking tiers an `Hq`. See
+parts in Lot1 (the plot template) with the names it lists. Give expansions and parking tiers an `Hq`. See
 [Plot and upgrades](PLOT.md#upgrades).
 
 ## An extra upgrade
 
-One line in `Land.Extras`, then tag what it adds `ShowWhen = "<Id>"` in every plot.
+One line in `Land.Extras`, then tag what it adds `ShowWhen = "<Id>"` in Lot1.
 See [Extra upgrades](PLOT.md#extra-upgrades).
 
 ## Something that appears or goes with an upgrade
 
 Give it a `ShowWhen` or `HideWhen` attribute. See
 [Changing the plot for upgrades](PLOT.md#changing-the-plot-for-upgrades).
+
+## A new business area (pumpkin patch, mall)
+
+One ModuleScript under `Content.Areas` with its unlock, tracks, extras and staff cap, a folder for it in Lot1, and
+`Enabled = true`. See [Areas](AREAS.md).
+
+## An upgrade or extra for an area
+
+A level in the area's `Tracks` or an entry in its `Extras`; the Land tab card and the purchase come with it. Tag what
+it adds inside the area's folder, e.g. `ShowWhen = "Size>=2"`. See
+[Placing things that come and go](AREAS.md#placing-things-that-come-and-go).
+
+## An employee for an area
+
+A role in `Content.TreeLot.Staff` with `Area = "<Id>"`, and its job through `Staff.AddJob`. See
+[Areas: employees](AREAS.md#employees).
 
 ## A decoration
 
