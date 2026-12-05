@@ -202,8 +202,8 @@ then the area tile: the picture and name of the area you're in (TREE LOT), which
 
 ### Side tiles and panels
 
-`Lot.SideMenu` (top left, while playing, a 2-wide grid): the burger button first, at the very top (three lines
-over HIDE, or SHOW when folded), and SETTINGS (opens the Settings window), then a gold SHOP tile and UPGRADES (the whole lot's upgrades), then
+`Lot.SideMenu` (top left, while playing, two columns of 76 px tiles, 160 wide; `Hud.SIDE_WIDE`): HIDE and SETTINGS
+on the first row (the burger shows three lines over HIDE, or SHOW when folded; SETTINGS opens the Settings window), then a gold SHOP tile and UPGRADES (the whole lot's upgrades), then
 QUESTS and DAILY, then CO-OP. UPGRADES is made by `Panels` from the QUESTS tile when it starts. There is no MENU
 tile any more: Your Lots opens from the plot picker (there is no MY LOTS button), and the lot name is renamed from the pencil there. A red "!" marks something to claim. The burger folds the tiles away and back
 (`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
@@ -259,7 +259,7 @@ here yet" when empty) shows a card per employee; **Hire staff** (HIRE STAFF open
 the window or another tab goes back to Your team) shows a card per role to hire (`HireRow`: name, what they handle, a
 full-width HIRE button with its icon beside the words). Both are cards three to a row (a wrapping `UIListLayout`, so
 rows can differ in height). The employee cards
-(`StaffCard`: name box, role, status, cold meter, look picker, WARM UP and LET GO, and UPGRADES). UPGRADES drops the
+(`StaffCard`: name box, role, status, cold meter, BREAK and FIRE side by side (no LOOK button), and UPGRADES). UPGRADES drops the
 card down to show each stat (`StatRow`: name, value, the level squares and its own upgrade button), making that card
 longer than the rest; HIDE UPGRADES folds it back (`STAFF_TOP` 246, `STAT_ROW` 100 per stat). Hire buttons say STAFF
 FULL or REGISTERS FULL; the page title says to upgrade the HQ when staff is full. Pages have a title and no tip line. The order cart (YOUR ORDER) is a card inside the page, 8 px in
@@ -298,11 +298,13 @@ The plot picker, the lots panel and the popup: [Lots, saves and co-op](LOTS_AND_
 - **Invite** (`Lot.InvitePopup`): the same card with a red gift badge, "Duo Invite" (2 players), "Co-op Invite" or
   "Your team needs you", and NO THANKS / ACCEPT (`Client.TreeLot.Invites`).
 - **Now entering** (`Client.TreeLot.AreaTracker`): a dark pill with a gold edge and a snow cap, the area's round tile,
-  a gold NOW ENTERING caption and the area's name; it grows with the name. It shows at the top of the screen, where
-  the toasts are.
-- **Toasts** (`Client.TreeLot.Hud`): a gold edge on every toast (the badge keeps the kind's color); "+n more" has a
+  a gold NOW ENTERING caption and the area's name; it grows with the name. It shows at the very top of the screen,
+  centered.
+- **Toasts** (`Client.TreeLot.Hud`): 34 px tall pills with 14 px text and a 22 px badge; a gold edge on every toast (the badge keeps the kind's color); "+n more" has a
   dashed gold border drawn from strips, so it needs no image.
-- **YOUR RATING** (`Lot.RatingInfo`, opened from the HUD's rating row): one row per rating part with its stars.
+- **YOUR RATING** (`Lot.RatingInfo`, opened from the HUD's rating row): one row per rating part with its stars. It
+  opens just left of the HUD panel, level with its top, so it never covers the HUD.
+- **Delivery arriving** (`Lot.Delivery`): a plain dark pill with a gold edge (`ArtSkip`, no Figma art behind it).
 - **Staff and customer card** (`Lot.Inspect`, `Client.TreeLot.CustomerTags`): a round portrait, the name, a gold caps
   line (the role and level, "CASHIER · LV 3", the same total as the Employees badge, from the `Level` attribute; or
   what the customer wants), a status line with a check (or the budget with a coin). Staff also

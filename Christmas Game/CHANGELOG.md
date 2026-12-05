@@ -4,6 +4,17 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **UI fixes from playtest feedback (2).**
+  - **Plot picker:** "PLOT 1 OF 2 · ..." sits inside the title card, so the title no longer covers it on big screens.
+  - **Co-op lots** in Your tree lots show a green ONLINE or grey OFFLINE pill at the start of the line under the name.
+  - **Side tiles** are two columns: HIDE and SETTINGS, SHOP and UPGRADES, QUESTS and DAILY, then CO-OP.
+  - **Employees:** no LOOK button; BREAK and FIRE share the row.
+  - **YOUR RATING** opens beside the HUD instead of over it.
+  - **Delivery arriving** no longer has the misplaced art edge behind it.
+  - **Toasts** are smaller (34 px). A new day is one toast ("Day 5 begins!  Snow · 3 high-demand trees") instead
+    of separate day, weather and High Demand toasts.
+  - **Now entering** shows at the very top of the screen.
+
 - **Closer to the Figma designs.**
   - **Marketing:** ad and sign tiles show what they do in caps ("+25% CUSTOMERS · +6% WALK-INS"), how long they last
     and a clear button (RUN AD, ADD TIME, LOCKED, FULL, BUY, OWNED); the top shows TOTAL BOOST NOW and each running ad

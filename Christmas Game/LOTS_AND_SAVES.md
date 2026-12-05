@@ -134,7 +134,8 @@ not.
 === "Lots panel"
 
     `Lot.Saves`: "YOUR TREE LOTS", beside the chosen plot. Tabs SOLO / DUOS / TRIOS / QUADS list the player's lots of
-    that mode (`SaveCard`): name and RENAME, day and cash, players, the co-op code, PLAY (or JOIN THEM when it runs on
+    that mode (`SaveCard`): name and RENAME, day and cash, players, the co-op code (co-op lots also get a green
+    ONLINE or grey OFFLINE pill under the name: online while it runs on this or another server), PLAY (or JOIN THEM when it runs on
     another server) and LEAVE (asks "SURE?"). + NEW … LOT makes one of the tab's mode; JOIN A … (CODE) joins a
     friend's. ◀ PLOTS goes back.
 
