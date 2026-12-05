@@ -253,7 +253,7 @@ Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The he
 the lot's name with a pencil to rename it. A rail of icon tabs on the left, each 54 tall and 8 apart from the top
 (they don't stretch, so two or three tabs stay button-sized): Tree
 Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
-and `PlayerUpgrades` pages); Birds opens on "Your flock" (the `Turkeys` page: BUY TURKEY and BUY GOOSE side by side, then the birds three to a row in a wrapping list); OFFER SETTINGS at its top right opens "Offer settings" as its own screen with a back arrow (the `BirdSettings` page; it has a TURKEYS / GEESE picker, age chips for which ages take offers, a green auto-accept slider from $1,000 to $10,000 and a decline slider from -$5,000 to +$5,000 of the bird's value, OFF at $0, red left of it and green right,
+and `PlayerUpgrades` pages); Birds shows two cards side by side (the `Turkeys` page): **Your flock** (`FlockCard`: an `n / cap BIRDS` pill, one 56 px row per bird, gold birds first on a gold-edged cream row, a gold tile for a Gold Turkey, a blue tile for a Goose, an age chip, a bar to the next age, the value and a red SELL; BUY TURKEY and BUY GOOSE at the bottom) and **Offer settings** (`SettingsCard`: a TURKEYS / GEESE picker top right, OFFERS FOR age chips, and the auto-accept and auto-decline boxes, each with a value box and a slider: auto-accept from $1,000 to $10,000, decline from -$5,000 to +$5,000 of the bird's value, OFF at $0, red left of it and green right,
 [Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees has two screens, like Figma. **Your team** (an `n / cap STAFF` pill and HIRE STAFF top right; "Nobody works
 here yet" when empty) shows a card per employee; **Hire staff** (HIRE STAFF opens it, the back arrow returns; opening
 the window or another tab goes back to Your team) shows a card per role to hire (`HireRow`: name, what they handle, a
@@ -263,8 +263,10 @@ rows can differ in height). The employee cards
 card down to show each stat (`StatRow`: name, value, the level squares and its own upgrade button), making that card
 longer than the rest; HIDE UPGRADES folds it back (`STAFF_TOP` 246, `STAT_ROW` 100 per stat). Hire buttons say STAFF
 FULL or REGISTERS FULL; the page title says to upgrade the HQ when staff is full. Pages have a title and no tip line. The order cart (YOUR ORDER) is a card inside the page, 8 px in
-from its top, right and bottom, beside Tree Supplier and Catalog; it has no recent-orders list. Analytics has three groups (Today, All time, Your lot now; Your lot now also shows decor tip chance, line patience and car wait patience; the groups are 258 tall and the chart starts at 270) and a line chart of the last 7 days with
-axes, switchable between trees sold and revenue. Marketing has its own window ([Marketing](MARKETING.md#the-marketing-window)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
+from its top, right and bottom, beside Tree Supplier and Catalog; it has no recent-orders list. Analytics is a board (Figma): "How today went" with TODAY / DAY n / ALL TIME pills, four tiles (EARNED, TREES SOLD,
+CUSTOMERS, AVG. PRICE, each with its change from the day before), an "Earnings by hour" bar chart (12 bars, one per
+in-game hour, from `Stats.Hours` in `LotService`; the best bar is gold, each bar has a tooltip; ALL TIME shows
+earnings by day) and "Best sellers" by species. Marketing has its own window ([Marketing](MARKETING.md#the-marketing-window)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
 lock. Upgrade cards (Land, PLAYER, an area's cards and LOT UPGRADES) are tiles three to a row like Marketing's
 (`UIGridLayout`, cells a third wide and 220 tall; the `LandCard` template is laid out as a tile: name, three lines,
 a full-width buy button along the bottom). A locked card is grayed with a small lock in its top right corner,
@@ -273,9 +275,11 @@ so its text stays readable, and lists what it still needs one line each, ticked 
 
 ### Decorate
 
-`Lot.Decorate` is a 620 × 178 strip at the bottom middle (12 px up, over the bottom tiles): the title and a status
-line top right ("Pick an item", "Placing Wreath", "No decor yet"), the items in storage as one row that scrolls
-sideways (108 px tiles), and ROTATE, PICK UP and DONE as 60 px tall icon tiles on the bottom right (R, X and B still work). Trees can't be picked up while decorating.
+`Lot.Decorate` is a 700 × 184 strip at the bottom middle (12 px up, over the bottom tiles), styled like the Carry
+bar: a gold DECORATE caption and a status line top right ("Pick an item", "Placing Wreath", "No decor yet"), the
+items in storage as one row that scrolls sideways (96 px tiles; with none, a hint says to buy lights and signs in the
+Shop), and ROTATE, PICK UP and DONE as a centered row of 44 px pill buttons with the icon left of the words and the
+key badge top right (R, X and B still work). Trees can't be picked up while decorating.
 
 ### World labels
 
@@ -294,10 +298,14 @@ The plot picker, the lots panel and the popup: [Lots, saves and co-op](LOTS_AND_
 - **Invite** (`Lot.InvitePopup`): the same card with a red gift badge, "Duo Invite" (2 players), "Co-op Invite" or
   "Your team needs you", and NO THANKS / ACCEPT (`Client.TreeLot.Invites`).
 - **Now entering** (`Client.TreeLot.AreaTracker`): a dark pill with a gold edge and a snow cap, the area's round tile,
-  a gold NOW ENTERING caption and the area's name; it grows with the name.
+  a gold NOW ENTERING caption and the area's name; it grows with the name. It shows at the top of the screen, where
+  the toasts are.
+- **Toasts** (`Client.TreeLot.Hud`): a gold edge on every toast (the badge keeps the kind's color); "+n more" has a
+  dashed gold border drawn from strips, so it needs no image.
 - **YOUR RATING** (`Lot.RatingInfo`, opened from the HUD's rating row): one row per rating part with its stars.
 - **Staff and customer card** (`Lot.Inspect`, `Client.TreeLot.CustomerTags`): a round portrait, the name, a gold caps
-  line (the role, or what the customer wants), a status line with a check (or the budget with a coin). Staff also
+  line (the role and level, "CASHIER · LV 3", the same total as the Employees badge, from the `Level` attribute; or
+  what the customer wants), a status line with a check (or the budget with a coin). Staff also
   get the cold meter and a full-width WARM UP (red) or BACK TO WORK (green); customers get the tree they want and
   their badges.
 
@@ -310,7 +318,8 @@ in studs (scale), so they stay the same size in the world.
 ### Settings
 
 `Main.Settings` (the template's screen, restyled): one page with SOUND (four volume sliders), CAMERA (field of view,
-applied to the camera) and CONTROLS (Interact and the Settings key; hidden on touch).
+applied to the camera) and CONTROLS (Interact and the Settings key; hidden on touch). The list has 2 px of padding
+so the rows' edges aren't cut off; the tabs are 15 px.
 
 ## Phones and small screens
 

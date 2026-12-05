@@ -4,6 +4,21 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **Closer to the Figma designs.**
+  - **Marketing:** ad and sign tiles show what they do in caps ("+25% CUSTOMERS · +6% WALK-INS"), how long they last
+    and a clear button (RUN AD, ADD TIME, LOCKED, FULL, BUY, OWNED); the top shows TOTAL BOOST NOW and each running ad
+    with its time left.
+  - **Birds:** Your flock and Offer settings are two cards side by side. Gold Turkeys sort first on a gold row, and
+    turkeys, geese and gold turkeys have different tile colors. Each row shows its age and a bar to the next age.
+  - **Analytics:** a board with today's tiles and the change from yesterday, earnings by hour and best sellers. The
+    server now keeps earnings per in-game hour.
+  - **Decorate:** pill buttons in a row like the Carry bar, a gold caption, and a hint when nothing is stored.
+  - **Staff card:** shows the level ("CASHIER · LV 3") and a softer blue cold meter.
+  - **Toasts:** gold edges; "+n more" has a dashed gold border. **Now entering** shows at the top with the toasts.
+  - **Settings:** rows are no longer cut off at the left and bottom; bigger tab labels.
+  - **Quests:** a bigger, green timer clock. The area action button's label is the same size as DECORATE.
+  - Catalog ability lines drop the part in brackets (the tooltip keeps it).
+
 - **Playtest fixes.**
   - **Customers and tree / decor orders work again.** They stopped with `attempt to call a nil value` because the
     running copy of `Content.TreeLot.Trees` had no `Trees.Available`. The saved Trees module has it; the playtest was
