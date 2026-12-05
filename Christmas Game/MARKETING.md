@@ -7,7 +7,7 @@ more cars and bus shoppers).
 
     Current. Last verified: 2026-12-02 in Studio on a throwaway test lot: people walk both sidewalks; walk-ins come
     along the sidewalk, in through the front gate, look around, leave through the gate and walk off down the sidewalk;
-    the Marketing window on screen; RUN takes the money, starts the timer, the total updates and a badge with the
+    the Marketing page on screen; RUN takes the money, starts the timer, the total updates and a badge with the
     timer shows bottom left; buying again stacks the time (2:56 went to 5:42). Straight-line sidewalk and gate routes
     verified 2026-12-03 on a test lot: walk-ins crossed from the gate to the sidewalk in about 2 seconds with no
     stall, walked off along the middle of the sidewalk, and stayed inside the fence while looking around.
@@ -78,11 +78,12 @@ car, so no delivery score) and counts as served.
   walk-ins need none.
 - Bus shoppers: each bus brings `BUS_SHOPPERS + Bus` (at most 10).
 
-## The Marketing window
+## The Marketing page
 
-The Manage window's WHOLE LOT › Marketing tab (or an ad badge) opens `Lot.Marketing`
-(`Client.TreeLot.Marketing`), scaled to fill 90% of the screen. It is an overlay menu: opened from Manage, closing it
-goes back to Manage. The bottom MARKETING tile is hidden since 2026-12-04. It replaced the Lot Manager's Marketing tab.
+Marketing is a tab of the Manage window: WHOLE LOT › Marketing (an ad badge opens it too). The page is
+`Manager.Content.Marketing`, drawn by `Client.TreeLot.Marketing` (`Marketing.Open()`, `Marketing.Render()`), with the
+same title, cream page and side rail as the other tabs. ADS / SIGNS sits beside the title, and the TOTAL BOOST NOW
+banner and the cards scroll together. Until 2026-12-04 it was a separate window (`Lot.Marketing`) opened over Manage.
 
 - **Left, MARKETING NOW:** what everything running and owned adds together (`snapshot.Marketing.Bonus`), each
   running ad with its time left, signs owned out of 4, and a note when the lot is closed (timers paused).

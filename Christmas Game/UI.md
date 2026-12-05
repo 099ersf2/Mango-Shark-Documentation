@@ -85,7 +85,7 @@ color, and the shell follows when code recolors it (HIRE / NEED $X, CLAIM, tabs,
 | `ActionTile` | 7:52 | DECORATE, MARKETING, TREE LOT |
 | `StatPill` | 7:42 | The delivery circle |
 | `CashChip` | 7:73 | (forced with `ArtKind`) |
-| `TabOn`, `TabOff` | 6:180, 6:173 | Buttons in a `Tabs` frame (green open, dark closed); the open button of a `Switch` bar (LAND / PLAYER) |
+| `TabOn`, `TabOff` | 6:180, 6:173 | Buttons in a `Tabs` frame (green open, dark closed); the open button of a `Switch` bar (LAND / PERKS) |
 | `ChipOn`, `ChipOff` | 6:194, 6:196 | Round (pill) buttons, green or plain |
 | `ToastGood`, `ToastBad`, `ToastInfo` | 6:212, 6:217, 6:224 | Toasts, by edge color; the art fades with the toast |
 | `Card`, `CardLocked` | 7:81, 7:107 | Cream cards with the beige line (hire, staff, land, save, upgrade cards); the locked surface ones |
@@ -218,7 +218,7 @@ tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 | --- | --- | --- |
 | `MenuGrid` | nothing (the MENU tile was removed) | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings, Lot Name. Kept because `Shop` and `LotName` still wire its tiles |
 | `Settings` | SETTINGS tile | The game's Settings window (`Menus.Toggle("Settings")`) |
-| `Marketing` | the Manage window's WHOLE LOT › Marketing tab (opens over it, an overlay menu), an ad badge | Ads and signs with what each adds, and the lot's total ([Marketing](MARKETING.md#the-marketing-window)) |
+| `Marketing` | the Manage window's WHOLE LOT › Marketing tab, an ad badge | Ads and signs with what each adds, and the lot's total, as a page of the Manage window ([Marketing](MARKETING.md#the-marketing-page)) |
 | `LotName` | the pencil or name in the Lot Manager's header | Rename the lot ([Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing)) |
 | `Shop` | SHOP tile, a boost badge | [Shop](SHOP.md#screens) |
 | `Quests` | REWARDS, or QUESTS in Daily's header | [Quests and daily rewards](QUESTS.md#ui) |
@@ -258,18 +258,19 @@ are outlined in gold. A new area gets its chip by itself.
   `Unlock.Needs` and one for the price against your cash, each with a green tick or a red cross ("HQ 4 (now 1)",
   "$35,000 cash (you have $1,750)"). The button says OPEN PUMPKIN PATCH · $35,000 (green) when everything is met,
   else LOCKED · $35,000 (grey); it sends `UnlockArea`.
-- **WHOLE LOT** shows Upgrades (player upgrades for the whole plot, such as Walk Speed) and Marketing. Marketing
-  opens the Marketing window over the Manage window (`Menus.SetOverlay("LotMarketing")`); closing it brings Manage
-  back. There are no OPEN cards here any more: a locked chip is where an area is opened.
+- **WHOLE LOT** shows two tabs: **Perks** ("Perks for your plot": perks for the whole plot, such as Walk Speed) and
+  **Marketing** (a normal page of this window, [Marketing](MARKETING.md#the-marketing-page)). There are no OPEN cards
+  here any more: a locked chip is where an area is opened.
 
 In an area's menu, Employees shows only that area's roles and staff and counts its own cap, and Upgrades shows only
-its own cards: LAND / PLAYER for the Tree Lot (PLAYER is Tree Quality, Order Reach and Patient Lines), UPGRADES for
-another area, without PLAYER when it has no player upgrades.
+its own cards: LAND / PERKS for the Tree Lot (PERKS is Tree Quality, Order Reach and Patient Lines), UPGRADES for
+another area, without PERKS when it has none. One-off buys are listed under IMPROVEMENTS (the `Extras` content), and
+perk cards read "PERK · 1 OF 3". Perks were called player upgrades until 2026-12-04.
 
 Designed 1060 × 500 and scaled to fill 94% of the screen (`FillScreen`). The header shows
 the lot's name with a pencil to rename it. A rail of icon tabs on the left, each 54 tall and 8 apart from the top
 (they don't stretch, so two or three tabs stay button-sized): Tree
-Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PLAYER bar at the top (the `Land`
+Supplier, Catalog, Employees, Upgrades, Birds, Analytics. Upgrades has a LAND / PERKS bar at the top (the `Land`
 and `PlayerUpgrades` pages); Birds shows two cards side by side (the `Turkeys` page): **Your flock** (`FlockCard`: an `n / cap BIRDS` pill, one 56 px row per bird, gold birds first on a gold-edged cream row, a gold tile for a Gold Turkey, a blue tile for a Goose, an age chip, a bar to the next age, the value and a red SELL; BUY TURKEY and BUY GOOSE at the bottom) and **Offer settings** (`SettingsCard`: a TURKEYS / GEESE picker top right, OFFERS FOR age chips, and the auto-accept and auto-decline boxes, each with a value box and a slider: auto-accept from $1,000 to $10,000, decline from -$5,000 to +$5,000 of the bird's value, OFF at $0, red left of it and green right,
 [Turkeys](TURKEYS.md#offer-settings)). Players don't set tree prices, so there is no Pricing tab. Employees has two screens, like Figma. **Your team** (an `n / cap STAFF` pill and HIRE STAFF top right; "Nobody works
 here yet" when empty) shows a card per employee; **Hire staff** (HIRE STAFF opens it, the back arrow returns; opening

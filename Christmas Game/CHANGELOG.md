@@ -4,6 +4,15 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **Marketing is a Manage tab.** WHOLE LOT › Marketing is now a page inside the Manage window, styled like the
+  other tabs (title, cream page, side rail), instead of a separate window opened over it. ADS / SIGNS sits beside the
+  title; the boost banner and cards scroll together. The old `Lot.Marketing` window is gone.
+- **Analytics: Your lot now is back.** Under the chart: rating, trees on display, lot appeal, appeal price boost,
+  decor tip chance, line patience, car wait patience, and customers served · walked out (all time).
+- **Extras are now Improvements** (the heading in Upgrades; the content key is still `Extras`).
+- **Player upgrades are now Perks.** The switch reads LAND / PERKS, cards say "PERK · 1 OF 3", and WHOLE LOT's tab
+  is Perks ("Perks for your plot").
+
 - **One place to manage the lot.** The Lot Manager is now the **Manage** window, opened by MANAGE at the bottom
   (it shows the area you're in) or the supply computer. A row of chips picks the area: Tree Lot, Pumpkin Patch and
   WHOLE LOT (any new area adds its own chip). An open area shows its tabs, with **Order** (Supplier and Catalog) as

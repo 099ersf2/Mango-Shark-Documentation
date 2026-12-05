@@ -57,7 +57,7 @@ Patience) × the rating's Patience × (1 + a bonus):
 
 | Bonus | From | Also |
 | --- | --- | --- |
-| Line (`lineBonus`) | The **Patient Lines** player upgrade (Upgrades → PLAYER: +15% a level, 3 levels, $3,000 / $8,000 / $18,000) plus decor's Line Comfort ([Decor](DECOR.md#abilities)) | A paying customer's line wait is scored as wait ÷ (1 + bonus), so slow lines cost fewer Checkout stars |
+| Line (`lineBonus`) | The **Patient Lines** perk (Upgrades → PERKS: +15% a level, 3 levels, $3,000 / $8,000 / $18,000) plus decor's Line Comfort ([Decor](DECOR.md#abilities)) | A paying customer's line wait is scored as wait ÷ (1 + bonus), so slow lines cost fewer Checkout stars |
 | Car (`carBonus`) | Decor's Cozy Wait | Their delivery time is scored as time ÷ (1 + bonus) for Delivery stars (the Fast quest still counts the real time) |
 
 Giving up still scores 1. `snapshot.LineBonus` is the line bonus.

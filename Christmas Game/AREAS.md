@@ -63,7 +63,7 @@ return {
 | `Color` | The popup tile's color |
 | `Menu` | The area's tabs in the Manage window, in order, from `"Order"`, `"Employees"`, `"Upgrades"`, `"Birds"`, `"Analytics"` |
 
-Player upgrades (`Content.TreeLot.PlayerUpgrades`) with `Area = "<Id>"` are that area's PLAYER upgrades; with no
+Player upgrades (`Content.TreeLot.PlayerUpgrades`) with `Area = "<Id>"` are that area's perks (the PERKS button in Upgrades); with no
 `Area` they are for the whole lot (the Manage window's WHOLE LOT chip).
 
 The Tree Lot is an area too (`Content.Areas.TreeLot`): its tracks are the existing expansions, parking and HQ
