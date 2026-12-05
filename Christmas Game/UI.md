@@ -172,6 +172,8 @@ co-op. Code only sets the text and picks the icon (`Icons.Apply`); it never posi
   touch screens and 3 elsewhere, and a message already showing counts up ("x2") instead of adding another box. The
   server no longer sends toasts that repeat what a card already shows (a new order, a turkey offer).
 - The settings button is top right before play and hides on a lot (SETTINGS is a side tile there).
+- Settings is an overlay menu (`Menus.SetOverlay("Settings")`): it hides the menu under it (the plot picker, Your
+  tree lots, a lot window) and opens that menu again when it closes. Other menus still close each other.
 - **Big windows:** the Lot Manager and Marketing have a `FillScreen` attribute (0.94 and 0.9): `Fit` scales them to
   fill that share of the screen's width or height, whichever runs out first, instead of the usual scale. On a
   computer (no touch screen) that is times 0.8 (`PC_FILL`) and never more than the window's design size, so the menus

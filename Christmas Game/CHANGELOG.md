@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **Settings no longer breaks the main menu.** Opening Settings from the plot picker or Your tree lots used to
+  close that screen for good, leaving an empty screen. Settings now opens over the menu and gives it back when it
+  closes (`Menus.SetOverlay`); the same goes for Settings opened over a lot window.
+
 - **The Cafe is gone.** Its area, server module, drinks menu, recipe screen, remotes, building (`Lot1.Cafe`) and
   path were removed; customers no longer stop for a drink on their way in. That detour was keeping customers from
   reaching the pay line after reserving a tree. Checked: customers reserve, line up and pay. A copy is in
