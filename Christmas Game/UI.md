@@ -161,7 +161,7 @@ co-op. Code only sets the text and picks the icon (`Icons.Apply`); it never posi
   the bottom corners stay free for the thumbstick and the jump button. Turkey offers and orders sit right of the side
   menu, the click card bottom centre above Decorate.
 - **Keeping the main screen clear (phones first):** the side menu is a 2-wide grid of 58 × 54 tiles: the burger
-  (HIDE / SHOW) and SETTINGS, then SHOP and QUESTS, then DAILY and CO-OP. The burger folds the tiles away; then the offers
+  (HIDE / SHOW) and SETTINGS, then SHOP and REWARDS, then CO-OP. The burger folds the tiles away; then the offers
   and orders move left beside it. On a phone with a notch, Roblox's safe area leaves a strip down the left side, so
   `Hud` moves the side menu into it, 10 screen px from the real edge (`Fit.LeftInset` measures the strip). `Lot` has
   `ClipToDeviceSafeArea` off (set by `Fit` and the builder) so the strip isn't cut away. The offers
@@ -198,15 +198,18 @@ timer, INSTANT DELIVERY; [Shop](SHOP.md); and one per running ad, Phone, Online 
 paused while the lot is closed; clicking an ad badge opens Marketing) are bottom left, or on touch screens just under the HUD, lined up with the
 HUD's real left edge (clear of the jump button). On touch the offers column also stops above the tray, and the tray
 draws under the windows (`ZIndex` 0), so it never covers a frame. Top, between the offers/orders column and the HUD: DELIVERY ARRIVING countdown and
-toasts. Bottom: the DECORATE and MARKETING tiles (MARKETING has a phone drawn from frames; the icon set has no phone),
-then the area tile: the picture and name of the area you're in (TREE LOT), which opens that area's menu
-([Where you are](#where-you-are)).
+toasts. Bottom: DECORATE and MANAGE (the picture of the area you're in, labelled MANAGE), which opens the
+[Manage window](#manage-window) on that area. The old MARKETING tile is hidden (`Actions.Marketing`, kept because
+the MANAGE tile is cloned from it); Marketing is a tab of the Manage window's WHOLE LOT chip.
 
 ### Side tiles and panels
 
 `Lot.SideMenu` (top left, while playing, two columns of 76 px tiles, 160 wide; `Hud.SIDE_WIDE`): HIDE and SETTINGS
-on the first row (the burger shows three lines over HIDE, or SHOW when folded; SETTINGS opens the Settings window), then a gold SHOP tile and UPGRADES (the whole lot's upgrades), then
-QUESTS and DAILY, then CO-OP. UPGRADES is made by `Panels` from the QUESTS tile when it starts. There is no MENU
+on the first row (the burger shows three lines over HIDE, or SHOW when folded; SETTINGS opens the Settings window), then a gold SHOP tile and
+REWARDS, then CO-OP. REWARDS is the old QUESTS tile (`SideMenu.Quests`, gift icon); the DAILY tile is hidden. It
+opens Daily when today's reward is waiting, else Quests, and its "!" shows when either has something to claim.
+Quests and Daily each have a QUESTS / DAILY switch in the header (`Header.RewardsSwitch`, a red dot on the side
+with something to claim). There is no UPGRADES tile (upgrades are in the Manage window). There is no MENU
 tile any more: Your Lots opens from the plot picker (there is no MY LOTS button), and the lot name is renamed from the pencil there. A red "!" marks something to claim. The burger folds the tiles away and back
 (`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
 tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
@@ -215,11 +218,11 @@ tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 | --- | --- | --- |
 | `MenuGrid` | nothing (the MENU tile was removed) | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings, Lot Name. Kept because `Shop` and `LotName` still wire its tiles |
 | `Settings` | SETTINGS tile | The game's Settings window (`Menus.Toggle("Settings")`) |
-| `Marketing` | MARKETING tile (bottom, beside DECORATE), an ad badge | Ads and signs with what each adds, and the lot's total ([Marketing](MARKETING.md#the-marketing-window)) |
+| `Marketing` | the Manage window's WHOLE LOT › Marketing tab (opens over it, an overlay menu), an ad badge | Ads and signs with what each adds, and the lot's total ([Marketing](MARKETING.md#the-marketing-window)) |
 | `LotName` | the pencil or name in the Lot Manager's header | Rename the lot ([Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing)) |
 | `Shop` | SHOP tile, a boost badge | [Shop](SHOP.md#screens) |
-| `Quests` | QUESTS | [Quests and daily rewards](QUESTS.md#ui) |
-| `Daily` | DAILY | the 7-day streak |
+| `Quests` | REWARDS, or QUESTS in Daily's header | [Quests and daily rewards](QUESTS.md#ui) |
+| `Daily` | REWARDS when today's reward waits, or DAILY in Quests' header | the 7-day streak |
 | `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots: dark rows with cream text and an empty + ring, so they read on the dark panel) and the code. Teammates who aren't on the lot get an airplane button (`Send`, Lucide `send`) that invites them back. INVITE FRIENDS opens the `Invites` window, which also opens when the lot is full if a teammate is away |
 | `Invites` | INVITE FRIENDS in `Coop` | Online friends (avatar, name, where they are) with INVITE / SENT / ON YOUR LOT / LOT FULL (away teammates can always be invited); MORE FRIENDS for Roblox's invite window ([Inviting friends](LOTS_AND_SAVES.md#inviting-friends)) |
 | `InvitePopup` | an invite arrives | Top centre, gold edge: who invited you to which lot (or "YOUR TEAM NEEDS YOU" for a teammate nudge), ACCEPT and NO THANKS |
@@ -237,15 +240,27 @@ seconds. The bottom bar's area tile (`Actions.Area`, a copy of MARKETING) shows 
 that area's menu. Off every area it keeps the last one. The picture is the area's `Icon`, flat and still: an icon
 from the icon set (the Tree Lot's `tree`), an image (the Pumpkin Patch's white outline pumpkin), or a still model.
 
-### Lot Manager
+### Manage window
 
-One window, opened three ways, each with only some tabs (the badge top left says which):
+`Lot.Manager` (`Client.TreeLot.Manager`), titled **Manage** with the lot's name and day under it. Everything about
+running the business is here, so there is one place to look (owner, 2026-12-04). Opened by MANAGE (on the area
+you're in) or the tree lot's `PurchaseComputer` (Tree Lot › Order).
 
-| Opened by | Badge | Tabs |
-| --- | --- | --- |
-| The tree lot's `PurchaseComputer` (prompt "Buy Trees & Decor") | BUY STOCK | Tree Supplier, Catalog |
-| The bottom bar's area tile | the area's name | its `Menu`: Employees, Upgrades, Birds, Analytics for the Tree Lot |
-| The UPGRADES side tile | none | Just the cash, the close button and an UPGRADES page: player upgrades for every area (Walk Speed) and an OPEN card per area not open yet. No badge, lot name or tab rail; the page takes the whole width |
+**Area chips** (`Manager.Chips`, a row of pills under the header, built from `ChipTemplate`): one per area in
+`Content.Areas.List` (Tree Lot, Pumpkin Patch...) and **WHOLE LOT**. The open chip is gold with dark text; the others
+are outlined in gold. A new area gets its chip by itself.
+
+- **An open area** shows its tabs in the rail on the left: its `Menu` (Order, Employees, Upgrades, Birds,
+  Analytics for the Tree Lot). **Order** is Tree Supplier and Catalog (the SUPPLIER / CATALOG switch on the page)
+  with the cart; supply cards are two to a row and decor cards three.
+- **A locked area** (grey outline and a lock) shows no tabs. Its card (`Content.Locked.Card`) has the area's
+  picture on its color, LOCKED AREA, the name, its `Unlock.Text`, then REQUIREMENTS: one row per check in
+  `Unlock.Needs` and one for the price against your cash, each with a green tick or a red cross ("HQ 4 (now 1)",
+  "$35,000 cash (you have $1,750)"). The button says OPEN PUMPKIN PATCH · $35,000 (green) when everything is met,
+  else LOCKED · $35,000 (grey); it sends `UnlockArea`.
+- **WHOLE LOT** shows Upgrades (player upgrades for the whole plot, such as Walk Speed) and Marketing. Marketing
+  opens the Marketing window over the Manage window (`Menus.SetOverlay("LotMarketing")`); closing it brings Manage
+  back. There are no OPEN cards here any more: a locked chip is where an area is opened.
 
 In an area's menu, Employees shows only that area's roles and staff and counts its own cap, and Upgrades shows only
 its own cards: LAND / PLAYER for the Tree Lot (PLAYER is Tree Quality, Order Reach and Patient Lines), UPGRADES for

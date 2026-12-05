@@ -43,7 +43,7 @@ $500, $900, $1,400, $2,000, $3,000, $4,500, $8,000. Missing a day starts over; a
 
 ## UI
 
-The side tiles QUESTS and DAILY show a red "!" when something can be claimed. The Quests panel shows each quest as a
+The REWARDS side tile shows a red "!" when a quest or today's daily reward can be claimed; it opens Daily when the daily reward waits, else Quests, and the QUESTS / DAILY switch in either header goes to the other. The Quests panel shows each quest as a
 card (number, icon, task, progress bar, reward, CLAIM) plus the gold bonus card, and counts down to new quests. The
 Daily panel shows the 7 days with claimed and TODAY marks and one CLAIM button.
 

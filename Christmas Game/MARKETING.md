@@ -80,8 +80,9 @@ car, so no delivery score) and counts as served.
 
 ## The Marketing window
 
-The MARKETING tile (a phone, beside DECORATE at the bottom of the screen) opens `Lot.Marketing`
-(`Client.TreeLot.Marketing`), scaled to fill 90% of the screen. It replaced the Lot Manager's Marketing tab.
+The Manage window's WHOLE LOT › Marketing tab (or an ad badge) opens `Lot.Marketing`
+(`Client.TreeLot.Marketing`), scaled to fill 90% of the screen. It is an overlay menu: opened from Manage, closing it
+goes back to Manage. The bottom MARKETING tile is hidden since 2026-12-04. It replaced the Lot Manager's Marketing tab.
 
 - **Left, MARKETING NOW:** what everything running and owned adds together (`snapshot.Marketing.Bonus`), each
   running ad with its time left, signs owned out of 4, and a note when the lot is closed (timers paused).

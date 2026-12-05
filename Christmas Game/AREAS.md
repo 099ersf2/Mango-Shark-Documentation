@@ -23,7 +23,7 @@ cash.
 | Rules | `ShowWhen` / `HideWhen` ([Plot and upgrades](PLOT.md#changing-the-plot-for-upgrades)), area-aware |
 | Staff | Roles in `Content.TreeLot.Staff` with `Area = "<Id>"`; each area has its own staff cap |
 | Actions | `UnlockArea { Area }`, `BuyAreaLevel { Area, Track }`, `BuyExtra { Area, Id }` |
-| UI | Walking into an area pops up its name; the bottom bar's area tile opens its menu (its employees, upgrades, birds, analytics). OPEN cards are under the UPGRADES side tile. See [UI](UI.md#where-you-are) |
+| UI | Walking into an area pops up its name; the bottom bar's area tile opens its menu (its employees, upgrades, birds, analytics). Locked areas are opened from their chip in the Manage window (UPGRADES side tile. See [UI](UI.md#where-you-are) |
 
 ## How an area is described
 
@@ -61,10 +61,10 @@ return {
 | `Zone` | The plot folder that counts as standing in the area (default `Folder`). An `AreaZone` part inside sets it exactly |
 | `Icon` | The popup and area tile picture, flat and still: `{ Glyph = "tree" }` (an icon from the icon set), `{ Image = "rbxassetid://..." }` or `{ Model = "Trees.MPineTree" }` (under `Assets.Models`, shown still) |
 | `Color` | The popup tile's color |
-| `Menu` | The area tile's tabs, in order, from `"Employees"`, `"Upgrades"`, `"Birds"`, `"Analytics"`. Empty: no tile |
+| `Menu` | The area's tabs in the Manage window, in order, from `"Order"`, `"Employees"`, `"Upgrades"`, `"Birds"`, `"Analytics"` |
 
 Player upgrades (`Content.TreeLot.PlayerUpgrades`) with `Area = "<Id>"` are that area's PLAYER upgrades; with no
-`Area` they are for the whole lot (the UPGRADES side tile).
+`Area` they are for the whole lot (the Manage window's WHOLE LOT chip).
 
 The Tree Lot is an area too (`Content.Areas.TreeLot`): its tracks are the existing expansions, parking and HQ
 (`Content.TreeLot.Land`, marked `Custom` because the Land tab buys them with their own actions), its extras are
@@ -136,7 +136,7 @@ every other area at its starting state. Snapshots still carry `Land` (the Tree L
 1. Fill in its unlock, tracks, extras and staff cap; add its roles.
 2. Build its things in `Lot1.<Folder>` with `ShowWhen` / `HideWhen`.
 3. Give it an `Icon` (a flat icon or image), a `Color` and a `Menu`.
-4. Set `Enabled = true`. UPGRADES shows an OPEN card; once open, walking in pops up its name and its area tile
+4. Set `Enabled = true`. It gets a chip in the Manage window, locked with its requirements and price until opened; once open, walking in pops up its name and its area tile
    shows its track and extra cards.
 
 ## Verify changes

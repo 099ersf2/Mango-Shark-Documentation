@@ -4,6 +4,16 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **One place to manage the lot.** The Lot Manager is now the **Manage** window, opened by MANAGE at the bottom
+  (it shows the area you're in) or the supply computer. A row of chips picks the area: Tree Lot, Pumpkin Patch and
+  WHOLE LOT (any new area adds its own chip). An open area shows its tabs, with **Order** (Supplier and Catalog) as
+  the Tree Lot's first tab. A **locked area** shows a card instead of tabs: its picture, what it does, each
+  requirement ticked or crossed (cash included) and an OPEN / LOCKED button with the price. WHOLE LOT has the
+  plot-wide upgrades and **Marketing**, which opens over the window and goes back to it when closed.
+- **Fewer buttons.** The UPGRADES side tile and the bottom MARKETING tile are gone (both live in Manage now), and
+  QUESTS and DAILY are one **REWARDS** tile with a QUESTS / DAILY switch in each panel. The side menu is HIDE and
+  SETTINGS, SHOP and REWARDS, then CO-OP.
+
 - **Express Delivery is now Instant Delivery.** Same pass (149 R$, same id). Instead of trucks coming twice as often,
   the truck heads out the moment an order is placed. It still drives in from the road, backs up to the bays and unloads
   with the usual animations, so the delivery timer shows just the drive. The order toast says "Instant Delivery: the
