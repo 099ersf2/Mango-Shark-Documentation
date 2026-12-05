@@ -298,8 +298,11 @@ The plot picker, the lots panel and the popup: [Lots, saves and co-op](LOTS_AND_
 - **Invite** (`Lot.InvitePopup`): the same card with a red gift badge, "Duo Invite" (2 players), "Co-op Invite" or
   "Your team needs you", and NO THANKS / ACCEPT (`Client.TreeLot.Invites`).
 - **Now entering** (`Client.TreeLot.AreaTracker`): a dark pill with a gold edge and a snow cap, the area's round tile,
-  a gold NOW ENTERING caption and the area's name; it grows with the name. It shows at the very top of the screen,
-  centered on the same line as the delivery timer and the toasts (the gap between the orders column and the HUD).
+  a gold NOW ENTERING caption and the area's name; it grows with the name. It is the top of the **top stack**.
+- **Top stack** (`Client.TreeLot.Hud.stackTop`): the Now entering banner, the delivery timer and the toasts are one
+  column, centered in the gap between the orders column and the HUD, 8 px from the top and 8 px apart, in that order
+  (banner first, then delivery, then toasts). A piece that isn't showing gives up its spot and the ones under it slide
+  up; they slide back down when it returns.
 - **Toasts** (`Client.TreeLot.Hud`): 34 px tall pills with 14 px text and a 22 px badge; a gold edge on every toast (the badge keeps the kind's color); "+n more" has a
   dashed gold border drawn from strips, so it needs no image.
 - **YOUR RATING** (`Lot.RatingInfo`, opened from the HUD's rating row): one row per rating part with its stars. It
