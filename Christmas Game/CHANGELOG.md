@@ -13,7 +13,8 @@ Every change, newest first.
   - **Delivery arriving** no longer has the misplaced art edge behind it.
   - **Toasts** are smaller (34 px). A new day is one toast ("Day 5 begins!  Snow · 3 high-demand trees") instead
     of separate day, weather and High Demand toasts.
-  - **Now entering** shows at the very top of the screen.
+  - **Now entering** shows at the very top of the screen, centered on the same line as the delivery timer and the
+    toasts.
 
 - **Closer to the Figma designs.**
   - **Marketing:** ad and sign tiles show what they do in caps ("+25% CUSTOMERS · +6% WALK-INS"), how long they last

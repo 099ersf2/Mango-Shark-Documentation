@@ -299,7 +299,7 @@ The plot picker, the lots panel and the popup: [Lots, saves and co-op](LOTS_AND_
   "Your team needs you", and NO THANKS / ACCEPT (`Client.TreeLot.Invites`).
 - **Now entering** (`Client.TreeLot.AreaTracker`): a dark pill with a gold edge and a snow cap, the area's round tile,
   a gold NOW ENTERING caption and the area's name; it grows with the name. It shows at the very top of the screen,
-  centered.
+  centered on the same line as the delivery timer and the toasts (the gap between the orders column and the HUD).
 - **Toasts** (`Client.TreeLot.Hud`): 34 px tall pills with 14 px text and a 22 px badge; a gold edge on every toast (the badge keeps the kind's color); "+n more" has a
   dashed gold border drawn from strips, so it needs no image.
 - **YOUR RATING** (`Lot.RatingInfo`, opened from the HUD's rating row): one row per rating part with its stars. It
