@@ -38,7 +38,11 @@ how they pay, how their tree reaches their car, and how they score the lot's rat
 6. **Reserve.** They walk to it and reserve it only when they are standing at it; if someone took or moved it, they
    pick again. Nothing fits: they keep looking for `SEARCH_SECONDS`, then leave.
 7. **Line up.** A full line (8): they wait `FULL_LINE_WAIT` for room. In line they wait `QUEUE_PATIENCE` (stretched
-   by the HQ, the rating and the line bonus; see [Patience](#patience)).
+   by the HQ, the rating and the line bonus; see [Patience](#patience)). One customer walks into the line (and one
+   to a station) at a time; that lock comes off after `WALKER_STUCK` (20 s) if the walk never reports back, and
+   anyone in line whose character is gone is dropped, so one stuck customer can't freeze everyone behind them.
+   Each customer's character has a `Stage` attribute (Browsing, Reserved a tree, Joining the line, In line (n),
+   Walking to the register, At the register, Paid, waiting at the car) to check in the Explorer during a playtest.
 8. **Pay** at a checkout station, to a Cashier or a player at the station's "Check out" prompt. The lot earns the price
    × Tree Quality × the HQ sales bonus (`Land.Hq` Market: ×1, ×1.5, ×2.25, ×3.5). The tree becomes an
    order; a tip may come (rating Tips chance, a cashier's Charm, decor's Generous Tippers, always for rich customers).

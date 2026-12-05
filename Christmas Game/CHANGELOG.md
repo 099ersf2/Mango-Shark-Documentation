@@ -4,6 +4,14 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **Fixed: customers frozen by their reserved tree.** Only one customer walks into the line at a time. If that
+  walk never finished, or a customer in line disappeared, everyone behind them stood by their tree for good. The
+  lock now comes off after 20 s, gone customers are dropped from the line, and a customer whose visit ends early is
+  always sent off. Customers also carry a `Stage` attribute for debugging.
+- **Fixed: lot workers standing still.** NPCs could sit on the Sheltered Campfire bench by brushing it and never
+  get up; now only a break sits them there, and they always stand up after. A walk with no route steps them clear
+  instead of leaving them frozen. With the line moving again, cashiers and workers get orders to work on.
+
 - **Marketing is a Manage tab.** WHOLE LOT › Marketing is now a page inside the Manage window, styled like the
   other tabs (title, cream page, side rail), instead of a separate window opened over it. ADS / SIGNS sits beside the
   title; the boost banner and cards scroll together. The old `Lot.Marketing` window is gone.

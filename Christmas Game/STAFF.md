@@ -49,6 +49,13 @@ Clicking an employee selects them (blue circle under them) and shows the card in
 role, what they are doing, the cold meter and WARM UP / BACK TO WORK. See
 [Customers](CUSTOMERS.md#customer-cards).
 
+## Sitting and getting stuck
+
+NPCs can't sit by accident (`Npc.Character` turns the Seated state off): brushing the Sheltered Campfire's staff bench
+used to sit a worker down for good. A break turns it on for the one seat they use (`Npc.AllowSitting`) and stands
+them up after. When `Npc.WalkTo` finds no route at all (often because something was placed on top of them), they walk
+straight at the point for up to 3 s to get clear instead of standing frozen.
+
 ## How a Lot Worker delivers
 
 1. Claims the oldest waiting order (`tree.ClaimedBy`) and walks to the tree. Other workers leave it.
