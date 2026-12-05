@@ -284,7 +284,7 @@ FULL or REGISTERS FULL; the page title says to upgrade the HQ when staff is full
 from its top, right and bottom, beside Tree Supplier and Catalog; it has no recent-orders list. Analytics is a board (Figma): "How today went" with TODAY / DAY n / ALL TIME pills, four tiles (EARNED, TREES SOLD,
 CUSTOMERS, AVG. PRICE, each with its change from the day before), an "Earnings by hour" bar chart (12 bars, one per
 in-game hour, from `Stats.Hours` in `LotService`; the best bar is gold, each bar has a tooltip; ALL TIME shows
-earnings by day) and "Best sellers" by species. Marketing has its own window ([Marketing](MARKETING.md#the-marketing-window)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
+earnings by day) and "Best sellers" by species, then **Your lot now** (rating, trees on display, lot appeal, appeal price boost, decor tip chance, line patience, car wait patience, and customers served · walked out all time). Marketing is WHOLE LOT's Marketing tab ([Marketing](MARKETING.md#the-marketing-page)). The Land page shows expansion, parking, HQ (with requirements, sales bonus and cars) and a card per extra upgrade, each with its
 lock. Upgrade cards (Land, PLAYER, an area's cards and LOT UPGRADES) are tiles three to a row like Marketing's
 (`UIGridLayout`, cells a third wide and 220 tall; the `LandCard` template is laid out as a tile: name, three lines,
 a full-width buy button along the bottom). A locked card is grayed with a small lock in its top right corner,
