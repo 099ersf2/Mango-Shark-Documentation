@@ -194,7 +194,7 @@ the side menu (or under its burger when folded): TURKEY OFFERS first (they run o
 a "+N more offers waiting" line; then ORDERS TO LOAD (order chips, up to 5) with whatever room is left and a "+N more"
 line. When there's no room for a chip (a phone with offers up), the orders fold to just their title with the count.
 SHOW / HIDE on the right of the title opens or folds them by hand. The boost badges (`Lot.Boosts`: 2x CASH with its
-timer, EXPRESS DELIVERY; [Shop](SHOP.md); and one per running ad, Phone, Online or TV, with its time left,
+timer, INSTANT DELIVERY; [Shop](SHOP.md); and one per running ad, Phone, Online or TV, with its time left,
 paused while the lot is closed; clicking an ad badge opens Marketing) are bottom left, or on touch screens just under the HUD, lined up with the
 HUD's real left edge (clear of the jump button). On touch the offers column also stops above the tray, and the tray
 draws under the windows (`ZIndex` 0), so it never covers a frame. Top, between the offers/orders column and the HUD: DELIVERY ARRIVING countdown and
@@ -304,7 +304,7 @@ The plot picker, the lots panel and the popup: [Lots, saves and co-op](LOTS_AND_
   a frame uses only one UIScale and its pop animation is one, so `Fit` only scales its position and the pop scale
   goes up to `Fit.Scale()`. It is the top of the **top stack**.
 - **Top stack** (`Client.TreeLot.Hud.stackTop`): the Now entering banner, the delivery timer and the toasts are one
-  column, centered in the gap between the orders column and the HUD, 8 px from the top and 8 px apart (spaced by their on-screen height), in that order
+  column, centered over the bottom buttons (`Lot.Actions`: MARKETING, DECORATE; it follows their on-screen centre), 8 px from the top and 8 px apart (spaced by their on-screen height), in that order
   (banner first, then delivery, then toasts). A piece that isn't showing gives up its spot and the ones under it slide
   up; they slide back down when it returns.
 - **Toasts** (`Client.TreeLot.Hud`): 34 px tall pills with 14 px text and a 22 px badge; a gold edge on every toast (the badge keeps the kind's color); "+n more" has a
@@ -397,7 +397,7 @@ attribute (and optionally `TooltipTitle`) has one, or code calls `Tooltip.Set(ob
 
 | Where | Icon | Tooltip |
 | --- | --- | --- |
-| Boost badges | 2x CASH, EXPRESS DELIVERY | What the boost does, who started it |
+| Boost badges | 2x CASH, INSTANT DELIVERY | What the boost does, who started it |
 | Customer card | gold gem, orange flame, people with a number | Rich customer, High Demand, family size ([Customers](CUSTOMERS.md#customer-cards)) |
 | Catalog size rows | the flame on the tree picture | High Demand: customers want it today and pay more |
 | Co-op rows | the airplane | Invite back |

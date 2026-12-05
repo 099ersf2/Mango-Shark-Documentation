@@ -105,7 +105,7 @@ settling (`POPULAR_SWITCH`, `SETTLE_SIZE`, `SETTLE_ANY`, `IN_STOCK_WEIGHT`, `OUT
 | `Turkeys` | `Stages`, `GOLD_CHANCE`, `GOLD_VALUE`, `OFFER_CHANCE`, `OFFER_RANGE`, `OFFER_PATIENCE`, `BIRDS`, `AUTO_ACCEPT` (15–250%), `AUTO_DECLINE` (0–115%, shown as -100% to +15%), `RulesFor(rules, kind)`, `AutoDecision(rules, kind, amount, value)`, `WANDER_RADIUS`, `WANDER_PAUSE`, `WALK_SPEED`, `BuyPrice`, `Stage(age)`, `Value(age, gold)`, `Scale(age)` |
 | `Decor` | `Items` (`{ Id, Name, Category, Cost, Appeal, Ability? = { Kind, Amount } }`), `APPEAL_FULL`, `MAX_PLACED`, `ABILITIES` (`Tips`, `Line`, `Car`: `{ Name, Max, Text }`), `ABILITY_ORDER`, `Get(id)`, `Abilities(placed)`, `AbilityText(item)` |
 | `Quests` | `COUNT`, `HOUR`, `POOL`, `BONUS_SHARE`, `DAILY`, `Get(kind)` |
-| `Shop` | `Items` (`{ Key, Kind, Id, Price, Section, Name, Icon, Cash?, Ribbon?, Text? }`), `BOOST_SECONDS`, `BOOST_MULTIPLIER`, `BOOST_MAX_SECONDS`, `EXPRESS_INTERVAL`, `Get(key)`; Scribe fragment: `Template` (`CashBoostEnds`, `ShopCash`), `Products`, `Passes` ([Shop](../SHOP.md)) |
+| `Shop` | `Items` (`{ Key, Kind, Id, Price, Section, Name, Icon, Cash?, Ribbon?, Text? }`), `BOOST_SECONDS`, `BOOST_MULTIPLIER`, `BOOST_MAX_SECONDS`, `EXPRESS_INTERVAL` (no longer used), `Get(key)`; Scribe fragment: `Template` (`CashBoostEnds`, `ShopCash`), `Products`, `Passes` ([Shop](../SHOP.md)) |
 
 ## Style and Icons
 

@@ -4,6 +4,13 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **Express Delivery is now Instant Delivery.** Same pass (149 R$, same id). Instead of trucks coming twice as often,
+  the truck heads out the moment an order is placed. It still drives in from the road, backs up to the bays and unloads
+  with the usual animations, so the delivery timer shows just the drive. The order toast says "Instant Delivery: the
+  truck is on its way!". The shop card, boost badge, admin `boost ... express` command and toasts use the new name.
+- **Top stack follows the bottom buttons.** The Now entering banner, the delivery timer and the toasts are centered
+  over the MARKETING / DECORATE buttons instead of the gap between the orders column and the HUD.
+
 - **Settings no longer breaks the main menu.** Opening Settings from the plot picker or Your tree lots used to
   close that screen for good, leaving an empty screen. Settings now opens over the menu and gives it back when it
   closes (`Menus.SetOverlay`); the same goes for Settings opened over a lot window.

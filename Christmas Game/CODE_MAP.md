@@ -40,7 +40,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `DecorService` | Placed decorations | [Decor](DECOR.md) |
 | `Quests` | Hourly quests and daily rewards | [Quests and daily rewards](QUESTS.md) |
 | `Invites` | Friend invites: same server, other servers (MessagingService), Roblox invite launch data; accept adds and teleports; teammates can be invited back | [Lots and saves](LOTS_AND_SAVES.md#inviting-friends) |
-| `Shop` | Robux shop effects: 2x cash boost, Express Delivery, cash packs, `Buy` | [Shop](SHOP.md) |
+| `Shop` | Robux shop effects: 2x cash boost, Instant Delivery, cash packs, `Buy` | [Shop](SHOP.md) |
 | `Npc` | Characters (customers, staff), walking, following; vehicles and driving | [Vehicles and traffic](VEHICLES.md) |
 | `Traffic` | Cars that drive past on the road | [Vehicles and traffic](VEHICLES.md#background-traffic) |
 

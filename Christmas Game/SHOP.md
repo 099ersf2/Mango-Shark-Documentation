@@ -12,9 +12,9 @@ The shop sells Robux items that help a lot earn and grow:
 | **Stack of Cash** | Dev product | 25 R$ | $5,000 into the lot |
 | **Bag of Cash** (POPULAR) | Dev product | 99 R$ | $30,000 into the lot |
 | **Vault of Cash** (BEST VALUE) | Dev product | 399 R$ | $150,000 into the lot |
-| **Express Delivery** | Game pass | 149 R$ | Supply trucks come twice as often, on every lot the owner plays |
+| **Instant Delivery** (key `ExpressDelivery`) | Game pass | 149 R$ | The truck heads out the moment an order is placed, on every lot the owner plays. It still drives in from the road, backs up and unloads with the usual animations |
 
-- **Co-op:** a boost or Express Delivery owned by anyone on the lot helps the whole lot. The 2x is not stacked by two
+- **Co-op:** a boost or Instant Delivery owned by anyone on the lot helps the whole lot. The 2x is not stacked by two
   players; the latest end time counts. The lot sees "*name* started 2x CASH!".
 - **Cash packs** land in the lot the buyer is on. Bought while not on a lot, the cash waits and lands when they open
   one ("*name* added $30,000 to the lot!").
@@ -30,12 +30,12 @@ The shop sells Robux items that help a lot earn and grow:
       green cash bills and a red "2×" tag bobbing,
       **ACTIVE 12:34 LEFT** while it runs;
     - right, **CASH PACKS** (three cards, ribbons on two; each shows a pile of 1, 3 or 5 cash bills and its amount in
-      Fredoka) and **GAME PASSES** (one row per pass; EXPRESS DELIVERY is blue with a white truck badge).
+      Fredoka) and **GAME PASSES** (one row per pass; INSTANT DELIVERY is blue with a white truck badge).
 - **Price buttons:** green with the Robux sign; **SOON** (grey) until the item has an id; **OWNED** for an owned pass.
 - **A purchase going through:** confetti bursts from the card, it pops, and the Reward sound plays.
 - **Boost badges:** active boosts show as round badges in the bottom-left corner (`Lot.Boosts`,
   `Client.TreeLot.Boosts`), away from cash, stars and weather. **2x CASH** has a gold ring and a lightning bolt, with
-  the time left over its bottom edge (h:mm:ss over an hour); the bolt shakes in the last minute. **EXPRESS DELIVERY**
+  the time left over its bottom edge (h:mm:ss over an hour); the bolt shakes in the last minute. **INSTANT DELIVERY**
   has a blue ring and a truck, and no timer because it's a pass. Hovering (or tapping) a badge shows a tooltip saying
   what it does, and who started the boost. Clicking one opens the shop. On touch screens the tray sits higher, clear
   of the thumbstick. The old `Hud.Boost` pill is gone.
@@ -48,7 +48,7 @@ adds its `Template`, `Products` and `Passes` to the game's Scribe bundle:
 | Scribe feature | Used for |
 | --- | --- |
 | `Products` (dev products, each with a `Grant`) | The boost and the cash packs. Receipts are fail-closed: Roblox is only told the purchase is done once the grant is saved |
-| `Passes` | Express Delivery; `Data.Server.Owns` / `Data.Client.ObserveOwned` |
+| `Passes` | Instant Delivery; `Data.Server.Owns` / `Data.Client.ObserveOwned` |
 | `Data.Server.PromptPurchase(player, key)` | Opens Roblox's prompt for a product or pass by its key |
 | `Scribe.Timed` field `CashBoostEnds` | The boost: its value is the end time, and Scribe clears it to 0 when it runs out, even offline |
 | `Scribe.Int` field `ShopCash` | Bought cash waiting for a lot |
@@ -63,8 +63,9 @@ Then:
 3. Every lot tick (1 s), `Systems.TreeLot.Shop`:
     - sets `lot.IncomeMultiplier` (2 while anyone on the lot has a boost), read by `LotService.Earn` for sales, tips,
       turkeys and geese;
-    - sets `lot.TruckIntervalScale` (0.5 while anyone on it owns Express Delivery), read by `Supply` for the time
-      between trucks;
+    - sets `lot.InstantDelivery` (true while anyone on it owns the pass or has an admin boost). `Supply`'s waiting
+      truck checks it every 0.25 s: when it's on and an order is waiting, the truck sets off at once and its arrival
+      becomes one drive from now (the delivery timer shows that drive);
     - moves each online player's `ShopCash` into the lot (`Earn` reason `"Shop"`, not counted as revenue);
     - adds `snapshot.Shop = { BoostEnds, BoostBy, Multiplier, Express, ExpressEnds }`.
 
@@ -83,9 +84,9 @@ boost <player> <cash|express> <time>
 - **cash** sets that player's saved 2x CASH timer to exactly that long from now (it replaces the time left rather
   than adding to it, so a shorter time shortens it). It works like a bought boost: it is saved, follows them to any
   lot, and the lot gets the usual "started 2x CASH!" toast. `Shop.GiveCashBoost(player, seconds)`.
-- **express** gives the lot the player is on Express Delivery for that long (`lot.ExpressEnds`, not saved, since
+- **express** gives the lot the player is on Instant Delivery for that long (`lot.ExpressEnds`, not saved, since
   the pass itself has no timer). The lot gets a toast, its truck badge shows the time left, and when it runs out the
-  lot is told "Express Delivery ended." Players who own the pass keep it either way. `Shop.GiveExpress(lot, seconds)`.
+  lot is told "Instant Delivery ended." Players who own the pass keep it either way. `Shop.GiveExpress(lot, seconds)`.
 
 Examples: `boost 099ersf2 cash 30m`, `boost 099ersf2 express 1h`, `boost 099ersf2 cash 0`.
 
@@ -108,7 +109,7 @@ Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items
   source PNGs (512 × 512) are in `C:/SiegeBadges/TreeLotShop/`, the folder approved for Open Cloud uploads.
 - **Prices and icons** can be changed in Creator Hub → the game → **Monetization** without code; the shop reads
   Roblox's price.
-- **The creator owns every pass,** so in Studio Express Delivery shows OWNED for the game's owner.
+- **The creator owns every pass,** so in Studio Instant Delivery shows OWNED (and is on) for the game's owner.
 
 ### Adding another item
 
@@ -129,7 +130,7 @@ Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items
 | --- | --- |
 | Items, prices, boost numbers, Scribe fragment | `ReplicatedStorage.Content.TreeLot.Shop` |
 | Fragment products and passes merged into Scribe | `ReplicatedStorage.Modules.Shared.Data` |
-| Boost, Express Delivery, cash deposits, `Buy` | `ServerScriptService.Modules.Systems.TreeLot.Shop` |
+| Boost, Instant Delivery, cash deposits, `Buy` | `ServerScriptService.Modules.Systems.TreeLot.Shop` |
 | 2x in earnings | `LotService.Earn` (`lot.IncomeMultiplier`) |
 | Faster trucks | `Supply` (`lot.TruckIntervalScale`) |
 | Panel, tiles, confetti | `ReplicatedStorage.Modules.Client.TreeLot.Shop` → `Lot.Shop`, `SideMenu.Shop`, `MenuGrid.Body.Shop` |
