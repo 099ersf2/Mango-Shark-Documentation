@@ -129,10 +129,9 @@ Each business has its own folder, so it is clear where a new thing goes:
 | `Shared` | Things every business uses: `Parking`, `Paths`, `Posts`, `Snow`, `BusStopLot1`, marketing signs |
 | `TreeLot` | The tree business: `LotExpansions`, `Fences`, `DropOffs`, `HouseFree`, `Regester`, `PurchaseComputer` (opens the shop: trees and decor), `Radio`, the campfires, `FestiveLights` |
 | `PumpkinPatch` | The pumpkin patch (`PumkinPatch3`, `PumkinPatchFence`) |
-| `Cafe` | The Cafe building |
 | `Mall` | Empty, for the mall |
 
-`PumpkinPatch`, `Cafe` and `Mall` are area folders: hidden until that area is enabled and unlocked
+`PumpkinPatch` and `Mall` are area folders: hidden until that area is enabled and unlocked
 ([Areas](AREAS.md)). Code finds things by name with `PlotLayout.Find(plot, name)` (the plot, then `TreeLot`, then
 `Shared`), so moving something between `TreeLot` and `Shared` needs no code change. Put new tree lot things in
 `TreeLot`, things for every business in `Shared`, and a business's own things in its folder.

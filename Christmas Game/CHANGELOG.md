@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-04
 
+- **The Cafe is gone.** Its area, server module, drinks menu, recipe screen, remotes, building (`Lot1.Cafe`) and
+  path were removed; customers no longer stop for a drink on their way in. That detour was keeping customers from
+  reaching the pay line after reserving a tree. Checked: customers reserve, line up and pay. A copy is in
+  `ServerStorage.CafeBackup_2026_12_04` (doesn't run); old saves that unlocked it still load.
+
 - **UI fixes from playtest feedback (2).**
   - **Plot picker:** "PLOT 1 OF 2 · ..." sits inside the title card, so the title no longer covers it on big screens.
   - **Co-op lots** in Your tree lots show a green ONLINE or grey OFFLINE pill at the start of the line under the name.

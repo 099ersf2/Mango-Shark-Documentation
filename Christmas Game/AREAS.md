@@ -1,6 +1,6 @@
 # Areas: more businesses on one plot
 
-The plot can run several businesses side by side: the **Tree Lot**, the **Pumpkin Patch**, the **Cafe** and the **Mall**. Each is
+The plot can run several businesses side by side: the **Tree Lot**, the **Pumpkin Patch** and the **Mall**. Each is
 an *area* with its own unlock, upgrades, extras and employees, all on the same plot and the same save, with shared
 cash.
 
@@ -17,7 +17,7 @@ cash.
 
 | Concern | Details |
 | --- | --- |
-| Content | `ReplicatedStorage.Content.Areas` (registry) and one ModuleScript per area under it: `TreeLot`, `PumpkinPatch`, `Cafe`, `Mall` |
+| Content | `ReplicatedStorage.Content.Areas` (registry) and one ModuleScript per area under it: `TreeLot`, `PumpkinPatch`, `Mall` |
 | Save | `save.Areas[AreaId] = { Unlocked, <track> = level, Extras = { [id] = true } }` |
 | Plot | `Workspace.Lots.Lot1` is the template. An area's things live in its folder there (`Lot1.PumpkinPatch`) |
 | Rules | `ShowWhen` / `HideWhen` ([Plot and upgrades](PLOT.md#changing-the-plot-for-upgrades)), area-aware |
@@ -70,12 +70,6 @@ The Tree Lot is an area too (`Content.Areas.TreeLot`): its tracks are the existi
 (`Content.TreeLot.Land`, marked `Custom` because the Land tab buys them with their own actions), its extras are
 `Land.Extras`, and its staff cap is the HQ's `Staff`.
 
-## The Cafe
-
-`Content.Areas.Cafe` (switched off) opens once the tree lot is finished, for $100,000. Its `Needs` is a first guess
-at "finished": `TreeLot.Hq>=4 & TreeLot.Expansion>=5 & TreeLot.Parking>=9`. It has no tracks, no extras and no
-employees (`StaffCap` 0): the player runs it themselves, buying coffee, cups and food, for high income that needs
-their attention. The Cafe building is in `Lot1.Cafe`. The running of it is still to be built.
 
 ## Placing things that come and go
 
