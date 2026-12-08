@@ -37,6 +37,8 @@ return {
 	Order = 2,                    -- where it sits in lists
 	Enabled = false,              -- true puts it in the game
 	Folder = "PumpkinPatch",      -- its folder in Lot1
+	Menu = { "Order", "Employees", "Upgrades" },
+	SupplierTitle = "PUMPKIN SUPPLIER", -- its Order tab's title
 	Unlock = { Cost = 25000, Needs = "TreeLot.Hq>=2", Text = "Open a pumpkin patch beside the tree lot." },
 	Tracks = {                    -- upgrades bought one level at a time
 		{ Id = "Size", Name = "Patch Size", Start = 0, Levels = {
@@ -53,6 +55,8 @@ return {
 
 | Field | Meaning |
 | --- | --- |
+| `Menu` | The area's tabs. **Order** lists only the products in `Content.TreeLot.Trees` whose `Area` is this area (no `Area` = the Tree Lot), so pumpkins are bought in the Pumpkin Patch and trees in the Tree Lot |
+| `SupplierTitle` | The Order tab's title for an area other than the Tree Lot. Its Order has no decor Catalog |
 | `Unlock` | Price, an optional `Needs` rule and card text. Leave it out for an area that is open from the start |
 | `Tracks` | Level N means levels 1..N are bought. `Start` is the level a new lot has (0 for most) |
 | `Levels[i]` | `Name`, `Cost`, optional `Needs` and `Text`; any other fields are yours to read in code |
@@ -144,3 +148,10 @@ every other area at its starting state. Snapshots still carry `Land` (the Tree L
 1. Play, open a test lot: the area's folder is hidden on every plot.
 2. Open the area from Upgrades → LAND, buy a level: things tagged for it appear on that plot only.
 3. Hire one of its roles: it walks to the area's `StaffSpot`.
+
+## Pumpkins
+
+Pumpkins (`Content.TreeLot.Trees`, `Area = "PumpkinPatch"`) are ordered from the Pumpkin Patch's own **Order** tab
+(PUMPKIN SUPPLIER) once the patch is open; the Tree Lot's supplier never lists them. They arrive in the bays like
+trees. They can only be set down on the patch ground (`Lot1.PumpkinPatch.PumkinPatch3`), and trees can't be set down
+there (`Display.Room`); placing, auto-fill and lot workers all follow this.

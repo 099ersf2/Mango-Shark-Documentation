@@ -4,6 +4,8 @@ Every change, newest first.
 
 ## 2026-12-08
 
+- **Pumpkins have their own Order tab.** The Pumpkin Patch's menu now starts with **Order** (PUMPKIN SUPPLIER),
+  which lists only pumpkins; the Tree Lot's supplier lists only trees. Pumpkins still go only on the patch ground.
 - **Fixed: lot workers walking around the outside of the plot.** Loading a car, they now cross the gate in a
   straight line and step inside before routing back, so they no longer take the long way round on the sidewalk.
   Stocking, they stand on the plot side of the free spot (`standBeside`) and set the tree down instead of

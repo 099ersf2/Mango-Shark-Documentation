@@ -252,7 +252,8 @@ are outlined in gold. A new area gets its chip by itself.
 
 - **An open area** shows its tabs in the rail on the left: its `Menu` (Order, Employees, Upgrades, Birds,
   Analytics for the Tree Lot). **Order** is Tree Supplier and Catalog (the SUPPLIER / CATALOG switch on the page)
-  with the cart; supply cards are two to a row and decor cards three.
+  with the cart; each area's Order lists only its own products (the Pumpkin Patch's is PUMPKIN SUPPLIER, pumpkins
+  only, with no Catalog switch); supply cards are two to a row and decor cards three.
 - **A locked area** (grey outline and a lock) shows no tabs. Its card (`Content.Locked.Card`) has the area's
   picture on its color, LOCKED AREA, the name, its `Unlock.Text`, then REQUIREMENTS: one row per check in
   `Unlock.Needs` and one for the price against your cash, each with a green tick or a red cross ("HQ 4 (now 1)",
