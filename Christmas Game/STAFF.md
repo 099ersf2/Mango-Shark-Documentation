@@ -60,7 +60,15 @@ straight at the point for up to 3 s to get clear instead of standing frozen.
 
 1. Claims the oldest waiting order (`tree.ClaimedBy`) and walks to the tree. Other workers leave it.
 2. If a player picks it up first, the walk is called off (`Npc.WalkTo`'s `keepGoing`) and the worker moves on.
-3. Carries it out through the gate nearest the car, along the sidewalk, hands it over, and walks back the same way.
+3. Carries it out through the gate nearest the car: to the gate, straight across it to the sidewalk, along to the
+   car, hands it over, and comes back the same way, stepping 3 studs inside the gate before routing again so the
+   path never loops around the outside of the plot.
+
+## How a Lot Worker stocks
+
+Takes a tree from the fullest bay, carries it to a free spot and stands beside it to set it down. The place to
+stand (`standBeside`) is one of 8 points just outside the tree's radius that is on the plot, nearest the worker, so
+they never walk off the land or around the fence to reach a spot.
 
 ## Example
 

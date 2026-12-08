@@ -35,7 +35,8 @@ A truck run is scheduled every `TRUCK_INTERVAL` seconds. When it is time to leav
 - **Orders:** the truck (the owner's `DelivryTruck`) carries them on its flatbed (a bundle for every 4 trees, up to
   18, and the decor crate). It drives the lot's lane from the start of the road, honks, turns up the side lane, backs
   up to the bays and unloads the moment it parks (the bundles fly off at once; `UNLOAD_SECONDS` is no longer used),
-  then drives on with traffic.
+  then drives on with traffic. With **Instant Delivery** the truck starts 45 studs up the road from the lot's
+  turn (`INSTANT_ROAD`) instead of at the start of the road, so it parks at the bays in about 7 s.
 
 The runs keep their schedule in the background, but players only see a countdown while an order is on its way: the
 HUD's DELIVERY ARRIVING bar and the cart's "Your order arrives in …" (from `snapshot.DeliveryAt`). With nothing

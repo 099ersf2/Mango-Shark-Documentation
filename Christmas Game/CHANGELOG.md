@@ -2,6 +2,15 @@
 
 Every change, newest first.
 
+## 2026-12-08
+
+- **Fixed: lot workers walking around the outside of the plot.** Loading a car, they now cross the gate in a
+  straight line and step inside before routing back, so they no longer take the long way round on the sidewalk.
+  Stocking, they stand on the plot side of the free spot (`standBeside`) and set the tree down instead of
+  getting stuck trying to reach a point off the land.
+- **Instant Delivery truck starts near the lot.** It used to drive the whole road (20 s or more); it now appears
+  45 studs up the road and parks at the bays in about 7 s.
+
 ## 2026-12-04
 
 - **Fixed: customers frozen by their reserved tree.** Only one customer walks into the line at a time. If that
