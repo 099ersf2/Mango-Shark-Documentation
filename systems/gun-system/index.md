@@ -8,8 +8,8 @@ spread, hits and damage; clients only send intent. Players and NPCs shoot throug
 !!! warning "Needs updating for the 2026-12-08 template"
 
     The new template has no gun code. The pieces it gave up are kept, at their install paths, in
-    `ServerStorage.MangoShark.GunSystemAdditions` (in the place the template was edited in). They must be merged
-    into this asset, and `GunSystem.rbxm` saved again, before it works on the new template:
+    [GunSystemAdditions.rbxm](GunSystemAdditions.rbxm). Insert it into `ServerStorage.MangoShark`, move its
+    contents into `GunSystem` at the same paths, and save `GunSystem.rbxm` again, before it works on the new template:
 
     - `Client.Guns.Quality`, and the new `Client.Guns.GunTouchLayout`, which registers the gun HUD and buttons with
       `Client.Core.UI`.
