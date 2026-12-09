@@ -33,6 +33,10 @@ Every game is built on the [Game Template](game-templates/game-template.md), so 
 6. **Off limits:** `ModuleLoader`, the `Start` scripts, `Packages/` and `Utilities/`, plus anything a game's
    `CLAUDE.md` adds.
 7. **Never publish** a place unless the user asks.
+8. **Require by alias:** `require("@Shared/Packets")`, from the `.config` modules in `ReplicatedStorage` and
+   `ServerScriptService` ([Require aliases](game-templates/game-template.md#require-aliases)).
+9. **The client never writes its data.** `Data.Client` is read-only; the client asks the server through a packet or
+   `Data.Client.Request` ([Client data is read-only](game-templates/game-template.md#client-data-is-read-only)).
 
 ## How the user wants work done
 
@@ -62,8 +66,9 @@ How they are built, so a change keeps working:
 - **Tags are parked** in a `MangoSharkTags` attribute, and `Install` turns them back into tags. A real
   `ScribeFragment` tag on a copy would make the source game's `Shared.Data` add it twice and stop.
 - **Child-merge points** let a system add to the template without editing it: child ModuleScripts of
-  `Shared.Packets`, `Shared.UnreliablePackets` and `Content.Effects.Registry` are merged in name order, and names
-  must be unique.
+  `Shared.Packets`, `Shared.UnreliablePackets`, `Shared.PlayerSettings` and `Content.Effects.Registry` are merged
+  in name order, and names must be unique. Touch buttons and HUD widgets register with `Client.Core.UI`
+  (`AddTouchButton`, `AddWidget`).
 - **Saving a new `.rbxm`** is manual: right-click the asset folder in Studio, **Save to File…**, then replace the
   file in this repository and add a line to the page's **Changes**.
 

@@ -5,6 +5,20 @@ spread, hits and damage; clients only send intent. Players and NPCs shoot throug
 
 [Download GunSystem.rbxm](GunSystem.rbxm){ .md-button .md-button--primary }
 
+!!! warning "Needs updating for the 2026-12-08 template"
+
+    The new template has no gun code. The pieces it gave up are kept, at their install paths, in
+    `ServerStorage.MangoShark.GunSystemAdditions` (in the place the template was edited in). They must be merged
+    into this asset, and `GunSystem.rbxm` saved again, before it works on the new template:
+
+    - `Client.Guns.Quality`, and the new `Client.Guns.GunTouchLayout`, which registers the gun HUD and buttons with
+      `Client.Core.UI`.
+    - `Shared.PlayerSettings.Guns`: the gun and movement keys and options.
+    - The effect parts `MuzzleFlash`, `Shell`, `Impact`, `Dust`, `Debris` and `SpatialFootstep`.
+    - The touch buttons FIRE, AIM, RELOAD, BASH, NADE, ABILITY, SPRINT and CROUCH, and the Loadout menu button.
+
+    The asset's own modules should also move to require aliases. Until then, use it with the 2026-11-27 template.
+
 **Needs:** the [Game Template](../../game-templates/game-template.md) installed first. The guns use its loader, packets,
 player data, effects, settings, `Combat.ApplyHit`, `StateHandler` and `TokenBucket`.
 
@@ -98,3 +112,4 @@ Every field is explained on [Adding guns](../../Gun%20Game/ADDING_GUNS.md).
 | Date | Change |
 | --- | --- |
 | 2026-11-27 | First version, taken from Gun Game without skins |
+| 2026-12-08 | Pending: the template's gun pieces were moved out to `GunSystemAdditions` (see the warning at the top). With them installed on the new template: the keys and options merge in Gun Game's order (Fire … Prone, then the template's), no errors. Not yet merged into this asset |

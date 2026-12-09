@@ -28,7 +28,8 @@ Context for Claude working on this project. Read it before doing anything. Read
 4. **Trust:** the server decides; clients send intent only.
 5. **Networking:** only through `Shared.Packets` / `Shared.UnreliablePackets`. A system adds its own group as a child
    ModuleScript of `Packets`.
-6. **Tuning numbers** live in `ReplicatedStorage.Content`.
+6. **Tuning numbers** live in `ReplicatedStorage.Content`. Require modules by alias: `require("@Shared/Packets")`.
+   `Data.Client` is read-only; the client asks the server to change its data.
 7. **Inputs:** every feature works on keyboard and mouse, gamepad and touch.
 8. **Off limits:** `ModuleLoader`, the `Start` scripts, `Packages/`, `Utilities/`, <game-specific systems>.
 9. **Publishing:** never publish without the user asking.
