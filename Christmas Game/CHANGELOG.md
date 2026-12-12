@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-11
 
+- **Fixed: the game would not start.** The Calendar model moved into `workspace.Treesmas`, and the Advent calendar
+  waited for it at `workspace.Calendar`, holding up every module after it. It now finds the calendar wherever it is,
+  on its own thread, so it can never hold up loading.
 - **Advent calendar matches the game.** It opens in the game's window (snow cap, holly, cash chip, red X) with the
   Daily Rewards day cards: ready days in green and gold, opened days checked, later days locked, the finale in red.
   The old loose scripts became `Systems.TreeLot.Advent` / `Client.TreeLot.Advent` with `Packets.Lot.Advent`; the

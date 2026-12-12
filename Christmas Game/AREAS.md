@@ -158,7 +158,7 @@ there (`Display.Room`); placing, auto-fill and lot workers all follow this.
 
 ## Advent calendar
 
-Standing at the plaza calendar (`workspace.Calendar.AdventTouchPart`) opens the **Advent Calendar** window; walking
+Standing at the plaza calendar (its `AdventTouchPart`, found anywhere in the world; the Calendar model is in `workspace.Treesmas`) opens the **Advent Calendar** window; walking
 away or the X closes it. Each December day (UTC) up to today can be opened once per lot (`save.AdventCalendar`):
 
 | Day | Gift |
