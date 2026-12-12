@@ -29,6 +29,8 @@ local Packets = require(game.ReplicatedStorage.Modules.Shared.Packets)
 | `Sound` | server → client | `name, at, placed` |
 | `TreesmasOpen` | client → server | `view`: `"Ornaments"`, `"Buffs"` or `"Mission"` ([Treesmas](../TREESMAS.md)) |
 | `Treesmas` | server → client | `{ View, Ornament, Star, Complete, Progress, Mission }`, or `{ Celebrate = true }` |
+| `Advent` | server → client | `{ Open, Close, Today, Claimed = { ["day"] = true }, HasPlot }`: show, update or close the Advent calendar |
+| `AdventClaim` | client → server | `day`: open that day's gift (only while standing at the calendar) |
 | `CafeOpen` | server → client | `anchor`: open DRINK SUPPLIER; the anchor's attributes hold the stock |
 | `CafeOrder` | client asks | `{ [drink id] = count }` → `{ Ok, Message }` |
 | `Raccoon` | server → client | `"Start"`, `"Move"` or `"Stop"`, `frame`: your maze raccoon |

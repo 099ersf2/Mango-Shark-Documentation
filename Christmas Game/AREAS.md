@@ -156,6 +156,22 @@ Pumpkins (`Content.TreeLot.Trees`, `Area = "PumpkinPatch"`) are ordered from the
 trees. They can only be set down on the patch ground (`Lot1.PumpkinPatch.PumkinPatch3`), and trees can't be set down
 there (`Display.Room`); placing, auto-fill and lot workers all follow this.
 
+## Advent calendar
+
+Standing at the plaza calendar (`workspace.Calendar.AdventTouchPart`) opens the **Advent Calendar** window; walking
+away or the X closes it. Each December day (UTC) up to today can be opened once per lot (`save.AdventCalendar`):
+
+| Day | Gift |
+| --- | --- |
+| Most days | $500 times the day ($500 on the 1st, $15,000 on the 30th) |
+| Every 5th day | 2 hours of 2x cash |
+| 31st (finale) | 5x cash and 3x tree orders for 24 hours |
+
+Days you missed can still be opened. The numbers are in `Content.TreeLot.AdventCalendar`; the server is
+`Systems.TreeLot.Advent` and the window `Client.TreeLot.Advent`. The window is the Daily Rewards window's look with
+Daily's day cards in a 7-wide grid: green and gold for ready, pale with a check once opened, a lock for later days,
+red for the finale.
+
 ## Café and corn maze
 
 - **Café** (`Systems.TreeLot.Cafe`, `Client.TreeLot.Cafe`, `Content.TreeLot.Drinks`): the DrinksComputer's prompt

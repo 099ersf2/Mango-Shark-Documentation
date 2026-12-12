@@ -44,6 +44,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Npc` | Characters (customers, staff), walking, following; vehicles and driving | [Vehicles and traffic](VEHICLES.md) |
 | `Traffic` | Cars that drive past on the road | [Vehicles and traffic](VEHICLES.md#background-traffic) |
 | `Treesmas` | Ornament and mission progress, the buffs other systems ask for, opening the plaza tree view | [Treesmas](TREESMAS.md) |
+| `Advent` | The plaza Advent calendar: who stands at it, claiming a day's gift | [Areas](AREAS.md#advent-calendar) |
 | `Cafe` | Café drink stock, the DrinksComputer order, customers buying drinks | [Areas](AREAS.md#cafe-and-corn-maze) |
 | `CornMaze` | The Corn Maze extra: runs, rewards, cooldown and skips, customer visits | [Areas](AREAS.md#cafe-and-corn-maze) |
 | `MazeRaccoon` | The doghouse raccoon that chases a player through the maze | [Areas](AREAS.md#cafe-and-corn-maze) |
@@ -75,6 +76,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Contrast` | Keeps every label readable (Color3 contrast methods) | [UI](UI.md#contrast) |
 | `ActionButtons` | Buttons fire their InputAction (UIButton bindings); key labels, none on touch | [UI](UI.md#action-buttons-and-key-hints) |
 | `Treesmas` | The Treesmas view at the plaza tree, the tree's ornaments per lot, the Star cutscene | [Treesmas](TREESMAS.md) |
+| `Advent` | The ADVENT CALENDAR window (Daily's look and day cards) | [Areas](AREAS.md#advent-calendar) |
 | `Cafe` | The DRINK SUPPLIER window | [Areas](AREAS.md#cafe-and-corn-maze) |
 | `CornMaze` | The maze entrance's sign and prompt, first person inside | [Areas](AREAS.md#cafe-and-corn-maze) |
 | `MazeRaccoon` | Draws your maze raccoon | [Areas](AREAS.md#cafe-and-corn-maze) |

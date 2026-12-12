@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-11
 
+- **Advent calendar matches the game.** It opens in the game's window (snow cap, holly, cash chip, red X) with the
+  Daily Rewards day cards: ready days in green and gold, opened days checked, later days locked, the finale in red.
+  The old loose scripts became `Systems.TreeLot.Advent` / `Client.TreeLot.Advent` with `Packets.Lot.Advent`; the
+  old copies are disabled in `ServerStorage.TeamCodeBackup_2026_12_11`. See [Areas](AREAS.md#advent-calendar).
 - **Menus open with animation.** Windows pop open with a small bounce, HUD pieces grow in, and the Treesmas view's
   pieces pop in one after another (also on a tab switch). See [UI](UI.md#opening-animations).
 - **Cash rolls and fits.** Header cash chips and the HUD's CASH roll to each new amount (NumberSpinner). Header chips
