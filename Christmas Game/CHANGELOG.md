@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-11
 
+- **Admin `weather` command.** `weather <player> "<name>"` sets the weather on that player's lot right away (Snow,
+  Snowstorm, Blizzard, Hail, Windy, Clear Skies, Christmas Eve or Christmas!), through `Plot.SetWeather`. Used to fill
+  a lot with cars for the new game icon and thumbnails.
 - **Fixed: EVENTS showed the lot instead of the tree.** The tree was rebuilt as `workspace.Treesmas.Tree` (ornaments in
   `QuestOrder`), so the camera found no ornaments, and the view circle stopped opening the view. Both now find the
   tree with `Content.TreeLot.Treesmas.Place()`, wait for ornaments that haven't streamed in yet, and the camera
