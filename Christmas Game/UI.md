@@ -188,7 +188,8 @@ co-op. Code only sets the text and picks the icon (`Icons.Apply`); it never posi
 Top right (`Lot.Hud`): CASH, RATING (stars; blue at a perfect 5.0), LOT STATUS (click to open or close), CO-OP
 (opens the Co-op panel), DAY with its progress bar, WEATHER, and HIGH DEMAND. RATING, WEATHER and HIGH DEMAND are
 one row each and open on hover (a tap on touch): the rating's boosts, the weather's effects, today's High Demand
-trees. Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5. Bottom right:
+trees, one row each (picture, species name, size in gold, so nothing is cut off). Numbers, money, percents, order
+numbers and times in toasts and the weather's effects are drawn bold in gold (`Hud.highlight`). Clicking RATING opens `Lot.RatingInfo`: each rating part's stars out of 5. Bottom right:
 `Lot.Inspect`, the click card for a customer or employee ([Customers](CUSTOMERS.md#customer-cards)). Left, right of
 the side menu (or under its burger when folded): TURKEY OFFERS first (they run out), soonest to run out on top, as many cards as fit (at least one) and
 a "+N more offers waiting" line; then ORDERS TO LOAD (order chips, up to 5) with whatever room is left and a "+N more"
@@ -206,7 +207,7 @@ the MANAGE tile is cloned from it); Marketing is a tab of the Manage window's WH
 
 `Lot.SideMenu` (top left, while playing, two columns of 76 px tiles, 160 wide; `Hud.SIDE_WIDE`): HIDE and SETTINGS
 on the first row (the burger shows three lines over HIDE, or SHOW when folded; SETTINGS opens the Settings window), then a gold SHOP tile and
-REWARDS, then CO-OP. REWARDS is the old QUESTS tile (`SideMenu.Quests`, gift icon); the DAILY tile is hidden. It
+EVENTS (tree icon: the [Treesmas](TREESMAS.md) view at the plaza Christmas tree), then REWARDS and CO-OP. REWARDS is the old QUESTS tile (`SideMenu.Quests`, gift icon); the DAILY tile is hidden. It
 opens Daily when today's reward is waiting, else Quests, and its "!" shows when either has something to claim.
 Quests and Daily each have a QUESTS / DAILY switch in the header (`Header.RewardsSwitch`, a red dot on the side
 with something to claim). There is no UPGRADES tile (upgrades are in the Manage window). There is no MENU
@@ -221,6 +222,7 @@ tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 | `Marketing` | the Manage window's WHOLE LOT › Marketing tab, an ad badge | Ads and signs with what each adds, and the lot's total, as a page of the Manage window ([Marketing](MARKETING.md#the-marketing-page)) |
 | `LotName` | the pencil or name in the Lot Manager's header | Rename the lot ([Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing)) |
 | `Shop` | SHOP tile, a boost badge | [Shop](SHOP.md#screens) |
+| `Treesmas` (own ScreenGui) | EVENTS tile, the TREESMAS BUFFS badge, the tree's view circle | Ornaments, buffs and Mission Treesmas at the plaza tree ([Treesmas](TREESMAS.md)) |
 | `Quests` | REWARDS, or QUESTS in Daily's header | [Quests and daily rewards](QUESTS.md#ui) |
 | `Daily` | REWARDS when today's reward waits, or DAILY in Quests' header | the 7-day streak |
 | `Coop` | CO-OP tile or HUD pill | Solo lot: its player and CO-OP (asks SURE?). Co-op lot: 4 slots (players with avatars and online dots, then open slots: dark rows with cream text and an empty + ring, so they read on the dark panel) and the code. Teammates who aren't on the lot get an airplane button (`Send`, Lucide `send`) that invites them back. INVITE FRIENDS opens the `Invites` window, which also opens when the lot is full if a teammate is away |

@@ -43,6 +43,10 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Shop` | Robux shop effects: 2x cash boost, Instant Delivery, cash packs, `Buy` | [Shop](SHOP.md) |
 | `Npc` | Characters (customers, staff), walking, following; vehicles and driving | [Vehicles and traffic](VEHICLES.md) |
 | `Traffic` | Cars that drive past on the road | [Vehicles and traffic](VEHICLES.md#background-traffic) |
+| `Treesmas` | Ornament and mission progress, the buffs other systems ask for, opening the plaza tree view | [Treesmas](TREESMAS.md) |
+| `Cafe` | Café drink stock, the DrinksComputer order, customers buying drinks | [Areas](AREAS.md#cafe-and-corn-maze) |
+| `CornMaze` | The Corn Maze extra: runs, rewards, cooldown and skips, customer visits | [Areas](AREAS.md#cafe-and-corn-maze) |
+| `MazeRaccoon` | The doghouse raccoon that chases a player through the maze | [Areas](AREAS.md#cafe-and-corn-maze) |
 
 ## Client: `ReplicatedStorage.Modules.Client.TreeLot`
 
@@ -68,6 +72,10 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Fit` | Scales every screen to the device | [UI](UI.md#phones-and-small-screens) |
 | `Contrast` | Keeps every label readable (Color3 contrast methods) | [UI](UI.md#contrast) |
 | `ActionButtons` | Buttons fire their InputAction (UIButton bindings); key labels, none on touch | [UI](UI.md#action-buttons-and-key-hints) |
+| `Treesmas` | The Treesmas view at the plaza tree, the tree's ornaments per lot, the Star cutscene | [Treesmas](TREESMAS.md) |
+| `Cafe` | The DRINK SUPPLIER window | [Areas](AREAS.md#cafe-and-corn-maze) |
+| `CornMaze` | The maze entrance's sign and prompt, first person inside | [Areas](AREAS.md#cafe-and-corn-maze) |
+| `MazeRaccoon` | Draws your maze raccoon | [Areas](AREAS.md#cafe-and-corn-maze) |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`
 
@@ -92,6 +100,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Quests` | Quest pool, goals and rewards, bonus, daily rewards |
 | `Shop` | Shop items and ids, boost numbers; Scribe fragment (`CashBoostEnds`, `ShopCash`, products, passes) |
 | `Style` | Lot UI colours |
+| `Treesmas` | Ornaments (goals, rewards, buffs), Star buffs, Mission Treesmas goals |
 | `Icons` | Image ids for UI icons |
 
 ## Instances

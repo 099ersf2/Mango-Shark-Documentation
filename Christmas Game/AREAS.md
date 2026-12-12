@@ -155,3 +155,20 @@ Pumpkins (`Content.TreeLot.Trees`, `Area = "PumpkinPatch"`) are ordered from the
 (PUMPKIN SUPPLIER) once the patch is open; the Tree Lot's supplier never lists them. They arrive in the bays like
 trees. They can only be set down on the patch ground (`Lot1.PumpkinPatch.PumkinPatch3`), and trees can't be set down
 there (`Display.Room`); placing, auto-fill and lot workers all follow this.
+
+## Café and corn maze
+
+- **Café** (`Systems.TreeLot.Cafe`, `Client.TreeLot.Cafe`, `Content.TreeLot.Drinks`): the DrinksComputer's prompt
+  opens DRINK SUPPLIER (`Packets.Lot.CafeOpen`); choose amounts per drink and PLACE ORDER (`Packets.Lot.CafeOrder`,
+  answers `{ Ok, Message }`). Stock is in the Cafe area state (`Stock`); the CafeShelf extra adds room. Customers
+  sometimes stop at the counter and ask for a drink in stock; serve it with F.
+- **Corn Maze** (`Systems.TreeLot.CornMaze`, `Client.TreeLot.CornMaze`, `Content.TreeLot.Land.CornMaze`): walk in
+  (or use the greeter) to start at a random spot; the exit pays the reward, gives 25 minutes of faster walking and
+  earnings, and starts the cooldown (a maze skip lets you in early). Inside, the camera is first person. Customers
+  visit too and pay admission.
+- **Doghouse raccoon** (`Systems.TreeLot.MazeRaccoon`, `Client.TreeLot.MazeRaccoon`): searching the doghouse costs
+  $5,000 (once every 30 minutes) and lets out a raccoon only you see (`Packets.Lot.Raccoon`). It chases you; if it
+  catches you, you're knocked out.
+
+These were rewritten on 2026-12-11 as modules on the game's packets (they used loose scripts and RemoteEvents); the
+old scripts are in `ServerStorage.TeamCodeBackup_2026_12_11`, disabled.

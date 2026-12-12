@@ -60,6 +60,7 @@ roam the lot and sell for more as they grow. Upgrades grow the land, the parking
 | [Turkeys](TURKEYS.md) | Buying, ageing, selling, offers |
 | [Decor](DECOR.md) | The catalog, crates, decorate mode, appeal |
 | [Quests and daily rewards](QUESTS.md) | Hourly quests, the bonus, the 7-day streak |
+| [Treesmas](TREESMAS.md) | The plaza Christmas tree: 11 ornaments, the Star, buffs, Mission Treesmas, the EVENTS view |
 | [Shop](SHOP.md) | Robux items: the 2x cash boost, cash packs, Instant Delivery |
 | [Vehicles and traffic](VEHICLES.md) | How cars and the truck drive, park and leave; background traffic |
 | [UI](UI.md) | Every screen, the look, icons, scaling for phones |

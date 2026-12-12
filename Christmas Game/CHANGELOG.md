@@ -2,6 +2,22 @@
 
 Every change, newest first.
 
+## 2026-12-11
+
+- **New Treesmas view in the game's style.** The plaza Christmas tree's ornaments, buffs and Mission Treesmas now
+  open in a view with the game's look (pine panels, gold edges, cream cards, Fredoka and Nunito), with the camera
+  flying to each ornament. A new **EVENTS** side tile opens it. Locked ornaments show a gold "?". See
+  [Treesmas](TREESMAS.md).
+- **Older team scripts rewritten as modules.** The ornament code, café order, corn maze entrance and camera, and the
+  maze raccoon now live in `Systems.TreeLot` / `Client.TreeLot` modules using `Packets.Lot` instead of loose scripts
+  and RemoteEvents. The old copies are disabled in `ServerStorage.TeamCodeBackup_2026_12_11`.
+- **Deeper Pockets works on budgets.** Each level now makes customers bring 25% more money (was +$150).
+- **High Demand is easier to read.** The HUD's list shows one tree a row with its name and size instead of three
+  small pictures that were cut off.
+- **Key numbers stand out.** Money, counts, percents, order numbers and times in toasts and weather effects are bold gold.
+- **Fixed: key hint over PUT BACK.** The carry bar's Q hint now sits in its own space at the button's right.
+- **Fixed: Birds page title over the TURKEYS / GEESE picker.**
+
 ## 2026-12-08
 
 - **Pumpkins have their own Order tab.** The Pumpkin Patch's menu now starts with **Order** (PUMPKIN SUPPLIER),

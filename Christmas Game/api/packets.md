@@ -27,6 +27,11 @@ local Packets = require(game.ReplicatedStorage.Modules.Shared.Packets)
 | `Toast` | server → client | `text, kind` |
 | `Say` | server → client | `character, text` |
 | `Sound` | server → client | `name, at, placed` |
+| `TreesmasOpen` | client → server | `view`: `"Ornaments"`, `"Buffs"` or `"Mission"` ([Treesmas](../TREESMAS.md)) |
+| `Treesmas` | server → client | `{ View, Ornament, Star, Complete, Progress, Mission }`, or `{ Celebrate = true }` |
+| `CafeOpen` | server → client | `anchor`: open DRINK SUPPLIER; the anchor's attributes hold the stock |
+| `CafeOrder` | client asks | `{ [drink id] = count }` → `{ Ok, Message }` |
+| `Raccoon` | server → client | `"Start"`, `"Move"` or `"Stop"`, `frame`: your maze raccoon |
 
 The packets that touch saves and lots (`Saves`, `Create`, `Rename`, `JoinCode`, `Start`, `Forget`, `Daily`, `Invite`, `Answer`) wait up
 to 60 s for an answer; the Packet library's default is 10 s.

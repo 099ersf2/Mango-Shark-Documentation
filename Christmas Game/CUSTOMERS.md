@@ -100,7 +100,10 @@ Hovering RATING on the HUD shows these boosts; a message comes at each new whole
 
 ## Budgets and appeal
 
-`budget = fair price × random(BUDGET_MIN, BUDGET_MAX) × (1 + appeal × APPEAL_MAX_BONUS) × High Demand × rich × rating`
+`budget = fair price × random(BUDGET_MIN, BUDGET_MAX) × (1 + appeal × APPEAL_MAX_BONUS) × High Demand × rich × rating × Deeper Pockets`
+
+**Deeper Pockets** (Upgrades → PERKS, 3 levels, $5,000 / $10,000 / $20,000) adds 25% to every budget a level:
+×1.25, ×1.5, ×1.75.
 (× `Marketing.WALK_IN_BUDGET` for walk-ins)
 
 Lot **appeal** (0–1, `Customers.Appeal`) is 40% fullness, 40% variety (species × sizes on sale), 20% decor (placed
@@ -109,7 +112,7 @@ decor and extra upgrades, out of `Decor.APPEAL_FULL`).
 ## High Demand
 
 Each lot day picks one size of up to `HIGH_DEMAND_PICKS` species. Customers want those more and pay up to
-`HIGH_DEMAND_BUDGET` more. The HUD's HIGH DEMAND TODAY panel shows them.
+`HIGH_DEMAND_BUDGET` more. The HUD's HIGH DEMAND row opens a list of them: each tree's picture, its name and its size in gold.
 
 ## Families and rich customers
 
