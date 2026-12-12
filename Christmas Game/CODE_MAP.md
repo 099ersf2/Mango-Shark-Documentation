@@ -70,6 +70,8 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Invites` | INVITE FRIENDS window, the invite popup | [Lots and saves](LOTS_AND_SAVES.md#inviting-friends) |
 | `LotName` | The LOT NAME window (rename the lot while playing) | [Lots and saves](LOTS_AND_SAVES.md#renaming-while-playing) |
 | `Fit` | Scales every screen to the device | [UI](UI.md#phones-and-small-screens) |
+| `Motion` | Opening animations: windows pop, HUD pieces grow in, the Treesmas view's pieces pop in turn | [UI](UI.md#opening-animations) |
+| `Chrome` | Header cash chips; `Chrome.SetCash` rolls any cash label with the NumberSpinner | [UI](UI.md#cash-chips) |
 | `Contrast` | Keeps every label readable (Color3 contrast methods) | [UI](UI.md#contrast) |
 | `ActionButtons` | Buttons fire their InputAction (UIButton bindings); key labels, none on touch | [UI](UI.md#action-buttons-and-key-hints) |
 | `Treesmas` | The Treesmas view at the plaza tree, the tree's ornaments per lot, the Star cutscene | [Treesmas](TREESMAS.md) |

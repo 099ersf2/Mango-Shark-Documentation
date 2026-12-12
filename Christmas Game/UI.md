@@ -215,6 +215,25 @@ tile any more: Your Lots opens from the plot picker (there is no MY LOTS button)
 (`Client.TreeLot.Panels` sets the `Folded` attribute, which `Hud` follows); while folded it shows a red dot if a
 tile has its "!". Built by `TreeLotUIRestyle.sideColumn`.
 
+The burger animates: open, its three lines cross into an X over HIDE; folding turns them back into lines while the
+tiles shrink and spin away one after another (last first), and SHOW pops them back in order with a little overshoot
+(the tiles' own `Feel` UIScale, put back to 1 after).
+
+### Cash chips
+
+The cash in a window's header (Quests, Daily, Co-op, Shop, the Lot Manager) and the HUD's CASH roll to each new
+amount with `Utilities.NumberSpinner` (`Client.TreeLot.Chrome.SetCash`). The digits sit in an inner `Amount` label,
+spaced like plain text. A header chip keeps its Studio width, so a million and up is shortened there ($1.67M,
+$2.05B); the HUD shows the whole number.
+
+### Opening animations
+
+`Client.TreeLot.Motion` pops every Lot window open (Quests, Daily, Co-op, Shop, the Manager, popups) from 82% of its
+size with a small overshoot, and grows the HUD pieces in (from 90%) when they appear. Opening the Treesmas view pops
+its bar, card, buttons and list in one after another, and switching its tab grows the new page in. It drives each
+piece's `Fit` UIScale and ends exactly at Fit's value. A piece with the `NoMotion` attribute is left alone. Closing is
+instant.
+
 | Panel | Opens from | Shows |
 | --- | --- | --- |
 | `MenuGrid` | nothing (the MENU tile was removed) | Shop, Daily Rewards, Quests, Co-op, My Lots, Settings, Lot Name. Kept because `Shop` and `LotName` still wire its tiles |

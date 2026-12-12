@@ -4,6 +4,12 @@ Every change, newest first.
 
 ## 2026-12-11
 
+- **Menus open with animation.** Windows pop open with a small bounce, HUD pieces grow in, and the Treesmas view's
+  pieces pop in one after another (also on a tab switch). See [UI](UI.md#opening-animations).
+- **Cash rolls and fits.** Header cash chips and the HUD's CASH roll to each new amount (NumberSpinner). Header chips
+  shorten a million and up ($1.67M) so they no longer wrap.
+- **HIDE animates.** The burger's lines cross into an X; the side tiles shrink and spin away, and pop back in order.
+- **Fixed: Treesmas BUFFS and MISSION rows had their rounded edge cut off.**
 - **New Treesmas view in the game's style.** The plaza Christmas tree's ornaments, buffs and Mission Treesmas now
   open in a view with the game's look (pine panels, gold edges, cream cards, Fredoka and Nunito), with the camera
   flying to each ornament. A new **EVENTS** side tile opens it. Locked ornaments show a gold "?". See
