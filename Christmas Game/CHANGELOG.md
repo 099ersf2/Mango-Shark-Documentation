@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-11
 
+- **Menus close with animation, and Settings animates too.** Closing a window (or the Treesmas view) shrinks and
+  fades it out; the Settings window now pops open and fades closed like the others. See
+  [UI](UI.md#opening-animations).
 - **Fixed: the game would not start.** The Calendar model moved into `workspace.Treesmas`, and the Advent calendar
   waited for it at `workspace.Calendar`, holding up every module after it. It now finds the calendar wherever it is,
   on its own thread, so it can never hold up loading.
