@@ -17,7 +17,7 @@ gives the lot buffs. Once the Star is lit, **Mission Treesmas** has seven long g
 | Packets | `Lot.TreesmasOpen` (client asks for `"Ornaments"`, `"Buffs"` or `"Mission"`), `Lot.Treesmas` (what to show, or `{ Celebrate = true }`) |
 | Save | `save.ChristmasOrnaments["1".."11"]` (progress), `save.TreesMasMission` (mission progress, `Completed`) |
 | Attribute | Player `ChristmasOrnamentMask`: a bit per unlocked ornament (all 11 = `Treesmas.ALL`, 2047) |
-| Workspace | `PlazaChristmasTree` (models `1`..`11`, `Star`, the trunk `PlazaChristmasTree`, `ViewTreeCircle`); its `Center` attribute is where to stream in |
+| Workspace | `workspace.Treesmas.Tree`: ornaments `1`..`11` and `Star` in `QuestOrder`, the trunk `PlazaChristmasTree`, `ViewTreeCircle` and the Mission zone `TreeTouchPart` in `TouchPart`. Found with `Content.TreeLot.Treesmas.Place()` (the older `workspace.PlazaChristmasTree` layout still works). The server sets the Tree's `Center` attribute: where a client streams in from far away |
 
 ## Opening it
 
@@ -38,10 +38,10 @@ Nunito text.
 | Bar (top) | TREESMAS, `n / 11 ORNAMENTS`, the ORNAMENTS / BUFFS / MISSION tabs, the red X |
 | Ornament card (right, ORNAMENTS) | Pills: ORNAMENT n, the tier (Easy green, Medium blue, Hard orange, Impossible red), UNLOCKED or LOCKED. Then the goal, progress in gold, a bar, and the REWARD |
 | Arrows (bottom, ORNAMENTS) | `‹ n / 12 ›`. The 12th is the Christmas Star: its card lists the Star buffs, with SEE ALL BUFFS |
-| List (BUFFS) | How many buffs are active, each active stat and its multiplier, every ornament (ACTIVE / LOCKED), then the Star buffs |
-| List (MISSION) | The seven goals with progress (DONE in green), locked until the Star is lit |
+| List (BUFFS) | How many buffs are active, each active stat and its multiplier, every ornament as a Quests-window row (its goal, bar and count, tier pill, percent or DONE), then the Star buffs |
+| List (MISSION) | The seven goals as Quests-window rows (`Templates.QuestCard`): an icon tile, the goal, its bar and count, and LOCKED (until the Star is lit), the percent, or DONE |
 
-On ORNAMENTS the camera glides from one ornament to the next and looks at its broad side from outside the tree.
+Opening, the camera flies in from where the player was looking (about 1.1 s, arcing up). On ORNAMENTS it glides from one ornament to the next and looks at its broad side from outside the tree.
 The ornament on screen glows gold; a locked one's "?" pulses.
 
 ## The tree

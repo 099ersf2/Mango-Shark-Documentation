@@ -4,6 +4,12 @@ Every change, newest first.
 
 ## 2026-12-11
 
+- **Fixed: EVENTS showed the lot instead of the tree.** The tree was rebuilt as `workspace.Treesmas.Tree` (ornaments in
+  `QuestOrder`), so the camera found no ornaments, and the view circle stopped opening the view. Both now find the
+  tree with `Content.TreeLot.Treesmas.Place()`, wait for ornaments that haven't streamed in yet, and the camera
+  flies in from the player's view (about 1.1 s, arcing up) before gliding between ornaments as before.
+- **Treesmas goals match the Quests window.** MISSION goals and the ornament list in BUFFS use the Quests rows: icon
+  tile, bar and count, tier pill, and LOCKED / percent / DONE.
 - **Menus close with animation, and Settings animates too.** Closing a window (or the Treesmas view) shrinks and
   fades it out; the Settings window now pops open and fades closed like the others. See
   [UI](UI.md#opening-animations).
