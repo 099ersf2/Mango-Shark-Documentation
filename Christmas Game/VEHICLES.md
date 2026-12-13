@@ -44,6 +44,16 @@ Each parking space has (from `Plot`):
 Arriving: `Drive({ Path[1] })` at full speed, then the rest at 45% with `facing = Park.LookVector`. Leaving: back out
 to `Corner`, then `Leave`.
 
+### Side parking
+
+Front spaces (parking tiers 1-4) open onto the road. Side spaces (tiers 5-9, along the lot's side) are reached down
+a driveway: the car turns off the road into the driveway beside the space, drives down it, and turns into the space.
+`Plot` measures the driveways from the plot's `Paths` parts (`lot.SideLanes`: every visible part that runs away from
+the road, pieces at the same X joined) and each side space uses the one on its open side within 25 studs that reaches
+it; with none, a lane a car length out. On every plot (turned ones too) the side spaces use the outer side driveway.
+Before 2026-12-13 one lane was picked for all of them, the last part named `UnlockLot4`, which on Lot1 was the cross
+driveway at the back, so cars drove through the middle of the lot to reach side spaces.
+
 ## The truck
 
 See [Supplier and delivery truck](SUPPLY.md#the-truck): along the lot's lane, up the side lane, back up to the bays,

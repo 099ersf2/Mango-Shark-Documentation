@@ -468,3 +468,18 @@ lot screen are loaded (the lot screen's images get up to 3 s), never before 1.2 
 to a co-op lot it says "Joining your co-op lot..." and stays until the player is on the lot (up to 40 s). A copy is
 the teleport screen for those teleports. Colours and fonts are copied from `Content.TreeLot.Style`, because it runs
 before ReplicatedStorage arrives.
+
+## Cash popups
+
+Every time a player earns money by doing something, the cash pile flies into their cash counter
+(`Client.TreeLot.CashPopups`, `Utilities.Confetti.Cash`). The server sends `Packets.Lot.Cash { Amount, Reason }` from
+`LotService.Earn` to the lot's actor: every `LotService.Action`, and `LotService.As(lot, player, fn)` around the
+prompts and claims that aren't actions (ringing up a customer at the register, handing a tree to a car, accepting a
+turkey offer, selling a turkey, serving a café drink, the daily reward, the Advent calendar, finishing the corn maze).
+
+- **Claimed rewards** (quests, daily, Advent, corn maze): the full pile with confetti.
+- **Everyday earnings** (sales and tips, deliveries, drinks, turkeys, selling back): a small pile of 5 bills, lower
+  on the screen, quicker, no confetti or sound (the game's own sounds play). Earnings within 0.2 s add up into one
+  amount (a sale and its tip), and piles take turns (at most 3 waiting; more are added to the last).
+- Shop purchases and the maze raccoon keep their own popups (`NO_POP` in LotService). Money the lot makes on its own
+  (staff, admission) doesn't pop up. The "+$X for delivering a tree" toast was replaced by the pile.

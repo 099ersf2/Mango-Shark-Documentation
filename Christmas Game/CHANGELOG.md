@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Cash popups everywhere.** Any money a player earns by doing something shows the cash pile flying into the
+  counter: small for sales, tips and deliveries, full for claimed rewards. See [UI](UI.md#cash-popups).
+- **Cars and side parking.** Cars going to side spaces (parking tiers 5-9) now drive down the side driveway instead
+  of through the middle of the lot. See [Vehicles](VEHICLES.md#side-parking).
 - **Loading screen.** A quick one with the game icon, a tip and a progress bar. See [UI](UI.md#loading-screen).
 - **Co-op servers.** Co-op lots run on reserved servers instead of public ones: starting one teleports you there and
   you land on the lot without picking a plot; partners and invited friends follow by the server's access code; a
