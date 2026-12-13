@@ -31,7 +31,7 @@ The lot as the server last described it. Every screen reads from here.
 | `Saves` | `Open()`, `Close()`, `Render()` | Plot picker and lots panel; `Close` only works once the player is on a lot |
 | `Panels` | `Open(menuName)`, `RenderCoop()` | Menu names: `LotMenu`, `LotQuests`, `LotDaily`, `LotCoop` |
 | `Manager` | `Show(tab?)`, `Close()`, `IsOpen()` | Tabs: `Supplier`, `Catalog`, `Employees`, `Land` (Upgrades: pages `Land`, `PlayerUpgrades`), `Turkeys` (Birds: pages `Turkeys`, `BirdSettings`), `Analytics` |
-| `Marketing` | `Open()`, `AdLeft(id)`, `EffectLines(info)`, `Clock(seconds)` | The Marketing window and ad timers ([Marketing](../MARKETING.md#the-marketing-window)) |
+| `Marketing` | `Open()`, `AdLeft(id)`, `EffectLines(info)`, `Clock(seconds)` | The Marketing window and ad timers ([Marketing](../MARKETING.md#the-marketing-page)) |
 | `Decorate` | `Set(on)` | Decorate mode on or off |
 | `CustomerTags` | `Showing(character)` | True while that customer's card is up |
 | `Carry` | (none) | Planting and moving ghost, carry bar |
