@@ -9,6 +9,8 @@ Every change, newest first.
   own plaza, so the systems that looked for one copy at the top of Workspace now use the player's own plot: the
   Treesmas tree, the corn maze entrance (fixes the Customers and Staff modules failing to load), the elf and maze
   guide, the Advent calendar and the leaderboards. See [Plot](PLOT.md#one-plot-template).
+- **Turned plots line up with the road.** Lot1's `Centre` was 27 instead of 27.25 (the middle of its road piece), so
+  Lot2 and Lot4 sat half a stud off and left a gap. Each plot's snow now covers exactly one 160-stud road piece.
 - **Four plots work.** Lot2, Lot3 and Lot4 all had the same `Offset`, so they were built on top of each other and
   only two plots could be used. They now sit in a row (Lot3 at 590.5, Lot4 at 885.75), the border fence's right end
   and side walls moved out past Lot4, and the baseplate shifted under it. The plot picker no longer breaks on a plot

@@ -130,7 +130,7 @@ leaderboards), pine trees and corn maze entrance with it.
 | `Lot3` | 320, 0, 0 | |
 | `Lot4` | 480, 0, 0 | 180 |
 
-`Turn` (degrees) spins the copy around Lot1's `Centre` attribute (27, 0, 57.5: the middle of the road in front of
+`Turn` (degrees) spins the copy around Lot1's `Centre` attribute (27.25, 0, 57.5: the middle of the road in front of
 Lot1) before the Offset moves it. Each plot needs a different Offset; to add one, give it a road piece too, and keep
 the border (`Workspace.World.Border`) and `Workspace.Baseplate` around the row.
 
