@@ -2,6 +2,16 @@
 
 Every change, newest first.
 
+## 2026-12-12
+
+- **Four plots work.** Lot2, Lot3 and Lot4 all had the same `Offset`, so they were built on top of each other and
+  only two plots could be used. They now sit in a row (Lot3 at 590.5, Lot4 at 885.75), the border fence's right end
+  and side walls moved out past Lot4, and the baseplate shifted under it. The plot picker no longer breaks on a plot
+  that hasn't streamed in: the server stamps each plot's `ViewFocus` / `ViewToRoad`. See [Plot](PLOT.md#one-plot-template).
+- **Candy Cane pass and Corn Maze Skip are on sale.** Made on Roblox (pass 2120596950 for 199 Robux, product
+  3744651154 for 15 Robux) and their ids put in `Content.TreeLot.Shop`. See [Shop](SHOP.md#the-products-on-roblox).
+- **New shop icons.** 3D icons for every pass and product, uploaded to Roblox.
+
 ## 2026-12-11
 
 - **Admin `weather` command.** `weather <player> "<name>"` sets the weather on that player's lot right away (Snow,

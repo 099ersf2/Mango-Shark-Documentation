@@ -103,10 +103,18 @@ Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items
 | `CashSmall` | Dev product | 3738342847 | 105798625724975 |
 | `CashMedium` | Dev product | 3738342861 | 88138170495115 |
 | `CashLarge` | Dev product | 3738342866 | 112364557086003 |
-| `ExpressDelivery` | Game pass | 2107402577 | 74465087714000 |
+| `ExpressDelivery` | Game pass | 2107402577 | 80598039471185 |
+| `CandyCane` | Game pass | 2120596950 | 74589018761768 |
+| `MazeSkip` (`Shop.MAZE_SKIP_PRODUCT_ID`) | Dev product "Corn Maze Skip", 15 Robux | 3744651154 | 98888106381893 |
 
-- **Icons:** round badges (dark disc, coloured ring, symbol, label), the same style as the game's other badges. The
-  source PNGs (512 × 512) are in `C:/SiegeBadges/TreeLotShop/`, the folder approved for Open Cloud uploads.
+The dev product icons above are from 2026-12-12 (Vault 118609636790733, Bag 89635799814545, Stack 73847331862552,
+2x Cash 118759045733716).
+
+- **Icons:** 3D renders in the game icon's style (Blender): a bright burst background, the black and white stroke,
+  sparkles and snow, with the amount on the cash packs. The truck is the game's `DelivryTruck` rebuilt part for part,
+  and Maze Skip uses the corn maze's own corn stalk. Sources (1024 and 512) are in
+  `Run a Christmas Empire/Marketing/Shop Icons/`, the Blender scripts in `Marketing/Blender/`
+  (`shop_render.py`, `shop_icon.py`).
 - **Prices and icons** can be changed in Creator Hub → the game → **Monetization** without code; the shop reads
   Roblox's price.
 - **The creator owns every pass,** so in Studio Instant Delivery shows OWNED (and is on) for the game's owner.

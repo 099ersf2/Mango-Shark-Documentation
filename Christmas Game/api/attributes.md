@@ -7,6 +7,8 @@ Attributes the game reads or sets, and who owns them.
 | Attribute | On | Set by | Meaning |
 | --- | --- | --- | --- |
 | `ShowWhen`, `HideWhen` | Anything in a plot | You, in Studio | Upgrade conditions ([Plot and upgrades](../PLOT.md#changing-the-plot-for-upgrades)) |
+| `CopyOf`, `Offset` | `Workspace.Lots.Lot2`..`Lot4` | You, in Studio | Build this plot as a copy of Lot1 moved by Offset ([Plot](../PLOT.md#one-plot-template)) |
+| `ViewFocus`, `ViewToRoad` | `Workspace.Lots.LotN` | Plot | Where the plot picker's camera looks, so it works before a far plot has streamed in |
 | `SaveName` | `Workspace.Lots.LotN` | LotService | The lot running there (the plot picker reads it) |
 | `Weather` | the plot | Plot | Today's weather |
 | `LotBaseTransparency`, `LotBaseCollide` | plot parts | Plot | A part's own look, kept while it is hidden |

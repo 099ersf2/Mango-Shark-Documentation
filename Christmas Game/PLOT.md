@@ -115,9 +115,26 @@ The shipped example is **Festive Lights**: 144 bulbs per plot in a `FestiveLight
 ## One plot template
 
 `Workspace.Lots.Lot1` is the plot you build. Every other plot (`Lot2`...) is an empty Folder with two attributes:
-`CopyOf = "Lot1"` and `Offset` (a Vector3, how far it sits from Lot1; Lot2's is 295.25, 0, 0). When the server
-starts, `Systems.TreeLot.Plot` fills each one with a copy of Lot1 moved by its Offset, so anything placed in Lot1 is
-on every plot. To add a plot, add another such Folder. The hand-built Lot2 from before 2026-12-03 is kept in
+`CopyOf = "Lot1"` and `Offset` (a Vector3, how far it sits from Lot1). When the server starts, `Systems.TreeLot.Plot`
+fills each one with a copy of Lot1 moved by its Offset, so anything placed in Lot1 is on every plot.
+
+The four plots sit in a row, 295.25 studs apart on X:
+
+| Plot | Offset |
+| --- | --- |
+| `Lot1` | (the template) |
+| `Lot2` | 295.25, 0, 0 |
+| `Lot3` | 590.5, 0, 0 |
+| `Lot4` | 885.75, 0, 0 |
+
+Each Offset must be different: two plots with the same Offset are built on top of each other (until 2026-12-12 Lot2,
+Lot3 and Lot4 all had 295.25, so only two plots could be used). The border fence (`Workspace.Boarder`) closes the row
+past the last plot, so to add a plot also move the fence's right end (the parts past the last plot, in both
+`Ends` folders) and stretch the two `Sides` walls, and keep `Workspace.Baseplate` under it.
+
+After building the copies the server stamps `ViewFocus` and `ViewToRoad` on every plot: the place streams, and a
+player at spawn is about 1,300 studs from Lot4, so the plot picker reads those instead of measuring parts that
+haven't loaded, then asks for the plot to stream in. To add a plot, add another such Folder. The hand-built Lot2 from before 2026-12-03 is kept in
 `ServerStorage.PlotBackup_2026_12_03`.
 
 ## How Lot1 is laid out
