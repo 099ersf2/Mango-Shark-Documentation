@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Boost popup.** A boost starting (2x Cash, Instant Delivery, an ad) pops its icon up mid-screen with its name
+  and timer, shakes for a second, then flies down to its badge, shrinking. See [UI](UI.md#boost-popup).
+- **Candy Cane trees** stand with the bow to the front and the hook in profile. The shop's Candy Cane card uses the
+  pass icon. In the supplier, a locked Candy Cane shows the tree under a lock and clicking it opens the purchase.
+  See [Trees](TREES.md#candy-cane-trees).
 - **Doghouse raccoon pays out.** Searching the maze doghouse is free; escaping to the exit while it chases you
   pays +$5,000: a pile of cash pops up with a little confetti and flies bill by bill into your
   cash counter; getting caught costs nothing. Buying a maze skip readies the

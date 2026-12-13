@@ -447,3 +447,13 @@ attribute (and optionally `TooltipTitle`) has one, or code calls `Tooltip.Set(ob
 | Co-op rows | the airplane | Invite back |
 | Catalog decor tiles | the tile | Its appeal and its ability ([Decor](DECOR.md#abilities)) |
 
+
+## Boost popup
+
+When a boost starts or gets more time while you're on the lot (2x CASH bought, the Instant Delivery pass bought or
+given, an ad bought or extended), `Client.TreeLot.Boosts` shows it before it joins the tray: the badge's icon in a
+big ringed circle mid-screen with "<NAME> ON!" and the time left (FOREVER for the pass), shaking for a second with
+the timer ticking. The name and timer then fade, and the circle flies in an arc down to the boost's badge, shrinking
+to the badge's size. The badge stays hidden until it lands, then bumps. Boosts already running when you join a lot
+don't pop up. It uses its own ScreenGui (`BoostPopup`, DisplayOrder 55) with the Lot screen's inset setting, so the
+badge positions line up.

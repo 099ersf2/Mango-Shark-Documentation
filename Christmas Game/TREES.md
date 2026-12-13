@@ -113,3 +113,14 @@ print(#Display.ForSale(lot))
 
 - Plant a tree, leave, rejoin: it stands in the same place at the same turn.
 - Try to plant on a path: the ghost is red and the server says "No room there".
+
+## Candy Cane trees
+
+The Candy Cane models (`Assets.Models.Trees.Robux.CandyCanes.<Red|Green|Blue>`) were built lying along +X.
+`Shared.TreeLot.Models` stands them up (hook on top) and turns them so the bow and bell face the front (-Z) and the
+hook curls off to the side, seen in profile from the front (fixed 2026-12-13; they used to face the bow sideways with
+the hook pointing away).
+
+In the supplier, a Candy Cane card without the pass shows the tree under a big lock, "Candy Cane pass · click to buy"
+and a gold UNLOCK WITH THE PASS bar; clicking anywhere on the card sends the shop's `Buy` action for the pass
+(Roblox's purchase prompt). Other locked trees (HQ level) just show the lock.
