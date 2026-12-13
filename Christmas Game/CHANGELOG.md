@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-12
 
+- **Less lag.** The weather no longer writes `Lighting.ClockTime` every frame (each write redoes the lighting; this made
+  the camera stutter), far plots stream out (`StreamingTargetRadius` 400), and analytics batches every 2 minutes with a
+  lower cap. See [Performance](PERFORMANCE.md).
 - **Plots side by side, facing each other across the road.** One plot per road piece (Offsets 160 / 320 / 480), with
   Lot2 and Lot4 turned 180°, so all four share the one road. Plot copies can now be turned (`Turn`). Every plot has its
   own plaza, so the systems that looked for one copy at the top of Workspace now use the player's own plot: the
