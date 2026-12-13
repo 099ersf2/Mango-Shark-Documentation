@@ -456,8 +456,8 @@ big ringed circle mid-screen with "<NAME> ON!" and the time left (FOREVER for th
 the timer ticking. The name and timer then fade, and the circle flies in an arc down to the boost's badge, shrinking
 to the badge's size. A new badge stays hidden until it lands, then bumps. When time is added to a boost that's
 already running (another ad bought, more 2x Cash), the badge stays where it is and the popup ("+ MORE <NAME>!", with the time added, such as
-"+3:00", instead of the new total; rounded to 5 s) merges into it: the badge swells and its ring flashes white as the popup lands. Boosts already running when you join a lot
-don't pop up. It uses its own ScreenGui (`BoostPopup`, DisplayOrder 55) with the Lot screen's inset setting, so the
+"+3:00", instead of the new total; rounded to 5 s) merges into it: the badge swells and its ring flashes white as the popup lands. Boosts already running when you join or load a
+lot don't pop up: for 6 s after the lot changes (`SETTLE_SECONDS`), boosts that show up are taken as already running. It uses its own ScreenGui (`BoostPopup`, DisplayOrder 55) with the Lot screen's inset setting, so the
 badge positions line up.
 
 ## Loading screen
@@ -481,5 +481,7 @@ turkey offer, selling a turkey, serving a café drink, the daily reward, the Adv
 - **Everyday earnings** (sales and tips, deliveries, drinks, turkeys, selling back): a small pile of 5 bills, lower
   on the screen, quicker, no confetti or sound (the game's own sounds play). Earnings within 0.2 s add up into one
   amount (a sale and its tip), and piles take turns (at most 3 waiting; more are added to the last).
+- Only the player who did it sees it, and only for money from that action itself (`lot.ActorThread`): staff,
+  customers and co-op partners never set off a popup on your screen.
 - Shop purchases and the maze raccoon keep their own popups (`NO_POP` in LotService). Money the lot makes on its own
   (staff, admission) doesn't pop up. The "+$X for delivering a tree" toast was replaced by the pile.

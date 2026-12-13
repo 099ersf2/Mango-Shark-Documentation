@@ -36,7 +36,10 @@ A truck run is scheduled every `TRUCK_INTERVAL` seconds. When it is time to leav
   18, and the decor crate). It drives the lot's lane from the start of the road, honks, turns up the side lane, backs
   up to the bays and unloads the moment it parks (the bundles fly off at once; `UNLOAD_SECONDS` is no longer used),
   then drives on with traffic. With **Instant Delivery** the truck starts 45 studs up the road from the lot's
-  turn (`INSTANT_ROAD`) instead of at the start of the road, so it parks at the bays in about 7 s.
+  turn (`INSTANT_ROAD`) instead of at the start of the road, so it parks at the bays in about 7 s. An order placed
+  while that truck is already on its way in (it hasn't started unloading, `truckRun.Unloading`) gets onto it: it's
+  added to the run's orders and the bed is reloaded with the new bundles, so in co-op a partner's order a moment
+  after yours comes on the same truck instead of waiting for the next one.
 
 The runs keep their schedule in the background, but players only see a countdown while an order is on its way: the
 HUD's DELIVERY ARRIVING bar and the cart's "Your order arrives in …" (from `snapshot.DeliveryAt`). With nothing

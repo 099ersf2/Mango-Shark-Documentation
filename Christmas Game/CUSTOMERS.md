@@ -168,3 +168,10 @@ local effect = Economy.RatingEffect(4.5)     -- { Customers = 1.65, Budget = 1.1
 
 - Over a few minutes, count `Stats.Served` against `Stats.WalkedOut` in the Analytics tab.
 - Temporarily raise `RICH_CHANCE` or `FAMILY_CHANCE` to see them quickly, then put it back.
+
+## What customers say when they arrive
+
+`Content.TreeLot.Customers.Lines`: with no trees for sale (`Display.ForSale`) arriving customers say an `ArriveEmpty`
+line ("Hmm, where are all the trees?"), except turkey buyers. Otherwise rich customers and families have their own
+lines, and everyone else says `Arrive`, plus the `ArriveMany` lines ("Ooh, look at them all.") once at least
+`MANY_TREES` (8) trees are for sale.

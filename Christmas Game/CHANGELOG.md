@@ -4,6 +4,14 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Customers on an empty lot** no longer say "Ooh, look at them all"; they wonder where the trees are. See
+  [Customers](CUSTOMERS.md#what-customers-say-when-they-arrive).
+- **Instant Delivery in co-op:** an order placed while the truck is on its way in rides on that truck. See
+  [Supply](SUPPLY.md).
+- **Boost popups** don't play when you join or load a lot (6 s settling time).
+- **Cash popups** only for your own actions, never staff or partners (tied to the action's own thread).
+- **Fix:** starting the lot you're already on no longer closes it under you, and reopening a lot that is still
+  closing waits for it to close first.
 - **Cash popups everywhere.** Any money a player earns by doing something shows the cash pile flying into the
   counter: small for sales, tips and deliveries, full for claimed rewards. See [UI](UI.md#cash-popups).
 - **Cars and side parking.** Cars going to side spaces (parking tiers 5-9) now drive down the side driveway instead
