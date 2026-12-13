@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-12
 
+- **Smoother camera.** The camera no longer jumps into your character when a wall (the HQ house) gets between it
+  and you: `StarterPlayer.DevCameraOcclusionMode` is Invisicam, so the wall fades instead. See
+  [Performance](PERFORMANCE.md#with-tag-editor-off-the-camera-snapping).
 - **Treesmas opens at the tree.** EVENTS moves you onto your plot's tree spot and opens ORNAMENTS; walking onto the
   spot opens ORNAMENTS too (it used to open MISSION). It closes only when you walk off the spot or press X. See
   [Treesmas](TREESMAS.md#opening-it).

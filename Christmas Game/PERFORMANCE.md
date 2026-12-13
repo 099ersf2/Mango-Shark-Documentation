@@ -32,3 +32,12 @@ off (Plugins > Manage Plugins; Studio's Properties window edits tags now) and co
 Checked and fine: the camera and controls are Roblox's stock `PlayerModule`; the `Freecam` in PlayerGui is Roblox's
 own FreeCameraIAS for developers; no game code sets the camera's CFrame, field of view, mouse behaviour or
 sensitivity outside the Treesmas window and its cutscene.
+
+### With Tag Editor off: the camera snapping
+
+With the plugin off, the biggest client cost left was Roblox's Poppercam (`StarterPlayer.PlayerModule ... ZoomController.Popper`),
+the default `DevCameraOcclusionMode` (Zoom). Walking through the lot, the camera slammed from 12.5 studs to 0.7 studs
+(inside the character) whenever a wall of the HQ house (`TreeLot.HouseFree`) came between it and the player, then
+crawled back out: 13 zoom pops on one walk. `StarterPlayer.DevCameraOcclusionMode` is now **Invisicam**: parts in the
+way fade instead of the camera jumping in. Same walk afterwards: 0 zoom pops. Standing still, 0.5% of frames are
+slow (worst 22 ms).
