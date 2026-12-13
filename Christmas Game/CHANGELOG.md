@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-12
 
+- **Malware removed.** A Creator Store money model in ServerStorage (`GFX_Money`) carried a Studio-only fake
+  "recovery" window that asks you to run a backdoor command. It never ran; it is deleted and every other script is
+  clean. See [Security](SECURITY.md#malware-check-2026-12-12).
 - **Less lag.** The weather no longer writes `Lighting.ClockTime` every frame (each write redoes the lighting; this made
   the camera stutter), far plots stream out (`StreamingTargetRadius` 400), and analytics batches every 2 minutes with a
   lower cap. See [Performance](PERFORMANCE.md).

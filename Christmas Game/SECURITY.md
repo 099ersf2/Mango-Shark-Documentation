@@ -18,3 +18,20 @@ How the game keeps clients honest.
 
     `Packets.Lot.Daily` reads the DataStore on every "Get"; it isn't rate limited beyond the client polling once a
     minute.
+
+## Malware check (2026-12-12)
+
+Every script in the place (1,215) was scanned for `require(<number>)`, `getfenv` / `setfenv`, `loadstring`, HTTP calls,
+webhooks, escaped bytes and Studio-only start delays. One infected model was found and deleted: a "stacks of money"
+Creator Store model (asset 104670258165894) inserted into ServerStorage as `GFX_Money` for the shop icon renders. Its
+hidden `Runtime` Script only runs in Studio and shows a fake "Roblox Studio — Recovery" window that asks the developer
+to paste a command that turns on HttpService, downloads an id from a look-alike domain and `require`s it (a backdoor).
+It never ran (scripts don't run in ServerStorage) and no copies were left anywhere else.
+
+!!! danger "Never run a 'recovery' or 'fix' command a window inside Studio gives you"
+
+    Roblox Studio never asks you to paste code into the Command Bar. Strip the scripts out of every Creator Store
+    model right after inserting it.
+
+Everything else flagged is safe: `loadstring` in the `ServerStorage.TreeLotUIRestyle` build tool (Studio only), number
+formatting in `Client.TreeLot.Treesmas`, Roblox animation ids in the `Animate` scripts, and Cmdr's admin-only `fetch`.
