@@ -72,10 +72,34 @@ panel then shows 4 slots (players, then open slots) and the code. Duo, Trio and 
 4. Otherwise `SaveStore.Load` locks it, old saves are filled in (prices for new species, modes, ratings), and every
    system's `Load` hook runs in order. Ticks and snapshots wait until loading is done (`lot.Loading`).
 
+### Co-op servers
+
+Co-op lots don't run on public servers, so the public servers' plots stay free for solo players. On a public
+server (not in Studio):
+
+- **Starting a co-op lot** that isn't open anywhere reserves a server for it (`TeleportService:ReserveServerAsync`)
+  and teleports the player there with `{ JoinLot = saveId, Access = code }`; the answer to `Start` is
+  `{ Ok = true, Teleporting = true }` and the lot menu says it's taking you to your co-op server. If no server
+  can be reserved, the lot opens where you are.
+- **On arrival** the server puts the player straight on the lot on a free plot: no plot picker. The loading screen
+  says "Joining your co-op lot..." and stays until the player is on it (`ReplicatedFirst.LoadingScreen`), and the
+  plot picker only opens if that hasn't happened in 40 s. If the old server still holds the lock, the new one
+  retries every 3 s for 30 s. Players arriving together wait for the first to open it (`opening` in LotService),
+  so a lot is never opened twice.
+- **The access code** is kept in the save's lock (`Lock.Access`, from `SaveStore.Access`), so partners who start
+  or follow the lot later, and friends accepting an invite, teleport to the same reserved server.
+- **A co-op lot already on a public server** (a solo lot made co-op there) moves when a friend accepts an invite:
+  `LotService.MoveToCoopServer` saves it, drops the lock and teleports everyone on it and the friend together.
+  Anyone still on the old server 25 s later is sent again, and after another 25 s taken off the lot with a
+  message to open it from their lots.
+
+Reserved servers run lots where they are; solo lots started there stay there. In Studio nothing teleports.
+
 ### Following friends to another server
 
 `Packets.Lot.Follow:Fire(saveId)` reads the lot's lock and teleports the player to that server
-(`TeleportService:TeleportAsync` with `ServerInstanceId`), carrying `{ JoinLot = saveId }`. On arrival the server
+(`LotService.TeleportToLot`: the reserved server's access code if the lock has one, else `ServerInstanceId`),
+carrying `{ JoinLot = saveId }`. On arrival the server
 puts them straight into that lot. If nobody has it open any more, it opens on the player's own server. In Studio
 it only shows a message.
 

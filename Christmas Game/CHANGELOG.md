@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Loading screen.** A quick one with the game icon, a tip and a progress bar. See [UI](UI.md#loading-screen).
+- **Co-op servers.** Co-op lots run on reserved servers instead of public ones: starting one teleports you there and
+  you land on the lot without picking a plot; partners and invited friends follow by the server's access code; a
+  co-op lot on a public server moves when a friend accepts. See
+  [Lots and saves](LOTS_AND_SAVES.md#co-op-servers). Not testable in Studio.
 - **Boost popup.** A boost starting (2x Cash, Instant Delivery, an ad) pops its icon up mid-screen with its name
   and timer, shakes for a second, then flies down to its badge, shrinking. Adding time to a running boost shows the time added ("+3:00") and merges the popup into its badge
   (the badge stays, swells and flashes) instead of hiding it. See [UI](UI.md#boost-popup).

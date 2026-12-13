@@ -459,3 +459,12 @@ already running (another ad bought, more 2x Cash), the badge stays where it is a
 "+3:00", instead of the new total; rounded to 5 s) merges into it: the badge swells and its ring flashes white as the popup lands. Boosts already running when you join a lot
 don't pop up. It uses its own ScreenGui (`BoostPopup`, DisplayOrder 55) with the Lot screen's inset setting, so the
 badge positions line up.
+
+## Loading screen
+
+`ReplicatedFirst.LoadingScreen` replaces Roblox's loading screen: the game icon, RUN A CHRISTMAS EMPIRE, "Loading...",
+a gold progress bar, a random tip and falling snow on dark green. It fades out once the game, the character and the
+lot screen are loaded (the lot screen's images get up to 3 s), never before 1.2 s and never after 8 s. Teleported in
+to a co-op lot it says "Joining your co-op lot..." and stays until the player is on the lot (up to 40 s). A copy is
+the teleport screen for those teleports. Colours and fonts are copied from `Content.TreeLot.Style`, because it runs
+before ReplicatedStorage arrives.

@@ -6,6 +6,8 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 - [ ] Two players in one co-op lot on one server: shared cash, both carrying orders.
 - [ ] Following friends to another server (`Follow` teleport) in the live game.
+- [ ] Co-op servers in the live game: starting a co-op lot teleports to a reserved server and lands on the lot;
+  a partner following, an invite accepted from another server, and a public-server lot moving on invite.
 - [ ] Making a lot through the menu on a live server (the 60 s answer limit).
 - [ ] The UI on a real phone and with a gamepad.
 - [ ] Quests, Daily Rewards and Co-op panels opened and claimed by hand.

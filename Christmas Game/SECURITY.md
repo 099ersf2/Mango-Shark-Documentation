@@ -12,7 +12,7 @@ How the game keeps clients honest.
 | Money | Only `LotService.Spend` / `Earn` change cash; Spend refuses when the lot can't afford it |
 | Saves | Only the server writes DataStores; `SaveStore.Save` never overwrites a lot another server holds the lock for |
 | Co-op | Joining by code checks the lot's mode cap; following checks the player is a member |
-| Teleports | `Follow` teleports only to the server that holds the lot's lock, with the lot id as teleport data; the arriving server still checks membership |
+| Teleports | `Follow` teleports only to the server that holds the lot's lock, with the lot id as teleport data; the arriving server still checks membership. Co-op servers are reserved (reachable only with the access code the game hands out); a co-op server takes its access code from the first player teleported in |
 
 !!! warning "Not covered"
 
