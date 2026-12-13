@@ -17,3 +17,18 @@
 Measured on a running co-op lot in a Studio playtest (2026-12-12): before, about 50 fps client with 17.5 ms render CPU and a
 50 Hz server with frequent 25–38 ms spikes; after, 60 fps with 11.9 ms render CPU, and a 60 Hz server with no spikes. The Tag
 Editor Studio plugin was the largest script cost in Studio playtests; it doesn't run for players.
+
+## Choppy camera in Studio (2026-12-13)
+
+A Studio playtest on a lot, walking with real keyboard input, recorded every frame: 1,640 frames on the normal camera,
+no character jumps, no camera snaps, no streaming pauses. About one frame a second takes 19–30 ms (a dropped frame),
+but on those frames rendering is ~7 ms, scripts ~0.5 ms and physics ~0.7 ms, so the time goes outside the game.
+
+The client script profile (10 s) put the **Tag Editor** Studio plugin (`cloud_948084095`) at about three times all the
+game's code and Roblox's camera together. It redraws its tooltip every time a CollectionService tag changes, and the
+game tags customers, cars and staff all the time. Players don't run plugins, so this is Studio only: turn Tag Editor
+off (Plugins > Manage Plugins; Studio's Properties window edits tags now) and compare with the Roblox player.
+
+Checked and fine: the camera and controls are Roblox's stock `PlayerModule`; the `Freecam` in PlayerGui is Roblox's
+own FreeCameraIAS for developers; no game code sets the camera's CFrame, field of view, mouse behaviour or
+sensitivity outside the Treesmas window and its cutscene.
