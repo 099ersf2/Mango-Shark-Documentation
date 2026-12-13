@@ -2,11 +2,17 @@
 
 Every change, newest first.
 
-## 2026-12-12
+## 2026-12-13
 
-- **Smoother camera.** The camera no longer jumps into your character when a wall (the HQ house) gets between it
-  and you: `StarterPlayer.DevCameraOcclusionMode` is Invisicam, so the wall fades instead. See
-  [Performance](PERFORMANCE.md#with-tag-editor-off-the-camera-snapping).
+- **Talking to NPCs.** The Treesmas Elf and Maze Guide card is in the game's look, types its lines out (click to
+  show all), numbers its replies (keys 1-4), and ends when you walk away (16 studs), press Bye or X, or press Escape.
+  The NPC's Talk prompt hides while you talk. See [Areas](AREAS.md#talking-to-npcs).
+- **Smoother corn maze.** The maze interior stays loaded (no streaming burst when you walk in); coming out, the server
+  streams your lot back in before moving you; the screen dips dark around both teleports. See
+  [Areas](AREAS.md#talking-to-npcs).
+- **Camera occlusion back to Zoom.** Invisicam was tried and turned off again on request.
+- **Trees checked.** No change needed: 100 extra trees cost about 0.4 ms CPU and 1 ms GPU. See
+  [Performance](PERFORMANCE.md#trees).
 - **Treesmas opens at the tree.** EVENTS moves you onto your plot's tree spot and opens ORNAMENTS; walking onto the
   spot opens ORNAMENTS too (it used to open MISSION). It closes only when you walk off the spot or press X. See
   [Treesmas](TREESMAS.md#opening-it).

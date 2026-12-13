@@ -38,6 +38,13 @@ sensitivity outside the Treesmas window and its cutscene.
 With the plugin off, the biggest client cost left was Roblox's Poppercam (`StarterPlayer.PlayerModule ... ZoomController.Popper`),
 the default `DevCameraOcclusionMode` (Zoom). Walking through the lot, the camera slammed from 12.5 studs to 0.7 studs
 (inside the character) whenever a wall of the HQ house (`TreeLot.HouseFree`) came between it and the player, then
-crawled back out: 13 zoom pops on one walk. `StarterPlayer.DevCameraOcclusionMode` is now **Invisicam**: parts in the
-way fade instead of the camera jumping in. Same walk afterwards: 0 zoom pops. Standing still, 0.5% of frames are
-slow (worst 22 ms).
+crawled back out: 13 zoom pops on one walk. Invisicam (parts in the way fade instead) took that walk to 0 zoom pops, but it was turned off again on request:
+`DevCameraOcclusionMode` is back to **Zoom**, Roblox's default.
+
+## Trees
+
+Checked 2026-12-13. Every tree comes from `Shared.TreeLot.Models`: one prepared copy per kind, cloned, all parts
+anchored with collisions and touch off. Identical parts render instanced, so they are cheap: 100 extra trees
+(5,900 parts) in view added about 0.4 ms of render CPU and 1 ms of GPU. Their shadows are most of that GPU time
+(turning them off saved about 3 ms of GPU) but that changes the look, so they stay on. `CanQuery` stays on because
+decor placement (`DecorFit`) checks for trees with a box query. The 26 border pines per plot are the same models.

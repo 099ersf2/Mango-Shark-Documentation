@@ -188,3 +188,17 @@ red for the finale.
 
 These were rewritten on 2026-12-11 as modules on the game's packets (they used loose scripts and RemoteEvents); the
 old scripts are in `ServerStorage.TeamCodeBackup_2026_12_11`, disabled.
+
+## Talking to NPCs
+
+The plaza's Treesmas Elf and the corn maze's Maze Guide use one card (`StarterPlayerScripts.FestiveDialogueUI`; the
+server side is the `Festive NPC Dialogue` script, which sends the NPC's head along). The card types each line out
+(click it to show the whole line) and numbers the replies, which keys 1-4 also pick. The talk ends when the player
+walks more than 16 studs from the NPC, presses Bye (the NPC says goodbye first) or X, presses Escape or B, or their
+character goes. The NPC's Talk prompt is hidden while they talk.
+
+**Corn maze teleports.** `ServerStorage.CornMazeInterior` moves into the world once when the server starts. It is a
+small Persistent model, so every client always has it and walking in doesn't wait on streaming. On the way out,
+`CornMaze` calls `RequestStreamAroundAsync` at the door before moving the player back, because the maze is far enough
+away for the lot to have streamed out. `Client.TreeLot.CornMaze` dips the screen dark on both teleports and fades it
+back once the character has arrived (up to 0.3 s going in, up to 4 s coming out).
