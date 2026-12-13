@@ -27,7 +27,9 @@ dry for 6 seconds, a few free Small trees are put out.
 - **Objective card** under the side tiles: an icon and the step's short text, with progress (n/5, n/3 or the
   delivery timer). It pops when the step changes.
 - **Gold screen arrow** with a pulsing ring, bobbing beside the next button to press (MANAGE, the tab, the +, the
-  buy or hire button, FILL, the window's close button).
+  buy or hire button, FILL, the window's close button). Pressing a step's last button (PLACE, GO, BUY, HIRE) hides
+  the arrow at once, and the server checks the step again right after any allowed action, so the next arrow shows up
+  in about a tenth of a second instead of waiting for the next tick.
 - **World arrows** above the lot: the bay with trees, the register when a customer waits there, the tree to pick
   up, and the car of the order being carried.
 
@@ -35,12 +37,29 @@ dry for 6 seconds, a few free Small trees are put out.
 
 | While learning | |
 | --- | --- |
-| Hidden | Side tiles (Shop, Events, Daily, Co-op, Quests), Marketing, Decorate, boost and offer bars, every HUD row but Cash |
+| Hidden | Side tiles (Shop, Events, Rewards, Co-op, and the old Daily tile), Marketing, Decorate, boost and offer bars, every HUD row but Cash |
 | Manage window | Only the Tree Lot area chip; tabs appear step by step (Order and Analytics first, Birds on Turkey, Upgrades on Parking, Employees on Cashier); Catalog, Sell back and perks are hidden; every buy button but the step's own is grayed |
 | Server | `Tutorial.Gate` refuses any action that isn't safe ("Finish the tutorial first!"); an order must be exactly 5 trees with no decor |
 
-When the tutorial finishes live, Shop, Events, Daily and Co-op each pop up mid-screen, shake, and fly to their place
-on the side menu; the other areas (Pumpkin Patch, Cafe, Whole Lot) appear in the Manage window.
+Hidden pieces are held with a `TutorialHeld` attribute and kept hidden every frame at the end of rendering. The boost
+tray (`Client.TreeLot.Boosts`) reads the attribute itself: before, it and the tutorial fought over `Visible` every
+frame, and each hide left a fading copy behind, so the badges twitched.
+
+### The unlock show
+
+When the tutorial finishes live, the screen dims and every piece it hid gets its own reveal, one after another
+(1.15 s apart, each flying home while the next pops up): SHOP, EVENTS, REWARDS, CO-OP, DECORATE, then the HUD rows
+RATING, LOT STATUS, CO-OP, DAY, HIGH DEMAND and WEATHER. Each one:
+
+1. Pops up mid-screen, big, over two spinning sunbursts (gold and white, `Tutorial.RAYS`) with a gold
+   "SHOP UNLOCKED!" title (from the piece's `Caption`, `Title` or `Label`), and bursts sparkles (`Tutorial.SPARKLE`).
+2. Shakes, then flies to its place with a sparkle trail.
+3. Lands with a gold ring, a few sparks and a bump.
+
+Lines, the boost tray and the offers bar come back without a show. A HUD row's hover parts (weather details, the
+High Demand list) are hidden on the flying copy. The old Daily tile stays hidden; Rewards is the `SideMenu.Quests`
+tile. The other areas (Pumpkin Patch, Cafe, Whole Lot) appear in the Manage window. A lot that finished while nobody
+was watching just shows everything.
 
 ## Code
 

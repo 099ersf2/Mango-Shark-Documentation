@@ -4,6 +4,15 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Tutorial unlock show.** When the tutorial ends, every piece it hid gets its own reveal: it pops up big over
+  spinning gold sunbursts with "SHOP UNLOCKED!" and sparkles, shakes, and flies home with a sparkle trail and a gold
+  ring. Covers the side tiles, DECORATE and every HUD row. The right tiles come back (REWARDS, not the old DAILY). See
+  [Tutorial](TUTORIAL.md#the-unlock-show).
+- **Fix:** boost badges no longer twitch during the tutorial (the tray respects the tutorial's hold).
+- **Fix:** the tutorial arrow moves on as soon as you buy, hire or place an order (about 0.1 s).
+- **Fix:** the carry bar fits the screen again (worded buttons no longer grow with their art). See
+  [UI](UI.md#action-buttons-and-key-hints).
+- **Settings icon** redrawn in the cartoony icon preview (not in the game yet).
 - **Tutorial.** A new lot walks you through ordering 5 trees (fast truck), putting them out, selling 3 trees, and
   buying a turkey, parking tier 2 and a cashier, with gold arrows on screen and over the lot and an objective card.
   Everything that isn't needed is hidden or grayed out, and the server refuses unsafe actions. Once per lot, shared

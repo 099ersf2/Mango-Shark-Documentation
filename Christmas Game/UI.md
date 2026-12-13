@@ -123,6 +123,10 @@ handlers. `Client.TreeLot.ActionButtons` does it from one attribute:
 | Keyboard and mouse | The key's name in white with a dark outline on the keycap (`KeyText`, from `GetStringForKeyCode`, so it follows the keyboard layout; ENTER, arrows, SHIFT, ESC, SPACE are shortened). InputActionLabel's own `ResolvedText` stayed empty for keyboard keys in testing, so `ActionButtons` writes the name itself. Mouse-only actions show nothing |
 | Touch | Nothing: `PreferredBinding` is the button itself |
 
+A worded button (a carry bar button) widens to fit its words instead of using `AutomaticSize`: its `FigmaArt` is
+sized to the button, so an automatic width kept growing with it and the carry bar ran off the screen (about 400 px a
+button). `ActionButtons` keeps the button's own width as `BaseWidth` and makes it wider only when the words need it.
+
 Keys live only in `ReplicatedStorage.Inputs`; no script names a key. To add a button for an action, set its
 `InputAction` attribute. `KeyHintPlace = "Below"` or `"Right"` moves the key from the top-right corner (a `"Right"`
 button keeps its right padding free for it). In the top-right corner the key is 22 × 24 and sits 2 px in from the
