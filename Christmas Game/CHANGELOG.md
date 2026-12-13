@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-12
 
+- **Treesmas opens at the tree.** EVENTS moves you onto your plot's tree spot and opens ORNAMENTS; walking onto the
+  spot opens ORNAMENTS too (it used to open MISSION). It closes only when you walk off the spot or press X. See
+  [Treesmas](TREESMAS.md#opening-it).
 - **Malware removed.** A Creator Store money model in ServerStorage (`GFX_Money`) carried a Studio-only fake
   "recovery" window that asks you to run a backdoor command. It never ran; it is deleted and every other script is
   clean. See [Security](SECURITY.md#malware-check-2026-12-12).

@@ -17,16 +17,21 @@ gives the lot buffs. Once the Star is lit, **Mission Treesmas** has seven long g
 | Packets | `Lot.TreesmasOpen` (client asks for `"Ornaments"`, `"Buffs"` or `"Mission"`), `Lot.Treesmas` (what to show, or `{ Celebrate = true }`) |
 | Save | `save.ChristmasOrnaments["1".."11"]` (progress), `save.TreesMasMission` (mission progress, `Completed`) |
 | Attribute | Player `ChristmasOrnamentMask`: a bit per unlocked ornament (all 11 = `Treesmas.ALL`, 2047) |
-| Workspace | `workspace.Treesmas.Tree`: ornaments `1`..`11` and `Star` in `QuestOrder`, the trunk `PlazaChristmasTree`, `ViewTreeCircle` and the Mission zone `TreeTouchPart` in `TouchPart`. Found with `Content.TreeLot.Treesmas.Place()` (the older `workspace.PlazaChristmasTree` layout still works). The server sets the Tree's `Center` attribute: where a client streams in from far away |
+| Workspace | Each plot's `Plaza.Treesmas.Tree`: ornaments `1`..`11` and `Star` in `QuestOrder`, the trunk `PlazaChristmasTree`, and the spot (`ViewTreeCircle` and `TreeTouchPart` in `TouchPart`). Found with `Content.TreeLot.Treesmas.Place()` (the older `workspace.PlazaChristmasTree` layout still works). The server sets the Tree's `Center` attribute: where a client streams in from far away |
 
 ## Opening it
 
-- The **EVENTS** side tile (tree icon, between SHOP and REWARDS).
-- The **TREESMAS BUFFS** badge in the boost tray (opens BUFFS).
-- Stepping onto the tree's view circle.
+- The **EVENTS** side tile (tree icon, between SHOP and REWARDS). The server first moves the player onto their own
+  plot's spot (the view circle), facing the tree, then opens ORNAMENTS.
+- The **TREESMAS BUFFS** badge in the boost tray (opens BUFFS; it moves the player to the spot too).
+- Walking onto the spot (the view circle or `TreeTouchPart`): opens ORNAMENTS. The tabs go to BUFFS and MISSION.
 
-While it is open, the lot's screens (`Lot`, `Main`) and every character are hidden, so the tree is in clear view. The
-red X puts the camera and screens back.
+It closes only two ways: walking off the spot (the server sends `{ Close = true }`; for 1.5 s after a move onto the
+spot it waits, because the server still sees the old position), or the red X. Pressing X while standing on the spot
+doesn't reopen it until the player steps off and back on.
+
+While it is open, the lot's screens (`Lot`, `Main`) and every character are hidden, so the tree is in clear view.
+Closing puts the camera and screens back.
 
 ## The view
 
