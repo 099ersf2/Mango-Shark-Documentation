@@ -5,7 +5,8 @@ Every change, newest first.
 ## 2026-12-13
 
 - **Doghouse raccoon pays out.** Searching the maze doghouse is free; escaping to the exit while it chases you
-  pays +$5,000 with a big gold popup and confetti; getting caught costs nothing. Buying a maze skip readies the
+  pays +$5,000: a pile of cash pops up with a little confetti and flies bill by bill into your
+  cash counter; getting caught costs nothing. Buying a maze skip readies the
   doghouse again too. See [Areas](AREAS.md#cafe-and-corn-maze).
 - **Confetti on every Robux purchase**, shop open or not. See [Shop](SHOP.md).
 - **Dialogue:** a question you've asked disappears from the replies.

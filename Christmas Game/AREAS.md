@@ -185,8 +185,9 @@ red for the finale.
 - **Doghouse raccoon** (`Systems.TreeLot.MazeRaccoon`, `Client.TreeLot.MazeRaccoon`): searching the doghouse is
   free (once every 30 minutes; buying a maze skip readies it again) and lets out a raccoon only you see
   (`Packets.Lot.Raccoon`). Reaching the exit while it chases you pays $5,000 (`MazeRaccoon.REWARD`; `CornMaze` calls
-  `MazeRaccoon.Escape` and sends "Escaped" with the amount in the frame's X), shown as a big gold "+$5,000 / You
-  escaped the raccoon!" popup with confetti (`Utilities.Confetti.Reward`). If it catches you, you're knocked out and
+  `MazeRaccoon.Escape` and sends "Escaped" with the amount in the frame's X), shown once the screen fades back in as
+  a pile of cash (the HUD's own cash icon, stacked) with "+$5,000" over it and a little confetti, whose bills then
+  fly one by one into the HUD's cash counter, which bumps as each lands (`Utilities.Confetti.Cash`). If it catches you, you're knocked out and
   lose nothing.
 
 These were rewritten on 2026-12-11 as modules on the game's packets (they used loose scripts and RemoteEvents); the
