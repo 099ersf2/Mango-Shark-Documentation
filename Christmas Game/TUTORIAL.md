@@ -37,7 +37,7 @@ dry for 6 seconds, a few free Small trees are put out.
 
 | While learning | |
 | --- | --- |
-| Hidden | Side tiles (Shop, Events, Rewards, Co-op, and the old Daily tile), Marketing, Decorate, boost and offer bars, every HUD row but Cash |
+| Hidden | Side tiles Shop, Events and Rewards (and the old Daily tile), Marketing, Decorate, boost and offer bars, every HUD row but Cash and Co-op. Settings and Co-op stay on screen the whole time |
 | Manage window | Only the Tree Lot area chip; tabs appear step by step (Order and Analytics first, Birds on Turkey, Upgrades on Parking, Employees on Cashier); Catalog, Sell back and perks are hidden; every buy button but the step's own is grayed |
 | Server | `Tutorial.Gate` refuses any action that isn't safe ("Finish the tutorial first!"); an order must be exactly 5 trees with no decor |
 
@@ -47,17 +47,16 @@ frame, and each hide left a fading copy behind, so the badges twitched.
 
 ### The unlock show
 
-When the tutorial finishes live, the screen dims and every piece it hid gets its own reveal, one after another
-(1.15 s apart, each flying home while the next pops up): SHOP, EVENTS, REWARDS, CO-OP, DECORATE, then the HUD rows
-RATING, LOT STATUS, CO-OP, DAY, HIGH DEMAND and WEATHER. Each one:
+When the tutorial finishes live, the screen dims and Shop, Events and Rewards each get their own reveal, one after
+another (1.15 s apart, each flying home while the next pops up). Everything else it hid (DECORATE, the HUD rows, the
+boost tray, the offers bar) simply comes back. Each reveal:
 
 1. Pops up mid-screen, big, over two spinning sunbursts (gold and white, `Tutorial.RAYS`) with a gold
    "SHOP UNLOCKED!" title (from the piece's `Caption`, `Title` or `Label`), and bursts sparkles (`Tutorial.SPARKLE`).
 2. Shakes, then flies to its place with a sparkle trail.
 3. Lands with a gold ring, a few sparks and a bump.
 
-Lines, the boost tray and the offers bar come back without a show. A HUD row's hover parts (weather details, the
-High Demand list) are hidden on the flying copy. The old Daily tile stays hidden; Rewards is the `SideMenu.Quests`
+The old Daily tile stays hidden; Rewards is the `SideMenu.Quests`
 tile. The other areas (Pumpkin Patch, Cafe, Whole Lot) appear in the Manage window. A lot that finished while nobody
 was watching just shows everything.
 

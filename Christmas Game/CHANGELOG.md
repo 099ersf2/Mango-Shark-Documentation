@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Cartoony icons.** Every icon in the game is now a bright full-color cartoony icon (117 drawings on two sheets)
+  instead of the white solid ones, and each name has its own picture. Icons are no longer tinted; off states show a
+  light dim. See [UI](UI.md).
+- **Tutorial:** Settings and Co-op stay on screen from the start, and only Shop, Events and Rewards get the unlock
+  show at the end; the rest simply comes back. See [Tutorial](TUTORIAL.md#the-unlock-show).
 - **Tutorial unlock show.** When the tutorial ends, every piece it hid gets its own reveal: it pops up big over
   spinning gold sunbursts with "SHOP UNLOCKED!" and sparkles, shakes, and flies home with a sparkle trail and a gold
   ring. Covers the side tiles, DECORATE and every HUD row. The right tiles come back (REWARDS, not the old DAILY). See

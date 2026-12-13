@@ -17,7 +17,7 @@ Every screen of the tree lot, how they look, and how they fit phones.
 | ScreenGui | `ReplicatedFirst.UILoader.Lot` (moved to `PlayerGui.Lot`), built in Studio; the template's `Main` (Settings, Notice, Tooltip, settings button) |
 | Templates | `ReplicatedStorage.Assets.TreeLot.Templates`: `SaveCard`, `NameTag` (staff name and cold meter), `Analytics`, `QuestCard`, `DailyDay`, `CoopMember`, `OrderChip`, `OfferCard`, `Toast`, `LandCard`, … |
 | Client modules | `State`, `Hud`, `Saves`, `Panels`, `Manager`, `Carry`, `Decorate`, `CustomerTags`, `Views`, `Fit`, `Contrast`, `Art`, `ActionButtons`, `Shop`, `LotName`, `Sfx` |
-| Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (Heroicons solid, plus the green cash icon), `Content.Theme` (the template's screens, same palette) |
+| Data | `Content.TreeLot.Style` (colors, fonts, sizes), `Content.Icons` (the cartoony full-color icons), `Content.Theme` (the template's screens, same palette) |
 | Edit-time | `ServerStorage.TreeLotUIRestyle` rebuilds every screen on the style; `ServerStorage.UIBackup_2026_12_01` is the UI before the redo |
 
 ## The look
@@ -40,9 +40,15 @@ Roblox and mobile UI:
 - **Shadows:** like Figma, windows and panels cast a soft `UIShadow` (named `Shadow`, color `06140d`): windows blur
   18 with an 8 px drop at 0.5, side tiles and plot picker pieces 10 / 4 / 0.6, cards 8 / 3 / 0.75.
 - **Money:** gold (`Gold`) on dark fills, dark gold (`GoldInk`) on light fills.
-- **Icons:** white solid icons (`Content.Icons`): Heroicons 2 solid (MIT licence), plus tree, turkey, pumpkin,
-  snowflake, coffee and wreath drawn to match, on one 1024 px sprite sheet of 64 px cells (rbxassetid://91273201487340),
-  tinted like the text beside them. The sheet is built by `solid/build.py` (resvg + PIL) and uploaded with Studio.
+- **Icons (2026-12-13):** a cartoony full-color set (`Content.Icons`): thick dark outline, gradient fills and a
+  highlight, drawn by `icons.py` (shapes) and `engine.py` (resvg + PIL) in `Run a Christmas Empire\Icons` and packed
+  by `build_sheets.py` on two 1024 px sheets of 128 px cells (A `rbxassetid://107648848557253`, B
+  `rbxassetid://122240262536248`). Every name has its own picture (the old sheet shared one cell between gem,
+  sparkles and party, for example). Close, check, plus and minus are white so they read on red and green buttons.
+  Icons are never tinted: `Client.TreeLot.IconColors` watches PlayerGui and puts any icon a script tints back to its
+  own colors, except a grey tint (off, locked, not picked), which becomes a light dim. Scripts that tint icons need
+  no change. To add or redraw an icon: edit `icons.py`, run `sheet.py` (preview) and `build_sheets.py`, upload the
+  changed sheet, and swap its id in `Content.Icons`, `IconColors` and the placed images.
 - **Cash icon:** the game's money is a pile of glossy green bills (`cash`, also used for `coin`). It is in
   `COLORED`, so it is never tinted. It is the HUD cash icon, the 2x CASH badge and the cash-pack piles (1, 3 and 5
   bills) in the Shop. An icon inside a button or label is an `ImageLabel` named `Icon` with

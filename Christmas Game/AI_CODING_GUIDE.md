@@ -109,7 +109,7 @@ template from `Assets.TreeLot.Templates`. New panels:
 2. Register it with `Menus.Register(name, frame)` so only one panel is open at a time.
 3. At most 1000 × 430 design px; `Client.TreeLot.Fit` scales it for phones automatically.
 4. Colors come from `Style`; text must reach 4.5:1 (`Client.TreeLot.Contrast` corrects it at runtime, but pick
-   readable colors first). Icons come from `Content.Icons` (Lucide), never emoji or new decals.
+   readable colors first). Icons come from `Content.Icons` (the cartoony full-color sheets), never emoji or new decals.
 
 ## Verify a change
 
