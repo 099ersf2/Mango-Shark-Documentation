@@ -8,6 +8,8 @@ Every change, newest first.
   pays +$5,000: a pile of cash pops up with a little confetti and flies bill by bill into your
   cash counter; getting caught costs nothing. Buying a maze skip readies the
   doghouse again too. See [Areas](AREAS.md#cafe-and-corn-maze).
+- **Cash purchases fly into your cash.** Buying a Stack, Bag or Vault of Cash shows the same cash pile as the
+  raccoon reward, flying into the shop's cash pill (or the HUD counter). See [Shop](SHOP.md).
 - **Confetti on every Robux purchase**, shop open or not. See [Shop](SHOP.md).
 - **Dialogue:** a question you've asked disappears from the replies.
 - **Clean screen in the corn maze.** Inside the maze every other screen is hidden (toasts still show, chat stays);

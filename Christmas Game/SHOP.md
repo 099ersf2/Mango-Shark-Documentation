@@ -35,6 +35,9 @@ The shop sells Robux items that help a lot earn and grow:
 - **A purchase going through:** confetti bursts from the card, it pops, and the Reward sound plays. Any Robux
   purchase made with the shop closed (a maze skip from the Maze Guide, a pass prompt elsewhere) gets full-screen
   confetti instead (`ReplicatedStorage.Modules.Utilities.Confetti`).
+- **Cash products** (Stack, Bag, Vault of Cash) show the cash pile instead (`Utilities.Confetti.Cash`): a pile of
+  cash with "+$5,000" (the item's amount) pops up with a little confetti, then the bills fly into the shop header's
+  cash pill when the shop is open, or the HUD's cash counter when it isn't. The card still pops.
 - **Maze skip** also readies the maze doghouse again (`MazeRaccoonReadyAt` back to 0).
 - **Boost badges:** active boosts show as round badges in the bottom-left corner (`Lot.Boosts`,
   `Client.TreeLot.Boosts`), away from cash, stars and weather. **2x CASH** has a gold ring and a lightning bolt, with
