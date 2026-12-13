@@ -182,9 +182,12 @@ red for the finale.
   (or use the greeter) to start at a random spot; the exit pays the reward, gives 25 minutes of faster walking and
   earnings, and starts the cooldown (a maze skip lets you in early). Inside, the camera is first person. Customers
   visit too and pay admission.
-- **Doghouse raccoon** (`Systems.TreeLot.MazeRaccoon`, `Client.TreeLot.MazeRaccoon`): searching the doghouse costs
-  $5,000 (once every 30 minutes) and lets out a raccoon only you see (`Packets.Lot.Raccoon`). It chases you; if it
-  catches you, you're knocked out.
+- **Doghouse raccoon** (`Systems.TreeLot.MazeRaccoon`, `Client.TreeLot.MazeRaccoon`): searching the doghouse is
+  free (once every 30 minutes; buying a maze skip readies it again) and lets out a raccoon only you see
+  (`Packets.Lot.Raccoon`). Reaching the exit while it chases you pays $5,000 (`MazeRaccoon.REWARD`; `CornMaze` calls
+  `MazeRaccoon.Escape` and sends "Escaped" with the amount in the frame's X), shown as a big gold "+$5,000 / You
+  escaped the raccoon!" popup with confetti (`Utilities.Confetti.Reward`). If it catches you, you're knocked out and
+  lose nothing.
 
 These were rewritten on 2026-12-11 as modules on the game's packets (they used loose scripts and RemoteEvents); the
 old scripts are in `ServerStorage.TeamCodeBackup_2026_12_11`, disabled.
@@ -193,7 +196,8 @@ old scripts are in `ServerStorage.TeamCodeBackup_2026_12_11`, disabled.
 
 The plaza's Treesmas Elf and the corn maze's Maze Guide use one card (`StarterPlayerScripts.FestiveDialogueUI`; the
 server side is the `Festive NPC Dialogue` script, which sends the NPC's head along). The card types each line out
-(click it to show the whole line) and numbers the replies, which keys 1-4 also pick. The talk ends when the player
+(click it to show the whole line) and numbers the replies, which keys 1-4 also pick. A question reply disappears
+once it's been asked (until the next talk). The talk ends when the player
 walks more than 16 studs from the NPC, presses Bye (the NPC says goodbye first) or X, presses Escape or B, or their
 character goes. The NPC's Talk prompt is hidden while they talk.
 

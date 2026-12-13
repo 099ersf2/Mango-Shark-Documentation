@@ -32,7 +32,10 @@ The shop sells Robux items that help a lot earn and grow:
     - right, **CASH PACKS** (three cards, ribbons on two; each shows a pile of 1, 3 or 5 cash bills and its amount in
       Fredoka) and **GAME PASSES** (one row per pass; INSTANT DELIVERY is blue with a white truck badge).
 - **Price buttons:** green with the Robux sign; **SOON** (grey) until the item has an id; **OWNED** for an owned pass.
-- **A purchase going through:** confetti bursts from the card, it pops, and the Reward sound plays.
+- **A purchase going through:** confetti bursts from the card, it pops, and the Reward sound plays. Any Robux
+  purchase made with the shop closed (a maze skip from the Maze Guide, a pass prompt elsewhere) gets full-screen
+  confetti instead (`ReplicatedStorage.Modules.Utilities.Confetti`).
+- **Maze skip** also readies the maze doghouse again (`MazeRaccoonReadyAt` back to 0).
 - **Boost badges:** active boosts show as round badges in the bottom-left corner (`Lot.Boosts`,
   `Client.TreeLot.Boosts`), away from cash, stars and weather. **2x CASH** has a gold ring and a lightning bolt, with
   the time left over its bottom edge (h:mm:ss over an hour); the bolt shakes in the last minute. **INSTANT DELIVERY**
