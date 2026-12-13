@@ -455,7 +455,7 @@ given, an ad bought or extended), `Client.TreeLot.Boosts` shows it before it joi
 big ringed circle mid-screen with "<NAME> ON!" and the time left (FOREVER for the pass), shaking for a second with
 the timer ticking. The name and timer then fade, and the circle flies in an arc down to the boost's badge, shrinking
 to the badge's size. A new badge stays hidden until it lands, then bumps. When time is added to a boost that's
-already running (another ad bought, more 2x Cash), the badge stays where it is and the popup ("+ MORE <NAME>!")
-merges into it: the badge swells and its ring flashes white as the popup lands. Boosts already running when you join a lot
+already running (another ad bought, more 2x Cash), the badge stays where it is and the popup ("+ MORE <NAME>!", with the time added, such as
+"+3:00", instead of the new total; rounded to 5 s) merges into it: the badge swells and its ring flashes white as the popup lands. Boosts already running when you join a lot
 don't pop up. It uses its own ScreenGui (`BoostPopup`, DisplayOrder 55) with the Lot screen's inset setting, so the
 badge positions line up.

@@ -5,7 +5,7 @@ Every change, newest first.
 ## 2026-12-13
 
 - **Boost popup.** A boost starting (2x Cash, Instant Delivery, an ad) pops its icon up mid-screen with its name
-  and timer, shakes for a second, then flies down to its badge, shrinking. Adding time to a running boost merges the popup into its badge
+  and timer, shakes for a second, then flies down to its badge, shrinking. Adding time to a running boost shows the time added ("+3:00") and merges the popup into its badge
   (the badge stays, swells and flashes) instead of hiding it. See [UI](UI.md#boost-popup).
 - **Candy Cane trees** stand with the bow to the front and the hook in profile. The shop's Candy Cane card uses the
   pass icon. In the supplier, a locked Candy Cane shows the tree under a lock and clicking it opens the purchase.
