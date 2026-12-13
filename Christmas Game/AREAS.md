@@ -202,3 +202,15 @@ small Persistent model, so every client always has it and walking in doesn't wai
 `CornMaze` calls `RequestStreamAroundAsync` at the door before moving the player back, because the maze is far enough
 away for the lot to have streamed out. `Client.TreeLot.CornMaze` dips the screen dark on both teleports and fades it
 back once the character has arrived (up to 0.3 s going in, up to 4 s coming out).
+
+## Corn maze screen
+
+`Client.TreeLot.CornMaze` (`watchScreens`) clears the screen while `InCornMaze` is on: every ScreenGui in PlayerGui
+is turned off except Cmdr, Freecam, the curtain and its own `CornMazeObjective`; the Lot screen stays on but only its
+`Toasts` show; Roblox's player list, backpack and emotes are off (chat stays). Anything that opens during the maze is
+held closed and shown after. Everything goes back when the player leaves the maze, dies or respawns.
+
+The objective bar reads "Find the exit". When the doghouse raccoon is let out, `Client.TreeLot.MazeRaccoon` sets the
+player's `RaccoonChase` attribute on their own client ("Coming", then "Chasing" once it runs, cleared when it
+stops), and the bar changes to "Reach the exit before the raccoon catches you" with a red chase bar under it
+showing how far away the raccoon is.

@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Clean screen in the corn maze.** Inside the maze every other screen is hidden (toasts still show, chat stays);
+  only a "CORN MAZE · Find the exit" bar shows at the top. After you search the doghouse, a red bar says the
+  raccoon is out, then how many studs away it is, beating faster as it gets close. See
+  [Areas](AREAS.md#corn-maze-screen).
 - **Talking to NPCs.** The Treesmas Elf and Maze Guide card is in the game's look, types its lines out (click to
   show all), numbers its replies (keys 1-4), and ends when you walk away (16 studs), press Bye or X, or press Escape.
   The NPC's Talk prompt hides while you talk. See [Areas](AREAS.md#talking-to-npcs).
