@@ -118,19 +118,26 @@ The shipped example is **Festive Lights**: 144 bulbs per plot in a `FestiveLight
 `CopyOf = "Lot1"` and `Offset` (a Vector3, how far it sits from Lot1). When the server starts, `Systems.TreeLot.Plot`
 fills each one with a copy of Lot1 moved by its Offset, so anything placed in Lot1 is on every plot.
 
-The four plots sit in a row, 295.25 studs apart on X:
+The four plots sit side by side along the one road, one per road piece (`Workspace.World.Road`, `Road1`,
+`Road3`, `Road2`, 160 studs each), and every other plot is turned around so it faces the road from the other side.
+Lot1 spans both sides of its road piece: the tree lot on one side, its plaza (Treesmas tree, elf, Advent calendar,
+leaderboards), pine trees and corn maze entrance with it.
 
-| Plot | Offset |
-| --- | --- |
-| `Lot1` | (the template) |
-| `Lot2` | 295.25, 0, 0 |
-| `Lot3` | 590.5, 0, 0 |
-| `Lot4` | 885.75, 0, 0 |
+| Plot | Offset | Turn |
+| --- | --- | --- |
+| `Lot1` | (the template) | |
+| `Lot2` | 160, 0, 0 | 180 |
+| `Lot3` | 320, 0, 0 | |
+| `Lot4` | 480, 0, 0 | 180 |
 
-Each Offset must be different: two plots with the same Offset are built on top of each other (until 2026-12-12 Lot2,
-Lot3 and Lot4 all had 295.25, so only two plots could be used). The border fence (`Workspace.Boarder`) closes the row
-past the last plot, so to add a plot also move the fence's right end (the parts past the last plot, in both
-`Ends` folders) and stretch the two `Sides` walls, and keep `Workspace.Baseplate` under it.
+`Turn` (degrees) spins the copy around Lot1's `Centre` attribute (27, 0, 57.5: the middle of the road in front of
+Lot1) before the Offset moves it. Each plot needs a different Offset; to add one, give it a road piece too, and keep
+the border (`Workspace.World.Border`) and `Workspace.Baseplate` around the row.
+
+Because everything is copied, each plot has its own plaza and corn maze entrance, and the code finds the one on the
+player's own plot: the Treesmas tree (`Content.TreeLot.Treesmas.Place(plot)` / `Places()`), the corn maze
+(`CornMaze.Door(lot)`; every entrance leads into the one maze), the elf and maze guide (`Festive NPC Dialogue`), every
+Advent calendar and every set of leaderboards.
 
 After building the copies the server stamps `ViewFocus` and `ViewToRoad` on every plot: the place streams, and a
 player at spawn is about 1,300 studs from Lot4, so the plot picker reads those instead of measuring parts that

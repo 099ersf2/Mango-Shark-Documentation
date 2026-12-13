@@ -7,7 +7,8 @@ Attributes the game reads or sets, and who owns them.
 | Attribute | On | Set by | Meaning |
 | --- | --- | --- | --- |
 | `ShowWhen`, `HideWhen` | Anything in a plot | You, in Studio | Upgrade conditions ([Plot and upgrades](../PLOT.md#changing-the-plot-for-upgrades)) |
-| `CopyOf`, `Offset` | `Workspace.Lots.Lot2`..`Lot4` | You, in Studio | Build this plot as a copy of Lot1 moved by Offset ([Plot](../PLOT.md#one-plot-template)) |
+| `Centre` | `Workspace.Lots.Lot1` | You, in Studio | The point turned copies spin around (the middle of Lot1's road) |
+| `CopyOf`, `Offset`, `Turn` | `Workspace.Lots.Lot2`..`Lot4` | You, in Studio | Build this plot as a copy of Lot1, turned by Turn degrees and moved by Offset ([Plot](../PLOT.md#one-plot-template)) |
 | `ViewFocus`, `ViewToRoad` | `Workspace.Lots.LotN` | Plot | Where the plot picker's camera looks, so it works before a far plot has streamed in |
 | `SaveName` | `Workspace.Lots.LotN` | LotService | The lot running there (the plot picker reads it) |
 | `Weather` | the plot | Plot | Today's weather |

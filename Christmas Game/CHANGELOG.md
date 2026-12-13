@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-12
 
+- **Plots side by side, facing each other across the road.** One plot per road piece (Offsets 160 / 320 / 480), with
+  Lot2 and Lot4 turned 180°, so all four share the one road. Plot copies can now be turned (`Turn`). Every plot has its
+  own plaza, so the systems that looked for one copy at the top of Workspace now use the player's own plot: the
+  Treesmas tree, the corn maze entrance (fixes the Customers and Staff modules failing to load), the elf and maze
+  guide, the Advent calendar and the leaderboards. See [Plot](PLOT.md#one-plot-template).
 - **Four plots work.** Lot2, Lot3 and Lot4 all had the same `Offset`, so they were built on top of each other and
   only two plots could be used. They now sit in a row (Lot3 at 590.5, Lot4 at 885.75), the border fence's right end
   and side walls moved out past Lot4, and the baseplate shifted under it. The plot picker no longer breaks on a plot
