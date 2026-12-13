@@ -4,6 +4,15 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Tutorial.** A new lot walks you through ordering 5 trees (fast truck), putting them out, selling 3 trees, and
+  buying a turkey, parking tier 2 and a cashier, with gold arrows on screen and over the lot and an objective card.
+  Everything that isn't needed is hidden or grayed out, and the server refuses unsafe actions. Once per lot, shared
+  by co-op partners, survives rejoining. When it ends, the side tiles shake and fly into place. See
+  [Tutorial](TUTORIAL.md).
+- **Funnels.** Onboarding follows the tutorial's steps; the Robux shop funnel ends with Purchase Completed and
+  Purchase Processed. See [Tutorial](TUTORIAL.md#funnels).
+- **Instant Delivery:** an empty truck run waiting for its slot ends early when an order comes in, so the truck
+  leaves at once.
 - **Customers on an empty lot** no longer say "Ooh, look at them all"; they wonder where the trees are. See
   [Customers](CUSTOMERS.md#what-customers-say-when-they-arrive).
 - **Instant Delivery in co-op:** an order placed while the truck is on its way in rides on that truck. See
