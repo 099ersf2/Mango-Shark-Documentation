@@ -4,6 +4,22 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Fix: customers gave up at once at the Winter Market (HQ 4).** Its register spots are on a porch 0.7 studs up,
+  and paths were computed from the customer's root, which found no path there, so every customer walking from the
+  line to a register said "I've waited long enough!" and left. `Npc.WalkTo` now paths from just above the feet.
+- **Fix: players stayed invisible after closing Treesmas.** The hidden-parts list was a weak table and lost parts;
+  it is a normal table now, every character is shown again on close, and turning the Treesmas screen off any way
+  restores the world.
+- **Birds only on the bird laptop.** The Birds tab is gone from Manage; the bird house laptop is the only bird menu.
+  The FREE first turkey hint points at the laptop.
+- **Tutorial says why.** Pressing something the tutorial doesn't allow yet (grayed Manage buttons, or an action the
+  server refuses) shows "Not yet! Finish the tutorial first. Now: <step>." at most once every 1.5 s.
+- **Shop:** pass icons (Instant Delivery, Candy Cane) are round; the cash pack icons are smaller so they no longer
+  run into the pack names and tags.
+- **Boost tray icons:** 2x CASH shows the green rising arrow and INSTANT DELIVERY the red truck (Shop cards keep the
+  product icons).
+- **Weather row colors** match the rating's: green when an effect helps, red when it hurts, muted when normal.
+- **Fix: toasts no longer highlight digits inside player names** ("Dragon99"); only standalone numbers are gold.
 - **Fix: placement bar buttons out of place** (tutorial and normal play). Button art didn't follow padding changes, so
   it hung off the side of ROTATE and other buttons when their key badge showed or hid; it now redraws on padding
   changes. The carry bar sizes itself to its buttons instead of a fixed 734 px, and the boost timers step up above a
