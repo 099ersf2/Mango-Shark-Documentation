@@ -4,6 +4,8 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **ADMIN side tile** ([Admin tools](ADMIN.md)): admins get a tile in the side menu that opens the Cmdr bar, for
+  phones and tablets. The server gives the tile's script (`ServerStorage.AdminTools`) only to admins.
 - **Admin Panel and test commands** ([Admin tools](ADMIN.md)). `adminpanel` gives an admin a panel (kept in
   ServerStorage) to unlock or set anything on their lot: areas, levels, extras, signs, the bird house, plus quick
   actions. New commands: `maxlot`, `spawncars`, `spawnwalkins`, `spawnbus`, `skiptutorial`, `newday`, `truck`,

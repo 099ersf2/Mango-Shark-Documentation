@@ -25,6 +25,18 @@ The panel talks to `Systems.TreeLot.Admin` through `ReplicatedStorage.AdminPanel
 module makes at start): `"Catalog"`, `"Set", key, value` and `"Action", name`. Each returns
 `{ Ok, Message, Catalog }`.
 
+## ADMIN side tile (phones and tablets)
+
+Admins get an **ADMIN** tile (shield icon) in the side menu, after CO-OP. Tapping it opens the Cmdr command bar and
+tapping it again closes it, so commands work without the F2 key. It folds away with the other tiles on HIDE.
+
+- **Only admins get it, from the server.** `ServerStorage.AdminTools` holds the LocalScript `CmdrButton`.
+  `Admin.GiveTools(player)` copies it into the player's `PlayerGui` when they join, and only if they are in
+  `Classes.Admins`. Other players never receive the script, and every command is still checked by Cmdr's
+  `BeforeRun` hook.
+- The script copies the CO-OP tile, names it `Admin` and follows `SideMenu`'s `Folded` attribute
+  (`Client.TreeLot.Panels`). If the Lot screen is rebuilt, it adds the tile again.
+
 ## Commands
 
 `Player` is optional on all of these: it defaults to the admin's own lot.
@@ -52,10 +64,11 @@ The older admin commands are still there: `giveCash`, `boost` (see [Shop](SHOP.m
 | --- | --- |
 | Server logic, the remote | `ServerScriptService.Modules.Systems.TreeLot.Admin` |
 | The panel | `ServerStorage.AdminPanel` (LocalScript `Panel`) |
+| The ADMIN side tile | `ServerStorage.AdminTools` (LocalScript `CmdrButton`), given by `Admin.GiveTools` |
 | Commands | `ServerScriptService.Modules.Services.CmdrSetup.Commands`: `AdminPanel`, `MaxLot`, `SpawnCars`, `SpawnWalkIns`, `SpawnBus`, `SkipTutorial`, `NewDay`, `Truck`, `SetCash`, `SetRating`, `AddServed`, `SetHq` (each with its `…Server` module) |
 | Spawning | `Customers.SpawnCar(lot)`, `Customers.SpawnWalkIn(lot)`, `Customers.SpawnBus(lot)`, `Customers.FreeSpots(lot)` |
 | Truck now | `lot.AdminTruckNow` in `Systems.TreeLot.Supply` (used once, like Instant Delivery) |
 
 ## History
 
-- 2026-12-13: added the Admin Panel and the commands above.
+- 2026-12-13: added the Admin Panel and the commands above. Later the same day: the ADMIN side tile for mobile.
