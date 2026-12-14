@@ -135,9 +135,13 @@ handlers. `Client.TreeLot.ActionButtons` does it from one attribute:
 | Keyboard and mouse | The key's name in white with a dark outline on the keycap (`KeyText`, from `GetStringForKeyCode`, so it follows the keyboard layout; ENTER, arrows, SHIFT, ESC, SPACE are shortened). InputActionLabel's own `ResolvedText` stayed empty for keyboard keys in testing, so `ActionButtons` writes the name itself. Mouse-only actions show nothing |
 | Touch | Nothing: `PreferredBinding` is the button itself |
 
-A worded button (a carry bar button) widens to fit its words instead of using `AutomaticSize`: its `FigmaArt` is
-sized to the button, so an automatic width kept growing with it and the carry bar ran off the screen (about 400 px a
-button). `ActionButtons` keeps the button's own width as `BaseWidth` and makes it wider only when the words need it.
+A worded button (the carry bar and Decorate bar buttons) is laid out by `ActionButtons` from its own words, in design
+px: 12 · icon · 6 · words · 8 · key · 10 (no key slot when the key is hidden, as on touch). The words are measured with
+`TextService:GetTextBoundsAsync` at the button's design `TextSize`, **never with `TextBounds`**: those are drawn
+through the bar's Fit `UIScale` (0.5 on a small window, 1.6 on a big screen), so the old width code made buttons too
+narrow on small screens (PUT BACK cut off, the key sitting on the next button) and too wide on big ones (2026-12-13).
+It sets the padding, the icon's and key's positions and the width, and redoes it when the text, the icon or the key
+changes. No `AutomaticSize`: the `FigmaArt` is sized to the button and made it grow off screen.
 
 Keys live only in `ReplicatedStorage.Inputs`; no script names a key. To add a button for an action, set its
 `InputAction` attribute. `KeyHintPlace = "Below"` or `"Right"` moves the key from the top-right corner (a `"Right"`

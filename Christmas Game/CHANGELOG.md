@@ -4,6 +4,13 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Fix: tree placement.** A half-finished change had broken planting and moving trees everywhere, tutorial
+  included: the ghost was always red (it read a `TreeBoxes` list the server never sends), the server's check called
+  a missing `Plot.TreeBlocked`, and every tree's placement radius used a missing `Trees.PLACEMENT_RADIUS_SCALE` (also
+  erroring when customers picked trees). All three are back; the ghost is green where the server allows a tree. See
+  [Plot](PLOT.md#where-trees-may-stand).
+- **Fix: carry and Decorate bars** lay their buttons out from their words in design px, so every word and key fits
+  on any screen size. See [UI](UI.md#action-buttons-and-key-hints).
 - **Icons match the game's art.** The icon set was redrawn in a soft glossy style: color-matched edges instead of
   the thick dark outline, stronger gradients and shine, a soft green shadow. Arrows, settings, check and X are
   unchanged. See [UI](UI.md).

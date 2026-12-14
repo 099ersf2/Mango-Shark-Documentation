@@ -170,7 +170,11 @@ opens it, the side gate (`Posts.Post1`). Each space keeps its gate as `spot.Gate
 `Display.Room` asks the plot: the point must be on owned land (`Plot.OnLand`) and not blocked (`Plot.Blocked`): clear
 of the HQ, bays and computer by `Land.KEEP_CLEAR`, and off the walkways from the gates to the registers
 (`Land.WALKWAY_WIDTH`). `lot.Slots` is a grid of suggested spots (every `Land.SLOT_SPACING` studs) for Lot Workers
-and FILL. The client's placement ghost checks the same rules from `snapshot.Plot.Blocked`.
+and FILL. `Plot.TreeBlocked` is the tree check (`Display.Room`, the cleanup of trees left on a no-go spot); it
+uses the same zones as `Plot.Blocked`. The client's placement ghost (`Client.TreeLot.Carry`) checks the same rules
+from `snapshot.Plot.Blocked` (`Boxes` kept `Clear` studs away, `Walks` of `Width`), with the same math as `DecorFit`.
+Spacing between trees is `Models.PlacementRadius` (half the footprint, times `Trees.PLACEMENT_RADIUS_SCALE`, 1) times
+`Land.TREE_GAP`.
 
 ## Parking spaces and the road
 
