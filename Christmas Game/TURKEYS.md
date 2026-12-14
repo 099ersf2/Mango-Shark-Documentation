@@ -22,6 +22,15 @@ Turkeys roam the lot and are worth more the older they get.
 | Saved | `save.OfferRules`: `{ Turkey = { AcceptAt, DeclineBy, Ages }, Goose = { ... } }` (dollars; missing = off; `Ages[stage] = false` = no offers for that age) |
 | Saved | `save.Turkeys`: `{ { Id, Age (minutes), Gold } }` |
 
+## Unlocking
+
+Birds are locked until the lot buys its first land expansion (the Back Lot, `save.Areas.TreeLot.Expansion` ≥ 1).
+Until then the Birds tab is hidden and BuyTurkey is refused ("Birds unlock with the Back Lot expansion."). Lots
+that already have birds, or used the free one, stay unlocked. The first turkey is free: the buy button says
+GET TURKEY · FREE and buying sets `FreeTurkeyUsed`. The snapshot carries `Birds = { Unlocked, Free }`
+(`Content.TreeLot.Turkeys.Unlocked` / `FreeFirst`); the client shows the BIRDS UNLOCKED show and points at the free
+turkey (see [Tutorial](TUTORIAL.md#birds-unlock)).
+
 ## Growing up
 
 Age counts the minutes the lot is open with the turkey (not offline time). Value goes smoothly from one stage to the

@@ -4,6 +4,13 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Icons match the game's art.** The icon set was redrawn in a soft glossy style: color-matched edges instead of
+  the thick dark outline, stronger gradients and shine, a soft green shadow. Arrows, settings, check and X are
+  unchanged. See [UI](UI.md).
+- **Real pass and product icons** everywhere a Robux item shows (Shop cards, boost tray), and the game's green
+  bills are the only cash icon.
+- **Birds unlock with the Back Lot.** Buying the first expansion shows BIRDS UNLOCKED and points at a FREE first
+  turkey. The tutorial no longer has a turkey step (its bonus is now $3,200). See [Turkeys](TURKEYS.md#unlocking).
 - **Cartoony icons.** Every icon in the game is now a bright full-color cartoony icon (117 drawings on two sheets)
   instead of the white solid ones, and each name has its own picture. Icons are no longer tinted; off states show a
   light dim. See [UI](UI.md).

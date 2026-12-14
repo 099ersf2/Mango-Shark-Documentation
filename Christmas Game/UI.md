@@ -40,18 +40,24 @@ Roblox and mobile UI:
 - **Shadows:** like Figma, windows and panels cast a soft `UIShadow` (named `Shadow`, color `06140d`): windows blur
   18 with an 8 px drop at 0.5, side tiles and plot picker pieces 10 / 4 / 0.6, cards 8 / 3 / 0.75.
 - **Money:** gold (`Gold`) on dark fills, dark gold (`GoldInk`) on light fills.
-- **Icons (2026-12-13):** a cartoony full-color set (`Content.Icons`): thick dark outline, gradient fills and a
-  highlight, drawn by `icons.py` (shapes) and `engine.py` (resvg + PIL) in `Run a Christmas Empire\Icons` and packed
-  by `build_sheets.py` on two 1024 px sheets of 128 px cells (A `rbxassetid://107648848557253`, B
-  `rbxassetid://122240262536248`). Every name has its own picture (the old sheet shared one cell between gem,
+- **Icons (2026-12-13):** a full-color set in the game's soft glossy art style (`Content.Icons`): each part is
+  edged in a darker shade of its own color (no black outline), strong gradients, a white shine and a deep-green soft
+  shadow. Arrows, the white controls (close, check, plus, minus, up/down/left/right, back, menu) and settings keep
+  the bold dark outline. Drawn by `icons.py` (shapes) and `engine.py` (`STYLE["soft"]`, resvg + PIL) in
+  `Run a Christmas Empire\Icons`, rendered by `render_all.py` and packed by `build_sheets.py` on two 1024 px sheets
+  of 128 px cells (A `rbxassetid://108299380408665`, B `rbxassetid://100822427965750`); `compare.py` renders the old
+  and new styles side by side. Every name has its own picture (the old sheet shared one cell between gem,
   sparkles and party, for example). Close, check, plus and minus are white so they read on red and green buttons.
   Icons are never tinted: `Client.TreeLot.IconColors` watches PlayerGui and puts any icon a script tints back to its
   own colors, except a grey tint (off, locked, not picked), which becomes a light dim. Scripts that tint icons need
-  no change. To add or redraw an icon: edit `icons.py`, run `sheet.py` (preview) and `build_sheets.py`, upload the
+  no change. To add or redraw an icon: edit `icons.py`, run `render_all.py` and `build_sheets.py`, upload the
   changed sheet, and swap its id in `Content.Icons`, `IconColors` and the placed images.
-- **Cash icon:** the game's money is a pile of glossy green bills (`cash`, also used for `coin`). It is in
-  `COLORED`, so it is never tinted. It is the HUD cash icon, the 2x CASH badge and the cash-pack piles (1, 3 and 5
-  bills) in the Shop. An icon inside a button or label is an `ImageLabel` named `Icon` with
+- **Cash icon:** the game's own glossy green bills (`rbxassetid://127646814257056`) are the one cash icon:
+  `cash`, `coin`, `banknote` and `dollar` all show it as a whole image.
+- **Pass and product icons:** every Robux item shows its real Roblox icon (the 3D shop icons): `cashBoost`,
+  `cashSmall`, `cashMedium`, `cashLarge`, `candyCanePass`, `expressDelivery`, `mazeSkip`. `Icons.Apply` shows them
+  as whole images with rounded corners (`IconCorner`). They are the Shop card badges (`Badge.ProductIcon`, the old
+  bill piles and bolt hidden), the boost tray's 2x CASH and Instant Delivery badges, and `Shop.Items[].Icon`. An icon inside a button or label is an `ImageLabel` named `Icon` with
   the `TintWithText` attribute. The old picture icons (`Content.TreeLot.Icons`) are no longer used.
 
 ### Contrast

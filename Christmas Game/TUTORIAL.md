@@ -11,13 +11,20 @@ the progress lives in the save, so every co-op partner shares the same steps and
 | `Delivery` | Trees on the way (timer) | Waits; the truck comes at once (fast truck) | The trees are in the bays |
 | `Stock` | Put your trees out | Takes trees from a bay, presses FILL | The bays are empty and trees are out |
 | `Sell` | Sell trees n/3 | Checks out a customer at the register and carries the tree to their car, 3 times | 3 trees delivered by a player |
-| `Turkey` | Buy a turkey | Birds tab → BUY TURKEY | A turkey is on the lot |
 | `Parking` | Buy more parking | Upgrades tab → Parking Tier 2 → BUY | Parking is tier 2 |
 | `Cashier` | Hire a cashier | Employees tab → Cashier → HIRE | A cashier is hired |
 | `Done` | (card goes away) | Everything unlocks | |
 
-Starting the `Turkey` step tops the lot's cash up to exactly what the turkey, the parking and the cashier cost
-($3,700), with a "Tutorial bonus" toast, so the player can't run short.
+Starting the `Parking` step tops the lot's cash up to exactly what the parking and the cashier cost ($3,200), with
+a "Tutorial bonus" toast, so the player can't run short. The tutorial has no bird purchase (BuyTurkey is refused
+while it runs); an old save still on `Turkey` moves on to `Parking`.
+
+## Birds unlock
+
+Birds unlock with the first land expansion (the Back Lot). When it is bought, a BIRDS tile pops up over MANAGE with
+the unlock show ("BIRDS UNLOCKED!"), then the objective card says **Get your FREE turkey** and the arrows lead to
+the Birds tab and the GET TURKEY · FREE button. The first turkey is free (`FreeTurkeyUsed` in the save). See
+[Turkeys](TURKEYS.md#unlocking).
 
 While selling, customers only want trees the lot has out, with the top budget, so nobody walks out. If the lot runs
 dry for 6 seconds, a few free Small trees are put out.
@@ -38,7 +45,7 @@ dry for 6 seconds, a few free Small trees are put out.
 | While learning | |
 | --- | --- |
 | Hidden | Side tiles Shop, Events and Rewards (and the old Daily tile), Marketing, Decorate, boost and offer bars, every HUD row but Cash and Co-op. Settings and Co-op stay on screen the whole time |
-| Manage window | Only the Tree Lot area chip; tabs appear step by step (Order and Analytics first, Birds on Turkey, Upgrades on Parking, Employees on Cashier); Catalog, Sell back and perks are hidden; every buy button but the step's own is grayed |
+| Manage window | Only the Tree Lot area chip; tabs appear step by step (Order and Analytics first, Upgrades on Parking, Employees on Cashier); Catalog, Sell back and perks are hidden; every buy button but the step's own is grayed |
 | Server | `Tutorial.Gate` refuses any action that isn't safe ("Finish the tutorial first!"); an order must be exactly 5 trees with no decor |
 
 Hidden pieces are held with a `TutorialHeld` attribute and kept hidden every frame at the end of rendering. The boost
@@ -76,7 +83,7 @@ Saves made before the tutorial have no `Tutorial` field and never see it. New sa
 ## Funnels
 
 **Onboarding** (once per player): Joined → Lot Opened → Trees Ordered → Delivery Arrived → Trees Stocked → First
-Sale → Customer Served → Third Customer Served → Turkey Bought → Parking Bought → Tutorial Complete → Quest Claimed →
+Sale → Customer Served → Third Customer Served → Parking Bought → Tutorial Complete → Quest Claimed →
 Second Lot Day. The old "First Upgrade" and "Tree Planted" steps are gone.
 
 **Robux shop** (per session): Shop Opened → Buy Pressed → Purchase Completed → Purchase Processed. The last two are

@@ -35,6 +35,7 @@ The shop sells Robux items that help a lot earn and grow:
 - **A purchase going through:** confetti bursts from the card, it pops, and the Reward sound plays. Any Robux
   purchase made with the shop closed (a maze skip from the Maze Guide, a pass prompt elsewhere) gets full-screen
   confetti instead (`ReplicatedStorage.Modules.Utilities.Confetti`).
+- **Every card's badge** is the item's real pass / product icon (`Badge.ProductIcon`, see [UI](UI.md)).
 - **Candy Cane card** shows the pass's own Roblox icon (`Badge.Inner.PassIcon`, baked into the template and
   refreshed from `GetProductInfoAsync` when the shop starts) instead of the 3D cane model.
 - **Cash products** (Stack, Bag, Vault of Cash) show the cash pile instead (`Utilities.Confetti.Cash`): a pile of
