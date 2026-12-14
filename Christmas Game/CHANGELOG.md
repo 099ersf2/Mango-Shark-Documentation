@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Admin Panel and test commands** ([Admin tools](ADMIN.md)). `adminpanel` gives an admin a panel (kept in
+  ServerStorage) to unlock or set anything on their lot: areas, levels, extras, signs, the bird house, plus quick
+  actions. New commands: `maxlot`, `spawncars`, `spawnwalkins`, `spawnbus`, `skiptutorial`, `newday`, `truck`,
+  `setcash`, `setrating`, `addserved`, `sethq`.
 - **Fix: customers gave up at once at the Winter Market (HQ 4).** Its register spots are on a porch 0.7 studs up,
   and paths were computed from the customer's root, which found no path there, so every customer walking from the
   line to a register said "I've waited long enough!" and left. `Npc.WalkTo` now paths from just above the feet.
