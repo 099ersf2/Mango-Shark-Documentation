@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-13
 
+- **Fix: placement bar buttons out of place** (tutorial and normal play). Button art didn't follow padding changes, so
+  it hung off the side of ROTATE and other buttons when their key badge showed or hid; it now redraws on padding
+  changes. The carry bar sizes itself to its buttons instead of a fixed 734 px, and the boost timers step up above a
+  carry or Decorate bar that would cover them. See [UI](UI.md#action-buttons-and-key-hints).
 - **Fix: tree placement.** A half-finished change had broken planting and moving trees everywhere, tutorial
   included: the ghost was always red (it read a `TreeBoxes` list the server never sends), the server's check called
   a missing `Plot.TreeBlocked`, and every tree's placement radius used a missing `Trees.PLACEMENT_RADIUS_SCALE` (also

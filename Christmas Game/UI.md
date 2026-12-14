@@ -89,6 +89,9 @@ changed. The full export (1,342 PNGs, `<layer>__<node-id>.png`) is kept outside 
 named `FigmaArt` at ZIndex -100. It is pushed out by the shell's shadow and by the object's `UIPadding`, and its
 slice scale follows the object's corner radius. The object keeps its own fill, so `Contrast` still reads the right
 color, and the shell follows when code recolors it (HIRE / NEED $X, CLAIM, tabs, SOLO / CO-OP).
+It is redrawn when the object's fill, see-through, size or parent changes, and when its `UIPadding` changes (or one is
+added). Before 2026-12-13 a padding change alone didn't redraw it: a carry-bar button whose key badge showed or hid
+changed its padding but not always its width, and its art hung off one side (a dark block left of ROTATE).
 
 | Shell | Figma node | Put under |
 | --- | --- | --- |
@@ -142,6 +145,13 @@ through the bar's Fit `UIScale` (0.5 on a small window, 1.6 on a big screen), so
 narrow on small screens (PUT BACK cut off, the key sitting on the next button) and too wide on big ones (2026-12-13).
 It sets the padding, the icon's and key's positions and the width, and redoes it when the text, the icon or the key
 changes. No `AutomaticSize`: the `FigmaArt` is sized to the button and made it grow off screen.
+
+A bar panel with the `FitToButtons` attribute (its least width, design px) is sized to what it shows: its shown
+buttons with their gaps, or its widest shown words (`Title`, `Hints`), plus 20 px of air, whichever is widest. The
+carry bar (`Lot.Carry`, least 420) uses it, so moving a tree (ROTATE, PLACE, PUT BACK) gives a short bar and planting
+(five buttons) a long one. It was a fixed 734 px and ran over the boost timers at the bottom left of smaller windows.
+When a carry or Decorate bar still reaches under the boost timers, `Client.TreeLot.Boosts` lifts the tray to sit 8 px
+above the bar (its `Lift` attribute, design px), and `Hud` keeps the orders column clear of the lifted tray.
 
 Keys live only in `ReplicatedStorage.Inputs`; no script names a key. To add a button for an action, set its
 `InputAction` attribute. `KeyHintPlace = "Below"` or `"Right"` moves the key from the top-right corner (a `"Right"`
