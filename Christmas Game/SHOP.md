@@ -115,6 +115,7 @@ Made 2026-12-01 through Open Cloud; their ids are in `Content.TreeLot.Shop.Items
 | `ExpressDelivery` | Game pass | 2107402577 | 80598039471185 |
 | `CandyCane` | Game pass | 2120596950 | 74589018761768 |
 | `MazeSkip` (`Shop.MAZE_SKIP_PRODUCT_ID`) | Dev product "Corn Maze Skip", 15 Robux | 3744651154 | 98888106381893 |
+| `StarterBundle` (`Shop.STARTER_PRODUCT_ID`) | Dev product "Starter Bundle", 15 Robux | 3746114318 | (none yet) |
 
 The dev product icons above are from 2026-12-12 (Vault 118609636790733, Bag 89635799814545, Stack 73847331862552,
 2x Cash 118759045733716).
@@ -133,6 +134,28 @@ The dev product icons above are from 2026-12-12 (Vault 118609636790733, Bag 8963
 1. Creator Hub → **Monetization** → **Developer Products** (or **Passes**) → create it with an icon and price.
 2. Add it to `Content.TreeLot.Shop.Items` with its id, and a card in `Lot.Shop` named after its `Key`.
 3. Publish. An item with `Id = 0` shows SOON.
+
+## Starter Bundle
+
+*Added 2026-12-14.* 15 Robux for **$20,000** and **30 minutes of 2x Cash** (`Content.TreeLot.Shop` `STARTER_*`).
+
+- The offer starts when a player's lot finishes the tutorial (`Systems.TreeLot.Shop.StartStarterOffer`), once per
+  player ever, and lasts 5 hours. The player data `StarterOfferEnds` holds when it ends (0 = never offered, -1 =
+  bought); the player attribute of the same name is kept current.
+- `Client.TreeLot.Offers` shows the popup ("INSANE DEAL!", worth 198 Robux in the shop) once a session and a STARTER
+  side tile with the countdown. BUY calls the `BuyStarter` action, which refuses once the offer has ended.
+
+## Instant Delivery popup
+
+Once a session, from 5 minutes to 3 hours after the tutorial, a lot without Instant Delivery gets a popup: every
+order waits up to 1:00 for the truck, so the pass saves up to 10 minutes an hour. GET IT buys the pass.
+
+## Group reward
+
+*Added 2026-12-14.* `Systems.TreeLot.GroupReward`: while a member of the game's group (the group that owns the game)
+is on a lot, `lot.GroupBonus` is 1.05 and `LotService.Earn` pays +5% on sales, tips, turkeys and geese. The
+`InGroup` player attribute is checked on join. Non-members see a join screen 2 minutes after reaching a lot and a
++5% GROUP side tile; JOIN prompts the group join and then the `CheckGroup` action checks again.
 
 ## Controls
 

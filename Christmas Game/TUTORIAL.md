@@ -40,6 +40,14 @@ dry for 6 seconds, a few free Small trees are put out.
    Hire staff → Lot Worker), **Upgrade your HQ** (Manage → Land → the HQ's buy button).
 3. Then the first unclaimed quest: its task with `have/goal` in gold, or **Quest done! Claim it in REWARDS**.
 
+Before all of these, while a paid order waits at its car and no Lot Worker is hired: **Load order #N onto its
+car** with the time it has left. The server's after-tutorial snapshot sends `Loading = { Pickup, Cars, Order,
+LeavesAt }` (the order that leaves first); the arrows point at its tree, then at its car once carried.
+
+Shop and Events come in stages (`Client.TreeLot.Tutorial` `due`): SHOP after the first sale after the tutorial
+(`snapshot.SoldSinceTutorial`), EVENTS 3 minutes after that. Only lots with `TutorialDoneAt` (finished from
+2026-12-14) wait; older lots get them at once. `skipTutorial` sets `TutorialDoneAt` too.
+
 The trees step counts as done once reached in a session or once a Lot Worker is hired. When the tutorial ends,
 Daily Rewards opens by itself about 5 s later if the reward waits ([Quests](QUESTS.md#ui)).
 

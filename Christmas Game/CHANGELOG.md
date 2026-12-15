@@ -4,6 +4,32 @@ Every change, newest first.
 
 ## 2026-12-14
 
+- **Loading cars after the tutorial** ([Tutorial](TUTORIAL.md#after-the-tutorial-next-steps)): while a paid order
+  waits and no Lot Worker is hired, the card reads **Load order #N onto its car** with its time left, and the arrows
+  point at the tree, then at its car (`snapshot.Loading`). The end-of-tutorial toast says you still carry trees.
+  EVENTS warns first when orders wait ("Press it again to go").
+- **Move tree is on F** ([Trees](TREES.md#planting)): held 0.8 s within 6 studs, so E is only "Carry to car". A wrong
+  tree at a car says "Press Q to put it back".
+- **Tutorial cash**: the Parking top-up also covers the 15 trees of the next goal (cheapest Medium × 15, about $450).
+- **Rating messages** compare with the level before: "rated 2 stars! +56% customers and +9% budgets", with a tip
+  for the weakest part. A drop says "dropped to". None during the tutorial.
+- **Staged unlocks**: SHOP appears after the first sale after the tutorial, EVENTS 3 minutes later (lots that finish
+  the tutorial from now on).
+- **Tutorial arrows** inside Manage are smaller and come from below; "Put out 15 trees" points at a tree's **+** and
+  PLACE ORDER, not Close. No arrow over a shop popup.
+- **Boost badges** without a timer are labelled: INSTANT, BUFFS.
+- **Advent calendar** ([Quests](QUESTS.md#ui)): only today's door opens; a missed day shows MISSED.
+- **Group reward** ([Shop](SHOP.md#group-reward)): members of the game's group earn +5% forever; a join screen and a
+  +5% GROUP tile for non-members.
+- **Starter Bundle** ([Shop](SHOP.md#starter-bundle)): 15 Robux for $20,000 and 30 min of 2x Cash, offered for 5 hours
+  after the tutorial ("INSANE DEAL!"), with a countdown tile.
+- **Instant Delivery popup** 5 minutes after the tutorial, saying how much waiting it saves.
+- **Polish**: HQ requirements short (have/need) so they fit; "Instant Delivery: the truck leaves as soon as you order"
+  instead of "Arrives within 01:00"; "Placed 1 medium tree"; one toast while the area banner or delivery timer shows;
+  customer bubbles don't overlap; Treesmas pager counts 1 / 11 and the Star page says STAR; the Mission tab explains
+  how to light the Star and dims the world more; tier tags are outlined, not button-like; Co-op SURE? keeps its size;
+  "Just you" uses the panel font; cash only rolls when its length stays the same; empty rating stars are outlines.
+
 - **Next steps after the tutorial** ([Tutorial](TUTORIAL.md#after-the-tutorial-next-steps)): the objective card keeps
   leading: claim the daily reward, put out 15 trees, hire a Lot Worker, upgrade the HQ, then the current quest.
 - **Orders that leave say so** ([Customers](CUSTOMERS.md#a-tree-customers-visit)): "Order #N waited too long and

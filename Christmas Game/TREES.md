@@ -55,7 +55,7 @@ size (`Trees.HEIGHT`) and a label with its species, size, height and price.
 
 ## Moving a tree
 
-A tree for sale (not reserved or sold) has a **Move tree** prompt. The player picks it up (carry Kind `Move`), the
+A tree for sale (not reserved or sold) has a **Move tree** prompt (F, held 0.8 s, within 6 studs; E is "Carry to car", 2026-12-14). The player picks it up (carry Kind `Move`), the
 tree hides, and they put it down anywhere it fits with the same ghost, PLACE and ROTATE. PUT BACK (or leaving) puts it
 back where it stood. Customers ignore a tree while it is being carried.
 
