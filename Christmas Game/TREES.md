@@ -29,7 +29,10 @@ prompt reads "Take trees" or "Unpack decor". A bay of trees can be sold back fro
 
 1. The player uses a bay's prompt and carries that bay (carry Kind `Bay`).
 2. A see-through copy of the tree follows the mouse (or stands in front of the character on gamepad and touch). It is
-   green where the tree fits and red where it doesn't (the same rules as `Display.Room`).
+   green where the tree fits and red where it doesn't (the same rules as `Display.Room`). Its outline draws on top,
+   so it shows through trees in front. While PLACE is grey a red line over the bar says why: "That's off your land",
+   "Too close to the HQ, a path or the drop-offs", "Too close to another tree" or "Aim at an empty spot on your lot"
+   (2026-12-14). The tree you carry fades for you while the camera is inside it.
 3. Controls (input context `TreeLotCarry`):
 
 | Action | Keyboard / mouse | Gamepad |
@@ -41,7 +44,8 @@ prompt reads "Take trees" or "Unpack decor". A bay of trees can be sold back fro
 | Done | Q | B |
 
 When the bay runs out of trees, whoever is placing from it stops: the place bar closes and the bundle leaves their
-hands, with the toast "No trees of that kind left in the bay." That happens however it ran out: planting the last
+hands, with the toast "No trees of that kind left in the bay." (not for the player who took the last tree themselves, by
+planting or FILL: `Display.TakeFromBay`'s `taker`, 2026-12-14). That happens however it ran out: planting the last
 tree, a lot worker or teammate taking the last ones, selling the bay back, or the bay being refilled with another
 kind (`Display.RefreshBays` checks every carrier; the carry remembers its `Species`). If only the chosen size runs out,
 the bar switches to a size the bay still has.

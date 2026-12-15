@@ -198,8 +198,10 @@ co-op. Code only sets the text and picks the icon (`Icons.Apply`); it never posi
   and orders column starts at the top, right of the side menu (x 142; folded x 78). The delivery bar and the toasts sit in
   the gap between that column and the HUD (`Hud` centres them there for any screen width). The column only uses the
   room down to the thumbstick on touch screens (`TOUCH_RESERVE`, 120 screen px from the bottom) or to the boost tray
-  elsewhere. At most 2 toasts show on
-  touch screens and 3 elsewhere, and a message already showing counts up ("x2") instead of adding another box. The
+  elsewhere. At most 1 toast shows on
+  touch screens and 2 elsewhere (2026-12-14, was 2 and 3); more wait in a queue and the oldest one showing is cut to
+  1.5 s so the line moves. A message already showing counts up ("x2") instead of adding another box, and one already
+  waiting isn't queued twice. The
   server no longer sends toasts that repeat what a card already shows (a new order, a turkey offer).
 - The settings button is top right before play and hides on a lot (SETTINGS is a side tile there).
 - Settings is an overlay menu (`Menus.SetOverlay("Settings")`): it hides the menu under it (the plot picker, Your
@@ -298,6 +300,9 @@ that area's menu. Off every area it keeps the last one. The picture is the area'
 from the icon set (the Tree Lot's `tree`), an image (the Pumpkin Patch's white outline pumpkin), or a still model.
 
 ### Manage window
+
+*2026-12-14:* while Manage is open, the bottom bar (DECORATE / MANAGE) and the order, offer and delivery cards hide
+behind it (`Client.TreeLot.Decorate` and `Hud` watch `Lot.Manager.Visible`) and come back when it closes.
 
 `Lot.Manager` (`Client.TreeLot.Manager`), titled **Manage** with the lot's name and day under it. Everything about
 running the business is here, so there is one place to look (owner, 2026-12-04). Opened by MANAGE (on the area

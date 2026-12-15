@@ -29,6 +29,20 @@ the Birds tab and the GET TURKEY · FREE button. The first turkey is free (`Free
 While selling, customers only want trees the lot has out, with the top budget, so nobody walks out. If the lot runs
 dry for 6 seconds, a few free Small trees are put out.
 
+## After the tutorial: next steps
+
+*Added 2026-12-14.* The objective card and its arrows keep going after the tutorial (`Client.TreeLot.Tutorial`
+`nextStep`, after the free turkey step):
+
+1. **Claim your daily reward** while today's reward waits (`Panels.DailyReady()`); the arrow points at REWARDS.
+2. While the HQ is level 1: **Put out 15 trees** (`Tutorial.NEXT_TREES`, the card counts `OnLot` up to 15; arrows
+   at the bays that hold trees, `snapshot.StockBays`, then at FILL), **Hire a Lot Worker** (Manage → Employees →
+   Hire staff → Lot Worker), **Upgrade your HQ** (Manage → Land → the HQ's buy button).
+3. Then the first unclaimed quest: its task with `have/goal` in gold, or **Quest done! Claim it in REWARDS**.
+
+The trees step counts as done once reached in a session or once a Lot Worker is hired. When the tutorial ends,
+Daily Rewards opens by itself about 5 s later if the reward waits ([Quests](QUESTS.md#ui)).
+
 ## What the player sees
 
 - **Objective card** under the side tiles: an icon and the step's short text, with progress (n/5, n/3 or the

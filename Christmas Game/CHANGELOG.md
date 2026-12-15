@@ -2,6 +2,27 @@
 
 Every change, newest first.
 
+## 2026-12-14
+
+- **Next steps after the tutorial** ([Tutorial](TUTORIAL.md#after-the-tutorial-next-steps)): the objective card keeps
+  leading: claim the daily reward, put out 15 trees, hire a Lot Worker, upgrade the HQ, then the current quest.
+- **Orders that leave say so** ([Customers](CUSTOMERS.md#a-tree-customers-visit)): "Order #N waited too long and
+  left: refunded $X." and a patience bar plus "leaves in M:SS" on each order card.
+- **Daily Rewards opens by itself** on the first join each day and after the tutorial; the quest toast says REWARDS
+  ([Quests](QUESTS.md#ui)).
+- **Arriving on a lot**: the character starts inside the gate facing in, the camera looks over them into the lot.
+- **Manage window** hides the bottom bar and the order, offer and delivery cards while open.
+- **Carrying and placing** ([Trees](TREES.md#planting)): the carried tree fades when the camera is inside it, the
+  ghost's outline shows through trees, and a line over the bar says why PLACE is grey.
+- **Toasts**: 2 at once (1 on phones), the rest queue. "No trees of that kind left in the bay" no longer follows your
+  own FILL or last planted tree.
+- **Cold staff** ([Staff](STAFF.md)): the toast says how to help (Cold resistance, Sheltered Campfire); a cold
+  employee's BREAK reads WARM UP.
+- **Treesmas Elf dialog** ([Treesmas](TREESMAS.md#the-treesmas-elf)): bigger text, scales with the screen, sits above
+  DECORATE / MANAGE.
+- **Night is lighter** (`Client.TreeLot.Weather`): night brightness ×0.88 (was ×0.69), exposure +0.04 (was −0.18), a
+  lighter blue outdoor ambient and almost no grade darkening.
+
 ## 2026-12-13
 
 - **ADMIN side tile** ([Admin tools](ADMIN.md)): admins get a tile in the side menu that opens the Cmdr bar, for

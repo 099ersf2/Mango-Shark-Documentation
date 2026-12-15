@@ -47,6 +47,11 @@ The REWARDS side tile shows a red "!" when a quest or today's daily reward can b
 card (number, icon, task, progress bar, reward, CLAIM) plus the gold bonus card, and counts down to new quests. The
 Daily panel shows the 7 days with claimed and TODAY marks and one CLAIM button.
 
+*2026-12-14:* Daily Rewards opens by itself the first time today's reward is seen waiting in a session (so the first
+join each day) and about 5 s after the tutorial ends, but not during the tutorial or over another open window
+(`Client.TreeLot.Panels` `autoDaily`). A finished quest's toast says "Claim it in REWARDS" (the tile's name; it
+said QUESTS). The objective card also points at REWARDS ([Tutorial](TUTORIAL.md#after-the-tutorial-next-steps)).
+
 ## Examples
 
 **Runs on:** server.

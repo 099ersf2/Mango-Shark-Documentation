@@ -19,6 +19,10 @@ Employees who run the lot while players do other things.
 | Model attributes | `StaffId`, `Role`, `Status`, `Stamina` (0–1, warmth left), `Cold` (0–1), `OnBreak` (warming up), `Held` |
 | Saved | `save.Staff`: `{ { Id, Role, Name, Look, Levels = { [stat] = level } } }` |
 
+When an employee's cold meter fills, they go warm up and the lot gets a toast that says what helps: "Raise Cold
+resistance in MANAGE > Employees" (and "or build the Sheltered Campfire" when the lot has none). On their card, once
+the meter is past 60% the COLD label turns red and BREAK reads WARM UP in gold (2026-12-14).
+
 ## Roles
 
 | Role | Hire | Does | Stats |

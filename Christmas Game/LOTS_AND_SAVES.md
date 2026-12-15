@@ -71,6 +71,9 @@ panel then shows 4 slots (players, then open slots) and the code. Duo, Trio and 
 3. If it runs on another server, the answer has `Busy = true` and the client follows (below).
 4. Otherwise `SaveStore.Load` locks it, old saves are filled in (prices for new species, modes, ratings), and every
    system's `Load` hook runs in order. Ticks and snapshots wait until loading is done (`lot.Loading`).
+5. `LotService.SendToLot` puts the character 9 studs inside the gate (`ARRIVE_INSIDE`), facing the register, and sets
+   the `LotArrived` attribute. `Client.TreeLot.Saves` then sets the camera up behind and above the character looking
+   into the lot, so the lot sign no longer fills the view (2026-12-14).
 
 ### Co-op servers
 

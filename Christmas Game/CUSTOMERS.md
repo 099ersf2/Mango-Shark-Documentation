@@ -54,6 +54,12 @@ how they pay, how their tree reaches their car, and how they score the lot's rat
 Leaving early: too pricey or no tree (no score), gave up in line (Checkout 1), gave up at the car (Delivery 1,
 refunded).
 
+*2026-12-14:* giving up at the car is no longer silent. The lot gets a red toast "Order #N waited too long and left:
+refunded $X." (or "…and left." when nothing could be refunded). Each order card on the HUD has a thin bar along its
+bottom that empties as the customer's patience runs out (green, then gold under half, red under a quarter) and its
+status reads "At the car · leaves in M:SS" ("On the way · …" while someone carries it). The snapshot's orders carry
+`LeavesAt` (server time) and `Patience` (seconds) for this.
+
 ## Patience
 
 *Added 2026-12-03.* How long customers wait is the base (`QUEUE_PATIENCE`, `CAR_PATIENCE`) × (1 + the HQ's

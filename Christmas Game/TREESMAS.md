@@ -49,6 +49,12 @@ Nunito text.
 Opening, the camera flies in from where the player was looking (about 1.1 s, arcing up). On ORNAMENTS it glides from one ornament to the next and looks at its broad side from outside the tree.
 The ornament on screen glows gold; a locked one's "?" pulses.
 
+### The Treesmas Elf
+
+The plaza's elf talks through `StarterPlayerScripts.FestiveDialogueUI`: a card with the speaker, the line and
+numbered replies. Since 2026-12-14 it sits just above the lot's DECORATE / MANAGE bar instead of over it, its text is
+bigger (22 px line, 20 px replies), and it grows with the screen like the HUD (`size.Y / 620`, 0.9 to 1.45).
+
 ## The tree
 
 Each player sees only their own lot's ornaments. A locked ornament is hidden and shows a gold "?" instead. With all 11
