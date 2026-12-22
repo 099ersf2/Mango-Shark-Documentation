@@ -13,7 +13,7 @@ roam the lot and sell for more as they grow. Upgrades grow the land, the parking
 
 | | |
 | --- | --- |
-| Place | "New Game": placeId `121025983730234`, universe `10779702393` |
+| Place | "Run a Christmas Empire": placeId `121025983730234`, universe `10779702393` |
 | Built on | The [Game Template](../game-templates/game-template.md) (module loader, Packets, Scribe, settings, menus) |
 | Saves | Shared co-op lot saves in their own DataStore (`TreeLotSaves_v1`), not in Scribe |
 | Code | `ServerScriptService.Modules.Systems.TreeLot`, `ReplicatedStorage.Modules.Client.TreeLot`, `ReplicatedStorage.Modules.Shared.TreeLot`, `ReplicatedStorage.Content.TreeLot` |
@@ -41,7 +41,7 @@ roam the lot and sell for more as they grow. Upgrades grow the land, the parking
 
 | You want to… | Read |
 | --- | --- |
-| Work on the game as an AI agent | [CLAUDE.md](CLAUDE.md), then [AI coding guide](AI_CODING_GUIDE.md) and [Code map](CODE_MAP.md) |
+| Work on the game as an AI agent | [CLAUDE.md](CLAUDE.md), then the guide below for the system you touch |
 | Add a tree species, an upgrade, decor, a quest or a sound | [Adding content](ADDING_CONTENT.md) |
 | Make the plot change when something is bought | [Plot and upgrades](PLOT.md#changing-the-plot-for-upgrades) |
 | Call a system from code | [API](api/index.md) |
@@ -62,6 +62,10 @@ roam the lot and sell for more as they grow. Upgrades grow the land, the parking
 | [Quests and daily rewards](QUESTS.md) | Hourly quests, the bonus, the 7-day streak |
 | [Treesmas](TREESMAS.md) | The plaza Christmas tree: 11 ornaments, the Star, buffs, Mission Treesmas, the EVENTS view |
 | [Shop](SHOP.md) | Robux items: the 2x cash boost, cash packs, Instant Delivery |
+| [Areas](AREAS.md) | Several businesses on one plot: the pumpkin patch, the café and corn maze, the Advent calendar |
+| [Marketing](MARKETING.md) | Foot traffic, walk-ins, signs and ads |
+| [Tutorial](TUTORIAL.md) | The guided first run, what it hides, next steps, funnels |
+| [Admin tools](ADMIN.md) | The Admin Panel and the testing commands |
 | [Vehicles and traffic](VEHICLES.md) | How cars and the truck drive, park and leave; background traffic |
 | [UI](UI.md) | Every screen, the look, icons, scaling for phones |
 | [Sound](SOUND.md) | The sound list and what plays when |

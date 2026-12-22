@@ -1,8 +1,8 @@
 # CLAUDE.md: Gun Game (Roblox place "FPS")
 
-Context for Claude working on this project. Read it before doing anything. For the full coding rules, read
-[AI coding guide](AI_CODING_GUIDE.md); for the system you touch, use its guide linked from the
-[documentation home](index.md).
+Context for Claude working on this project. Next, read the guide for the system you touch, linked from the
+[documentation home](index.md). Open the [AI coding guide](AI_CODING_GUIDE.md) when you write new code, and the
+[code map](CODE_MAP.md) to find a module.
 
 ## The project
 
@@ -25,7 +25,7 @@ Context for Claude working on this project. Read it before doing anything. For t
     - sword combat;
     - `ModuleLoader`, the `Start` scripts, `Packages/` and `Utilities/`;
     - systems archived in `ServerStorage.Archive`.
-9. **Publishing:** never publish without the user asking. To publish, run `publish-studio.ps1` (it sends Alt+P to Studio).
+9. **Publishing:** never publish without the user asking. To publish, save the place and send Alt+P to the Studio window (the user's `publish-studio.ps1` does this, where it is installed), then confirm it in Studio's Output.
 10. **Docs, every change:**
     - write the system doc, plus its page under `api/` (and `api/reference/*` for new points, packets, attributes), `CHANGELOG.md` and `NEXT_STEPS.md`;
     - add new guides to `index.md` and `mkdocs.yml` (nav paths keep the `Gun Game/` prefix), then run `mkdocs build --strict`;

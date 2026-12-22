@@ -7,9 +7,9 @@ come with the [Game Template](game-template.md) and stay as they are. Gun Game's
 ````markdown
 # CLAUDE.md: <Game name> (Roblox place "<place name>")
 
-Context for Claude working on this project. Read it before doing anything. Read
-[For AI agents](../ai-agents.md) for the rules every Mango Shark game shares, then the
-[AI coding guide](AI_CODING_GUIDE.md), the [code map](CODE_MAP.md) and the guide for the system you touch.
+Context for Claude working on this project. Next, read the guide for the system you touch. Open the others when the
+task needs them: the [AI coding guide](AI_CODING_GUIDE.md) for new code, the [code map](CODE_MAP.md) to find a module,
+and [For AI agents](../ai-agents.md) for the rules every Mango Shark game shares.
 
 ## The project
 
@@ -24,7 +24,8 @@ Context for Claude working on this project. Read it before doing anything. Read
 1. **Loading:** everything loads through `ReplicatedStorage.ModuleLoader`. Never add a Script or LocalScript. Client
    modules get `ClientOnly`.
 2. **Code style:** `--!strict`, a `--[[ ]]` header, typed functions, `UPPER_CASE` constants at the top.
-3. **UI:** built in Studio under `StarterGui.Main` or as templates in `Assets.UI.Templates`, never in scripts.
+3. **UI:** built in Studio under `StarterGui.Main` or as templates in `Assets.UI.Templates`, never by
+   scripts while the game runs. Building it once in Edit mode with execute Luau counts.
 4. **Trust:** the server decides; clients send intent only.
 5. **Networking:** only through `Shared.Packets` / `Shared.UnreliablePackets`. A system adds its own group as a child
    ModuleScript of `Packets`.
@@ -40,7 +41,7 @@ Context for Claude working on this project. Read it before doing anything. Read
 
 - Do the work inline. Don't spawn sub-agents.
 - Verify with numbers in a playtest, and report what you checked and what you didn't.
-- Ask before stopping a playtest. Use Studio's `screen_capture` only.
+- Ask before stopping a playtest the user may be playing in. Use Studio's `screen_capture` only.
 
 ## Map of the code
 

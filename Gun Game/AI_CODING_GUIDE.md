@@ -1,6 +1,6 @@
 # AI coding guide: Gun Game (FPS place)
 
-Give this file to any AI agent before it writes code for the Roblox place **"FPS"** (Mango Shark Studios, placeId `80699390327837`, universe `10775243847`). It explains how the game is built and how new code must be written. Follow it exactly. When this file and your habits disagree, this file wins.
+For AI agents writing code in the Roblox place **"FPS"** (Mango Shark Studios, placeId `80699390327837`, universe `10775243847`). It explains how the game is built and how new code is written. Where it differs from common Roblox practice, follow this file: the whole game is built this way, and other games reuse the code. Sections 1 to 4 apply to any new code; use the rest as reference for the part you touch.
 
 Use the [documentation home](index.md) to find system guides. In particular, see the [API guide](api/index.md) (start with its foundations pages: modules, extension points and packets), plus [Siege](SIEGE.md) for the current game mode, [Matchmaking and parties](MATCHMAKING.md) for queues and parties, and [Design decisions](DECISIONS.md) for recorded design answers.
 
@@ -12,8 +12,6 @@ This place is also where the shared [Game Template](../game-templates/game-templ
 
 ## 1. Hard rules
 
-Break none of these.
-
 1. **Everything loads through `ReplicatedStorage.ModuleLoader`.** Never add a new `Script` or `LocalScript`. New code is a `ModuleScript` with `Init` and/or `Start` inside a loaded container (section 3).
 2. **Client modules get the `ClientOnly` attribute** set to `true`. Without it they also run on the server and error.
 3. **Never build UI in scripts.** UI is made in Studio under `StarterGui.Main` (or cloned from `ReplicatedStorage.Assets.UI.Templates`). Scripts only find existing UI with `WaitForChild` and change text, visibility and colors. Creating the UI once in Studio's Edit mode (by hand or with a Studio tool) counts as building it in Studio and is fine. A full-screen view that replaces the HUD may be its own ScreenGui in `StarterGui` (as `DroneFeed` does, with `Main.Enabled` turned off while it shows). Repeated items (rows, markers, highlights) are templates in `Assets.UI.Templates`, cloned at runtime.
@@ -24,7 +22,7 @@ Break none of these.
 7. **Numbers live in `Content`**, not in system code. Tuning values (damage, speeds, cooldowns, radii) go in a `ReplicatedStorage.Content` module. Internal constants that aren't game design go in `UPPER_CASE` at the top of the module.
 8. **Product and game pass ids live only in `Shared.ProductIds`.** Never type an id anywhere else.
 9. **Don't change sword combat** (`Systems.Combat.SwordCombat`). Don't break existing gun, NPC, movement, settings or lobby behavior.
-10. **Other developers edit this place too.** Keep what they built unless it's clearly a bug. If a design question comes up, ask the user instead of guessing, and record the answer in `DECISIONS.md`.
+10. **Other developers edit this place too.** Keep what they built unless it's clearly a bug. Ask the user about a design question when the answer changes how the game plays, what players pay or keep, or another developer's work. For anything smaller that is easy to change later, pick the option that fits the game and say what you picked. Record both in `DECISIONS.md`.
 11. **Document every change** (section 12).
 
 ---
@@ -229,7 +227,7 @@ This is how features change each other without editing each other's code.
 - **Adding a handler:** `Extensions.Add("Gun.DamageMultiplier", function(who, gunId, humanoid, hit) return 1.5 end)` returns a function that removes it.
 - **In a new system,** offer `Prevent…` (Any), `…Multiplier` (Product) and after-the-fact (Fire) points where other features would want to hook in, and list them in the header and in [All extension points](api/reference/extension-points.md).
 - **To change another system's behavior** (perks, team rules, modes), add a handler. Don't edit that system.
-- **Points added on 2026-11-11** (full list in [All extension points](api/reference/extension-points.md)):
+- **Points used most** (full list in [All extension points](api/reference/extension-points.md)):
     - matches and teams: `Combat.PreventFriendlyFire`, `Match.Started`, `Match.RoundStarted`, `Match.Scored`, `Match.Ended`, `Team.Changed`;
     - deaths: `Combat.Death` (every death, with attacker and weapon);
     - shots: `Gun.Fired`;
@@ -347,7 +345,7 @@ Grenades and smoke bombs ([Consumables](CONSUMABLES.md)) are the reference examp
 
 - **Editing scripts:** only works in **Edit mode**. Stop any playtest first, but **if the user may be playing in it, ask before stopping it**. Signs the user is playing: ammo, weapon slot or position changing without you.
 - **Checks:**
-    - Prefer checks in Edit mode, such as compiling a script with `loadstring(source)`.
+    - Compile every script you changed in Edit mode with `loadstring(source)`. Behavior needs a playtest; a compile doesn't show it.
     - Clean up any test copies you make; a timed-out tool call can leave a clone behind.
 - **Playtests:**
     - Gameplay input is ignored while a menu is open (`Menus.IsOpen()`). The Loadout menu no longer opens by itself on join (2026-11-12); if a test opens a menu, close it from a temporary LocalScript (`Menus.Close(name)`).
@@ -397,7 +395,7 @@ Grenades and smoke bombs ([Consumables](CONSUMABLES.md)) are the reference examp
 
 ## 12. Documentation (part of every change)
 
-The Markdown guides are maintained in the `Gun Game/` folder of `099ersf2/Mango-Shark-Documentation`; [index.md](index.md) is their home page. The repository holds more than this game: see [For AI agents](../ai-agents.md) for the layout. The site is built from `home/`, `Gun Game/`, `game-templates/` and `systems/` by `hooks/multi_root.py`, so every page in `mkdocs.yml`'s `nav` keeps its folder prefix (`Gun Game/SIEGE.md`).
+The Markdown guides are maintained in the `Gun Game/` folder of `099ersf2/Mango-Shark-Documentation`; [index.md](index.md) is their home page. The repository holds more than this game: see [For AI agents](../ai-agents.md) for the layout. The site is built from `home/`, `Gun Game/`, `Christmas Game/`, `game-templates/` and `systems/` by `hooks/multi_root.py`, so every page in `mkdocs.yml`'s `nav` keeps its folder prefix (`Gun Game/SIEGE.md`).
 
 - **New system:** start from [Documentation authoring](DOC_TEMPLATE.md), then write `<SYSTEM>.md` in `Gun Game/` with the applicable sections:
     - What it is and how it plays

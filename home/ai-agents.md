@@ -1,41 +1,50 @@
 # For AI agents
 
-Read this page first when you work in this repository or on any Mango Shark game. It says which file to read for
-each kind of task, the rules every game shares, and how the docs site is built.
+Start here when you work in this repository or on any Mango Shark game. It says which file to read for each kind of
+task, the rules every game shares, and how the docs site is built.
 
-*Updated 2026-11-30.*
+*Updated 2026-12-22.*
 
 ## What to read first
 
-| You are working on… | Read, in this order |
-| --- | --- |
-| **Gun Game** (SiegeBlox) | [CLAUDE.md](Gun%20Game/CLAUDE.md), [AI coding guide](Gun%20Game/AI_CODING_GUIDE.md), [Code map](Gun%20Game/CODE_MAP.md), then the page for the system you touch |
-| **Christmas Game** (tree lot) | [CLAUDE.md](Christmas%20Game/CLAUDE.md), [AI coding guide](Christmas%20Game/AI_CODING_GUIDE.md), [Code map](Christmas%20Game/CODE_MAP.md), then the page for the system you touch |
-| **A new game** | [Game Template asset](game-templates/game-template.md), [New game docs](game-templates/new-game-docs.md), then copy the [CLAUDE.md starter](game-templates/claude-template.md) into the game's folder |
-| **The Game Template** | [Game Template asset](game-templates/game-template.md): what is in it, merge points, how to update it |
-| **A separate system** (Gun System …) | [Separate systems](systems/index.md), then the system's page, such as [Gun System asset](systems/gun-system/index.md) |
-| **Only the docs** | This page, then [Documentation authoring](Gun%20Game/DOC_TEMPLATE.md) |
+Read the game's `CLAUDE.md`, then only the pages the task needs. A small change needs `CLAUDE.md` and the page for the
+system it touches; the coding guide and the code map are for new code and for finding your way.
+
+| You are working on… | Start with | Open when the task needs it |
+| --- | --- | --- |
+| **Gun Game** (SiegeBlox) | [CLAUDE.md](Gun%20Game/CLAUDE.md) | The system's page, [AI coding guide](Gun%20Game/AI_CODING_GUIDE.md), [Code map](Gun%20Game/CODE_MAP.md) |
+| **Christmas Game** (Run a Christmas Empire) | [CLAUDE.md](Christmas%20Game/CLAUDE.md) | The system's page, [AI coding guide](Christmas%20Game/AI_CODING_GUIDE.md), [Code map](Christmas%20Game/CODE_MAP.md) |
+| **A new game** | [Game Template asset](game-templates/game-template.md), [New game docs](game-templates/new-game-docs.md) | The [CLAUDE.md starter](game-templates/claude-template.md), copied into the game's folder |
+| **The Game Template** | [Game Template asset](game-templates/game-template.md): what is in it, merge points, how to update it | |
+| **A separate system** (Gun System …) | The system's page, such as [Gun System asset](systems/gun-system/index.md) | [Separate systems](systems/index.md) |
+| **Only the docs** | This page | [Documentation authoring](Gun%20Game/DOC_TEMPLATE.md) |
 
 A game's own `CLAUDE.md` wins over this page when they disagree.
 
 ## Rules for every game
 
-Every game is built on the [Game Template](game-templates/game-template.md), so these hold everywhere:
+Every game is built on the [Game Template](game-templates/game-template.md), so these hold everywhere unless a rule says
+otherwise:
 
 1. **One loader.** Everything loads through `ReplicatedStorage.ModuleLoader`. New code is a ModuleScript under a
-   Folder in a loaded container; client modules get `ClientOnly`. No new Scripts or LocalScripts.
+   Folder in a loaded container; client modules get `ClientOnly`. No new Scripts or LocalScripts in the game; a temporary one for a
+   playtest is fine, deleted afterwards.
 2. **The server decides.** Clients send intent through `Shared.Packets` / `Shared.UnreliablePackets`; the server
    checks every request. No RemoteEvents.
 3. **Content is data.** Tuning numbers live in `ReplicatedStorage.Content`.
-4. **UI is built in Studio**, never by scripts. Every feature works with keyboard and mouse, gamepad and touch.
+4. **UI is built in Studio**, never by scripts while the game runs. Building it once in Edit mode, by hand or with
+   execute Luau, counts as building it in Studio. Every feature works with keyboard and mouse, gamepad and touch.
 5. **Extension points, not edits.** Systems change each other through `Shared.Extensions`, so a system can be
    dropped into another game.
 6. **Off limits:** `ModuleLoader`, the `Start` scripts, `Packages/` and `Utilities/`, plus anything a game's
    `CLAUDE.md` adds.
 7. **Never publish** a place unless the user asks.
-8. **Require by alias:** `require("@Shared/Packets")`, from the `.config` modules in `ReplicatedStorage` and
-   `ServerScriptService` ([Require aliases](game-templates/game-template.md#require-aliases)).
-9. **The client never writes its data.** `Data.Client` is read-only; the client asks the server through a packet or
+8. **Require by alias** in games started from the template of 2026-12-08 or later. Gun Game and the Christmas Game are
+   older: match the module you are editing. An alias looks like `require("@Shared/Packets")` and comes from the
+   `.config` modules in `ReplicatedStorage` and `ServerScriptService`
+   ([Require aliases](game-templates/game-template.md#require-aliases)).
+9. **The client never writes its data.** The template of 2026-12-08 makes `Data.Client` read-only; in older games a
+   write there stays on that client and never reaches the server. The client asks the server through a packet or
    `Data.Client.Request` ([Client data is read-only](game-templates/game-template.md#client-data-is-read-only)).
 
 ## How the user wants work done

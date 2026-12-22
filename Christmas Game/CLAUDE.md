@@ -1,12 +1,13 @@
-# CLAUDE.md: Christmas Game (Roblox place "New Game")
+# CLAUDE.md: Christmas Game (Run a Christmas Empire)
 
-Context for Claude working on this project. Read it before doing anything. Read
-[For AI agents](../ai-agents.md) for the rules every Mango Shark game shares, then the
-[AI coding guide](AI_CODING_GUIDE.md), the [code map](CODE_MAP.md) and the guide for the system you touch.
+Context for Claude working on this project. Next, read the guide for the system you touch, from the
+[overview](index.md#system-guides). Open the others when the task needs them: the [AI coding guide](AI_CODING_GUIDE.md)
+for new code, the [code map](CODE_MAP.md) to find a module, and [For AI agents](../ai-agents.md) for the rules every
+Mango Shark game shares.
 
 ## The project
 
-- **What it is:** a co-op Christmas tree lot tycoon. The place is "New Game": placeId `121025983730234`, universe
+- **What it is:** a co-op Christmas tree lot tycoon, on Roblox as "Run a Christmas Empire": placeId `121025983730234`, universe
   `10779702393`.
 - **Built on:** the [Game Template](../game-templates/game-template.md), installed before 2026-11-29. No separate
   systems are installed (the template's gun-related modules are leftovers and may be removed by other developers).
@@ -22,7 +23,8 @@ Context for Claude working on this project. Read it before doing anything. Read
    constants at the top. A statement can't start with `;(` right after `then`, `do` or a function header: assign to
    a local first.
 3. **UI:** built in Studio in `ReplicatedFirst.UILoader.Lot` or as templates in `ReplicatedStorage.Assets.TreeLot.Templates`.
-   Scripts find, fill and clone UI; they don't build screens.
+   Building it once in Edit mode with execute Luau counts. At runtime, scripts find, fill and clone UI; they don't
+   build screens.
 4. **Trust:** the server decides; clients send intent with `Packets.Lot.Action(name, args)` and the server checks
    every argument.
 5. **Networking:** only through `Shared.Packets`. The lot's packets are the `Lot` group in
@@ -33,7 +35,8 @@ Context for Claude working on this project. Read it before doing anything. Read
 8. **Use the owner's models** in `ReplicatedStorage.Assets.Models` (trees, bundles, turkeys, houses, car, truck).
    Search the place before building any model yourself.
 9. **Off limits:** `ModuleLoader`, the `Start` scripts, `Packages/`, `Utilities/`, and the owner's models.
-10. **Publishing:** never publish without the user asking.
+10. **Publishing:** never publish without the user asking. When they ask, save the place, send Alt+P to the Studio
+    window, and confirm it in Studio's Output.
 11. **Saves are the players' lots.** Never write to, restore or delete a save that isn't a test lot you made
     without the user saying so. DataStore writes don't work from Edit mode: run them from a playtest server.
 12. **Docs, every change:** the system page, [Changelog](CHANGELOG.md), [Next steps](NEXT_STEPS.md), then
@@ -53,12 +56,14 @@ Context for Claude working on this project. Read it before doing anything. Read
 
 | Area | Where |
 | --- | --- |
-| Server systems | `ServerScriptService.Modules.Systems.TreeLot.*`: LotService, SaveStore, Plot, Display, Supply, Customers, Staff, Turkeys, DecorService, Quests, Shop, Npc, Traffic |
-| Client | `ReplicatedStorage.Modules.Client.TreeLot.*`: State, Hud, Saves, Manager, Panels, Carry, Decorate, Aim, CustomerTags, Views, Sfx, Fit, Contrast, ActionButtons, Shop, LotName |
-| Shared | `ReplicatedStorage.Modules.Shared.TreeLot.*`: Models, PlotRules; `Shared.Packets.TreeLot` |
-| Content | `ReplicatedStorage.Content.TreeLot.*`: Trees, Land, Economy, Customers, Staff, Turkeys, Decor, Quests, Shop, Style, Icons |
+| Server systems | `ServerScriptService.Modules.Systems.TreeLot.*` |
+| Client | `ReplicatedStorage.Modules.Client.TreeLot.*` |
+| Shared | `ReplicatedStorage.Modules.Shared.TreeLot.*`, `Shared.Packets.TreeLot` |
+| Content | `ReplicatedStorage.Content.TreeLot.*`, and one module per business area in `Content.Areas` |
 | UI | `ReplicatedFirst.UILoader.Lot`, `ReplicatedStorage.Assets.TreeLot.Templates`, `ReplicatedStorage.Assets.TreeLot.Sounds` |
-| Plots | `Workspace.Lots.Lot1` â€¦ `Lot4`; the road is `Workspace.World.Road*` |
+| Plots | `Workspace.Lots.Lot1` … `Lot4`; the road is `Workspace.World.Road*` |
+
+The [code map](CODE_MAP.md) lists the modules and what each one does.
 
 ## Key facts you'll need
 
@@ -74,9 +79,14 @@ Context for Claude working on this project. Read it before doing anything. Read
 
 ## Testing in Studio
 
-- Command-bar and execute-Luau code gets its **own copy of every module**: requiring `LotService` there gives an
-  empty copy. Read live state from instances and attributes, or fire packets from the client
-  (`Packets.Lot.Start:Fire(saveId, "Lot3")`).
-- Use a test lot of your own (make one with `Packets.Lot.Create:Fire("Test", "Solo")`); don't open the user's lots.
+- **Don't require server modules from the command bar or execute Luau during a playtest.** You get a fresh copy, not
+  the running one, and it starts Scribe again, which takes the player's data lock and kicks the test player. Read live
+  state from instances and attributes. To make something happen, fire packets from the client
+  (`Packets.Lot.Start:Fire(saveId, "Lot3")`) or run an [admin command](ADMIN.md#commands) through Cmdr.
+- **Playtests use the real save DataStore and the user's own account.** Work on a test lot of your own (make one with
+  `Packets.Lot.Create:Fire("Test", "Solo")`), and check that the snapshot's `SaveId` is that lot before you send any
+  action: `Start` can fail and leave you on one of the user's lots.
+- **Send no keys or clicks to the plot picker or the lots panel.** They can delete lots. Check those screens by reading
+  the code and the UI's properties, and open lots with `Start`.
 - Another developer may stop or start playtests while you work. Check `get_studio_state` before reading the
   Client or Server data model.

@@ -115,6 +115,6 @@ template from `Assets.TreeLot.Templates`. New panels:
 
 1. Compile every module you touched: `loadstring(module.Source)` in the command bar returns nil and an error when
    it doesn't compile.
-2. Playtest on a test lot of your own, and measure: positions, counts, attributes, toasts. Command-bar code gets its
-   own module copies, so read instances and attributes, or fire packets.
+2. Playtest on a test lot of your own, and measure: positions, counts, attributes, toasts. How to do that without
+   kicking the player or touching a real lot: [Testing in Studio](CLAUDE.md#testing-in-studio).
 3. Check the Output for `TreeLot:` warnings (a failing hook prints `TreeLot: <hook> hook failed`).

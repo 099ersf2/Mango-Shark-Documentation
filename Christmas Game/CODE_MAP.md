@@ -48,6 +48,11 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Cafe` | Café drink stock, the DrinksComputer order, customers buying drinks | [Areas](AREAS.md#cafe-and-corn-maze) |
 | `CornMaze` | The Corn Maze extra: runs, rewards, cooldown and skips, customer visits | [Areas](AREAS.md#cafe-and-corn-maze) |
 | `MazeRaccoon` | The doghouse raccoon that chases a player through the maze | [Areas](AREAS.md#cafe-and-corn-maze) |
+| `Marketing` | Buying signs and ads, ad timers | [Marketing](MARKETING.md) |
+| `Tutorial` | The first run's steps, the action gate, the cash top-up, refills | [Tutorial](TUTORIAL.md#code) |
+| `GroupReward` | The +5% earnings while a group member is on the lot | [Shop](SHOP.md#group-reward) |
+| `Analytics` | Batches and sends analytics events within a budget | [Performance](PERFORMANCE.md) |
+| `Admin` | The Admin Panel, the ADMIN tile and the testing commands | [Admin tools](ADMIN.md) |
 
 ## Client: `ReplicatedStorage.Modules.Client.TreeLot`
 
@@ -80,6 +85,13 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Cafe` | The DRINK SUPPLIER window | [Areas](AREAS.md#cafe-and-corn-maze) |
 | `CornMaze` | The maze entrance's sign and prompt, first person inside | [Areas](AREAS.md#cafe-and-corn-maze) |
 | `MazeRaccoon` | Draws your maze raccoon | [Areas](AREAS.md#cafe-and-corn-maze) |
+| `Marketing` | The marketing window | [Marketing](MARKETING.md) |
+| `Tutorial` | The objective card, arrows, what is hidden, the unlock show, next steps afterwards | [Tutorial](TUTORIAL.md#code) |
+| `Offers` | The Starter Bundle popup and its side tile | [Shop](SHOP.md#starter-bundle) |
+| `CashPopups` | Cash popups for the player's own earnings | [UI](UI.md#cash-popups) |
+| `Art` | The Figma shells behind frames and buttons | [UI](UI.md#figma-art) |
+| `IconColors` | Keeps icons untinted | [UI](UI.md#the-look) |
+| `Weather` | Moves the time of day | [Performance](PERFORMANCE.md) |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`
 
@@ -87,6 +99,7 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | --- | --- |
 | `TreeLot.Models` | Ready copies of the owner's models: trees, bundles, turkeys, houses, car, truck, crate |
 | `TreeLot.PlotRules` | The `ShowWhen` / `HideWhen` condition language |
+| `TreeLot.PlotLayout` | Finds things in a plot's folders ([Shared API](api/shared.md#plotlayout)) |
 | `TreeLot.DecorFit` | Where decor fits: the overlap check shared by the decorate ghost and `DecorService` ([Decor](DECOR.md#where-decor-can-go)) |
 | `Packets.TreeLot` | The `Lot` packet group ([Packets and actions](api/packets.md)) |
 
@@ -106,6 +119,14 @@ settings, menus) are listed on the [Game Template](../game-templates/game-templa
 | `Style` | Lot UI colours |
 | `Treesmas` | Ornaments (goals, rewards, buffs), Star buffs, Mission Treesmas goals |
 | `Icons` | Image ids for UI icons |
+| `Marketing` | Signs, ads and their bonuses ([Marketing](MARKETING.md)) |
+| `Tutorial` | Steps, texts, what is hidden, funnel names ([Tutorial](TUTORIAL.md#code)) |
+| `PlayerUpgrades` | Perks, for one area or the whole lot ([Areas](AREAS.md)) |
+| `AdventCalendar` | The Advent calendar's numbers ([Areas](AREAS.md#advent-calendar)) |
+| `Drinks` | The café's drinks ([Areas](AREAS.md#cafe-and-corn-maze)) |
+
+The business areas themselves (`TreeLot`, `PumpkinPatch`, `Mall`) are one module each in `ReplicatedStorage.Content.Areas`
+([Areas](AREAS.md#how-an-area-is-described)).
 
 ## Instances
 
