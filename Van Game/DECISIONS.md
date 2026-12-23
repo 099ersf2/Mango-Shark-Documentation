@@ -1,0 +1,20 @@
+# Design decisions
+
+| Decision | Why |
+| --- | --- |
+| **The road is folded into a spiral** | 150,000 studs in a line puts the van where physics and cameras start to shake. Folded, nothing is further than about 12,000 |
+| **The driver's device runs the van** | Driving answers at once. The server checks it instead of simulating it |
+| **One force and one torque, not wheels on constraints** | Steady at 115 studs/s, and the same on every device |
+| **People standing are fixed to the van while it moves** | Characters slide and fall in fast vehicles. Being held still beats being thrown out |
+| **Fuel is measured in studs** | The 5% rule then holds by construction, for every van and engine |
+| **City driving burns nothing** | Looking for the right store shouldn't strand anybody |
+| **Losing is always bounded** | A raid takes 10% at most, a tow never costs more than you have, a broke party is helped once per city. Friends quit when one mistake ends an hour |
+| **Knocked out, not dead** | Waiting out a friend's trip isn't fun |
+| **Cash ends with the trip; skills, Hearts and paint stay** | Every trip starts fair, and there is still a reason to come back |
+| **Each player picks a gift against the whole cash** | No arguing over a shared pot at the end |
+| **Giving earns Hearts, keeping earns a trophy** | Both are worth having, so the choice means something |
+| **Hearts are never sold** | Buying generosity would ruin it |
+| **NPCs without Humanoids** | Thirteen people cost almost nothing, so phones cope |
+| **Goods for sale are only displays** | Nothing unpaid exists, so nothing can be stolen or duplicated |
+| **Flat pads until there are models** | The game is playable while the buildings are still being made |
+| **Server Authority is off** | The van relies on the driver's device owning it |

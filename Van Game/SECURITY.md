@@ -1,0 +1,19 @@
+# Security
+
+What the server checks. A new feature needs a line here if a client can ask for it.
+
+| Request | Checks |
+| --- | --- |
+| Driving | Speed against the van's top speed, jumps, and falling through the ground. Three bad samples put the van back |
+| Grab, buy, stock, pocket | Type, rate, reach from the head, who holds it, room, cash |
+| Held item | Dropped past 14 studs from its holder, and its speed is capped |
+| Attack | Weapon really in hand, pace, where the shot starts, distance, angle, walls |
+| Serve a customer | Distance, not knocked out, the goods are really taken |
+| Shop and upgrades | At the desk, van parked on the lift, city, cash; prices come from the server |
+| Refuel | Distance, van parked, cash. Charged by what went in, rounded up |
+| Ending | Phase, one choice each, the party can afford it |
+| Party codes | Format and rate. An invite's launch data can be faked, so it is only ever tried as a code |
+| Settings | Known names only, finite numbers, held inside a range |
+
+Cash, stock and fuel live on the server. Clients see them as attributes, and changing one locally changes only their own
+screen.

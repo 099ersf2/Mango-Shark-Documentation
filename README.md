@@ -4,12 +4,12 @@ Internal developer documentation for Mango Shark Studio's Roblox games, game tem
 
 - **Published site:** [099ersf2.github.io/Mango-Shark-Documentation](https://099ersf2.github.io/Mango-Shark-Documentation/)
 - **Home page:** [home/index.md](home/index.md)
-- **Games:** [Gun Game](Gun%20Game/index.md) ([API](Gun%20Game/api/index.md)), [Christmas Game](Christmas%20Game/index.md) ([API](Christmas%20Game/api/index.md))
+- **Games:** [Gun Game](Gun%20Game/index.md) ([API](Gun%20Game/api/index.md)), [Christmas Game](Christmas%20Game/index.md) ([API](Christmas%20Game/api/index.md)), [Van Game](Van%20Game/index.md) ([API](Van%20Game/api/index.md))
 - **AI agents:** start with [home/ai-agents.md](home/ai-agents.md)
 - **Game templates:** [game-templates/](game-templates/index.md) — the Game Template asset (`GameTemplate.rbxm`)
 - **Separate systems:** [systems/](systems/index.md) — the Gun System asset (`GunSystem.rbxm`)
 
-The site is built from the folders `home/`, `Gun Game/`, `Christmas Game/`, `game-templates/` and `systems/` by the MkDocs hook
+The site is built from the folders `home/`, `Gun Game/`, `Christmas Game/`, `Van Game/`, `game-templates/` and `systems/` by the MkDocs hook
 `hooks/multi_root.py`. A new game gets its own top-level folder: see `game-templates/new-game-docs.md`.
 
 ## For maintainers
