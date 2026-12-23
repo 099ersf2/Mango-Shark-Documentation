@@ -21,7 +21,7 @@ Every module has a header that explains it. This page says where to look.
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings` |
 | `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `Riding`, `Movement` |
 | `Items` | `Holding` (the floating item), `Interact`, `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `Arms`, `ShelfHints`, `Pockets` |
-| `Npc` | `NpcRig`, `NpcView`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback` |
+| `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback` |
 | `World` | `Environment` |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
 
@@ -32,7 +32,7 @@ Every module has a header that explains it. This page says where to look.
 
 ## Content: `ReplicatedStorage.Content`
 
-`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Robbers`, `Weapons`, `Skills`, `Gifts`,
+`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
 `Paints`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
 
 ## In the place
@@ -43,6 +43,7 @@ Every module has a header that explains it. This page says where to look.
 | `ServerStorage.VanModels` | `TestVan`, `TestVanMedium`, `TestVanLarge` |
 | `ServerStorage.StructureTools` | `NewMarkers`, `Check`, `CheckVan` |
 | `ReplicatedStorage.Assets.Items` | Item models, named after the item id |
+| `ReplicatedStorage.Assets.Heads` | Dynamic heads for customers and robbers |
 | `ReplicatedStorage.Assets.Shop` | The placeholder counter and the register |
 | `ReplicatedStorage.Input` | Input actions and their keys |
 | `ReplicatedStorage.TripState` | The trip's shared attributes |

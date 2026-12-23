@@ -2,6 +2,12 @@
 
 Every change, newest first.
 
+## 2026-12-23, dynamic faces
+
+- **Faces**: every customer and robber has a Roblox dynamic head that smiles, shouts, blinks and talks
+  ([Customers](CUSTOMERS.md#faces)). The painted faces are gone.
+- **Looks**: hats, hair and beards no longer cover the face. Robbers wear a bandana instead of an eye mask.
+
 ## 2026-12-23, punching and opening the shop
 
 - **Punching** replaces the shove. A punched [customer](CUSTOMERS.md#punching-a-customer) gets angry, and fights and steals

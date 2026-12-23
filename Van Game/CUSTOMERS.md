@@ -7,8 +7,8 @@ Who buys from the van, what they pay, and what happens when you punch them.
 | | |
 | --- | --- |
 | Server | `Systems.Npc.CustomerService`, `ShopService` (open or closed, the spot), `Homes` (who is home), `AngryCustomers`, `Goods` (what a player can hand over), `NpcService` (bodies), `Systems.Trip.Reputation` |
-| Client | `Client.Npc.NpcView`, `NpcRig`, `OrderBoard`, `Speech`, `Client.UI.Hud.ShopStatus` |
-| Tuning | `Content.Customers`, `Content.Shop`, `Content.Reputation` |
+| Client | `Client.Npc.NpcView`, `NpcRig`, `Faces`, `OrderBoard`, `Speech`, `Client.UI.Hud.ShopStatus` |
+| Tuning | `Content.Customers`, `Content.Shop`, `Content.Reputation`, `Content.Faces` |
 
 ## Two ways to sell
 
@@ -90,6 +90,25 @@ A customer who waits too long (45 s) goes home, the row starts over and your rep
 `TripState.WantedItem` is what this city pays extra for, and `NextWantedItem` what the next one wants. Both are on the
 HUD, so a party can buy for the next town.
 
+## Faces
+
+**Every customer and robber has a Roblox dynamic head.** There are no painted faces. The face follows what they do: a
+smile while they wait, a big grin when served, eyes shut when hit, shouting when they rage, wide eyes when they run, a
+smirk with your goods. They blink, look where they turn, and move their mouth when they say something. Anger and fear
+also tint the skin.
+
+- **Expressions** are lists of [FaceControls](https://create.roblox.com/docs/reference/engine/classes/FaceControls) values
+  in `Content.Faces`, together with which pose shows which expression.
+- **Heads** are in `ReplicatedStorage.Assets.Heads`: ten heads made by Roblox, all with eyebrows, because anger needs them.
+- **Who gets which head** is the `Faces` list of each look in `Content.Customers` and `Content.Robbers`.
+
+To add a head, put its MeshPart with its FaceControls in `Assets.Heads`. Heads from the catalog have a `TextureID` that hides
+the skin color: move it to the `ColorMap` of a SurfaceAppearance with `AlphaMode` Overlay. Do that a few heads at a time.
+Studio uploads a texture for each, and says so in the Output when it hits Roblox's limit; set the `ColorMap` again after a
+minute.
+
+Faces further than 80 studs from the camera hold still.
+
 ## How they move
 
 A customer or robber is one invisible anchored part on the server, with no Humanoid and no physics. A walk is written once
@@ -108,6 +127,7 @@ one customer in 80 s on the open road.
 
 ## Limits
 
+- Faces were checked in Studio, not yet in a published game.
 - Not tested with two or more players.
 - The shouts and grunts were chosen by their descriptions. Listen to them (`Content.Effects.Registry.Npc`: `NpcOuch`,
   `NpcAngry`, `NpcScared`).
