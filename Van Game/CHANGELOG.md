@@ -2,6 +2,14 @@
 
 Every change, newest first.
 
+## 2026-12-23, opening the shop from anywhere
+
+- **New key**: `C` opens and closes the shop from anywhere within 60 studs of the van, whichever way you look. It was `O`,
+  and only worked close to the back doors with the doorway in view ([Customers](CUSTOMERS.md#opening-the-shop)).
+- **It says why**: too far away, the van is moving, or the shelves are empty. Before, nothing happened.
+- **HUD**: the OPEN / CLOSED tag shows the key, and is the button on touch.
+- **Fixed**: opening once with empty shelves stopped the guide from ever suggesting to open the shop there.
+
 ## 2026-12-23, dynamic faces
 
 - **Faces**: every customer and robber has a Roblox dynamic head that smiles, shouts, blinks and talks
@@ -13,7 +21,7 @@ Every change, newest first.
 - **Punching** replaces the shove. A punched [customer](CUSTOMERS.md#punching-a-customer) gets angry, and fights and steals
   or runs away.
 - **Reputation**: 0 to 5 stars that change how fast customers come and what they tip.
-- **Open and closed**: customers only come while the shop is open. `O` at the back doors.
+- **Open and closed**: customers only come while the shop is open.
 - **Parking spots**: houses and shops bring people quickly, the open road hardly any. People walk over from their houses.
 - **Fixed**: clicking near a prompt pressed it. Only touch does that now.
 

@@ -19,9 +19,13 @@ Customers stand outside and never get in.
 
 ## Opening the shop
 
-**You choose when to sell.** Press `O` (click the right stick on a gamepad, tap on a phone) at the back doors to turn the
-sign. Opening the shop opens the doors too. Shutting the doors or driving off closes it. Open doors alone bring nobody, so
-a party can load in peace.
+**You choose when to sell.** Press `C` within 60 studs of the van (`Content.Shop.REACH`), in it or around it. On a
+gamepad click the right stick, on a phone tap the OPEN / CLOSED tag at the top left. The van has to be parked.
+
+Opening the shop opens the back doors too. Shutting the doors or driving off closes it. Open doors alone bring nobody, so a
+party can load in peace. With empty shelves the shop opens, but nobody comes, and the party is told so.
+
+The key is the input action `General.ToggleShop`. The server (`ShopService`) checks the distance and says why it can't open.
 
 ## Where to park
 
@@ -117,10 +121,11 @@ people cost about 0.015 ms of server time a frame.
 
 ## How to verify
 
-1. Stock a shelf and leave the doors open: nobody comes. Press `O`: the first customer comes within a few seconds in a city.
+1. Stock a shelf and leave the doors open: nobody comes. Press `C`: the first customer comes within a few seconds in a city.
 2. Serve an order and compare the cash: price, plus the tip shown.
-3. Punch somebody: the stars drop from 3.0 to 2.4. Set `Anger.FIGHT_CHANCE` to 1 to see the fight every time.
-4. Park in front of a house and open. Its people come out one after the other, and the spot gets worse after the last.
+3. Press `C` facing a shelf, from the driver's seat, 90 studs away and while driving. The last two say why not.
+4. Punch somebody: the stars drop from 3.0 to 2.4. Set `Anger.FIGHT_CHANCE` to 1 to see the fight every time.
+5. Park in front of a house and open. Its people come out one after the other, and the spot gets worse after the last.
 
 Measured with one player: first customer after 5 s and then one every 8 to 11 s at a Good spot, 21 s with 0.4 stars, and
 one customer in 80 s on the open road.
