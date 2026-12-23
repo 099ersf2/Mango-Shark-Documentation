@@ -6,7 +6,7 @@ Raids on a parked van, and how to stop them.
 
 | | |
 | --- | --- |
-| Server | `Systems.Npc.RobberService`, `WeaponService`, `HealthService`, `Targets` |
+| Server | `Systems.Npc.RobberService`, `WeaponService`, `HealthService`, `Targets`, `Loot` (what a thief carries), `Brawl` (how NPCs hit) |
 | Client | `Client.Npc.WeaponController`, `WeaponView`, `CombatFeedback` |
 | Tuning | `Content.Robbers`, `Content.Weapons` |
 
@@ -25,12 +25,12 @@ They give up after 80 s, or when the van drives off.
 
 | Weapon | Damage | Notes |
 | --- | --- | --- |
-| Shove | 20 | Empty hands. Beat two robbers in 12 s in a scripted test |
+| Punch | 20 | Empty hands, left and right in turn. The only one that reaches a peaceful [customer](CUSTOMERS.md#punching-a-customer) |
 | Baseball bat | 34 | $40. Hits two at once |
 | Pistol | 25 | $350. 8 rounds; needs Ammo |
 
 The swing or shot shows at once on your screen. The server checks the weapon, the pace, the distance, the direction and
-walls before it hurts anybody. Players and customers can't be hurt by weapons.
+walls before it hurts anybody. Teammates can't be hurt.
 
 ## Knocked out
 

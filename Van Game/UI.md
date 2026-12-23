@@ -17,6 +17,7 @@ not paid yet, red is trouble. Menus are light panels with a dark head.
 | --- | --- | --- |
 | Top | Progress along the road, and under it **what to do next** | `TripStrip`, `Guide` |
 | Top left | The party's money and what this town pays extra for | `Cash`, `TripStrip` |
+| Under the money | Reputation in stars, open or closed, and how good the spot is | `ShopStatus` |
 | Top right | Customers' orders | `Orders` |
 | In the world | A green diamond on the place the next step is about | `Guide` |
 | Middle | What you point at: name, detail and the main action | `Crosshair` |
@@ -46,7 +47,8 @@ model.
 ## Prompts
 
 Any `ProximityPrompt` with `Style = Enum.ProximityPromptStyle.Custom` is drawn as a pill from its `ActionText` and
-`ObjectText`. On touch the pill is the button.
+`ObjectText`. On touch the pill is the button. With a mouse it is not, so a click near a prompt still
+grabs or punches.
 
 ## Settings
 

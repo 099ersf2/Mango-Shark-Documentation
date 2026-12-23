@@ -30,9 +30,10 @@ Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash h
 
 ## Finding your way around it
 
-Words on the van say what each part is for: **DRIVER** and **RIDERS** on the cab doors, **GAS** over the fuel cap, **LOAD
-AND SELL HERE** over the back. Handles and shelf edges are yellow. A trip starts behind the van with its back doors open.
-They are the `Labels` folder in each test van; build them into the real one.
+Words on the van say what each part is for: **DRIVER** and **RIDERS** on the cab doors, **GAS** over the fuel cap, an **OPEN / CLOSED**
+sign over the back. Handles and shelf edges are yellow. A trip starts behind the van with its back doors open.
+They are the `Labels` folder in each test van; build them into the real one. The sign is a part named `ShopSign`, anywhere
+in the model, with a SurfaceGui and a TextLabel. The game colors it and writes the word.
 
 ## Fuel, damage and doors
 
@@ -42,7 +43,7 @@ They are the `Labels` folder in each test van; build them into the real one.
   shop fixes everything for up to $80.
 - A flipped van can be turned over by hand, and turns itself after a while. **Unstick** in the menu puts it back on the
   road.
-- Closed back doors slow robbers. Open back doors bring customers.
+- Closed back doors slow robbers. Customers come when the [shop is open](CUSTOMERS.md#opening-the-shop).
 
 ## Upgrades
 

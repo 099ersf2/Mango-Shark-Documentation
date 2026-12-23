@@ -18,5 +18,9 @@
 | **Goods are paid at a counter, not when you grab them** | Money leaving at a click was easy to miss. A counter gives a clear moment: price, pay, PAID |
 | **Hold to drag, let go to drop** | It is how the games our players know work, and the hand says what the item does |
 | **The game always says what to do next** | New players didn't know what the van was for |
+| **The party opens the shop** | Customers at any stop took the choice away. Now where and when to sell is a decision |
+| **A bad spot is slow, not empty** | Nobody should wait at a van and wonder whether it is broken |
+| **Punching costs reputation, not money** | It stays funny, and hurts exactly the ones who do it all the time |
+| **Fists only for customers, and only when aimed at** | A bat swung at a robber must not cost the party its good name |
 | **Flat pads until there are models** | The game is playable while the buildings are still being made |
 | **Server Authority is off** | The van relies on the driver's device owning it |

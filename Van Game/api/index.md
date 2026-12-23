@@ -17,7 +17,12 @@ The functions and events other systems use. Each module's header has the details
 | `@Systems/Items/ItemService` | `Spawn(itemId, cframe)`, `Destroy`, `GetHeld(player)`, `Hold`, `Release`, `TakeUnits`, `CanReach`, `IsMelted` |
 | `@Systems/Items/Inventory` | `Add`, `Remove`, `Count`, `GetEquipped`, `Clear` |
 | `@Systems/Items/ShelfService` | `Counts()`, `Take(itemId?)`, `Put(itemId)`, `Clear` |
+| `@Systems/Trip/Reputation` | `Get`, `Add(amount)`, `ArrivalFactor`, `TipFactor` |
 | `@Systems/Npc/CustomerService` | `Serve`, `GetCustomers`, `GetStreak` |
+| `@Systems/Npc/ShopService` | `IsOpen`, `SetOpen(open)`, `GetSpot`, `Score(position)`, `NextWait` |
+| `@Systems/Npc/AngryCustomers` | `Provoke(npc, name, timid, player, direction, knockback)`, `Count` |
+| `@Systems/Npc/Homes` | `IsFresh(id)`, `TakeOne(id)`, `Close(id)` |
+| `@Systems/Npc/Loot` | `New`, `TakeGoods`, `TakeCash`, `Drop`, `Has`, `Value`, `StockValue` |
 | `@Systems/Npc/RobberService` | `StartRaid(size?)`, `IsActive` |
 | `@Systems/Npc/HealthService` | `Damage`, `Heal`, `Revive`, `IsDown` |
 
@@ -31,7 +36,7 @@ Server events, through `Shared.Extensions`: `Extensions.Add("Sales.Sold", functi
 | World | `World.StructureSpawned(structure)`, `World.StructureRemoving(structure)`, `World.CityEntered(city)`, `World.CityLeft(city)` |
 | Van | `Van.Spawned(model)`, `Van.Rebuilt(model)`, `Van.Moved`, `Van.DriveStarted`, `Van.Parked`, `Van.Driven(studs, driver)`, `Van.Seated(player, seat)`, `Van.Left`, `Van.Crashed(lost, driver)`, `Van.Repaired(fraction)`, `Van.OutOfFuel(model)`, `Van.Horn` |
 | Items | `Items.Bought(player, itemId, units, price)`, `Items.Stocked`, `Items.Held`, `Items.Released`, `Items.Equipped`, `Items.Use` (a question: answer it to handle using an item) |
-| Sales | `Sales.Sold(player, itemId, price, tip)`, `Sales.OrderFinished(player, tips)` |
+| Sales | `Sales.Sold(player, itemId, price, tip)`, `Sales.OrderFinished(player, tips)`, `Shop.Changed(open)`, `Customers.Punched(player)`, `Customers.Beaten(player)`, `Reputation.Changed(now, change)` |
 | Robbers | `Robbers.RaidStarted`, `Robbers.RaidEnded`, `Robbers.Defeated` |
 | Players | `Player.KnockedOut`, `Player.Recovered`, `Skills.LevelledUp` |
 | Money | `Wallet.Earned(amount, reason, player)`, `Wallet.Spent(amount, reason, player)`, `Store.CreditAdded(player, credit)` |
@@ -40,7 +45,7 @@ Server events, through `Shared.Extensions`: `Extensions.Add("Sales.Sold", functi
 
 | Where | Attributes |
 | --- | --- |
-| `Shared.TripState` | `Phase`, `Cash`, `Seed`, `CityIndex`, `CityName`, `NextCityName`, `NextCityDistance`, `RoadPosition`, `Distance`, `DestinationName`, `TimeOfDay`, `WantedItem`, `NextWantedItem`, `StoreAt`, `GasAt`, `RaidActive`, `Stranded`, `TowPrice` |
+| `Shared.TripState` | `Phase`, `Cash`, `Seed`, `CityIndex`, `CityName`, `NextCityName`, `NextCityDistance`, `RoadPosition`, `Distance`, `DestinationName`, `TimeOfDay`, `WantedItem`, `NextWantedItem`, `StoreAt`, `GasAt`, `ShopOpen`, `Spot`, `Reputation`, `RaidActive`, `Stranded`, `TowPrice` |
 | The van (tag `Van`) | `Fuel`, `MaxFuel`, `Speed`, `MaxSpeed`, `Health`, `MaxHealth`, `Tier`, `Driver`, `DoorsOpen`, `EngineOn`, `LightsOn`, `UpEngine` and the other `Up…` levels |
 | Players | `Weapon`, `KnockedOut`, `SkillDriver` / `Seller` / `Packer` / `Guard`, `Setting…` (own client only) |
 

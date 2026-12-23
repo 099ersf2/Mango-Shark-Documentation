@@ -9,7 +9,8 @@ What the server checks. A new feature needs a line here if a client can ask for 
 | Take goods in a store | Type, rate, reach, stock left. The price is written by the server |
 | Pay | At the register, cash for everything on the counter. The server decides what lies on it |
 | Held item | Dropped past 14 studs from its holder, and its speed is capped |
-| Attack | Weapon really in hand, pace, where the shot starts, distance, angle, walls |
+| Attack | Weapon really in hand, pace, where the shot starts, distance, angle, walls. A peaceful customer only by fists, within 24° |
+| Open or close the shop | Distance, rate, van parked, on a trip |
 | Serve a customer | Distance, not knocked out, the goods are really taken |
 | Shop and upgrades | At the desk, van parked on the lift, city, cash; prices come from the server |
 | Refuel | Distance, van parked, cash. Charged by what went in, rounded up |

@@ -2,6 +2,15 @@
 
 Every change, newest first.
 
+## 2026-12-23, punching and opening the shop
+
+- **Punching** replaces the shove. A punched [customer](CUSTOMERS.md#punching-a-customer) gets angry, and fights and steals
+  or runs away.
+- **Reputation**: 0 to 5 stars that change how fast customers come and what they tip.
+- **Open and closed**: customers only come while the shop is open. `O` at the back doors.
+- **Parking spots**: houses and shops bring people quickly, the open road hardly any. People walk over from their houses.
+- **Fixed**: clicking near a prompt pressed it. Only touch does that now.
+
 ## 2026-12-23, second version
 
 **Carrying, buying, the van's signs and the HUD were rebuilt** after the first look at the game.

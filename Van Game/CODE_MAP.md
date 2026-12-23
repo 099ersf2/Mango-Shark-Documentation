@@ -6,12 +6,12 @@ Every module has a header that explains it. This page says where to look.
 
 | Folder | Modules |
 | --- | --- |
-| `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave` |
+| `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `Reputation`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave` |
 | `Party` | `PartyService`, `Travel` (every teleport), `ServerRole`, `Lobby` |
 | `World` | `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `Places` (where the store and pumps are), `LooseParts` |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `VanShop`, `MarkerPrompts` |
 | `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `ItemRequests`, `VanLink` |
-| `Npc` | `CustomerService`, `RobberService`, `NpcService`, `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
+| `Npc` | `CustomerService`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
 | `Effects` | `EffectService` |
 
 ## Client: `ReplicatedStorage.Modules.Client`
@@ -21,7 +21,7 @@ Every module has a header that explains it. This page says where to look.
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings` |
 | `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `Riding`, `Movement` |
 | `Items` | `Holding` (the floating item), `Interact`, `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `Arms`, `ShelfHints`, `Pockets` |
-| `Npc` | `NpcRig`, `NpcView`, `OrderBoard`, `WeaponController`, `WeaponView`, `CombatFeedback` |
+| `Npc` | `NpcRig`, `NpcView`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback` |
 | `World` | `Environment` |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
 
@@ -32,7 +32,7 @@ Every module has a header that explains it. This page says where to look.
 
 ## Content: `ReplicatedStorage.Content`
 
-`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Customers`, `Robbers`, `Weapons`, `Skills`, `Gifts`,
+`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Robbers`, `Weapons`, `Skills`, `Gifts`,
 `Paints`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
 
 ## In the place
