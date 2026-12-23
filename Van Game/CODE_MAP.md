@@ -8,9 +8,9 @@ Every module has a header that explains it. This page says where to look.
 | --- | --- |
 | `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave` |
 | `Party` | `PartyService`, `Travel` (every teleport), `ServerRole`, `Lobby` |
-| `World` | `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `LooseParts` |
+| `World` | `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `Places` (where the store and pumps are), `LooseParts` |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `VanShop`, `MarkerPrompts` |
-| `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CargoService`, `ItemRequests`, `VanLink` |
+| `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `ItemRequests`, `VanLink` |
 | `Npc` | `CustomerService`, `RobberService`, `NpcService`, `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
 | `Effects` | `EffectService` |
 
@@ -20,7 +20,7 @@ Every module has a header that explains it. This page says where to look.
 | --- | --- |
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings` |
 | `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `Riding`, `Movement` |
-| `Items` | `Holding` (the floating item), `Interact`, `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `Pockets` |
+| `Items` | `Holding` (the floating item), `Interact`, `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `Arms`, `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `OrderBoard`, `WeaponController`, `WeaponView`, `CombatFeedback` |
 | `World` | `Environment` |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
@@ -43,5 +43,6 @@ Every module has a header that explains it. This page says where to look.
 | `ServerStorage.VanModels` | `TestVan`, `TestVanMedium`, `TestVanLarge` |
 | `ServerStorage.StructureTools` | `NewMarkers`, `Check`, `CheckVan` |
 | `ReplicatedStorage.Assets.Items` | Item models, named after the item id |
+| `ReplicatedStorage.Assets.Shop` | The placeholder counter and the register |
 | `ReplicatedStorage.Input` | Input actions and their keys |
 | `ReplicatedStorage.TripState` | The trip's shared attributes |

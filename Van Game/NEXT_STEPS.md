@@ -18,6 +18,10 @@
 - [ ] Purchases, and the Backpack slots.
 - [ ] Sounds by ear.
 
+- [ ] How dragging feels by hand, on a mouse, a gamepad and a phone. It was tested with scripted input.
+- [ ] Two people putting goods on one counter.
+- [ ] The Medium and Large vans on the road, after their signs and dials were moved.
+
 ## Ideas
 
 - A pallet jack for moving many boxes at once.

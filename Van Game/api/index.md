@@ -40,7 +40,7 @@ Server events, through `Shared.Extensions`: `Extensions.Add("Sales.Sold", functi
 
 | Where | Attributes |
 | --- | --- |
-| `Shared.TripState` | `Phase`, `Cash`, `Seed`, `CityIndex`, `CityName`, `NextCityName`, `NextCityDistance`, `RoadPosition`, `Distance`, `DestinationName`, `TimeOfDay`, `WantedItem`, `NextWantedItem`, `RaidActive`, `Stranded`, `TowPrice` |
+| `Shared.TripState` | `Phase`, `Cash`, `Seed`, `CityIndex`, `CityName`, `NextCityName`, `NextCityDistance`, `RoadPosition`, `Distance`, `DestinationName`, `TimeOfDay`, `WantedItem`, `NextWantedItem`, `StoreAt`, `GasAt`, `RaidActive`, `Stranded`, `TowPrice` |
 | The van (tag `Van`) | `Fuel`, `MaxFuel`, `Speed`, `MaxSpeed`, `Health`, `MaxHealth`, `Tier`, `Driver`, `DoorsOpen`, `EngineOn`, `LightsOn`, `UpEngine` and the other `Up…` levels |
 | Players | `Weapon`, `KnockedOut`, `SkillDriver` / `Seller` / `Packer` / `Guard`, `Setting…` (own client only) |
 

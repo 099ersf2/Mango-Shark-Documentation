@@ -5,7 +5,9 @@ What the server checks. A new feature needs a line here if a client can ask for 
 | Request | Checks |
 | --- | --- |
 | Driving | Speed against the van's top speed, jumps, and falling through the ground. Three bad samples put the van back |
-| Grab, buy, stock, pocket | Type, rate, reach from the head, who holds it, room, cash |
+| Grab, stock, pocket | Type, rate, reach from the head, who holds it, room, and that it is paid for |
+| Take goods in a store | Type, rate, reach, stock left. The price is written by the server |
+| Pay | At the register, cash for everything on the counter. The server decides what lies on it |
 | Held item | Dropped past 14 studs from its holder, and its speed is capped |
 | Attack | Weapon really in hand, pace, where the shot starts, distance, angle, walls |
 | Serve a customer | Distance, not knocked out, the goods are really taken |

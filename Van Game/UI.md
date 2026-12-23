@@ -1,6 +1,7 @@
 # UI
 
-A roadside shop: green highway signs for the way, blue signs for services, yellow stickers for money, paper for menus.
+White text with a dark outline straight on the game, and few boxes. Green is money and what to do next, yellow is a price
+not paid yet, red is trouble. Menus are light panels with a dark head.
 
 ## At a glance
 
@@ -9,6 +10,24 @@ A roadside shop: green highway signs for the way, blue signs for services, yello
 | Screens | Built in `StarterGui`. Pieces to copy are in `Templates` and `MenuTemplates` |
 | Code | `Client.UI.Kit`, `Client.UI.Hud`, `Client.UI.Menus` |
 | Look | `Content.Style` (colors, text sizes, motion), `Content.Icons` (drawn from shapes, nothing to upload) |
+
+## The HUD
+
+| Where | What | Module |
+| --- | --- | --- |
+| Top | Progress along the road, and under it **what to do next** | `TripStrip`, `Guide` |
+| Top left | The party's money and what this town pays extra for | `Cash`, `TripStrip` |
+| Top right | Customers' orders | `Orders` |
+| In the world | A green diamond on the place the next step is about | `Guide` |
+| Middle | What you point at: name, detail and the main action | `Crosshair` |
+| Bottom left | Every other key that works right now | `Keys` |
+| Right | The receipt after paying | `Purchases` |
+| Bottom | Pockets that hold something. In a seat: speed, van and gas | `Hotbar`, `Dashboard` |
+
+A driver in first person reads the dials on the van's own dash, so the bars at the bottom are hidden.
+
+`Guide.STEPS` is an ordered list; the first step that applies is shown. Add one there when a new system gives the party
+something to do.
 
 ## How it is told things
 

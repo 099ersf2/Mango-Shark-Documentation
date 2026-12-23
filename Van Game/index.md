@@ -12,7 +12,7 @@ shelves, and drive 150,000 studs (about 26 miles) to the last city, where everyo
 ## A trip
 
 1. **Party up** in the lobby and set off ([Party and lobby](PARTY.md)).
-2. **Buy** boxes at the bulk store, carry them to the van, and **stock the shelves** ([Items](ITEMS.md)).
+2. **Buy** boxes at the bulk store: drag them to the counter and pay. Load them in the van, and **stock the shelves** ([Items](ITEMS.md)).
 3. **Sell** to the people who line up behind the van or answer the door ([Customers](CUSTOMERS.md)).
 4. **Fill the tank.** It lasts to the next city with 5% left ([The trip](TRIP.md#the-fuel-promise)).
 5. **Drive** about two and a half minutes to the next city ([Van](VAN.md)), and fight off [robbers](ROBBERS.md) when you stop.

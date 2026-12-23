@@ -15,6 +15,8 @@
 | **Giving earns Hearts, keeping earns a trophy** | Both are worth having, so the choice means something |
 | **Hearts are never sold** | Buying generosity would ruin it |
 | **NPCs without Humanoids** | Thirteen people cost almost nothing, so phones cope |
-| **Goods for sale are only displays** | Nothing unpaid exists, so nothing can be stolen or duplicated |
+| **Goods are paid at a counter, not when you grab them** | Money leaving at a click was easy to miss. A counter gives a clear moment: price, pay, PAID |
+| **Hold to drag, let go to drop** | It is how the games our players know work, and the hand says what the item does |
+| **The game always says what to do next** | New players didn't know what the van was for |
 | **Flat pads until there are models** | The game is playable while the buildings are still being made |
 | **Server Authority is off** | The van relies on the driver's device owning it |

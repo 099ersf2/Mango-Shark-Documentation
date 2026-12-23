@@ -40,6 +40,11 @@ WorldService.EnsureLoaded(distance)                 -- yields; do this before yo
 local cframe = WorldService.GetRoadCFrame(distance)
 ```
 
+## What must stay in the Workspace
+
+`LooseParts` moves everything lying loose in the Workspace to `ServerStorage.NotInGame` when a server starts. A module that
+puts something there while it loads must give it the attribute `KeepInGame`.
+
 ## Limits
 
 - `TripState.NextCityDistance` is the distance to the next city's **limits**, not its center.

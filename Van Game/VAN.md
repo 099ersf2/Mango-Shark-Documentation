@@ -26,6 +26,14 @@ around, but not slide. They move freely again when it stops.
 
 `V` switches between first and third person. The look options are attributes that `Client.UI.Kit.Settings` writes.
 
+Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash has dials for gas and speed.
+
+## Finding your way around it
+
+Words on the van say what each part is for: **DRIVER** and **RIDERS** on the cab doors, **GAS** over the fuel cap, **LOAD
+AND SELL HERE** over the back. Handles and shelf edges are yellow. A trip starts behind the van with its back doors open.
+They are the `Labels` folder in each test van; build them into the real one.
+
 ## Fuel, damage and doors
 
 - [The fuel promise](TRIP.md#the-fuel-promise) covers the tank. Hold `E` at a pump: 12 s for a full tank, $60 in the first

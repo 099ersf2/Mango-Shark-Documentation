@@ -40,9 +40,9 @@ at random.
 | Kind | Must have | Can also have | Largest size | Most parts |
 | --- | --- | --- | --- | --- |
 | `House` | `Door`, `CustomerSpot` | `LootSpot` | 120 × 80 × 110 | 150 |
-| `Shop` | `Door`, `CustomerSpot` | `ItemSpot`, `LootSpot`, `RobberSpot` | 140 × 80 × 110 | 200 |
-| `GasStation` | `Pump` | `ItemSpot`, `SignText`, `RobberSpot` | 200 × 80 × 150 | 250 |
-| `BulkStore` | `PalletSpot` | `ItemSpot`, `SignText`, `LootSpot`, `RobberSpot` | 420 × 120 × 320 | 600 |
+| `Shop` | `Door`, `CustomerSpot` | `ItemSpot`, `Checkout`, `LootSpot`, `RobberSpot` | 140 × 80 × 110 | 200 |
+| `GasStation` | `Pump` | `ItemSpot`, `Checkout`, `SignText`, `RobberSpot` | 200 × 80 × 150 | 250 |
+| `BulkStore` | `PalletSpot`, `Checkout` | `ItemSpot`, `SignText`, `LootSpot`, `RobberSpot` | 420 × 120 × 320 | 600 |
 | `CarShop` | `UpgradeDesk`, `CarLift` | `SignText`, `LootSpot` | 200 × 80 × 150 | 300 |
 | `Landmark` | | `LootSpot`, `RobberSpot` | 200 × 250 × 200 | 250 |
 | `Prop` | | | 60 × 120 × 60 | 25 |
@@ -57,6 +57,7 @@ at random.
 | `Pump` | Fills the tank. The van's fuel cap must fit within 22 studs |
 | `PalletSpot` | A pallet of boxes for sale |
 | `ItemSpot` | Single things for sale. Attribute `ItemId` or `Category` chooses what |
+| `Checkout` | The counter where goods are paid for. Make the marker as big as your counter: its top is where goods lie, and the game puts a register on its right end. Without one, a counter appears near the front |
 | `LootSpot` | Something small and free, sometimes |
 | `CarLift` | Where the van parks to be upgraded |
 | `UpgradeDesk` | Opens the upgrade menu |
@@ -90,7 +91,8 @@ The test van is the size to copy: about **9 wide, 20 long and 9.9 high**, 6.8 st
 3. Select it and run `require(game.ServerStorage.StructureTools.CheckVan)()`.
 4. Put its name in `Content.Vans`, in `Tiers.Small.Model`.
 
-Optional: `TaillightLeft`, `TaillightRight`, `SteeringWheel`, the attribute `Paint` (`true` or `"Trim"`) on parts that take
+Optional: `TaillightLeft`, `TaillightRight`, `SteeringWheel` (the driver's hands go on it), `Gauges` (copy it from the test
+van with its `Dials`: gas, speed and health), the attribute `Paint` (`true` or `"Trim"`) on parts that take
 the paint, and `NeedsPart = "ExtraShelves"` (or `ColdShelf`, `Doors`, `Lights`, `Engine`) on parts that come with an
 upgrade. Keep the same shelf `Id`s in every size of van, so stock survives an upgrade.
 

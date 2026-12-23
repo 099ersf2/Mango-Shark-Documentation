@@ -2,6 +2,18 @@
 
 Every change, newest first.
 
+## 2026-12-23, second version
+
+**Carrying, buying, the van's signs and the HUD were rebuilt** after the first look at the game.
+
+- **Dragging**: hold to carry, let go to drop. Things keep their distance and turn both ways ([Items](ITEMS.md#carrying)).
+- **Hands** in first person: on the wheel, and reaching for what you carry.
+- **Counter and register**: price tags, Pay, PAID tags and a receipt ([Items](ITEMS.md#stores)). New marker `Checkout`.
+- **Stocking**: point a box at a shelf and it unpacks itself. Places with room light up.
+- **Van**: signs, a door outline, working dials ([Van](VAN.md#finding-your-way-around-it)).
+- **HUD**: what to do next with a marker on the place, a key list, less on the screen ([UI](UI.md#the-hud)).
+- **Fixed**: loose items could be moved out of the game when a server started.
+
 ## 2026-12-23
 
 **First playable version.** One player can play from the first city to the ending with placeholder buildings and a test
