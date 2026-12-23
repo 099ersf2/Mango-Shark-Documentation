@@ -2,6 +2,12 @@
 
 Every change, newest first.
 
+## 2026-12-23, getting out of the van
+
+- **Fixed**: getting out of a seat could leave you stuck to the van, or wedged between the seat and the roof
+  ([Van](VAN.md#getting-out)).
+- **Fixed**: a van with nobody at the wheel could take 12 s to count as parked. It now takes under a second once it stops.
+
 ## 2026-12-23, opening the shop from anywhere
 
 - **New key**: `C` opens and closes the shop from anywhere within 60 studs of the van, whichever way you look. It was `O`,

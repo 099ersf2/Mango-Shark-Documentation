@@ -24,6 +24,16 @@ Measured on the small van: 0 to 60 in 4.1 s, 85 studs/s at most, 83 studs to sto
 Four seats, and room to stand in the back. When the van moves, people standing are fixed where they stand: they can look
 around, but not slide. They move freely again when it stops.
 
+### Getting out
+
+| The van | `E` in a seat |
+| --- | --- |
+| Slower than 10 studs/s (`Vans.Server.LEAVE_SPEED`) | You stand beside it, on your side |
+| Faster | You stand in the back, and move freely once it stops |
+
+The player's own device does the step out (`Packets.Van.StepOut`), because it decides where its character is. The server
+checks that it happened. Nobody is ever held in the cab, where there is no room to stand.
+
 `V` switches between first and third person. The look options are attributes that `Client.UI.Kit.Settings` writes.
 
 Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash has dials for gas and speed.
@@ -66,9 +76,10 @@ An upgrade rebuilds the van in place. Stock, loose boxes and seated people stay.
 
 1. Set `TripSeed`, press Play and drive one leg at full speed from a full tank. You cross the next city limit with just
    over 5% left (measured: 5.3%).
-2. Let the tank run dry: the Out of gas menu opens and a tow leaves you inside the next city.
+2. Get out while the van still rolls: you stand beside it at once, and it parks within a second of stopping.
+3. Let the tank run dry: the Out of gas menu opens and a tow leaves you inside the next city.
 
 ## Limits
 
-- Not tested with a second player or real lag.
+- Not tested with a second player. Getting out was tested with 120 ms of lag set in Studio; the rest was not.
 - The Van and HeldItem collision groups still collide. If a held box ever shakes the van, start there.
