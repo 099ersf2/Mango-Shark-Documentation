@@ -6,7 +6,7 @@
 - [ ] Choose the game's name. "Van Trip" is in `Content.Style`; the place has its own name.
 - [ ] In Studio: Workspace `ModelStreamingBehavior` = Improved.
 - [ ] The chip bags show real brand logos. Put your own on them before publishing: Roblox can take them down.
-- [ ] Make the Robux products and paste their ids ([Store](STORE.md)).
+- [x] Make the Robux products and paste their ids ([Store](STORE.md)).
 
 ## Not tested yet
 

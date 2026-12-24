@@ -8,12 +8,14 @@ What is sold for Robux. Everything is in `Content.Products`; Scribe takes the re
    reads it.
 2. Paste its id into the item's `Id` in `Content.Products`. An item with `Id = 0` is not declared, shown or sold.
 
-| Key | Kind | Gives |
-| --- | --- | --- |
-| `Rescue` | Product | A full tank and a repair where the van stands. Only offered when stranded |
-| `Backpack` | Pass | Three more inventory slots |
-| `PaintPack` | Pass | Three premium paints |
-| `StarterPack` | Pass | A bat, two bandages and a gas can at the start of every trip |
+All four are made and on sale. To change a price, name or icon, edit the item on the Creator Dashboard.
+
+| Key | Kind | Id | First price | Gives |
+| --- | --- | --- | --- | --- |
+| `Rescue` | Product | 3751180251 | 29 | A full tank and a repair where the van stands. Only offered when stranded |
+| `Backpack` | Pass | 2132998484 | 95 | Three more inventory slots |
+| `PaintPack` | Pass | 2128718039 | 129 | Three premium paints |
+| `StarterPack` | Pass | 2132888704 | 149 | A bat, two bandages and a gas can at the start of every trip |
 
 ## Rules
 

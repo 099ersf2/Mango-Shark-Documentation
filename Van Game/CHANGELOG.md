@@ -6,6 +6,7 @@ Every change, newest first.
 
 - **What you can use lights up yellow**, with its key and what it does right on it: cab doors, back doors, freezer, glove box,
   the car shop desk, people, and things to pick up or buy ([UI](UI.md#highlights)).
+- **The Robux store is on**: Big Backpack, Paint Pack, Road Crew Pack and Roadside Rescue, with new 3D icons ([Store](STORE.md)).
 - **Look at a door of the van to use it**, from up to 17 studs away ([UI](UI.md#doors-of-the-van)).
 - **Settings remade**: three short groups, bars to drag and switches ([UI](UI.md#settings)). Close buttons only show an X.
 - **The mouse is hidden while you play.** Control sets it free. Shift lock is gone ([UI](UI.md#the-mouse)).
