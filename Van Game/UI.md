@@ -53,6 +53,25 @@ Any `ProximityPrompt` with `Style = Enum.ProximityPromptStyle.Custom` is drawn a
 `ObjectText`. On touch the pill is the button. With a mouse it is not, so a click near a prompt still
 grabs or punches.
 
+## Touch
+
+`Client.UI.Hud.TouchControls` shows one button per action that makes sense right now, around Roblox's own jump button.
+A button is a row in its `BUTTONS` table: input context, action, slot, and when to show it.
+
+| When | Left thumb | Right thumb |
+|---|---|---|
+| On foot | Roblox's thumbstick, Run | Grab, Jump |
+| Holding something | the same, and Axis above Run | Drop, Throw, Turn, Pocket, Stock all |
+| Weapon out | thumbstick, Run | Attack, Aim, Reload, Take out |
+| Driving | Left, Right | Gas, Brake (hold to reverse), Drift, Horn, Lights, Get up |
+| Riding | look around by swiping | Get up, Glove box |
+
+- The big button's word follows what it would do: Grab, Drop, Place, Put back, Heal, Punch.
+- Place puts one thing on the shelf you look at. Stock all empties the box or your pockets.
+- While driving, `Client.Van.TouchDrive` hides the thumbstick and jump button and turns the pedals into the seat's throttle
+  and steering.
+- Run and Aim switch on and off with a tap, and switch off by themselves when their button goes away.
+
 ## Settings
 
 `Kit.Settings.Options` lists them. Each is an attribute on the player (`SettingFieldOfView`). `Client.Core.SavedSettings`
@@ -60,5 +79,5 @@ and `Systems.Trip.SettingsSave` save them. A new option needs a row in `Options`
 
 ## Limits
 
-- Upright phones aren't designed for. Set `StarterGui.ScreenOrientation` to `LandscapeSensor`.
-- Not tested on real devices.
+- Phones stay on their side (`StarterGui.ScreenOrientation` is `LandscapeSensor`). Upright isn't designed for.
+- Tested in Studio's device simulator (small iPhone, Galaxy phone, tablet), not on real devices.

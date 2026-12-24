@@ -4,7 +4,7 @@
 
 - [ ] Model the buildings ([Building structures and the van](STRUCTURES.md)).
 - [ ] Choose the game's name. "Van Trip" is in `Content.Style`; the place has its own name.
-- [ ] In Studio: Workspace `ModelStreamingBehavior` = Improved, StarterGui `ScreenOrientation` = LandscapeSensor.
+- [ ] In Studio: Workspace `ModelStreamingBehavior` = Improved.
 - [ ] The chip bags show real brand logos. Put your own on them before publishing: Roblox can take them down.
 - [ ] Make the Robux products and paste their ids ([Store](STORE.md)).
 
@@ -12,7 +12,7 @@
 
 - [ ] Two to four players: shelves, revive, raids, riding, one leaving mid-trip.
 - [ ] Teleports: lobby to trip, codes from another server, rejoin, invites, back to the lobby.
-- [ ] Phones, tablets and gamepads, by hand.
+- [ ] Real phones and tablets (only Studio's simulator so far), and gamepads, by hand.
 - [ ] A whole trip played by people, for money and pace. In a robot test one city's sales took $300 to $740, which is
   more than the $250 target; a person is slower and gets smaller tips.
 - [ ] How often raids come, night, and robbers opening closed doors.

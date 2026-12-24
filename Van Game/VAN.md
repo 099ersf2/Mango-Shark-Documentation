@@ -117,6 +117,11 @@ The Big Van is the tier `Medium` in `Content.Vans`. To sell the third size, remo
 
 An upgrade rebuilds the van in place. Stock, loose boxes and seated people stay.
 
+## Driving on a phone
+
+Left and Right steer, Gas and Brake are the pedals; hold Brake to reverse ([UI](UI.md#touch)). Whoever sits down looks out of
+the windscreen, on every device.
+
 ## How to verify
 
 1. Set `TripSeed`, press Play and drive one leg at full speed from a full tank. You cross the next city limit with just
@@ -127,7 +132,7 @@ An upgrade rebuilds the van in place. Stock, loose boxes and seated people stay.
 
 ## Limits
 
-- Filling up is not tested on a phone or with a controller.
+- Filling up is tested with touch in Studio's simulator, not on a real phone or with a controller.
 - Buying the Big Van at the desk with real money is not tested. The swap itself is.
 - Walking in the back is not tested with a second player, a phone or a controller.
 - The back is 5.9 studs high. Very tall avatars can touch the roof.

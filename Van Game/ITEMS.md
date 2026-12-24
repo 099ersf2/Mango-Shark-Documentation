@@ -109,5 +109,4 @@ before a new system uses an item.
 - Goods picked in the hotbar go on a shelf that has room when you click it. Put them away first to take something off.
 - First-person arms need an R15 avatar. They show classic shirts, not 3D (layered) clothing.
 - Not tested: two people at the same shelf or box, real phones, slots 6 to 8 with the pass.
-- Touch has no button to change the way an item turns.
 - There is no pallet jack.

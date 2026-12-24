@@ -2,6 +2,15 @@
 
 Every change, newest first.
 
+## 2026-12-23, phones and tablets
+
+- **Driving buttons**: Left, Right, Gas, Brake and Drift. Before, a phone player had only the thumbstick and no pedals
+  ([UI](UI.md#touch)).
+- **You look forward when you sit down**, on every device.
+- **Buttons say what they do**: Drop, Place, Stock all, Heal, Punch. New Axis button to turn things another way.
+- **Fixed**: the Run button sat under the messages on the left, and Run and Aim could stay on by themselves.
+- **Phones stay on their side.** The game no longer turns upright.
+
 ## 2026-12-23, the new models
 
 - **The Big Van**: six wheels, twice the shelves, a bean bag to sit on in the back and smoking exhaust pipes. $2,200 from city 6
