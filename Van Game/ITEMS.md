@@ -21,7 +21,9 @@ Buying, carrying, pockets and stocking.
 | Closer or further | Mouse wheel | |
 | Turn it, hold to keep turning | R | D-pad right |
 | Change the way it turns | T | D-pad left |
-| Take one out of a box | G | B |
+| Stock everything held or pocketed, near the van's shelves | G | B |
+| Take one out of the box pointed at | G | B |
+| Put the picked hotbar goods on a shelf | Left mouse button | R2 |
 | Pay at the counter | E | X |
 | Drop what is out | Q | D-pad down |
 | Pockets | 1 to 8, mouse wheel | Cycle |
@@ -38,8 +40,20 @@ Things with `Pocket = true` go into the inventory: 5 slots, 3 more with the Back
 
 ## Shelves and cargo
 
-**Point a carried box at a shelf and it unpacks itself**, one item at a time. Places with room light up green. A single
-item goes on the shelf you let go over.
+### Stocking
+
+| Way | What it does |
+| --- | --- |
+| Press `G` | Puts away the held box or item. With empty hands: everything customers buy from your pockets |
+| Point a carried box at a shelf | It unpacks itself, and goes on with the next place when one is full |
+| Pick goods in the hotbar and click a shelf | Puts one there. Hold for more |
+| Let go of a single item over a shelf | It goes there |
+
+`G` works within 12 studs of a shelf (`Content.Carry.STOCK_REACH`). It fills places with the same item first, then empty
+ones, the nearest first, and cold ones for what melts. Places with room light up green. A box of 12 takes about 0.6 s; the
+times are the `STOCK_` values in `Content.Carry`, and the Packer skill shortens them.
+
+Each unit is one `Items.Stock` packet, and the server checks reach, room and that you have it.
 
 A shelf slot holds one kind of item, as many as fit. Only counts are stored, as attributes on the slot; clients draw the
 goods. Loose cargo that comes to rest in the van is fixed to it, so it never flies around on the road.
@@ -62,6 +76,7 @@ before a new system uses an item.
 
 ## Limits
 
+- Goods picked in the hotbar go on a shelf that has room when you click it. Put them away first to take something off.
 - Not tested: two people at the same shelf or box, real phones, slots 6 to 8 with the pass.
 - Touch has no button to change the way an item turns.
 - There is no pallet jack.

@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2026-12-23, faster stocking
+
+- **`G` stocks everything**: the box or thing you hold, or everything for sale in your pockets, without aiming
+  ([Items](ITEMS.md#stocking)).
+- **From the hotbar**: pick goods, point at a shelf and click. Hold for more.
+- **Boxes** unpack about twice as fast and go on with the next place when one is full.
+
 ## 2026-12-23, getting out of the van
 
 - **Fixed**: getting out of a seat could leave you stuck to the van, or wedged between the seat and the roof
