@@ -81,7 +81,11 @@ test pump on empty pads is `ReplicatedStorage.Assets.Shop.Pump`. All of these ar
 
 ## Build the van
 
-The test van is the size to copy: about **9 wide, 20 long and 9.9 high**, 6.8 studs of headroom, a 5-stud aisle and
+The van in the game is `ServerStorage.VanModels.StarterVan`, made from the `Van` model in Workspace. After changing that
+model, stop the game and run `require(game.ServerStorage.StructureTools.OrganizeVan)()` in the command bar. It builds
+`StarterVan` again and leaves the original alone. Keep the names of the groups in it: the tool finds the pieces by them.
+
+To build another van from nothing, the test van is the size to copy: about **9 wide, 20 long and 9.9 high**, 6.8 studs of headroom, a 5-stud aisle and
 3-stud wheels. The nose points along −Z.
 
 1. Build a model in `ServerStorage.VanModels` with these pieces. Everything else is only looks.
@@ -90,7 +94,7 @@ The test van is the size to copy: about **9 wide, 20 long and 9.9 high**, 6.8 st
     | --- | --- |
     | `Chassis` | A flat, low frame between the wheels, and the model's PrimaryPart. May be invisible |
     | `DriverSeat` | A `VehicleSeat` facing forward |
-    | `PassengerSeat1` to `PassengerSeat3` | `Seat`s: one beside the driver, two in the second row |
+    | `PassengerSeat1` | A `Seat` beside the driver. `PassengerSeat2` and `PassengerSeat3` are optional |
     | `WheelFL`, `WheelFR`, `WheelRL`, `WheelRR` | The wheels. The axle is the X axis |
     | `BackDoorLeft`, `BackDoorRight` | Closed, each with an Attachment `Hinge` on the hinge line |
     | `CargoZone` | An invisible box filling the inside of the back |
@@ -106,6 +110,23 @@ Optional: `TaillightLeft`, `TaillightRight`, `SteeringWheel` (the driver's hands
 van with its `Dials`: gas, speed and health), the attribute `Paint` (`true` or `"Trim"`) on parts that take
 the paint, and `NeedsPart = "ExtraShelves"` (or `ColdShelf`, `Doors`, `Lights`, `Engine`) on parts that come with an
 upgrade. Keep the same shelf `Id`s in every size of van, so stock survives an upgrade.
+
+More optional pieces: `Ramp` (behind the back doors, solid only while parked with them open), `StandSpot` (where somebody
+who gets up on the move stands), `CabDoorLeft` and `CabDoorRight`.
+
+Attributes make parts work, with no code:
+
+| Attribute | On a part, it means |
+| --- | --- |
+| `Switch`, `SwitchName` | This part has the prompt. The switch is listed in `Content.Vans`, `Switches` |
+| `Moves` with `Turn` or `Slide` | It turns or slides when that switch is on, around an Attachment `Hinge` |
+| `Rolls` | It rolls up like a blind |
+| `ShownWhen`, `HiddenWhen`, `LitWhen` | It shows, hides or glows with a switch |
+| `Trophy` | It appears after that many cities |
+| `TurboFlame`, `TurboButton` | Fire comes out of it, or it glows when the turbo is ready |
+
+On a shelf place, `Inside` names the switch it is behind, and `Fits` is the most items it takes. The top of
+`Shared.Van.VanModel` has the full list.
 
 ## Items
 

@@ -5,6 +5,8 @@ What the server checks. A new feature needs a line here if a client can ask for 
 | Request | Checks |
 | --- | --- |
 | Driving | Speed against the van's top speed, jumps, and falling through the ground. Three bad samples put the van back |
+| Walking in the back | The place a device sends is moved inside the `CargoZone` before anybody else sees it |
+| Turbo, glove box | In the right seat, upgrade owned, recharged. One find per city |
 | Grab, stock, pocket | Type, rate, reach from the head, who holds it, room, and that it is paid for |
 | Take goods in a store | Type, rate, reach, stock left. The price is written by the server |
 | Pay | At the register, cash for everything on the counter. The server decides what lies on it |

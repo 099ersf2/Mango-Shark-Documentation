@@ -2,6 +2,17 @@
 
 Every change, newest first.
 
+## 2026-12-23, the new van
+
+- **The new van model** is the van every trip starts with ([Van](VAN.md#whats-in-it)). It has two seats; everybody else
+  rides in the back.
+- **Walk around in the back** while it drives, in first or third person ([Van](VAN.md#riding)). Walls, shelves and the
+  open back doors keep you in.
+- **Things to use**: a freezer, a curtain, a lamp, a glove box with something in it, and trophies for 3, 6 and 9 cities.
+- **Turbo Engines**, a new upgrade: $900 from city 5, then `F` at the wheel.
+- **Changed**: the freezer keeps ice cream cold from the start, so the Cold Shelf upgrade is not sold for this van.
+- **Changed**: the Medium and Large Van are out of the shop until they have a real model.
+
 ## 2026-12-23, filling up by hand
 
 - **Drag the nozzle** off the pump to the van and hold `E` at the gas cap ([Van](VAN.md#filling-up)). It hangs on a hose
