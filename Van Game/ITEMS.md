@@ -36,6 +36,9 @@ A grabbed item stays as far away as it was when you took it, the way round it wa
 reach out toward it. It lifts on your own screen at once, and the server confirms a moment later. Weight comes from `Mass`: light things snap to your view, a full box lags and slows you down. If it is
 stuck behind something for 0.4 s, it slips out of your hands.
 
+`F` works while you drag: on a single thing, or one at a time out of a box. Pressed before the thing has reached your hands,
+it counts as soon as it does. Unpaid goods are refused.
+
 Things with `Pocket = true` go into the inventory: 5 slots, 3 more with the Backpack pass. Boxes never fit.
 
 ## Shelves and cargo

@@ -2,6 +2,12 @@
 
 Every change, newest first.
 
+## 2026-12-23, pocketing while dragging
+
+- **Fixed**: `F` pressed right after grabbing something off a shelf or display was ignored. It now goes in your pocket
+  the moment it reaches your hands ([Items](ITEMS.md#carrying)).
+- **Fixed**: letting go right after `F` could put the item back on the shelf.
+
 ## 2026-12-23, faster stocking
 
 - **`G` stocks everything**: the box or thing you hold, or everything for sale in your pockets, without aiming
