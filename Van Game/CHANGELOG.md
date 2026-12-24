@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2026-12-23, filling up by hand
+
+- **Drag the nozzle** off the pump to the van and hold `E` at the gas cap ([Van](VAN.md#filling-up)). It hangs on a hose
+  and is back on the pump when you let go.
+- **Litres** show over the gas cap, and the pump shows what you spent, or that you are out of cash.
+- **No prompt at the gas cap** unless you hold something with gas in it: a nozzle or a gas can.
+
 ## 2026-12-23, first-person arms
 
 - **Arms only show while they do something**, then sink out of sight ([Items](ITEMS.md#first-person-arms)).

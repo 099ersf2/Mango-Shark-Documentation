@@ -6,8 +6,8 @@ Driving, riding, fuel, damage and upgrades.
 
 | | |
 | --- | --- |
-| Server | `Systems.Van.VanService` is the one to call. `VanDrive`, `Riders`, `VanFuel`, `VanShop` do the work |
-| Client | `Client.Van.VanDriver` (physics), `View` (camera), `VanVisuals`, `VanAudio` |
+| Server | `Systems.Van.VanService` is the one to call. `VanDrive`, `Riders`, `VanFuel`, `Pumps`, `VanShop` do the work |
+| Client | `Client.Van.VanDriver` (physics), `View` (camera), `FuelCap` (what you see of filling up), `VanVisuals`, `VanAudio` |
 | Tuning | `Content.Vans` |
 | The model | `Shared.Van.VanModel`, [Building structures and the van](STRUCTURES.md#build-the-van) |
 
@@ -47,13 +47,30 @@ in the model, with a SurfaceGui and a TextLabel. The game colors it and writes t
 
 ## Fuel, damage and doors
 
-- [The fuel promise](TRIP.md#the-fuel-promise) covers the tank. Hold `E` at a pump: 12 s for a full tank, $60 in the first
-  city and more in each later one. A gas can is 20% of a tank.
+- [The fuel promise](TRIP.md#the-fuel-promise) covers the tank. A full one costs $60 in the first city and more in each later one.
+  A gas can is 20% of a tank.
 - A crash costs health. Under half health the van gets slower, but it never stops for good. Spare Parts fix 35%; a car
   shop fixes everything for up to $80.
 - A flipped van can be turned over by hand, and turns itself after a while. **Unstick** in the menu puts it back on the
   road.
 - Closed back doors slow robbers. Customers come when the [shop is open](CUSTOMERS.md#opening-the-shop).
+
+## Filling up
+
+1. Park with the gas cap near a pump. The hose reaches 26 studs.
+2. Drag the nozzle off the pump, like any other item. The litres in the tank show over the gas cap.
+3. Close to the cap, hold `E`. An empty tank takes 12 s, and the party pays about once a second for what went in.
+4. Let go of the nozzle, or walk too far, and it is back on the pump.
+
+With a gas can, hold the can and then `E` at the cap. The prompt only shows to somebody holding a nozzle or a can they
+paid for, and never on a full tank. One person fills at a time.
+
+| To change | Where |
+| --- | --- |
+| Speed, hose length, reach | `Content.Vans`, `Fuel` |
+| Price, litres in a full tank | `Content.Trip` |
+| The nozzle's look | A Model named `GasNozzle` in `ReplicatedStorage.Assets.Items`, its spout along +Z |
+| The pump | [Your own pump](STRUCTURES.md#your-own-pump) |
 
 ## Upgrades
 
@@ -81,5 +98,6 @@ An upgrade rebuilds the van in place. Stock, loose boxes and seated people stay.
 
 ## Limits
 
+- Filling up is not tested on a phone or with a controller.
 - Not tested with a second player. Getting out was tested with 120 ms of lag set in Studio; the rest was not.
 - The Van and HeldItem collision groups still collide. If a held box ever shakes the van, start there.

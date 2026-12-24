@@ -54,7 +54,7 @@ at random.
 | --- | --- |
 | `Door` | A doorbell. Somebody comes out to buy |
 | `CustomerSpot` | Where they stand |
-| `Pump` | Fills the tank. The van's fuel cap must fit within 22 studs |
+| `Pump` | The pump itself: gets a nozzle on a 26-stud hose, so the van must fit close by. See [Your own pump](#your-own-pump) |
 | `PalletSpot` | A pallet of boxes for sale |
 | `ItemSpot` | Single things for sale. Attribute `ItemId` or `Category` chooses what |
 | `Checkout` | The counter where goods are paid for. Make the marker as big as your counter: its top is where goods lie, and the game puts a register on its right end. Without one, a counter appears near the front |
@@ -67,6 +67,17 @@ at random.
 
 A model may also have the attributes `Weight` (how often it is picked), `Biomes` ("Desert, Coast"), `MinDistance`,
 `MaxDistance` and `MinSpacing`.
+
+## Your own pump
+
+Make the `Pump` marker as big as your pump, its front (−Z) toward the van. The game hangs a nozzle and a hose on it. The
+test pump on empty pads is `ReplicatedStorage.Assets.Shop.Pump`. All of these are optional and go inside the marker:
+
+| Piece | What it does |
+| --- | --- |
+| Attachment `NozzleRest` | Where the nozzle hangs, its spout along +Z. Without it: the right side of the front |
+| Attachment `HoseStart` | Where the hose comes out. Without it: the top, over the nozzle |
+| SurfaceGui `Display` with TextLabels `Total` and `Note` | Shows the money spent, and AUTO PAY or NOT ENOUGH CASH. Set its Adornee to your screen part |
 
 ## Build the van
 

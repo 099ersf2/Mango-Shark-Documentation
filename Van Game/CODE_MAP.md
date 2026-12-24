@@ -9,7 +9,7 @@ Every module has a header that explains it. This page says where to look.
 | `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `Reputation`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave` |
 | `Party` | `PartyService`, `Travel` (every teleport), `ServerRole`, `Lobby` |
 | `World` | `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `Places` (where the store and pumps are), `LooseParts` |
-| `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `VanShop`, `MarkerPrompts` |
+| `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `MarkerPrompts` |
 | `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `ItemRequests`, `VanLink` |
 | `Npc` | `CustomerService`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
 | `Effects` | `EffectService` |
@@ -19,7 +19,7 @@ Every module has a header that explains it. This page says where to look.
 | Folder | Modules |
 | --- | --- |
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings` |
-| `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `Riding`, `Movement` |
+| `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `Movement` |
 | `Items` | `Holding` (the floating item), `Interact`, `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback` |
 | `World` | `Environment` |

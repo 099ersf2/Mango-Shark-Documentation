@@ -13,7 +13,7 @@ What the server checks. A new feature needs a line here if a client can ask for 
 | Open or close the shop | Distance, rate, van parked, on a trip |
 | Serve a customer | Distance, not knocked out, the goods are really taken |
 | Shop and upgrades | At the desk, van parked on the lift, city, cash; prices come from the server |
-| Refuel | Distance, van parked, cash. Charged by what went in, rounded up |
+| Refuel | Nozzle really in hand, its distance to the cap and to its pump, van parked, cash. Charged by what went in, rounded up |
 | Ending | Phase, one choice each, the party can afford it |
 | Party codes | Format and rate. An invite's launch data can be faked, so it is only ever tried as a code |
 | Settings | Known names only, finite numbers, held inside a range |
