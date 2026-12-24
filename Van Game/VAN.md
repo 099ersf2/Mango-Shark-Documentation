@@ -79,9 +79,13 @@ Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash h
 | Hanging sign | Just inside the back doors. Customers outside read whether the shop is open; the side you see from inside says the opposite, like a real shop sign (`DoorSign`). Stays put when the doors open |
 | Exhaust pipes | The Big Van's smoke while somebody drives, more when speeding up |
 | Cab doors | Swing when somebody gets in or out |
-| Turbo Engines | An [upgrade](#upgrades). The driver presses `F`: up to 35 studs/s faster for 4 s, then 20 s to recharge |
+| Turbo Engines | An [upgrade](#upgrades). The driver presses `F`: up to 35 studs/s faster for 10 s, then 20 s to recharge |
 
 What opens and switches is listed in `Content.Vans`, `Switches`; glove box items in `GloveBoxFinds`; the turbo in `Turbo`.
+
+The turbo is a push of its own (`THRUST`), whatever the pedals do, also from standing still. The foot brake only just wins
+against it, the handbrake alone holds the van but doesn't slow it down, and both together stop it. Let go and it shoots off
+again. It ends early when the driver gets up, the tank is empty or the van is put somewhere else.
 
 What the turbo looks like is `Client.Van.TurboView`: a flash and a ring of air when it fires, long jets, sparks and burning
 tyre tracks while it pushes, and nozzles that glow and smoke until they are cool. People in the van also get a wider, shaking
