@@ -10,6 +10,8 @@ Every change, newest first.
 - **Wrong way**: a big sign tells the party to turn around ([The trip](TRIP.md#the-wrong-way)).
 - **Weld crates and other things to the outside of the van** ([Van](VAN.md#welding-things-to-the-outside)).
 - **What customers want is over their heads**, also in line ([Customers](CUSTOMERS.md#an-order)).
+- **Customers pay the moment they get something**, so closing the shop halfway through an order loses nothing
+  ([Customers](CUSTOMERS.md#an-order)).
 - **The shop sign** says the opposite on the inside, like a real one.
 - **The back doors and the freezer** take a one second hold.
 - **The passenger can move the curtain**, and luxury cars have their own engine sounds.

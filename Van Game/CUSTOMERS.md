@@ -132,7 +132,8 @@ reputation. A robber or an angry customer next to them can still be hit.
 one without the bar of patience. Walls and the van hide the bubbles. Sizes are in `Content.Customers`, `Bubble`.
 
 One to three kinds of goods, mostly what you really have. Take them from the shelves and press `E` at the customer, or just
-hold the thing out to them. Everything they asked for is handed over one by one.
+hold the thing out to them. Everything they asked for that you carry is handed over at
+once and **paid in the same moment**, also when it is only part of the order. If the shop closes after that, the money is already yours.
 
 | Part of the pay | How much |
 | --- | --- |
