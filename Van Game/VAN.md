@@ -7,7 +7,7 @@ Driving, riding, fuel, damage and upgrades.
 | | |
 | --- | --- |
 | Server | `Systems.Van.VanService` is the one to call. `VanDrive`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `VanSwitches` do the work |
-| Client | `Client.Van.VanDriver` (physics), `View` (camera), `FuelCap` (what you see of filling up), `Riding` (walking in the back), `VanSwitches` (lids, curtain, lamp, flames), `VanVisuals`, `VanAudio` |
+| Client | `Client.Van.VanDriver` (physics), `View` (camera), `FuelCap` (what you see of filling up), `Riding` (walking in the back), `VanSwitches` (lids, curtain, lamp), `TurboView` (the turbo's fire), `VanVisuals`, `VanAudio` |
 | Tuning | `Content.Vans` |
 | The model | `Shared.Van.VanModel`, [Building structures and the van](STRUCTURES.md#build-the-van) |
 
@@ -82,6 +82,10 @@ Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash h
 | Turbo Engines | An [upgrade](#upgrades). The driver presses `F`: up to 35 studs/s faster for 4 s, then 20 s to recharge |
 
 What opens and switches is listed in `Content.Vans`, `Switches`; glove box items in `GloveBoxFinds`; the turbo in `Turbo`.
+
+What the turbo looks like is `Client.Van.TurboView`: a flash and a ring of air when it fires, long jets, sparks and burning
+tyre tracks while it pushes, and nozzles that glow and smoke until they are cool. People in the van also get a wider, shaking
+view and speed lines (`StarterGui.SpeedLines`). The reduced motion setting leaves those out.
 
 ## Finding your way around it
 

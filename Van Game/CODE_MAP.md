@@ -20,7 +20,7 @@ Every module has a header that explains it. This page says where to look.
 | --- | --- |
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings`, `Pointer` (the mouse cursor) |
 | `Audio` | `SoundGroups`, `Ambience`, `Landings`, `Cues` |
-| `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `Movement` |
+| `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `TurboView`, `Movement` |
 | `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView` |
 | `World` | `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage` |
