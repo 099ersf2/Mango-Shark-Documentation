@@ -32,7 +32,7 @@ or `"Frozen"` gives it another [box](ITEMS.md#boxes-and-their-models).
 | Gifts, people and their letters | `Content.Gifts` |
 | Skills and perks | `Content.Skills` |
 | Robux items | `Content.Products` ([Store](STORE.md)) |
-| Game title and colors | `Content.Style` |
+| Game title, colors and fonts | `Content.Style` |
 
 After changing prices, play one leg and compare the cash before and after with the target: about $250 cleared on the first
 leg for an ordinary party.

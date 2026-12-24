@@ -2,6 +2,15 @@
 
 Every change, newest first.
 
+## 2026-12-23, a new look
+
+- **Every screen is redrawn** as a corner shop on wheels: price tags, road signs, paper order tickets, and menus with an awning
+  ([UI](UI.md)).
+- **The car shop shows your real van** in 3D, with the upgrade you look at already on it. So does the Paint page
+  ([UI](UI.md#the-van-in-menus)).
+- **Fits phones, tablets and PC.** Icons now get thicker on big screens too.
+- **Fixed**: buying an upgrade showed two messages that said the same.
+
 ## 2026-12-23, phones and tablets
 
 - **Driving buttons**: Left, Right, Gas, Brake and Drift. Before, a phone player had only the thumbstick and no pedals

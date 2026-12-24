@@ -1,7 +1,19 @@
 # UI
 
-White text with a dark outline straight on the game, and few boxes. Green is money and what to do next, yellow is a price
-not paid yet, red is trouble. Menus are light panels with a dark head.
+A corner shop on wheels. Every kind of information is one real thing from a shop or a road, so players know it without
+reading.
+
+| Information | Drawn as |
+| --- | --- |
+| Money and prices | Yellow price tag |
+| The trip, and what to do next | Green highway sign with a yellow sign hanging under it |
+| Open or closed | The sign on a shop door |
+| Customers' orders | Paper tickets on a rail |
+| Speed, gas and the van's health | Dashboard with a round dial |
+| A menu | Shop front: red and white awning, a sign on the roof, a red button to close |
+
+Everything has a dark ink outline. Buttons are thick and sink when pressed. Green means go, open or done; yellow is a price
+or the main button; red is stop or trouble; blue is the car shop.
 
 ## At a glance
 
@@ -9,7 +21,8 @@ not paid yet, red is trouble. Menus are light panels with a dark head.
 | --- | --- |
 | Screens | Built in `StarterGui`. Pieces to copy are in `Templates` and `MenuTemplates` |
 | Code | `Client.UI.Kit`, `Client.UI.Hud`, `Client.UI.Menus` |
-| Look | `Content.Style` (colors, text sizes, motion), `Content.Icons` (drawn from shapes, nothing to upload) |
+| Look | `Content.Style` (colors, fonts, text sizes, motion), `Content.Icons` (drawn from shapes, nothing to upload) |
+| Fonts | Denk One for signs and buttons, Nunito for sentences, heavy Nunito for numbers |
 
 ## The HUD
 
@@ -22,13 +35,13 @@ not paid yet, red is trouble. Menus are light panels with a dark head.
 | Beside the trip bar | Siren while the police are called, coming (with the distance) or here | `PoliceAlert` |
 | Over the road | Near misses and their combo | `NearMiss` |
 | Top right | Customers' orders | `Orders` |
-| In the world | A green diamond on the place the next step is about | `Guide` |
+| In the world | A green sign on the place the next step is about | `Guide` |
 | Middle | What you point at: name, detail and the main action | `Crosshair` |
 | Bottom left | Every other key that works right now | `Keys` |
 | Right | The receipt after paying | `Purchases` |
 | Bottom | Pockets that hold something. In a seat: speed, van and gas | `Hotbar`, `Dashboard` |
 
-A driver in first person reads the dials on the van's own dash, so the bars at the bottom are hidden.
+The mark on the gas bar is how much the drive to the next city takes. The dials on the van's own dash show the same numbers.
 
 `Guide.STEPS` is an ordered list; the first step that applies is shown. Add one there when a new system gives the party
 something to do.
@@ -39,9 +52,24 @@ UI never requires another client system, and none of them requires the UI. They 
 `Client.Core.ClientSignals`; the UI listens. Trip facts come from `Shared.TripState`, the van's from the attributes on its
 model.
 
+## The van in menus
+
+The car shop and the Paint page show the van itself, not a drawing. `ServerHelpers.VanDisplays` copies every van model, without
+scripts and physics, to `ReplicatedStorage.Assets.VanDisplays` when the server starts. Change a van model and the menus follow.
+
+```lua
+VanPicture.Show(viewport, { Tier = "Small", Paint = "Cream", Levels = { Turbo = 1 }, Yaw = 215 })
+```
+
+- An upgrade you look at is already on the van, and the van turns to show it (`YAWS` in `Menus.CarShop`).
+- `Yaw` is where you stand: 0 looks at the back doors, 180 at the nose.
+- The loading screen still uses a drawing (`Kit.VanArt`), because the models aren't there yet.
+
 ## Rules
 
 - Drawn for an 844 × 390 phone and scaled up from there (`Kit.Scale`). Buttons are 44 px or more on the smallest phone.
+- The HUD grows more slowly than the screen, menus grow with it, and a menu on a small phone gives up its margins first.
+- `Kit.Scale` also thickens `Path2D` lines. A `UIScale` alone leaves icons thin on a big screen.
 - Every button goes through `Kit.Press`, so it dips, clicks and shows a ring on a gamepad.
 - Keys are never written as text: `Kit.Glyph` shows the right one for the player's device.
 - **Less movement** in the settings, or the device's own option, stops everything from moving (`Kit.Motion`).
@@ -80,4 +108,4 @@ and `Systems.Trip.SettingsSave` save them. A new option needs a row in `Options`
 ## Limits
 
 - Phones stay on their side (`StarterGui.ScreenOrientation` is `LandscapeSensor`). Upright isn't designed for.
-- Tested in Studio's device simulator (small iPhone, Galaxy phone, tablet), not on real devices.
+- Tested in Studio's device simulator (iPhone 7, iPhone 16 Pro Max, iPad), not on real devices.
