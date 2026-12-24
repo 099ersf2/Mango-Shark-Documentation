@@ -4,7 +4,7 @@ Every change, newest first.
 
 ## 2026-12-23, the new models
 
-- **The Big Van**: six wheels, twice the shelves a bean bag to sit on in the back and smoking exhaust pipes. $2,200 from city 6
+- **The Big Van**: six wheels, twice the shelves, a bean bag to sit on in the back and smoking exhaust pipes. $2,200 from city 6
   ([Van](VAN.md#upgrades)).
 - **The new basic van**, with mirrors and an Open / Closed sign on the back door that follows the shop.
 - **New boxes and products**: closed and open cardboard boxes, chips, Bloxy Cola, lollipops and ice cream
