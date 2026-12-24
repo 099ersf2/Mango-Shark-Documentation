@@ -2,6 +2,17 @@
 
 Every change, newest first.
 
+## 2026-12-24, things happen on the road
+
+- **Five road events** between the towns: a robber chase, animals, a flat tire, a storm and a broken road. They have places on the road, not a timer
+  ([On the open road](ENCOUNTERS.md)).
+- **Hitchhikers**, and some of them are shapeshifting aliens that freeze the van and drag a player away ([Hitchhikers and aliens](HITCHHIKERS.md)).
+- **Mystery boxes** with 16 random surprises, pies, banana peels, fireworks, a radio and horns ([Toys](TOYS.md)).
+- **Funny awards and a group photo** at the end of a trip ([Toys](TOYS.md#awards-and-the-photo)).
+- **Daily challenges, a collection book and hard trips** ([Goals](GOALS.md)).
+- **A class system**, with no classes in it yet ([Goals](GOALS.md#classes)).
+- **Fixed**: paints that were already bought showed as still for sale.
+
 ## 2026-12-24, six towns and an open road
 
 - **Six towns** instead of 13, on the same 150,000 studs. Prices, upgrades and fines follow ([The trip](TRIP.md)).

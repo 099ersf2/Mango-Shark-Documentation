@@ -24,6 +24,10 @@ The functions and events other systems use. Each module's header has the details
 | `@Systems/Npc/Homes` | `IsFresh(id)`, `TakeOne(id)`, `Close(id)` |
 | `@Systems/Npc/Loot` | `New`, `TakeGoods`, `TakeCash`, `Drop`, `Has`, `Value`, `StockValue` |
 | `@Systems/Npc/RobberService` | `StartRaid(size?)`, `IsActive` |
+| `@Systems/World/Encounters` | `Register(kind, start)`, `Take(name)`, `Release(name)`, `IsBusy()` |
+| `@Systems/Npc/NpcService` | `Board(npc, offset, pose?)`, `Unboard(npc, position?)`: a person fixed to the van |
+| `@Systems/Van/VanCore` | `SetDrag(name, { MaxSpeed, Pull, Grip } or nil)`, `SetFrozen(on)` |
+| `@Systems/Trip/Classes` | `Get(player)`, `GetPerk(player, perk)` |
 | `@Systems/Npc/HealthService` | `Damage`, `Heal`, `Revive`, `IsDown` |
 
 ## Events
@@ -39,6 +43,8 @@ Server events, through `Shared.Extensions`: `Extensions.Add("Sales.Sold", functi
 | Sales | `Sales.Sold(player, itemId, price, tip)`, `Sales.OrderFinished(player, tips)`, `Shop.Changed(open)`, `Customers.Punched(player)`, `Customers.Beaten(player)`, `Reputation.Changed(now, change)` |
 | Robbers | `Robbers.RaidStarted`, `Robbers.RaidEnded`, `Robbers.Defeated` |
 | Players | `Player.KnockedOut`, `Player.Recovered`, `Skills.LevelledUp` |
+| Open road | `Encounter.Started(kind)`, `Encounter.Finished(kind)` |
+| Counting | `Stats.Add(player, name, amount)`: for awards and daily challenges. `Collection.Found(player or nil, category, id)`: for the collection book |
 | Money | `Wallet.Earned(amount, reason, player)`, `Wallet.Spent(amount, reason, player)`, `Store.CreditAdded(player, credit)` |
 
 ## Attributes

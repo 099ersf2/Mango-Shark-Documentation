@@ -6,13 +6,14 @@ Every module has a header that explains it. This page says where to look.
 
 | Folder | Modules |
 | --- | --- |
-| `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `Reputation`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave` |
+| `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `Reputation`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave`, `Classes`, `Challenges`, `Collection`, `HardMode` |
 | `Party` | `PartyService`, `Travel` (every teleport), `ServerRole`, `Lobby` |
-| `World` | `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `WrongWay`, `Traffic`, `LooseParts` |
+| `World` | `Encounters` (what happens where on the road), `RoadEvents`, `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `WrongWay`, `Traffic`, `LooseParts` |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `VanSwitches`, `MarkerPrompts` |
 | `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `ItemRequests`, `VanLink` |
-| `Npc` | `CustomerService`, `Pedestrians`, `Exits`, `Police`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `VanAround` (the way around the van), `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
+| `Npc` | `Hitchhikers` with `Aliens`, `CustomerService`, `Pedestrians`, `Exits`, `Police`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `VanAround` (the way around the van), `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
 | `Effects` | `EffectService` |
+| `Fun` | Mystery boxes, throwing, fireworks, the radio ([Toys](TOYS.md)) |
 
 ## Client: `ReplicatedStorage.Modules.Client`
 
@@ -23,7 +24,8 @@ Every module has a header that explains it. This page says where to look.
 | `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `TurboView`, `Movement` |
 | `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView` |
-| `World` | `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage` |
+| `Fun` | What everybody sees of the toys and surprises |
+| `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage` |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`

@@ -2,6 +2,8 @@
 
 ## For the owner
 
+- [ ] Make the first classes in `Content.Classes` ([Goals](GOALS.md#classes)).
+- [ ] Replace the stand-ins of the road events, hitchhikers and toys (each page lists its own).
 - [ ] Model the trading post (`RoadStore`), a store out on the road.
 - [ ] Model the buildings ([Building structures and the van](STRUCTURES.md)).
 - [ ] Choose the game's name. "Van Trip" is in `Content.Style`; the place has its own name.
@@ -20,6 +22,10 @@
 - [ ] Purchases, and the Backpack slots.
 - [ ] Sounds by ear.
 
+- [ ] With two or more players: a friend saved from the alien, robbers hit from inside the moving van, pies, swapping places, the group photo.
+- [ ] Phones and gamepads: the struggle bar, the radio, the power bar, the road signs.
+- [ ] Whether the open road has too much or too little going on (`SPACING` in `Content.Encounters`).
+- [ ] Challenges, collection and hard trips after leaving and coming back, in a live game.
 - [ ] How dragging feels by hand, on a mouse, a gamepad and a phone. It was tested with scripted input.
 - [ ] Six towns 30,000 studs apart: money and pace over a whole trip, and whether a leg is too long.
 - [ ] Buying at a trading post and at a roadside gas station.
