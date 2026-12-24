@@ -6,9 +6,9 @@ Who buys from the van, what they pay, and what happens when you punch them.
 
 | | |
 | --- | --- |
-| Server | `Systems.Npc.CustomerService`, `ShopService` (open or closed, the spot), `Homes` (who is home), `AngryCustomers`, `Goods` (what a player can hand over), `NpcService` (bodies), `Systems.Trip.Reputation` |
+| Server | `Systems.Npc.CustomerService`, `Pedestrians` (who walks the city), `Exits` (how people come and go), `ShopService` (open or closed, the spot), `Homes` (who is home), `AngryCustomers`, `Goods` (what a player can hand over), `NpcService` (bodies), `Systems.Trip.Reputation` |
 | Client | `Client.Npc.NpcView`, `NpcRig`, `Faces`, `OrderBoard`, `Speech`, `Client.UI.Hud.ShopStatus` |
-| Tuning | `Content.Customers`, `Content.Shop`, `Content.Reputation`, `Content.Faces` |
+| Tuning | `Content.Customers`, `Content.Pedestrians`, `Content.Shop`, `SELLING` in `Content.World`, `Content.Reputation`, `Content.Faces` |
 
 ## Two ways to sell
 
@@ -33,21 +33,41 @@ The HUD names the spot while the van stands or rolls slowly.
 
 | Spot | Next customer after about | Line up to | For example |
 | --- | --- | --- | --- |
-| Great | 4 s | 8 | In front of a house or the bulk store |
-| Good | 9 s | 6 | On a city street with shops close by |
-| Quiet | 20 s | 3 | The edge of a city |
+| **Selling spot** | 3 s | 8 | Parked in a green box |
+| Great | 7 s | 6 | In front of a house or the bulk store |
+| Good | 12 s | 5 | On a city street with shops close by |
+| Quiet | 22 s | 3 | The edge of a city |
 | Bad | 45 s | 2 | The open road |
 
 Every wait is up to 25% shorter or longer, 25% quicker for each extra player, and changes with your
 [reputation](#reputation).
 
-The score is the best building near the van, plus 30% of all the others, plus a little inside a city. Scores and ranges are
+**Green boxes** on the ground, as big as the van, mark the selling spots. Every city has four at random places beside the
+streets, at least two of them on the main road. The guide points at the nearest one. `Planner` chooses the places and
+`Systems.World.SellingSpots` knows whether the van is parked in one.
+
+Everywhere else the score counts: the best building near the van, plus 30% of all the others, plus a little inside a city. Scores and ranges are
 in `Content.Shop.TRAFFIC`.
 
 - **Houses** have two or three people each, who walk over from their own door. After that the house is empty for 10
   minutes and worth little, so move on to the next one. The bell uses the same people.
-- **A city's streets** have 16 more customers, 5 more per extra player, then one more every 40 s.
-- **On the open road** somebody passes by now and then.
+- **People walking in the street** come over when they are close enough: up to 420 studs from a selling spot, 120 to 240
+  elsewhere. Whoever bought something walks on, and may come back after 7 minutes.
+- **On the open road** somebody comes walking along the road now and then.
+
+## The people of a city
+
+A city has 26 people, 4 more for every extra player. By day 20 of them walk the sidewalks; at night 4 do. They come out
+between 6 and 8 in the morning and go home between 19 and 21.
+
+**Nobody appears or disappears where a player can see it.** People come and go out of sight (430 studs from every player,
+where they are not drawn) or through a door. A flat pad that still waits for its building doesn't count as a door,
+except at a house on the open road and when you ring its bell.
+
+They jump out of the way of the van with a shout. Hitting one has consequences, see [Police](POLICE.md).
+
+How they find their way: `Pedestrians` makes a net of corners from the city's streets (`WorldService.GetTown`), and
+everybody walks from corner to corner, turning at random.
 
 ## Reputation
 
@@ -57,7 +77,8 @@ What people think of the party this trip, 0 to 5 stars, starting at 3. It is `Tr
 | --- | --- |
 | An order finished | +0.1 |
 | Somebody waited too long and left | −0.1 |
-| A customer punched | −0.6 |
+| Somebody punched | −0.6 |
+| Somebody shot, or hit with a bat | −0.75 |
 | Each customer who saw it and ran | −0.05 |
 
 At 0 stars the wait between customers is 2.2 times as long and tips are 60% lower. At 5 stars the wait is 30% shorter and
@@ -76,7 +97,8 @@ stamp their feet, and then one of two things happens:
 Their order is gone, the row of orders starts over, and everybody else in line may run too (40% each). The rest keep their
 distance for a moment.
 
-Only fists reach a peaceful customer. Once they fight back, the bat and the pistol work as well.
+In a city **somebody calls the [police](POLICE.md)**, whatever you hit them with. A bat or a pistol costs more reputation, and
+nobody fights back against those: they always run.
 
 ## An order
 

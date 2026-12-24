@@ -25,7 +25,7 @@ They give up after 80 s, or when the van drives off.
 
 | Weapon | Damage | Notes |
 | --- | --- | --- |
-| Punch | 20 | Empty hands, left and right in turn. The only one that reaches a peaceful [customer](CUSTOMERS.md#punching-a-customer) |
+| Punch | 20 | Empty hands, left and right in turn. Hitting a [customer](CUSTOMERS.md#punching-a-customer) or passer-by gets the [police](POLICE.md) called, with any weapon |
 | Baseball bat | 34 | $40. Hits two at once |
 | Pistol | 25 | $350. 8 rounds; needs Ammo |
 

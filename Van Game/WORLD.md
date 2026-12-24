@@ -6,10 +6,10 @@ The road, the cities and everything beside it, made from a seed.
 
 | | |
 | --- | --- |
-| Server | `Systems.World.WorldService` (`Planner`, `Builder`) |
+| Server | `Systems.World.WorldService` (`Planner`, `Builder`), `Traffic` |
 | Shared | `Shared.World.RoadPath`, `Cities`, `Biomes`: the same answers on server and client from the same seed |
-| Client | `Client.World.Environment`: ground color, air, night, hills |
-| Tuning | `Content.World`, `Content.Trip` |
+| Client | `Client.World.Environment`: ground color, air, night, hills. `TrafficView`, `Client.Van.CloseCalls` |
+| Tuning | `Content.World`, `Content.Trip`, `Content.Traffic` |
 
 ## The road
 
@@ -39,6 +39,36 @@ end)
 WorldService.EnsureLoaded(distance)                 -- yields; do this before you move the van far
 local cframe = WorldService.GetRoadCFrame(distance)
 ```
+
+## Traffic
+
+Up to 14 cars drive on the main road around the van, 6 at night with their headlights on. They come and go out of sight.
+
+- They keep their distance and **brake for the van, players and people** on the road. Behind something that stands still they
+  wait 2 seconds, then drive around it when the other lane is empty, or honk.
+- **They dodge.** A car that would meet the van within 3 seconds swerves to the free side, onto the shoulder if nobody walks
+  there. It also moves over for a van coming up fast from behind.
+- **On the wrong side of the road** oncoming cars honk at you.
+- **Bump into one** and the van loses about half its speed, with the usual crash damage. The car rolls to the side of the
+  road with its lights blinking, waits 3 seconds and drives back into its lane. After three bumps it stays where it is.
+- **Damage shows**: crumpled metal and a hanging bumper where you hit it, broken lamps, then cracked windows, wobbling
+  wheels and smoke (`Client.World.CarDamage`).
+- **A near miss** is passing a car with less than 4.5 studs of air, at 38 studs a second or more. Everybody in the van sees
+  "NEAR MISS!", and "INSANE MISS!" under 1.6 studs. Another one within 9 seconds counts up. The driver gets a little
+  Driver XP.
+
+Cars are not physical things. The server moves them as numbers along the road (`Traffic`), clients draw them
+(`TrafficView`), and the driver's device works out bumps and misses (`CloseCalls`), which the server checks.
+
+**Your own cars**: `ReplicatedStorage.Assets.Traffic` has simple stand-ins named `Sedan`, `Hatchback`, `Pickup`,
+`BoxTruck` and `Police`. Replace one with a Model of the same name:
+
+- Its `PrimaryPart` is an invisible box around the whole car, front along -Z, bottom at the bottom of the wheels. All other
+  parts are welded to it.
+- Parts with the attribute `Paint` = true get a random color.
+- Damage works by name too: `Bumper`, `Headlight`, `Taillight`, `Cabin`, `Windshield`, `RearWindow`. The crumpled pieces are
+  added by the game.
+- Parts named `Wheel`, `Rim`, `Headlight`, `Taillight`, `SirenRed` and `SirenBlue` roll and light up.
 
 ## What must stay in the Workspace
 

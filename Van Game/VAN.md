@@ -75,6 +75,7 @@ in the model, with a SurfaceGui and a TextLabel. The game colors it and writes t
   shop fixes everything for up to $80.
 - A flipped van can be turned over by hand, and turns itself after a while. **Unstick** in the menu puts it back on the
   road.
+- **The back doors shut by themselves** when the van drives off. Open them on the move and they shut again after 5 seconds.
 - Closed back doors slow robbers. Customers come when the [shop is open](CUSTOMERS.md#opening-the-shop).
 
 ## Filling up

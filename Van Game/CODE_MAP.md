@@ -8,10 +8,10 @@ Every module has a header that explains it. This page says where to look.
 | --- | --- |
 | `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `Reputation`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave` |
 | `Party` | `PartyService`, `Travel` (every teleport), `ServerRole`, `Lobby` |
-| `World` | `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `Places` (where the store and pumps are), `LooseParts` |
+| `World` | `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `Traffic`, `LooseParts` |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `VanSwitches`, `MarkerPrompts` |
 | `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `ItemRequests`, `VanLink` |
-| `Npc` | `CustomerService`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
+| `Npc` | `CustomerService`, `Pedestrians`, `Exits`, `Police`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
 | `Effects` | `EffectService` |
 
 ## Client: `ReplicatedStorage.Modules.Client`
@@ -21,8 +21,8 @@ Every module has a header that explains it. This page says where to look.
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings` |
 | `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `Movement` |
 | `Items` | `Holding` (the floating item), `Interact`, `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
-| `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback` |
-| `World` | `Environment` |
+| `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView` |
+| `World` | `Environment`, `TrafficView`, `CarDamage` |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`
@@ -32,7 +32,7 @@ Every module has a header that explains it. This page says where to look.
 
 ## Content: `ReplicatedStorage.Content`
 
-`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
+`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
 `Paints`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
 
 ## In the place

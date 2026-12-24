@@ -5,6 +5,7 @@
 - [ ] Model the buildings and the van, with a `ShopSign` ([Building structures and the van](STRUCTURES.md)).
 - [ ] Choose the game's name. "Van Trip" is in `Content.Style`; the place has its own name.
 - [ ] In Studio: Workspace `ModelStreamingBehavior` = Improved, StarterGui `ScreenOrientation` = LandscapeSensor.
+- [ ] Model the cars and the police car ([World](WORLD.md#traffic)). They are simple stand-ins now.
 - [ ] Make the Robux products and paste their ids ([Store](STORE.md)).
 
 ## Not tested yet
@@ -21,7 +22,8 @@
 - [ ] How dragging feels by hand, on a mouse, a gamepad and a phone. It was tested with scripted input.
 - [ ] Two people putting goods on one counter.
 - [ ] Punching with a gamepad and on a phone, and two people fighting one customer.
-- [ ] How the four kinds of spot feel over a whole trip, and whether reputation moves too fast.
+- [ ] Traffic, police and near misses with two or more players, and on a phone.
+- [ ] How the five kinds of spot feel over a whole trip, and whether reputation moves too fast.
 - [ ] The Medium and Large vans on the road, after their signs and dials were moved.
 
 ## Ideas

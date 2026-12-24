@@ -2,6 +2,21 @@
 
 Every change, newest first.
 
+## 2026-12-23, cities with people, cars and police
+
+- **People walk the city**: a fixed number per city, most of them by day and a few at night
+  ([Customers](CUSTOMERS.md#the-people-of-a-city)). Customers, thieves and robbers no longer pop up or fade away near you.
+- **Green selling spots**, four in every city at random places ([Customers](CUSTOMERS.md#where-to-park)). People line up there
+  fastest. You can still sell anywhere, a little slower than before.
+- **Cars on the main road**, with bumps and near misses ([World](WORLD.md#traffic)).
+- **Police**: hit a customer or anybody in the street and somebody calls them. Leave the city, pay the fine, or fight back
+  ([Police](POLICE.md)). Officers carry tasers, and a siren at the top of everybody's screen shows they are coming.
+- **Cars get out of your way** when you come at them, and honk when you drive on the wrong side. A car you hit shows the
+  damage and drives back onto the road.
+- **Changed**: customers in line can be hit with every weapon, not only fists.
+- **Back doors shut by themselves** when you drive off, and 5 seconds after somebody opens them on the move.
+- **Fixed**: the litres no longer cover the prompt at the gas cap.
+
 ## 2026-12-23, the new van
 
 - **The new van model** is the van every trip starts with ([Van](VAN.md#whats-in-it)). It has two seats; everybody else

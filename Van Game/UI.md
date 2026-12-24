@@ -18,6 +18,9 @@ not paid yet, red is trouble. Menus are light panels with a dark head.
 | Top | Progress along the road, and under it **what to do next** | `TripStrip`, `Guide` |
 | Top left | The party's money and what this town pays extra for | `Cash`, `TripStrip` |
 | Under the money | Reputation in stars, open or closed, and how good the spot is | `ShopStatus` |
+| Under the money, while wanted | The fine, and the key that pays it | `FineTag` |
+| Beside the trip bar | Siren while the police are called, coming (with the distance) or here | `PoliceAlert` |
+| Over the road | Near misses and their combo | `NearMiss` |
 | Top right | Customers' orders | `Orders` |
 | In the world | A green diamond on the place the next step is about | `Guide` |
 | Middle | What you point at: name, detail and the main action | `Crosshair` |
