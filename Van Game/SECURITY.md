@@ -11,7 +11,7 @@ What the server checks. A new feature needs a line here if a client can ask for 
 | Take goods in a store | Type, rate, reach, stock left. The price is written by the server |
 | Pay | At the register, cash for everything on the counter. The server decides what lies on it |
 | Held item | Dropped past 14 studs from its holder, and its speed is capped |
-| Attack | Weapon really in hand, pace, where the shot starts, distance, angle, walls. Peaceful people only when aimed at, within 24° |
+| Attack | Weapon really in hand, pace, where the shot starts, distance, angle, walls. Peaceful people only when aimed at, within 24°. Families, children and grandparents never |
 | Bumping a car, near miss | Really the driver, car near the van, speed, once per car, rate |
 | Pay the fine | Wanted, rate, cash. The server knows the price |
 | Open or close the shop | Distance, rate, van parked, on a trip |

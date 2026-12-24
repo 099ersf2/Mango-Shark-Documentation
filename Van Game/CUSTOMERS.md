@@ -92,13 +92,31 @@ stamp their feet, and then one of two things happens:
 - **They fight** (55%). They come after you with their fists, 9 damage a blow. After two hits or 9 seconds they go to the
   van, take up to three things (at most 12% of the stock, or one thing worth $12) and run. With the doors shut or the
   shelves empty they take up to $20. **Hit a thief and everything drops.** Three more punches and a fighter gives up.
-- **They run** and shout. Grandparents and anybody with family always run.
+- **They run** and shout.
 
 Their order is gone, the row of orders starts over, and everybody else in line may run too (40% each). The rest keep their
 distance for a moment.
 
 In a city **somebody calls the [police](POLICE.md)**, whatever you hit them with. A bat or a pistol costs more reputation, and
 nobody fights back against those: they always run.
+
+### Who can't be hurt
+
+**Families, children and grandparents.** Attack one and nothing leaves your hands:
+
+| In your hands | What happens |
+| --- | --- |
+| Nothing | Both fists go up in a guard |
+| Bat | It goes up across your body |
+| Pistol | It clicks and points down. No round is used |
+
+A message says why: "You can't hurt families and children!" or "You can't hurt grandparents!". No police, no lost
+reputation. A robber or an angry customer next to them can still be hit.
+
+- A look in `Content.Customers` is safe when it has `Protected = "Family"` or `"Grandparent"`. **Give it to every new look
+  with a child or an old face.** The messages are in `PROTECTED_TEXT`.
+- The server never makes them a target (`Systems.Npc.Targets`), so a cheating client can't hurt them either. The click, the
+  guard and the message are the client's (`Client.Npc.WeaponController`).
 
 ## An order
 

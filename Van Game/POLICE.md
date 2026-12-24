@@ -13,6 +13,7 @@ What happens when a player hits a customer or somebody in the street.
 ## How it goes
 
 1. **Hit somebody in a city**: a customer or a passer-by, with fists, a bat or a pistol. People near them run.
+   [Families, children and grandparents](CUSTOMERS.md#who-cant-be-hurt) can't be hit.
 2. After about 4 seconds the person you hit **picks up the phone**. For a customer, whoever is nearest does it. Hit the
    caller before they are done (3 seconds) and the call is cut off.
 3. **Everybody sees a siren** beside the trip bar: "Cops called", then how far away the car is, then "Cops!".
