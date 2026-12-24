@@ -57,6 +57,17 @@ hidden in first person.
 
 The poses are at the top of `ViewArms`; swings are in `Client.Npc.WeaponView.Moves`.
 
+## Boxes and their models
+
+| Folder in `ReplicatedStorage.Assets` | What is in it |
+| --- | --- |
+| `Items` | One model for each item id. `Candy2`, `Candy3` and so on are other looks of `Candy`, mixed on shelves |
+| `Boxes` | The closed boxes: `Large`, `Small`, `Frozen` |
+| `OpenBoxes` | A box named after the item, with goods in it that go away one by one. Without one, the open box named after its size is used |
+
+`Box` in `Content.Items` says which box an item comes in. In an open box, the attribute `Unit` on a part says which piece it
+belongs to. `Shared.Items.ItemLooks` puts it all together.
+
 ## Shelves and cargo
 
 ### Stocking

@@ -2,10 +2,10 @@
 
 ## For the owner
 
-- [ ] Model the buildings and the van, with a `ShopSign` ([Building structures and the van](STRUCTURES.md)).
+- [ ] Model the buildings ([Building structures and the van](STRUCTURES.md)).
 - [ ] Choose the game's name. "Van Trip" is in `Content.Style`; the place has its own name.
 - [ ] In Studio: Workspace `ModelStreamingBehavior` = Improved, StarterGui `ScreenOrientation` = LandscapeSensor.
-- [ ] Model the cars and the police car ([World](WORLD.md#traffic)). They are simple stand-ins now.
+- [ ] The chip bags show real brand logos. Put your own on them before publishing: Roblox can take them down.
 - [ ] Make the Robux products and paste their ids ([Store](STORE.md)).
 
 ## Not tested yet

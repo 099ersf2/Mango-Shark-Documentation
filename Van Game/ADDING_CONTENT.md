@@ -15,7 +15,8 @@ Popcorn = {
 },
 ```
 
-Then give it a placeholder in `Content.ItemLooks`, or a model named `Popcorn` in `ReplicatedStorage.Assets.Items`.
+Then give it a placeholder in `Content.ItemLooks`, or a model named `Popcorn` in `ReplicatedStorage.Assets.Items`. `Box = "Small"`
+or `"Frozen"` gives it another [box](ITEMS.md#boxes-and-their-models).
 
 ## Everything else
 

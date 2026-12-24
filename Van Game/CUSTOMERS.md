@@ -66,7 +66,15 @@ except at a house on the open road and when you ring its bell.
 
 They jump out of the way of the van with a shout. Hitting one has consequences, see [Police](POLICE.md).
 
-How they find their way: `Pedestrians` makes a net of corners from the city's streets (`WorldService.GetTown`), and
+### Around the van
+
+Customers, passers-by, robbers and police go **around a parked van**, open doors included. When the van parks across
+somebody's way they look for a new one. `Systems.Npc.VanAround` works out the corners, and `NpcService.WalkTo` uses it, so
+everything that walks with `WalkTo` does this by itself.
+
+### Finding the way
+
+`Pedestrians` makes a net of corners from the city's streets (`WorldService.GetTown`), and
 everybody walks from corner to corner, turning at random.
 
 ## Reputation

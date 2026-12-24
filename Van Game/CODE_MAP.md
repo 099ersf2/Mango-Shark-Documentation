@@ -11,7 +11,7 @@ Every module has a header that explains it. This page says where to look.
 | `World` | `WorldService` with `Planner` (decides where everything goes) and `Builder` (makes it), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `Traffic`, `LooseParts` |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `VanSwitches`, `MarkerPrompts` |
 | `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `ItemRequests`, `VanLink` |
-| `Npc` | `CustomerService`, `Pedestrians`, `Exits`, `Police`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
+| `Npc` | `CustomerService`, `Pedestrians`, `Exits`, `Police`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `VanAround` (the way around the van), `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
 | `Effects` | `EffectService` |
 
 ## Client: `ReplicatedStorage.Modules.Client`
@@ -40,9 +40,11 @@ Every module has a header that explains it. This page says where to look.
 | Where | What |
 | --- | --- |
 | `ServerStorage.Structures.<Kind>` | The owner's buildings. Empty folders use flat pads |
-| `ServerStorage.VanModels` | `StarterVan` (in the game), `TestVan`, `TestVanMedium`, `TestVanLarge` |
+| `ServerStorage.VanModels` | `StarterVan` and `BigVan` (in the game), `TestVan`, `TestVanMedium`, `TestVanLarge` |
 | `ServerStorage.StructureTools` | `NewMarkers`, `Check`, `CheckVan`, `OrganizeVan` |
 | `ReplicatedStorage.Assets.Items` | Item models, named after the item id |
+| `ReplicatedStorage.Assets.Boxes`, `OpenBoxes` | Cardboard boxes, closed and open |
+| `ReplicatedStorage.Assets.Traffic` | The cars |
 | `ReplicatedStorage.Assets.Heads` | Dynamic heads for customers and robbers |
 | `ReplicatedStorage.Assets.Shop` | The placeholder counter and the register |
 | `ReplicatedStorage.Input` | Input actions and their keys |

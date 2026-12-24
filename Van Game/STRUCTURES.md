@@ -81,9 +81,11 @@ test pump on empty pads is `ReplicatedStorage.Assets.Shop.Pump`. All of these ar
 
 ## Build the van
 
-The van in the game is `ServerStorage.VanModels.StarterVan`, made from the `Van` model in Workspace. After changing that
-model, stop the game and run `require(game.ServerStorage.StructureTools.OrganizeVan)()` in the command bar. It builds
-`StarterVan` again and leaves the original alone. Keep the names of the groups in it: the tool finds the pieces by them.
+The vans in the game are in `ServerStorage.VanModels`: `StarterVan`, made from the `Van` model in Workspace, and `BigVan`, made
+from `Semi`. After changing one of those models, stop the game and run `require(game.ServerStorage.StructureTools.OrganizeVan)()` in the command bar. It builds
+both again and leaves the originals alone. Keep the names of the groups in `Van`: the tool finds the pieces by them. The cab of
+`Semi` is recognised by being the same as the cab of `Van`, so change them together.
+The height of the cab may differ: the tool measures it from the driver's seat.
 
 To build another van from nothing, the test van is the size to copy: about **9 wide, 20 long and 9.9 high**, 6.8 studs of headroom, a 5-stud aisle and
 3-stud wheels. The nose points along −Z.
@@ -94,8 +96,8 @@ To build another van from nothing, the test van is the size to copy: about **9 w
     | --- | --- |
     | `Chassis` | A flat, low frame between the wheels, and the model's PrimaryPart. May be invisible |
     | `DriverSeat` | A `VehicleSeat` facing forward |
-    | `PassengerSeat1` | A `Seat` beside the driver. `PassengerSeat2` and `PassengerSeat3` are optional |
-    | `WheelFL`, `WheelFR`, `WheelRL`, `WheelRR` | The wheels. The axle is the X axis |
+    | `PassengerSeat1` | A `Seat` beside the driver. `PassengerSeat2` and `PassengerSeat3` are optional, may be in the back and face any way |
+    | `WheelFL`, `WheelFR`, `WheelRL`, `WheelRR` | The wheels. The axle is the X axis. `WheelRL2` and `WheelRR2` are an optional second rear axle |
     | `BackDoorLeft`, `BackDoorRight` | Closed, each with an Attachment `Hinge` on the hinge line |
     | `CargoZone` | An invisible box filling the inside of the back |
     | `FuelCap`, `RepairPoint`, `CashBox` | Where to refuel, where to repair (the nose), where robbers grab cash |

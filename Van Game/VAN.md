@@ -21,7 +21,7 @@ Measured on the small van: 0 to 60 in 4.1 s, 85 studs/s at most, 83 studs to sto
 
 ## Riding
 
-Two seats: the driver and one passenger. Everybody else rides in the back, where they can walk and look around while the
+Two seats: the driver and one passenger. The Big Van has a third, a bean bag in the back. Everybody else rides in the back, where they can walk and look around while the
 van drives. Seats can be taken from the back, also on the move.
 
 - A rider is fixed to the van, and their own device moves them along its floor. Corners, bumps and crashes can't throw
@@ -38,7 +38,7 @@ Speeds and margins are in `Content.Vans`, `Ride`. The server (`Systems.Van.Rider
 | The van | `E` in a seat |
 | --- | --- |
 | Slower than 10 studs/s (`Vans.Server.LEAVE_SPEED`) | You stand beside it, on your side |
-| Faster | You stand in the back, and move freely once it stops |
+| Faster, or from the bean bag | You stand in the back, and move freely once it stops |
 
 The player's own device does the step out (`Packets.Van.StepOut`), because it decides where its character is. The server
 checks that it happened. Nobody is ever held in the cab, where there is no room to stand.
@@ -55,6 +55,8 @@ Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash h
 | Curtain, lamp | Open and close, on and off, for everybody |
 | Glove box | The passenger opens it with `B`. Something small is in it at the start and again in every city |
 | Trophies | A cup appears after 3, 6 and 9 cities |
+| Sign on the back door | Says Open or Closed, on both sides (`DoorSign`) |
+| Exhaust pipes | The Big Van's smoke while somebody drives, more when speeding up |
 | Cab doors | Swing when somebody gets in or out |
 | Turbo Engines | An [upgrade](#upgrades). The driver presses `F`: up to 35 studs/s faster for 4 s, then 20 s to recharge |
 
@@ -107,11 +109,11 @@ Sold at the `UpgradeDesk` with the van on the lift.
 | Extra Shelves | $400 | 2 | A second shelf, on the right side |
 | Tuned Engine | $700 | 4 | 100 studs/s |
 | Turbo Engines | $900 | 5 | Three rockets and a red button |
-| Medium Van | $1,600 | 6 | Hidden until it has a real model |
+| Big Van | $2,200 | 6 | 16 shelf places (8 before), 8 more with Extra Shelves, and a third seat |
 | Big Engine | $2,000 | 8 | 115 studs/s |
 | Large Van | $3,800 | 10 | Hidden until it has a real model |
 
-To sell a bigger van again, remove `Hidden` from its tier in `Content.Vans`.
+The Big Van is the tier `Medium` in `Content.Vans`. To sell the third size, remove `Hidden` from its tier.
 
 An upgrade rebuilds the van in place. Stock, loose boxes and seated people stay.
 
@@ -126,6 +128,7 @@ An upgrade rebuilds the van in place. Stock, loose boxes and seated people stay.
 ## Limits
 
 - Filling up is not tested on a phone or with a controller.
+- Buying the Big Van at the desk with real money is not tested. The swap itself is.
 - Walking in the back is not tested with a second player, a phone or a controller.
 - The back is 5.9 studs high. Very tall avatars can touch the roof.
 - Not tested with a second player. Getting out was tested with 120 ms of lag set in Studio; the rest was not.

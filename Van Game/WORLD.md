@@ -59,8 +59,8 @@ Up to 14 cars drive on the main road around the van, 6 at night with their headl
 Cars are not physical things. The server moves them as numbers along the road (`Traffic`), clients draw them
 (`TrafficView`), and the driver's device works out bumps and misses (`CloseCalls`), which the server checks.
 
-**Your own cars**: `ReplicatedStorage.Assets.Traffic` has simple stand-ins named `Sedan`, `Hatchback`, `Pickup`,
-`BoxTruck` and `Police`. Replace one with a Model of the same name:
+**Your own cars**: `ReplicatedStorage.Assets.Traffic` has `Sedan`, `Hatchback`, `Pickup`, `BoxTruck`,
+`LuxeryCar` and `Police`. How often each one comes is `KINDS` in `Content.Traffic`. Replace one with a Model of the same name:
 
 - Its `PrimaryPart` is an invisible box around the whole car, front along -Z, bottom at the bottom of the wheels. All other
   parts are welded to it.
@@ -68,6 +68,7 @@ Cars are not physical things. The server moves them as numbers along the road (`
 - Damage works by name too: `Bumper`, `Headlight`, `Taillight`, `Cabin`, `Windshield`, `RearWindow`. The crumpled pieces are
   added by the game.
 - Parts named `Wheel`, `Rim`, `Headlight`, `Taillight`, `SirenRed` and `SirenBlue` roll and light up.
+- A looped Sound in `Assets.Sounds` named after the car plus `Drive` (`LuxeryCarDrive`) is its own engine sound.
 
 ## What must stay in the Workspace
 

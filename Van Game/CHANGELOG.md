@@ -2,6 +2,18 @@
 
 Every change, newest first.
 
+## 2026-12-23, the new models
+
+- **The Big Van**: six wheels, twice the shelves a bean bag to sit on in the back and smoking exhaust pipes. $2,200 from city 6
+  ([Van](VAN.md#upgrades)).
+- **The new basic van**, with mirrors and an Open / Closed sign on the back door that follows the shop.
+- **New boxes and products**: closed and open cardboard boxes, chips, Bloxy Cola, lollipops and ice cream
+  ([Items](ITEMS.md#boxes-and-their-models)).
+- **Two new goods**: Spicy Chips and Bloxiade, $42 a box and $8 each.
+- **New cars** on the road, and a rare luxury car ([World](WORLD.md#traffic)).
+- **Police come at you as a group**, side by side, then around you ([Police](POLICE.md#how-they-move)).
+- **People walk around the van**, never through it ([Customers](CUSTOMERS.md#around-the-van)).
+
 ## 2026-12-23, cities with people, cars and police
 
 - **People walk the city**: a fixed number per city, most of them by day and a few at night

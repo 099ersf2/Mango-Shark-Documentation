@@ -32,8 +32,17 @@ never more than three cars and six officers.
 - The clock starts when the first car reaches you, not when it sets off, and it keeps running while you drive.
 - Backup doesn't change the fine. Paying it or leaving the city sends all of them away.
 - The siren shows how far away the nearest car is.
-- In `Content.Police`: `BACKUP_SECONDS`, `CARS_MAX`, `PLACES` (where each car keeps behind the van) and `SPREAD` (so officers
-  don't run inside each other). A fourth car needs one more entry in `PLACES` and two more in `SPREAD`.
+- In `Content.Police`: `BACKUP_SECONDS`, `CARS_MAX` and `PLACES` (where each car keeps behind the van). A fourth car
+  needs one more entry in `PLACES`.
+
+## How they move
+
+**Side by side, not in a line.** Every officer has a lane, 5 studs from the next, and runs a little ahead of or behind the
+others. Close to you they spread out in an arc around you. With everybody in the van they take places around it.
+
+- They walk around the van, and never fire a taser through it.
+- They get back in at the door of their own car.
+- In `Content.Police`: `LANE`, `LAG`, `FAN_FROM`, `FAN_DEGREES` and `RING`.
 
 ## Tasers
 
