@@ -2,9 +2,21 @@
 
 Every change, newest first.
 
-## 2026-12-24, a harder road
+## 2026-12-24, classes and police chases
 
-Written while the owner was playing: checked by script, not driven yet ([Next steps](NEXT_STEPS.md#not-tested-yet)).
+- **Six classes with four levels**: Bargainer, Bodybuilder, Stocker, Driver, Recycler and Police ([Classes](CLASSES.md)).
+- **Recycling**: eat goods and rubbish for gas or points, and buy team upgrades for one trip ([Classes](CLASSES.md#the-recycler)).
+- **The gnome bandit brings a police chase** about halfway to their stop ([On the open road](ENCOUNTERS.md#the-police-chase)).
+- **Police shoot at the van**, in town too, and players shoot back out of the open back doors ([Police](POLICE.md#shooting-at-the-van)).
+- **Hitchhikers talk in speech bubbles** ([Hitchhikers](HITCHHIKERS.md#a-ride)).
+- **Two endings**, Normal and FBI, each with a badge ([The trip](TRIP.md#two-endings)).
+- **An empty tank still does 5 mph**, and the van beeps when gas is low ([The trip](TRIP.md#the-fuel-promise)).
+- **The Back button is an arrow.** The yellow sign leads to the gift desk in the last town.
+- **Admin commands** `points` and `fines` ([Admin commands](ADMIN.md)).
+- **Fixed**: the van drove through props beside the road, road signs had their text sideways, the group photo left out accessories, cars that
+  chase the van couldn't keep up with a fast one, and three admin commands failed without a player.
+
+## 2026-12-24, a harder road
 
 - **Posts, signs, lamps, trees and rocks hit back.** Fast enough and they break off; too slow and the van stops. Both can hurt it
   ([World](WORLD.md#hitting-things)).
@@ -25,7 +37,7 @@ Written while the owner was playing: checked by script, not driven yet ([Next st
 - **Mystery boxes** with 16 random surprises, pies, banana peels, fireworks, a radio and horns ([Toys](TOYS.md)).
 - **Funny awards and a group photo** at the end of a trip ([Toys](TOYS.md#awards-and-the-photo)).
 - **Daily challenges, a collection book and hard trips** ([Goals](GOALS.md)).
-- **A class system**, with no classes in it yet ([Goals](GOALS.md#classes)).
+- **A class system**, with no classes in it yet ([Classes](CLASSES.md)).
 - **Fixed**: paints that were already bought showed as still for sale.
 
 ## 2026-12-24, six towns and an open road

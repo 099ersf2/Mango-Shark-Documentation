@@ -2,7 +2,9 @@
 
 ## For the owner
 
-- [ ] Make the first classes in `Content.Classes` ([Goals](GOALS.md#classes)).
+- [ ] Make two badges and put their ids in `Content.Endings` ([The trip](TRIP.md#two-endings)).
+- [ ] Look over the class prices in Hearts ([Classes](CLASSES.md)).
+- [ ] A scene for the FBI ending: only the text, the receipt and the badge differ now.
 - [ ] Replace the stand-ins of the road events, hitchhikers and toys (each page lists its own).
 - [ ] Model the trading post (`RoadStore`), a store out on the road.
 - [ ] Model the buildings ([Building structures and the van](STRUCTURES.md)).
@@ -13,8 +15,11 @@
 
 ## Not tested yet
 
+- [ ] Classes with friends: a Stocker's two boxes, the vest, a Recycler's bites and arrests on somebody else's screen.
+- [ ] Shooting at the police from the back while a friend drives.
+- [ ] Eat, switch mode and stack on a phone and a gamepad.
 - [ ] The whole "harder road" update by driving: hitting each kind of thing, the lanes that merge, traffic on them, gas and money over a
-  trip, small messages, the menu grid.
+  trip.
 - [ ] The gibberish voices by ear, and the admin commands one by one.
 
 - [ ] Two to four players: shelves, revive, raids, riding, one leaving mid-trip.

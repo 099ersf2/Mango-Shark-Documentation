@@ -27,6 +27,7 @@ They give up after 80 s, or when the van drives off.
 | --- | --- | --- |
 | Punch | 20 | Empty hands, left and right in turn. Hitting a [customer](CUSTOMERS.md#punching-a-customer) or passer-by gets the [police](POLICE.md) called, with any weapon |
 | Baseball bat | 34 | $40. Hits two at once |
+| Taser | 45 | Only for the [Police class](CLASSES.md). Reaches 24 studs and holds still |
 | Pistol | 25 | $350. 8 rounds; needs Ammo |
 
 The swing or shot shows at once on your screen. The server checks the weapon, the pace, the distance, the direction and

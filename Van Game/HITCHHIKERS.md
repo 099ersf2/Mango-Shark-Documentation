@@ -19,11 +19,15 @@ Strangers beside the open road who want a ride. Most are only odd. Some are alie
 3. A card on the HUD shows where they want to get out. **Slow down under 5 mph near the glowing spot** (75 studs along the road) and they get out and pay.
 4. Miss it and they complain, get out in the next town and pay less.
 
+What they say shows in a speech bubble over their head, for everybody in the van.
+
 One rider at a time. Each personality has its own lines, fare and habits: a snack thief takes things off the shelves, a sleepy one
 has to be woken with the horn.
 
 **Throw somebody out**: hold `Z` (left bumper on a gamepad) with the van nearly standing still. An innocent rider costs reputation.
 Somebody with a bounty, or an alien, pays.
+
+**The gnome bandit** is wanted: about halfway to their stop the [police come after the van](ENCOUNTERS.md#the-police-chase).
 
 ## Aliens
 

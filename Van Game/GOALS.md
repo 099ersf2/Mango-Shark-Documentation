@@ -1,24 +1,15 @@
-# Classes, challenges, collection and hard trips
+# Challenges, collection and hard trips
 
-Reasons to come back, and the class system that waits for its first class.
+Reasons to come back. Classes have [their own page](CLASSES.md).
 
 ## At a glance
 
 | | |
 | --- | --- |
-| Server | `Systems.Trip.Classes`, `Challenges`, `Collection`, `HardMode` |
-| Client | `Client.UI.Menus.ClassPage`, `DailyPage`, `BookPage`, `Client.UI.Hud.GoalSign`, `HardTag` |
-| Content | `Content.Classes`, `Challenges`, `Collection`, `HardMode` |
+| Server | `Systems.Trip.Challenges`, `Collection`, `HardMode` |
+| Client | `Client.UI.Menus.DailyPage`, `BookPage`, `Client.UI.Hud.GoalSign`, `HardTag` |
+| Content | `Content.Challenges`, `Collection`, `HardMode` |
 | Saved in | `Content.Progress` |
-
-## Classes
-
-**The list is empty on purpose.** While it is, no page, button or text about classes shows. Copy the example in the header of `Content.Classes` into
-the table and everything appears.
-
-- Bought once with Hearts, picked in the lobby, locked during a trip. A class can also ask for a skill level or a saved count.
-- `Perks` are multipliers on top of the [skills](PROGRESSION.md#skills). `Skills.GetPerk(player, "Tips")` includes both, so systems never ask about classes.
-- `StartItems` go into the player's pockets when the trip starts.
 
 ## Daily challenges
 

@@ -51,8 +51,8 @@ kind is small and sits just above the speedometer: two at a time, and one while 
 
 ### The menu
 
-The Menu button opens a grid of squares: Party, Daily, Book, Paint, Skills, Class, Store and Settings. A square opens its window, and
-Back returns to the grid. `Glovebox.Open("Paint")` goes straight to one.
+The Menu button opens a grid of squares: Party, Daily, Book, Paint, Skills, Class, Recycle, Store and Settings. A square opens its window, and
+the arrow returns to the grid. `Glovebox.Open("Paint")` goes straight to one.
 
 ### Voices
 

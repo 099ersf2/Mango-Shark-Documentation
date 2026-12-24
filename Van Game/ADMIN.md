@@ -30,6 +30,8 @@ the server checks that again for every command.
 | `hitchhiker <who>` | `hitch` | Puts a hitchhiker beside the road ahead |
 | `raid <count>` | `robbers` | Sends robbers |
 | `police <on> <player>` | `cops` | Sends the police, or calls them off |
+| `fines <count>` | | Sets how many fines the party has had |
+| `points <amount>` | | Gives recycling points |
 | `mysterybox <player>` | `surprise` | Opens a mystery box |
 | `hour <hour>` | `time` | Sets the time of day |
 | `reputation <amount>` | `rep` | Raises or lowers reputation |

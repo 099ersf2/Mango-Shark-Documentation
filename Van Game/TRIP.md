@@ -46,6 +46,8 @@ are for.
 
 A full tank costs **$120** everywhere (`FULL_TANK_PRICE`, and `ROADSIDE_TANK_PRICE` for the stations between towns).
 
+Under 20% the dashboard warns and beeps. **With an empty tank the van still crawls at 5 mph**, so nobody is stuck.
+
 **Out of fuel on the open road** sets `TripState.Stranded`. The party can:
 
 - pour in a gas can;
@@ -93,6 +95,17 @@ At a `GiftDesk` marker in the last city every player picks **a gift the party ca
 One choice each, made against the party's whole cash, so nobody spends a friend's share. A free handwritten letter is
 always on the table. Once somebody has chosen, the others have 90 s. Then `Packets.Trip.Results` shows what each player
 did, with one award each.
+
+### Two endings
+
+Decided when the van reaches the last city, and shown on the receipt. `TripState.Ending` has it.
+
+| Ending | When |
+| --- | --- |
+| Normal | The party made it |
+| FBI | The party made it with 10 fines or more |
+
+Each can give a Roblox badge to everybody there: put its id in `Content.Endings`. With `0` there is no badge.
 
 ## How to verify
 

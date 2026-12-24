@@ -28,6 +28,20 @@ driving. On a [hard trip](GOALS.md#hard-trips) they are 30% closer.
 | Flat tire | The van pulls to one side and does 45 studs/s at most | Stop and hold `E` at the wheel, or limp to town, where it is fixed |
 | Storm | Rain, less grip, and gusts that push after a warning | Slow down and hold on |
 | Broken road | A hole with a ramp in front of it | Jump at 40 MPH for a tip, or go around on the grass |
+| Police chase | Only with the gnome bandit aboard. A police car catches up and shoots | See below |
+
+### The police chase
+
+It starts 45% to 55% of the way to the bandit's stop. One police car comes from behind, two for a party of three or on a hard trip. How they shoot is on the
+[Police](POLICE.md#shooting-at-the-van) page. Ways out:
+
+- **Swerve**, so they miss, or **brake**, so they run into you.
+- **Shoot back** out of the open back doors. They stay open during the chase.
+- **The turbo.** A chasing car keeps up with any van without it.
+- **Throw the bandit out**, or keep going: they give up after 4,200 studs.
+- **Stop** for 4 seconds and you are busted. They take the bandit and a fine: $60, and $30 more for each leg.
+
+Getting away earns a tip from the bandit.
 
 ## Add an encounter
 

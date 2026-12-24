@@ -44,6 +44,22 @@ others. Close to you they spread out in an arc around you. With everybody in the
 - They get back in at the door of their own car.
 - In `Content.Police`: `LANE`, `LAG`, `FAN_FROM`, `FAN_DEGREES` and `RING`.
 
+## Shooting at the van
+
+While the van drives faster than 11 mph, an officer leans out of the car window and shoots at it. The same happens in a
+[police chase](ENCOUNTERS.md#the-police-chase) on the open road.
+
+- They aim for a second or more, fire four shots and duck to reload. **Swerving** makes them miss.
+- A hit costs the van 2 health, 3 on a hard trip. With the back doors open, some hits go to a player standing in the back.
+- **Open the back doors and shoot back.** Three pistol shots and the officer ducks away for 9 seconds. Eleven at the front of the car and it is
+  wrecked; in town it drives again after 12 seconds.
+
+`Systems.Npc.PoliceGuns` runs it, `GUN` in `Content.Police` has the numbers.
+
+## Fines and the FBI
+
+`Systems.Trip.Fines` counts every fine. Ten on one trip change [the ending](TRIP.md#two-endings). With a [Police player](CLASSES.md) aboard nobody is fined.
+
 ## Tasers
 
 An officer within 24 studs shouts, aims for about a second and fires. The aim stops following you just before the shot, so
