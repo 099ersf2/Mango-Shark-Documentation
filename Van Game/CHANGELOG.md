@@ -12,6 +12,8 @@ Every change, newest first.
 - **Two new goods**: Spicy Chips and Bloxiade, $42 a box and $8 each.
 - **New cars** on the road, and a rare luxury car ([World](WORLD.md#traffic)).
 - **Police come at you as a group**, side by side, then around you ([Police](POLICE.md#how-they-move)).
+- **Cars never leave their lane for you.** Only a real crash moves them, and only when the van really touches them. Before, they
+  slid away a moment too early, which looked like dodging.
 - **People walk around the van**, never through it ([Customers](CUSTOMERS.md#around-the-van)).
 
 ## 2026-12-23, cities with people, cars and police

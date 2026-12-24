@@ -45,10 +45,11 @@ local cframe = WorldService.GetRoadCFrame(distance)
 Up to 14 cars drive on the main road around the van, 6 at night with their headlights on. They come and go out of sight.
 
 - They keep their distance and **brake for the van, players and people** on the road. Behind something that stands still they
-  wait 2 seconds, then drive around it when the other lane is empty, or honk.
-- **They don't dodge.** A car stays in its lane and brakes when the van comes at it. Getting out of the way is up to you.
+  wait in their lane and honk.
+- **They never dodge.** A car stays in its lane and brakes when the van comes at it. Getting out of the way is up to you.
+- **A gentle touch** (under 14 studs a second, `TOUCH_SPEED`) stops the van against the car, and the car stays where it is.
 - **On the wrong side of the road** oncoming cars honk at you.
-- **Bump into one** and the van loses about half its speed, with the usual crash damage. The car rolls to the side of the
+- **Crash into one** and the van loses about half its speed, with the usual crash damage. The car rolls to the side of the
   road with its lights blinking, waits 3 seconds and drives back into its lane. After three bumps it stays where it is.
 - **Damage shows**: crumpled metal and a hanging bumper where you hit it, broken lamps, then cracked windows, wobbling
   wheels and smoke (`Client.World.CarDamage`).
