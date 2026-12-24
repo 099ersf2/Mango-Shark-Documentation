@@ -17,10 +17,21 @@ The road is 150,000 studs long but folded into a wide spiral, so nothing is furt
 middle. Physics and cameras stay steady that way. No bend is tighter than a 1,000-stud radius, and two stretches of road
 are never closer than about 1,800 studs, so there are no shortcuts.
 
-There are 13 cities, one every 12,500 studs, each on a dead straight stretch. **Every city has a gas station, a bulk
+There are 6 towns, one every 30,000 studs, counting the first and the last, each on a dead straight stretch. **Every city has a gas station, a bulk
 store and a car shop**, plus houses and shops on side streets. Houses, landmarks and props stand along the open road.
 
 Five kinds of country follow each other: Suburbs, Farmland, Desert, Mountains, Coast.
+
+## Beside the open road
+
+| What | How often | |
+| --- | --- | --- |
+| Gas station | 0 to 2 on a leg, mostly 1 or 2 | The same building and pumps as in town |
+| **Trading post** | About 1 leg in 4, at least one on every trip | Its own kind, `RoadStore`: four pallets of the rarest goods, from up to two towns ahead, 20% cheaper |
+| Selling spots | 3 on a leg | Green, like in town |
+
+All of them are at least 2,500 studs from a town. A sign beside the trip strip says "Gas 0.4 mi" when one is close, and a road sign stands
+2,300 studs before it. How many and how far apart is in `Content.World`.
 
 ## Loading
 
@@ -69,7 +80,9 @@ Cars are not physical things. The server moves them as numbers along the road (`
 - Damage works by name too: `Bumper`, `Headlight`, `Taillight`, `Cabin`, `Windshield`, `RearWindow`. The crumpled pieces are
   added by the game.
 - Parts named `Wheel`, `Rim`, `Headlight`, `Taillight`, `SirenRed` and `SirenBlue` roll and light up.
-- A looped Sound in `Assets.Sounds` named after the car plus `Drive` (`LuxeryCarDrive`) is its own engine sound.
+- A looped Sound in `Assets.Sounds` named after the car plus `Drive` is its own engine sound.
+- `SOUNDS` in `Content.Traffic` gives a car a full set, as the `LuxeryCar` has: idle, driving and top speed loops that fade
+  into each other, and start sounds for pulling away.
 
 ## What must stay in the Workspace
 

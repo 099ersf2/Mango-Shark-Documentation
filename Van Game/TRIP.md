@@ -1,6 +1,6 @@
 # The trip
 
-One trip from the first city to the last: 150,000 studs of road (about 26 miles), 12 legs, one shared wallet.
+One trip from the first city to the last: 150,000 studs of road (about 26 miles), six towns, five legs, one shared wallet.
 
 ## At a glance
 
@@ -33,20 +33,33 @@ the road:
 
 ```text
 TANK_STUDS = (CITY_SPACING - 2 x CITY_HALF_LENGTH) / (1 - FUEL_RESERVE)
-           = (12,500 - 1,200) / 0.95 = 11,895 studs
+           = (30,000 - 1,200) / 0.95 = 30,316 studs
 ```
 
 Fuel burns per stud driven and never inside a city's limits, so driving around town is free. Change `CITY_SPACING` and
-the promise still holds. Side trips off the main road are what gas cans are for.
+the promise still holds. Side trips off the main road are what gas cans
+and [roadside gas stations](WORLD.md#beside-the-open-road) are for.
+
+A full tank costs **$120** everywhere (`FULL_TANK_PRICE`, and `ROADSIDE_TANK_PRICE` for the stations between towns).
 
 **Out of fuel on the open road** sets `TripState.Stranded`. The party can:
 
 - pour in a gas can;
-- pay for a **tow** to the next city: 35% of the party's cash (`TowPrice`), at least $40, and never more than it has;
+- pay for a **tow** to the next city: 35% of the party's cash (`TowPrice`), at least $120, and never more than it has;
 - use a **Roadside Rescue** (Robux): a full tank and a repair on the spot. See [Store](STORE.md).
 
 **Broke in a city** with nothing left to sell: once per city a stranger gives the party enough for a tank and a box.
-Nobody can be stuck for good.
+With nothing left after that and an empty tank, it gets
+5% gas for free. Nobody can be stuck for good.
+
+## The wrong way
+
+Drive back down the road for about 3 seconds or 150 studs and everybody in the van sees **WRONG WAY** with the name of the
+town that is behind them. After 5 seconds only a small "Turn around" is left on the yellow sign, until they turn. Going back
+again within a minute, to the gas station they just passed for example, only shows the small one. Reversing out of a parking spot and
+driving around town don't count. More than 260 studs off the road and still leaving it shows **OFF THE ROAD** and where the road is.
+
+`Systems.World.WrongWay` decides, `Client.UI.Hud.WrongWay` shows it.
 
 ## Money
 

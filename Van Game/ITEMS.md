@@ -23,6 +23,7 @@ Buying, carrying, pockets and stocking.
 | Stock everything held or pocketed, near the van's shelves | G | B |
 | Take one out of the box pointed at | G | B |
 | Put the picked hotbar goods on a shelf | Left mouse button | R2 |
+| Weld it to the outside of the van ([Van](VAN.md#welding-things-to-the-outside)) | T | D-pad left |
 | Pay at the counter | E | X |
 | Drop what is out | Q | D-pad down |
 | Pockets | 1 to 8, mouse wheel | Cycle |

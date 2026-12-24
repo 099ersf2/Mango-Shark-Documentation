@@ -48,6 +48,7 @@ van drives. Seats can be taken from the back, also on the move.
   them out, and nobody can jump out.
 - Walls, shelves and the freezer block the way. The open back doors do too while the van moves.
 - When it parks they walk normally again, and a ramp behind the open doors leads out.
+- Only the thing they look at can be used, and its key stays still under the crosshair instead of shaking with the van.
 - In third person the camera stays inside the back. The body fades when a wall pushes the camera into it.
 
 Speeds and margins are in `Content.Vans`, `Ride`. The server (`Systems.Van.Riders`) keeps every rider inside the
@@ -71,11 +72,11 @@ Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash h
 
 | Thing | What it does |
 | --- | --- |
-| Freezer | Four cold places, up to 24 small items each. Opens by itself when you use one |
-| Curtain, lamp | Open and close, on and off, for everybody |
+| Freezer | Four cold places, up to 24 small items each. Hold `E` for a second to open or close it; it also opens by itself when you use a place |
+| Curtain, lamp | Open and close, on and off, for everybody. From the passenger seat, `X` moves the curtain |
 | Glove box | The passenger opens it with `B`. Something small is in it at the start and again in every city |
-| Trophies | A cup appears after 3, 6 and 9 cities |
-| Hanging sign | Just inside the back doors. Says Open or Closed, on both sides (`DoorSign`), and stays put when they open |
+| Trophies | A cup appears after towns 1, 3 and 4 |
+| Hanging sign | Just inside the back doors. Customers outside read whether the shop is open; the side you see from inside says the opposite, like a real shop sign (`DoorSign`). Stays put when the doors open |
 | Exhaust pipes | The Big Van's smoke while somebody drives, more when speeding up |
 | Cab doors | Swing when somebody gets in or out |
 | Turbo Engines | An [upgrade](#upgrades). The driver presses `F`: up to 35 studs/s faster for 4 s, then 20 s to recharge |
@@ -89,12 +90,13 @@ They are the `Labels` folder in each test van.
 
 ## Fuel, damage and doors
 
-- [The fuel promise](TRIP.md#the-fuel-promise) covers the tank. A full one costs $60 in the first city and more in each later one.
+- [The fuel promise](TRIP.md#the-fuel-promise) covers the tank. A full one costs $120.
   A gas can is 20% of a tank.
 - A crash costs health. Under half health the van gets slower, but it never stops for good. Spare Parts fix 35%; a car
   shop fixes everything for up to $80.
 - A flipped van can be turned over by hand, and turns itself after a while. **Unstick** in the menu puts it back on the
   road.
+- The back doors take a one second hold to open or close (`Doors.HOLD_SECONDS`).
 - **The back doors shut by themselves** when the van drives off. Open them on the move and they shut again after 5 seconds.
 - Closed back doors slow robbers. Customers come when the [shop is open](CUSTOMERS.md#opening-the-shop).
 
@@ -115,21 +117,34 @@ paid for, and never on a full tank. One person fills at a time.
 | The nozzle's look | A Model named `GasNozzle` in `ReplicatedStorage.Assets.Items`, its spout along +Z |
 | The pump | [Your own pump](STRUCTURES.md#your-own-pump) |
 
+## Welding things to the outside
+
+Hold a crate or anything else you paid for, stand outside, and point at a side or the roof. A green box shows where it will sit;
+`T`, left on a gamepad's D-pad, or the Weld button puts it there. Grab takes it off.
+
+- It turns square to the van and slides to the nearest free place, clear of the fuel cap, the engines and other welded things.
+- Up to 12, only behind the cab, and only while the van stands still.
+- They weigh nothing and bump into nothing. Boxes keep what is in them, and you can take single items out.
+- After an upgrade they go back to their place. If something is there now, they drop beside the van.
+
+Limits are in `Content.Vans`, `Mount`. `Shared.Van.VanMount` finds the place, `Client.Items.Mounting` shows it, and
+`CargoService.Mount` checks and does it.
+
 ## Upgrades
 
 Sold at the `UpgradeDesk` with the van on the lift.
 
-| Upgrade | Price | From city | Gives |
+| Upgrade | Price | From town | Gives |
 | --- | --- | --- | --- |
 | Bright Headlights | $120 | 1 | Longer light at night |
 | Cold Shelf | $250 | 1 | Ice cream doesn't melt. Not sold for the new van: its freezer does this |
-| Strong Doors | $350 | 3 | 12 s to break in, not 4 |
-| Extra Shelves | $400 | 2 | A second shelf, on the right side |
-| Tuned Engine | $700 | 4 | 100 studs/s |
-| Turbo Engines | $900 | 5 | Three rockets and a red button |
-| Big Van | $2,200 | 6 | 16 shelf places (8 before), 8 more with Extra Shelves, and a third seat |
-| Big Engine | $2,000 | 8 | 115 studs/s |
-| Large Van | $3,800 | 10 | Hidden until it has a real model |
+| Strong Doors | $350 | 1 | 12 s to break in, not 4 |
+| Extra Shelves | $400 | 1 | A second shelf, on the right side |
+| Tuned Engine | $700 | 2 | 100 studs/s |
+| Turbo Engines | $900 | 2 | Three rockets and a red button |
+| Big Van | $2,200 | 3 | 16 shelf places (8 before), 8 more with Extra Shelves, and a third seat |
+| Big Engine | $2,000 | 3 | 115 studs/s |
+| Large Van | $3,800 | 4 | Hidden until it has a real model |
 
 The Big Van is the tier `Medium` in `Content.Vans`. To sell the third size, remove `Hidden` from its tier.
 

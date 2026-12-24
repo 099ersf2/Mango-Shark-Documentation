@@ -63,7 +63,7 @@ Both add to the fine: $20 for each officer you hit, $20 for each time you ram th
 - **Leave the city.** They give up at the city limits.
 - **Pay the fine.** Press `P`, right on a gamepad's D-pad, or tap the red tag under the money.
 
-The fine is $60, $20 more for every city you have passed, and $30 more for each further call while they are after you. It
+The fine is $60, $48 more for every city you have passed, and $30 more for each further call while they are after you. It
 is never more than $500.
 
 ## Test it

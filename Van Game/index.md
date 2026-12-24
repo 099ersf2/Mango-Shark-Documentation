@@ -16,7 +16,7 @@ shelves, and drive 150,000 studs (about 26 miles) to the last city, where everyo
 3. **Sell**: park close to houses or shops and open the shop. People line up, or answer the door ([Customers](CUSTOMERS.md)).
 4. **Fill the tank.** It lasts to the next city with 5% left ([The trip](TRIP.md#the-fuel-promise)).
 5. **Drive** about two and a half minutes to the next city ([Van](VAN.md)), and fight off [robbers](ROBBERS.md) when you stop.
-6. **Upgrade** the van at car shops. Twelve legs later, choose a gift ([The ending](TRIP.md#the-ending)).
+6. **Upgrade** the van at car shops. Five legs later, choose a gift ([The ending](TRIP.md#the-ending)).
 
 Skills, Hearts and paint are kept forever ([Skills, Hearts and paint](PROGRESSION.md)).
 

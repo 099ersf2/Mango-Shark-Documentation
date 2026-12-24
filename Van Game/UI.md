@@ -33,6 +33,7 @@ or the main button; red is stop or trouble; blue is the car shop.
 | Under the money | Reputation in stars, open or closed, and how good the spot is | `ShopStatus` |
 | Under the money, while wanted | The fine, and the key that pays it | `FineTag` |
 | Beside the trip bar | Siren while the police are called, coming (with the distance) or here | `PoliceAlert` |
+| Middle, for a moment | Wrong way | `WrongWay` |
 | Over the road | Near misses and their combo | `NearMiss` |
 | Top right | Customers' orders | `Orders` |
 | In the world | A green sign on the place the next step is about | `Guide` |
@@ -71,7 +72,7 @@ VanPicture.Show(viewport, { Tier = "Small", Paint = "Cream", Levels = { Turbo = 
 - The HUD grows more slowly than the screen, menus grow with it, and a menu on a small phone gives up its margins first.
 - `Kit.Scale` also thickens `Path2D` lines. A `UIScale` alone leaves icons thin on a big screen.
 - Every button goes through `Kit.Press`, so it dips, clicks and shows a ring on a gamepad.
-- Keys are never written as text: `Kit.Glyph` shows the right one for the player's device.
+- Keys are never written as text: `Kit.Glyph` reads the action's bindings and shows the right one for the player's device.
 - **Less movement** in the settings, or the device's own option, stops everything from moving (`Kit.Motion`).
 - One menu at a time. World prompts are off while one is open.
 
@@ -79,8 +80,11 @@ VanPicture.Show(viewport, { Tier = "Small", Paint = "Cream", Levels = { Turbo = 
 
 Any `ProximityPrompt` with `Style = Enum.ProximityPromptStyle.Custom` is drawn as a pill from its `ActionText` and
 `ObjectText`. It sits on the thing that is lit, stays on the screen when that thing is only half in view, and never covers
-the crosshair. On touch the pill is the button. With a mouse it is not, so a click near a prompt still
+the crosshair. On touch the pill is a button too. With a mouse it is not, so a click near a prompt still
 grabs or punches.
+
+**On touch the big hand button presses it as well** when there is nothing to pick up: it says Open, Drive or Pay, and holding it counts
+for prompts that need a hold. In the moving van a pill doesn't follow its thing but stays under the crosshair.
 
 ## Highlights
 
@@ -107,7 +111,7 @@ van's other prompts step aside. Not looking at one, the closest counts within `N
 
 ## The mouse
 
-`Client.Core.Pointer` hides the cursor while you play. **Control** sets it free for the chat, the player list and buttons:
+`Client.Core.Pointer` hides the cursor during a trip. **Control** sets it free for the chat, the player list and buttons:
 tap to keep it until the next tap, or hold it for as long as you need. Clicks do nothing in the world meanwhile. Menus
 free it by themselves. Roblox's shift lock is off (`StarterPlayer.EnableMouseLockOption`).
 
@@ -119,12 +123,13 @@ A button is a row in its `BUTTONS` table: input context, action, slot, and when 
 | When | Left thumb | Right thumb |
 |---|---|---|
 | On foot | Roblox's thumbstick, Run | Grab, Jump |
-| Holding something | the same | Drop, Throw, Turn, Pocket, Stock all |
+| Holding something | the same | Drop, Throw, Turn, Pocket, Stock all, Weld |
 | Weapon out | thumbstick, Run | Attack, Aim, Reload, Take out |
 | Driving | Left, Right | Gas, Brake (hold to reverse), Drift, Horn, Lights, Get up |
-| Riding | look around by swiping | Get up, Glove box |
+| Riding | look around by swiping | Get up, Glove box, Curtain |
 
-- The big button's word follows what it would do: Grab, Drop, Place, Put back, Heal, Punch.
+- The big button's word follows what it would do: Grab, Drop, Place, Put back, Heal, Punch, or what the
+  prompt on the screen does.
 - Place puts one thing on the shelf you look at. Stock all empties the box or your pockets.
 - While driving, `Client.Van.TouchDrive` hides the thumbstick and jump button and turns the pedals into the seat's throttle
   and steering.

@@ -128,6 +128,9 @@ reputation. A robber or an angry customer next to them can still be hit.
 
 ## An order
 
+**A bubble over every customer's head shows what they want**: picture, number and name. People still waiting in line have a smaller
+one without the bar of patience. Walls and the van hide the bubbles. Sizes are in `Content.Customers`, `Bubble`.
+
 One to three kinds of goods, mostly what you really have. Take them from the shelves and press `E` at the customer, or just
 hold the thing out to them. Everything they asked for is handed over one by one.
 

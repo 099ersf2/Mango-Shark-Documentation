@@ -31,6 +31,9 @@ somebody who lost connection sees **Rejoin** in the lobby while that trip is sti
 `Systems.Party.Lobby` clones `ServerStorage.LobbyModel` if there is one (put a `SpawnLocation` in it). Until then it is a
 plain flat pad. Trip servers never load it.
 
+The lobby uses Roblox's own camera, mouse and walking. First person, the hidden mouse and the hands start with the trip
+(`Client.Van.View`, `Pointer`, `Movement` and `Interact` look at `TripState.Phase`).
+
 ## Limits
 
 - Teleports don't run in Studio: there, setting off starts the trip on the same server.

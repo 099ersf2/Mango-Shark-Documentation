@@ -2,6 +2,22 @@
 
 Every change, newest first.
 
+## 2026-12-24, six towns and an open road
+
+- **Six towns** instead of 13, on the same 150,000 studs. Prices, upgrades and fines follow ([The trip](TRIP.md)).
+- **Gas stations, selling spots and a rare trading post** between the towns ([World](WORLD.md#beside-the-open-road)).
+- **A full tank costs $120** everywhere. A tow costs at least that much.
+- **Wrong way**: a big sign tells the party to turn around ([The trip](TRIP.md#the-wrong-way)).
+- **Weld crates and other things to the outside of the van** ([Van](VAN.md#welding-things-to-the-outside)).
+- **What customers want is over their heads**, also in line ([Customers](CUSTOMERS.md#an-order)).
+- **The shop sign** says the opposite on the inside, like a real one.
+- **The back doors and the freezer** take a one second hold.
+- **The passenger can move the curtain**, and luxury cars have their own engine sounds.
+- **The lobby** uses Roblox's normal camera and controls ([Party](PARTY.md#the-lobby-model)).
+- **Riding in the back**: one prompt at a time, still under the crosshair ([Van](VAN.md#riding)).
+- **On phones** the Grab button also presses prompts ([UI](UI.md#prompts)).
+- **Fixed**: keys at the side were empty, and goods could be taken off a shelf through the van's wall.
+
 ## 2026-12-23, easier to see, hear and feel
 
 - **What you can use lights up yellow**, with its key and what it does right on it: cab doors, back doors, freezer, glove box,

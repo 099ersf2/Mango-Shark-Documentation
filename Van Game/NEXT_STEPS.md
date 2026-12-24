@@ -2,6 +2,7 @@
 
 ## For the owner
 
+- [ ] Model the trading post (`RoadStore`), a store out on the road.
 - [ ] Model the buildings ([Building structures and the van](STRUCTURES.md)).
 - [ ] Choose the game's name. "Van Trip" is in `Content.Style`; the place has its own name.
 - [ ] In Studio: Workspace `ModelStreamingBehavior` = Improved.
@@ -20,6 +21,11 @@
 - [ ] Sounds by ear.
 
 - [ ] How dragging feels by hand, on a mouse, a gamepad and a phone. It was tested with scripted input.
+- [ ] Six towns 30,000 studs apart: money and pace over a whole trip, and whether a leg is too long.
+- [ ] Buying at a trading post and at a roadside gas station.
+- [ ] Prompts in the back while somebody else really drives.
+- [ ] The Grab button pressing prompts, Weld and Curtain, on a phone.
+- [ ] Welded crates at full speed, and after an upgrade.
 - [ ] Two people putting goods on one counter.
 - [ ] Punching with a gamepad and on a phone, and two people fighting one customer.
 - [ ] Traffic, police and near misses with two or more players, and on a phone.

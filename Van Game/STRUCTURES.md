@@ -43,6 +43,7 @@ at random.
 | `Shop` | `Door`, `CustomerSpot` | `ItemSpot`, `Checkout`, `LootSpot`, `RobberSpot` | 140 × 80 × 110 | 200 |
 | `GasStation` | `Pump` | `ItemSpot`, `Checkout`, `SignText`, `RobberSpot` | 200 × 80 × 150 | 250 |
 | `BulkStore` | `PalletSpot`, `Checkout` | `ItemSpot`, `SignText`, `LootSpot`, `RobberSpot` | 420 × 120 × 320 | 600 |
+| `RoadStore` | `PalletSpot`, `Checkout` | `ItemSpot`, `SignText`, `LootSpot`, `RobberSpot` | 200 × 80 × 150 | 300 |
 | `CarShop` | `UpgradeDesk`, `CarLift` | `SignText`, `LootSpot` | 200 × 80 × 150 | 300 |
 | `Landmark` | | `LootSpot`, `RobberSpot` | 200 × 250 × 200 | 250 |
 | `Prop` | | | 60 × 120 × 60 | 25 |
