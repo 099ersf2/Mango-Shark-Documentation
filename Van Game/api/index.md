@@ -28,6 +28,8 @@ The functions and events other systems use. Each module's header has the details
 | `@Systems/Npc/NpcService` | `Board(npc, offset, pose?)`, `Unboard(npc, position?)`: a person fixed to the van |
 | `@Systems/Van/VanCore` | `SetDrag(name, { MaxSpeed, Pull, Grip } or nil)`, `SetFrozen(on)` |
 | `@Systems/Trip/Classes` | `Get(player)`, `GetPerk(player, perk)` |
+| `@Systems/World/WorldService` | `GetExtraWidth(distance, side)`, `GetOuterLane(distance, dir)`, `IsWide(from, to)`, `GetWide()` |
+| `@Shared/World/PropTag` | `Set(model, kind, id, radius?)`, `Hit(part, radius)`: something the van can knock over |
 | `@Systems/Npc/HealthService` | `Damage`, `Heal`, `Revive`, `IsDown` |
 
 ## Events
@@ -37,7 +39,7 @@ Server events, through `Shared.Extensions`: `Extensions.Add("Sales.Sold", functi
 | Group | Events |
 | --- | --- |
 | Trip | `Trip.PhaseChanged(phase)`, `Trip.Driven`, `Trip.Finished(summary)` |
-| World | `World.StructureSpawned(structure)`, `World.StructureRemoving(structure)`, `World.CityEntered(city)`, `World.CityLeft(city)` |
+| World | `World.StructureSpawned(structure)`, `World.StructureRemoving(structure)`, `World.CityEntered(city)`, `Road.PropBroken(player, kind)`, `World.CityLeft(city)` |
 | Van | `Van.Spawned(model)`, `Van.Rebuilt(model)`, `Van.Moved`, `Van.DriveStarted`, `Van.Parked`, `Van.Driven(studs, driver)`, `Van.Seated(player, seat)`, `Van.Left`, `Van.Crashed(lost, driver)`, `Van.Repaired(fraction)`, `Van.OutOfFuel(model)`, `Van.Horn` |
 | Items | `Items.Bought(player, itemId, units, price)`, `Items.Stocked`, `Items.Held`, `Items.Released`, `Items.Equipped`, `Items.Use` (a question: answer it to handle using an item) |
 | Sales | `Sales.Sold(player, itemId, price, tip)`, `Sales.OrderFinished(player, tips)`, `Shop.Changed(open)`, `Customers.Punched(player)`, `Customers.Beaten(player)`, `Reputation.Changed(now, change)` |

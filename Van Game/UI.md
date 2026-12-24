@@ -10,7 +10,7 @@ reading.
 | Open or closed | The sign on a shop door |
 | Customers' orders | Paper tickets on a rail |
 | Speed, gas and the van's health | Dashboard with a round dial |
-| A menu | Shop front: red and white awning, a sign on the roof, a red button to close |
+| A menu | Shop front: red and white awning, a sign on the roof, a red button to close, or a blue one to go back |
 
 Everything has a dark ink outline. Buttons are thick and sink when pressed. Green means go, open or done; yellow is a price
 or the main button; red is stop or trouble; blue is the car shop.
@@ -43,6 +43,21 @@ or the main button; red is stop or trouble; blue is the car shop.
 | Bottom | Pockets that hold something. In a seat: speed, van and gas | `Hotbar`, `Dashboard` |
 
 The mark on the gas bar is how much the drive to the next city takes. The dials on the van's own dash show the same numbers.
+
+### Messages
+
+`Notify.Toast(player, text, kind)` on the server. Kind `Alert` is for what nobody may miss: big, at the top, two at most. Every other
+kind is small and sits just above the speedometer: two at a time, and one while the van drives.
+
+### The menu
+
+The Menu button opens a grid of squares: Party, Daily, Book, Paint, Skills, Class, Store and Settings. A square opens its window, and
+Back returns to the grid. `Glovebox.Open("Paint")` goes straight to one.
+
+### Voices
+
+People make sounds while their speech bubble writes itself: short random pieces of a mumbling clip, at a pitch that stays theirs.
+Kinds, clips and speed are in `Content.Voices`; `Client.Npc.Babble` plays them. Text between `*stars*` is silent.
 
 `Guide.STEPS` is an ordered list; the first step that applies is shown. Add one there when a new system gives the party
 something to do.

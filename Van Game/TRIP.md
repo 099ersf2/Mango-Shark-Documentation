@@ -28,27 +28,31 @@ In Studio, Play goes straight into a trip. Workspace attributes for testing: `Tr
 
 ## The fuel promise
 
-A full tank bought in one city reaches the next city with 5% left, for every van. `Content.Trip` works the tank out from
-the road:
+A full tank reaches **the next gas station** with at least 5% left, for every van. It does not reach the next city: every leg has a
+station close to its middle (46% to 54% of the way), and some legs have one or two more. `Content.Trip` works the tank out from the
+road:
 
 ```text
-TANK_STUDS = (CITY_SPACING - 2 x CITY_HALF_LENGTH) / (1 - FUEL_RESERVE)
-           = (30,000 - 1,200) / 0.95 = 30,316 studs
+TANK_STUDS = (CITY_SPACING - 2 x CITY_HALF_LENGTH) x LONGEST_LEG / (1 - FUEL_RESERVE)
+           = 28,800 x 0.57 / 0.95 = 17,280 studs
 ```
+
+Checked over eight seeds: the longest way between two stations was 94% of a tank. A whole trip burns about 7 tanks more than the one it
+starts with, near $880, so a party has to sell to get there.
 
 Fuel burns per stud driven and never inside a city's limits, so driving around town is free. Change `CITY_SPACING` and
 the promise still holds. Side trips off the main road are what gas cans
-and [roadside gas stations](WORLD.md#beside-the-open-road) are for.
+are for.
 
 A full tank costs **$120** everywhere (`FULL_TANK_PRICE`, and `ROADSIDE_TANK_PRICE` for the stations between towns).
 
 **Out of fuel on the open road** sets `TripState.Stranded`. The party can:
 
 - pour in a gas can;
-- pay for a **tow** to the next city: 35% of the party's cash (`TowPrice`), at least $120, and never more than it has;
+- pay for a **tow** to the next city: 35% of the party's cash (`TowPrice`), at least $150. A party with less than that is towed **back to the last city** for free;
 - use a **Roadside Rescue** (Robux): a full tank and a repair on the spot. See [Store](STORE.md).
 
-**Broke in a city** with nothing left to sell: once per city a stranger gives the party enough for a tank and a box.
+**Broke in a city** with nothing left to sell: a stranger gives the party $65, at most once every 5 minutes. That buys goods to sell, not a full tank.
 With nothing left after that and an empty tank, it gets
 5% gas for free. Nobody can be stuck for good.
 

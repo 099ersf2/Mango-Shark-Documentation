@@ -13,6 +13,10 @@
 
 ## Not tested yet
 
+- [ ] The whole "harder road" update by driving: hitting each kind of thing, the lanes that merge, traffic on them, gas and money over a
+  trip, small messages, the menu grid.
+- [ ] The gibberish voices by ear, and the admin commands one by one.
+
 - [ ] Two to four players: shelves, revive, raids, riding, one leaving mid-trip.
 - [ ] Teleports: lobby to trip, codes from another server, rejoin, invites, back to the lobby.
 - [ ] Real phones and tablets (only Studio's simulator so far), and gamepads, by hand.

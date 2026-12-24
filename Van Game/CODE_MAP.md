@@ -19,11 +19,11 @@ Every module has a header that explains it. This page says where to look.
 
 | Folder | Modules |
 | --- | --- |
-| `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings`, `Pointer` (the mouse cursor) |
+| `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings`, `Pointer` (the mouse cursor), `AdminConsole` |
 | `Audio` | `SoundGroups`, `Ambience`, `Landings`, `Cues` |
-| `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `TurboView`, `Movement` |
+| `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `TurboView`, `Movement`, `PropHits` (what stands beside the road) |
 | `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
-| `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView` |
+| `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `Babble` (voices), `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView` |
 | `Fun` | What everybody sees of the toys and surprises |
 | `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage` |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
@@ -31,11 +31,11 @@ Every module has a header that explains it. This page says where to look.
 ## Shared: `ReplicatedStorage.Modules.Shared`
 
 `TripState`, `Packets` (`Trip`, `Party`, `Van`, `Items`, `Npc`), `UnreliablePackets`, `Extensions`, `Data`, `World`
-(`RoadPath`, `Cities`, `Biomes`), `Van` (`VanModel`, `VanPhysics`), `Items` (`ItemLooks`, `ShelfLayout`), `Npc.Motion`.
+(`RoadPath`, `Cities`, `Biomes`, `PropTag`), `Van` (`VanModel`, `VanPhysics`), `Items` (`ItemLooks`, `ShelfLayout`), `Npc.Motion`.
 
 ## Content: `ReplicatedStorage.Content`
 
-`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
+`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `RoadProps`, `Voices`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
 `Paints`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
 
 ## In the place

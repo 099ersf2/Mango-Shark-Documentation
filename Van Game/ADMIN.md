@@ -1,0 +1,45 @@
+# Admin commands
+
+Commands to test and run the game, made with Cmdr. Press **F2** or **;** to open the bar. Only the people in `Classes.Admins` have it, and
+the server checks that again for every command.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Server | `Services.CmdrSetup`: `Commands`, `Types`, `Hooks` |
+| Client | `Client.Core.AdminConsole` |
+| Who | `UserIds` in `@Classes/Admins` |
+
+## Commands
+
+`players` takes a name, `.` for yourself or `*` for everybody.
+
+| Command | Also | What it does |
+| --- | --- | --- |
+| `cash <amount>` | `givecash` | Gives the party cash, or takes it with a minus |
+| `fuel <percent>` | `gas` | Sets how full the tank is |
+| `fixvan <percent>` | `repair` | Sets the van's health |
+| `van <van>` | `vantier` | Swaps the van |
+| `upgrade <upgrade> <level>` | `vanpart` | Sets an upgrade |
+| `town <number>` | `city` | Takes everybody and the van to a town |
+| `skip <studs>` | `drive` | Moves everybody and the van along the road |
+| `tovan <players>` | `bring` | Puts players beside the van |
+| `item <item> <count> <players>` | `giveitem`, `give` | Gives something |
+| `event <event>` | `roadevent` | Starts something on the road ahead |
+| `hitchhiker <who>` | `hitch` | Puts a hitchhiker beside the road ahead |
+| `raid <count>` | `robbers` | Sends robbers |
+| `police <on> <player>` | `cops` | Sends the police, or calls them off |
+| `mysterybox <player>` | `surprise` | Opens a mystery box |
+| `hour <hour>` | `time` | Sets the time of day |
+| `reputation <amount>` | `rep` | Raises or lowers reputation |
+| `heal <players>` | `revive` | Heals players and gets them up |
+| `god <players> <on>` | `safe` | Nothing can hurt them until it is off |
+| `hearts <players> <amount>` | `givehearts` | Gives Hearts. **Saved** |
+| `xp <players> <skill> <amount>` | `givexp` | Gives skill XP. **Saved** |
+
+Type `help` in the bar for Cmdr's own commands.
+
+## Add a command
+
+Add two modules to `Commands`: `<name>` describes it, `<name>Server` runs it and returns what to say. Copy `cash` and `cashServer`.

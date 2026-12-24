@@ -238,6 +238,7 @@ nav:
           - Skills, Hearts and paint: Van Game/PROGRESSION.md
           - Store: Van Game/STORE.md
           - UI: Van Game/UI.md
+          - Admin commands: Van Game/ADMIN.md
       - API: Van Game/api/index.md
       - Reference:
           - Design decisions: Van Game/DECISIONS.md

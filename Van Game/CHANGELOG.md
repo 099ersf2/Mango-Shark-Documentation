@@ -2,6 +2,21 @@
 
 Every change, newest first.
 
+## 2026-12-24, a harder road
+
+Written while the owner was playing: checked by script, not driven yet ([Next steps](NEXT_STEPS.md#not-tested-yet)).
+
+- **Posts, signs, lamps, trees and rocks hit back.** Fast enough and they break off; too slow and the van stops. Both can hurt it
+  ([World](WORLD.md#hitting-things)).
+- **Two lanes each way** on some stretches, with signs, arrows and a lane that closes slowly ([World](WORLD.md#two-lanes-each-way)).
+- **Gas burns about 1.75 times as fast.** A full tank reaches the next pump, not the next town, and every leg has a station near
+  its middle ([The trip](TRIP.md#the-fuel-promise)).
+- **Small messages above the speedometer**; only important ones at the top ([UI](UI.md#messages)).
+- **The menu opens on a grid of squares**, and every window has a Back button ([UI](UI.md#the-menu)).
+- **Hitchhikers get out** near their spot when the van is slower than 5 mph.
+- **People talk in gibberish**, each with a pitch of their own ([UI](UI.md#voices)).
+- **20 admin commands** ([Admin commands](ADMIN.md)).
+
 ## 2026-12-24, things happen on the road
 
 - **Five road events** between the towns: a robber chase, animals, a flat tire, a storm and a broken road. They have places on the road, not a timer

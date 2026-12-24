@@ -26,12 +26,45 @@ Five kinds of country follow each other: Suburbs, Farmland, Desert, Mountains, C
 
 | What | How often | |
 | --- | --- | --- |
-| Gas station | 0 to 2 on a leg, mostly 1 or 2 | The same building and pumps as in town |
+| Gas station | 1 near the middle of every leg, sometimes more | The same building and pumps as in town |
 | **Trading post** | About 1 leg in 4, at least one on every trip | Its own kind, `RoadStore`: four pallets of the rarest goods, from up to two towns ahead, 20% cheaper |
 | Selling spots | 3 on a leg | Green, like in town |
 
 All of them are at least 2,500 studs from a town. A sign beside the trip strip says "Gas 0.4 mi" when one is close, and a road sign stands
 2,300 studs before it. How many and how far apart is in `Content.World`.
+
+## Two lanes each way
+
+One or two times on a leg the road gets a second lane on both sides for 1,000 to 2,400 studs, away from towns, buildings and selling
+spots. Each lane starts and ends like a real one:
+
+1. "KEEP RIGHT EXCEPT TO PASS" where it opens. Two yellow lines in the middle, white dashes between the lanes.
+2. Yellow signs before it ends: "RIGHT LANE ENDS" 900 studs before, the picture of it 430 studs before.
+3. White arrows on the asphalt point to the left lane, and the dashes stop.
+4. The outer edge comes in over 520 studs.
+
+Most cars keep right. Before the end they look for a gap and merge one by one, and slow down while there is none. The numbers are `WIDE`
+in `Content.World`. `WorldService.GetExtraWidth(distance, side)` says how much wider the road is there: use it for anything you put
+beside the road.
+
+## Hitting things
+
+| | Breaks from | What it costs the van |
+| --- | --- | --- |
+| Road markers, cones | 1 to 2 mph | Next to nothing |
+| Bushes, barriers, bales | 4 to 16 mph | Some speed, up to 3 health |
+| Road signs | 19 mph | Some speed, 4 health |
+| Street lamps | 28 mph | More speed, 7 health |
+| Trees | From 30 mph, more for wide ones | Most of the speed, 6 health |
+| Rocks | From 39 mph, big ones never | Nearly all the speed, 9 health |
+
+Slower than that and the van stops against it. Losing a lot of speed at once is a crash and costs health on top. What broke stays
+broken for the trip. All numbers are in `Content.RoadProps`.
+
+The driver's device decides (`Client.Van.PropHits`), the server checks and takes the health (`Systems.World.RoadProps`).
+
+**Your own props** in `ServerStorage.Structures.Prop` count as a tree. Give the model the attribute `RoadProp` with another name from
+`Content.RoadProps`, and `Toughness` (studs a second) to choose yourself what breaks it.
 
 ## Loading
 

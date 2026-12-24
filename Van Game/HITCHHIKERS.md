@@ -16,7 +16,7 @@ Strangers beside the open road who want a ride. Most are only odd. Some are alie
 
 1. An adult stands beside the road with a sign. **Stop and hold `E`, or honk.** Driving past costs nothing.
 2. They take the free passenger seat, or stand in the back. Take that seat and they move to the back.
-3. A card on the HUD shows where they want to get out. **Stop at the glowing spot** and they pay.
+3. A card on the HUD shows where they want to get out. **Slow down under 5 mph near the glowing spot** (75 studs along the road) and they get out and pay.
 4. Miss it and they complain, get out in the next town and pay less.
 
 One rider at a time. Each personality has its own lines, fare and habits: a snack thief takes things off the shelves, a sleepy one
