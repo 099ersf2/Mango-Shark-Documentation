@@ -20,7 +20,7 @@ Every module has a header that explains it. This page says where to look.
 | --- | --- |
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings` |
 | `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `Riding`, `Movement` |
-| `Items` | `Holding` (the floating item), `Interact`, `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `Arms`, `ShelfHints`, `Pockets` |
+| `Items` | `Holding` (the floating item), `Interact`, `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `WeaponController`, `WeaponView`, `CombatFeedback` |
 | `World` | `Environment` |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |

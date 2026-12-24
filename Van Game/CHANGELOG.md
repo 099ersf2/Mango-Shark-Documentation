@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2026-12-23, first-person arms
+
+- **Arms only show while they do something**, then sink out of sight ([Items](ITEMS.md#first-person-arms)).
+- **Holding or dragging** shows only the right arm. **Punching** shows both, and they stay up for 4 seconds.
+- **Your avatar's arms** hold the bat and pistol too, in place of the plain blocks.
+- The rest of the body is hidden in first person. The driver still sees hands on the wheel.
+
 ## 2026-12-23, pocketing while dragging
 
 - **Fixed**: `F` pressed right after grabbing something off a shelf or display was ignored. It now goes in your pocket

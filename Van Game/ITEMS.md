@@ -7,7 +7,7 @@ Buying, carrying, pockets and stocking.
 | | |
 | --- | --- |
 | Server | `Systems.Items`: `ItemService` (loose items), `Inventory`, `ShelfService`, `StoreService`, `CheckoutService`, `CargoService`, `ItemRequests` |
-| Client | `Client.Items`: `Holding`, `Interact`, `Targeting`, `Arms`, `ShelfViews`, `ShelfHints`, `ItemViews` |
+| Client | `Client.Items`: `Holding`, `Interact`, `Targeting`, `ViewArms`, `ShelfViews`, `ShelfHints`, `ItemViews` |
 | Tuning | `Content.Items`, `Carry`, `Store`, `ItemLooks` |
 | Packets | `Shared.Packets.Items` |
 
@@ -32,14 +32,30 @@ On touch, tap to grab and tap again to drop. The other actions get a button when
 
 ## Carrying
 
-A grabbed item stays as far away as it was when you took it, the way round it was, and leans with your view. Your hands
-reach out toward it. It lifts on your own screen at once, and the server confirms a moment later. Weight comes from `Mass`: light things snap to your view, a full box lags and slows you down. If it is
+A grabbed item stays as far away as it was when you took it, the way round it was, and leans with your view. Your right
+hand reaches out toward it. It lifts on your own screen at once, and the server confirms a moment later. Weight comes from `Mass`: light things snap to your view, a full box lags and slows you down. If it is
 stuck behind something for 0.4 s, it slips out of your hands.
 
 `F` works while you drag: on a single thing, or one at a time out of a box. Pressed before the thing has reached your hands,
 it counts as soon as it does. Unpaid goods are refused.
 
 Things with `Pocket = true` go into the inventory: 5 slots, 3 more with the Backpack pass. Boxes never fit.
+
+## First-person arms
+
+`Client.Items.ViewArms` draws copies of the avatar's arms, sleeves included, in front of the camera. The real body is
+hidden in first person.
+
+| Doing | Arms you see |
+| --- | --- |
+| Nothing | None |
+| Holding or dragging something | Right |
+| Putting something in a pocket or on a shelf, throwing | Right, for a moment |
+| Punching | Both. They stay up 4 s after the last punch (`READY_SECONDS`) |
+| A weapon | Right, and the left while reloading |
+| Driving | The avatar's own hands on the wheel (`Client.Items.Arms`) |
+
+The poses are at the top of `ViewArms`; swings are in `Client.Npc.WeaponView.Moves`.
 
 ## Shelves and cargo
 
@@ -80,6 +96,7 @@ before a new system uses an item.
 ## Limits
 
 - Goods picked in the hotbar go on a shelf that has room when you click it. Put them away first to take something off.
+- First-person arms need an R15 avatar. They show classic shirts, not 3D (layered) clothing.
 - Not tested: two people at the same shelf or box, real phones, slots 6 to 8 with the pass.
 - Touch has no button to change the way an item turns.
 - There is no pallet jack.
