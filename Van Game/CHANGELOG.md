@@ -4,7 +4,7 @@ Every change, newest first.
 
 ## 2026-12-23, easier to see, hear and feel
 
-- **What you can use lights up blue**, with its key and what it does right on it: cab doors, back doors, freezer, glove box,
+- **What you can use lights up yellow**, with its key and what it does right on it: cab doors, back doors, freezer, glove box,
   the car shop desk, people, and things to pick up or buy ([UI](UI.md#highlights)).
 - **Look at a door of the van to use it**, from up to 17 studs away ([UI](UI.md#doors-of-the-van)).
 - **Settings remade**: three short groups, bars to drag and switches ([UI](UI.md#settings)). Close buttons only show an X.

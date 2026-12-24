@@ -84,7 +84,7 @@ grabs or punches.
 
 ## Highlights
 
-`Client.UI.Hud.Highlights` lights up blue whatever the prompt on screen belongs to. Prompts often sit on something
+`Client.UI.Hud.Highlights` lights up yellow whatever the prompt on screen belongs to. Prompts often sit on something
 invisible, so it picks what to light:
 
 | Prompt | Lit |
