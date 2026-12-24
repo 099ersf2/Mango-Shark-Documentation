@@ -18,6 +18,26 @@ torque each frame. The **driver's own device** runs it, so it answers at once, a
 fuel. A parked van is anchored.
 
 Measured on the small van: 0 to 60 in 4.1 s, 85 studs/s at most, 83 studs to stop from top speed, a turning radius of 23.
+Those are from before the softer suspension.
+
+### Suspension
+
+Roads are flat, so `VanPhysics.Bump` puts small bumps under each wheel, the same on every screen. The body floats over them and
+the wheels follow the road. Bumps grow with speed and are bigger on grass, sand and dirt. The van leans in corners, dips when it
+brakes and squats when it pulls away.
+
+| `Content.Vans`, `Handling` | |
+| --- | --- |
+| `REST_COMPRESSION` | More is softer |
+| `DAMPING` | Less keeps it bouncing longer |
+| `WAVE_HEIGHT`, `RIPPLE_HEIGHT` | The size of the long and short bumps. 0 is a flat road |
+| `LEAN`, `DIVE` | How much it leans in corners, and dips and squats |
+
+### Sounds
+
+`Client.Van.VanAudio` plays the engine, tires rolling, a rattle off the road, skids, hard bumps and a beep while backing up.
+`Client.Audio` has the rest: `Ambience` (birds by day, crickets at night, traffic in cities), `Landings` (things hitting the
+ground) and `Cues` (seat belt, low fuel, shop opening, switching the view). One-off sounds are in `Content.Effects.Registry`.
 
 ## Riding
 
@@ -55,7 +75,7 @@ Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash h
 | Curtain, lamp | Open and close, on and off, for everybody |
 | Glove box | The passenger opens it with `B`. Something small is in it at the start and again in every city |
 | Trophies | A cup appears after 3, 6 and 9 cities |
-| Sign on the back door | Says Open or Closed, on both sides (`DoorSign`) |
+| Hanging sign | Just inside the back doors. Says Open or Closed, on both sides (`DoorSign`), and stays put when they open |
 | Exhaust pipes | The Big Van's smoke while somebody drives, more when speeding up |
 | Cab doors | Swing when somebody gets in or out |
 | Turbo Engines | An [upgrade](#upgrades). The driver presses `F`: up to 35 studs/s faster for 4 s, then 20 s to recharge |
@@ -64,10 +84,8 @@ What opens and switches is listed in `Content.Vans`, `Switches`; glove box items
 
 ## Finding your way around it
 
-The new van has the **OPEN / CLOSED** sign. On the test vans, words say what each part is for: **DRIVER** and **RIDERS** on the cab doors, **GAS** over the fuel cap, an **OPEN / CLOSED**
-sign over the back. Handles and shelf edges are yellow. A trip starts behind the van with its back doors open.
-They are the `Labels` folder in each test van. The sign is a part named `ShopSign`, anywhere
-in the model, with a SurfaceGui and a TextLabel. The game colors it and writes the word.
+On the test vans, words say what each part is for: **DRIVER** and **RIDERS** on the cab doors, **GAS** over the fuel cap. Handles and shelf edges are yellow. A trip starts behind the van with its back doors open.
+They are the `Labels` folder in each test van.
 
 ## Fuel, damage and doors
 

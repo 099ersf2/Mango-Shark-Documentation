@@ -78,8 +78,38 @@ VanPicture.Show(viewport, { Tier = "Small", Paint = "Cream", Levels = { Turbo = 
 ## Prompts
 
 Any `ProximityPrompt` with `Style = Enum.ProximityPromptStyle.Custom` is drawn as a pill from its `ActionText` and
-`ObjectText`. On touch the pill is the button. With a mouse it is not, so a click near a prompt still
+`ObjectText`. It sits on the thing that is lit, stays on the screen when that thing is only half in view, and never covers
+the crosshair. On touch the pill is the button. With a mouse it is not, so a click near a prompt still
 grabs or punches.
+
+## Highlights
+
+`Client.UI.Hud.Highlights` lights up blue whatever the prompt on screen belongs to. Prompts often sit on something
+invisible, so it picks what to light:
+
+| Prompt | Lit |
+| --- | --- |
+| A seat | The cab door on that side. From the back of the van, the chair |
+| Back doors | Both |
+| Freezer, curtain, lamp, fuel cap, front bumper | The whole thing |
+| A person | Them |
+| Car shop desk, doorbells and other markers | The nearest thing you can see |
+| Glove box | It has no prompt: it lights up, with its key, when the passenger looks at it |
+
+To choose yourself, put an `ObjectValue` named `Lights` in the prompt and point it at a model or part. Things to pick up
+or buy are lit the same way by `Client.Items.ItemViews`. What you already hold has a thin white line. An item you point at shows
+all its keys beside it, one you hold only the main one; the rest are at the bottom left.
+
+### Doors of the van
+
+Looking right at a door picks that door, up to `SEAT_REACH` or `DOOR_REACH` studs away (17, in `Content.Vans`), and the
+van's other prompts step aside. Not looking at one, the closest counts within `NEAR_REACH` (9).
+
+## The mouse
+
+`Client.Core.Pointer` hides the cursor while you play. **Control** sets it free for the chat, the player list and buttons:
+tap to keep it until the next tap, or hold it for as long as you need. Clicks do nothing in the world meanwhile. Menus
+free it by themselves. Roblox's shift lock is off (`StarterPlayer.EnableMouseLockOption`).
 
 ## Touch
 
@@ -89,7 +119,7 @@ A button is a row in its `BUTTONS` table: input context, action, slot, and when 
 | When | Left thumb | Right thumb |
 |---|---|---|
 | On foot | Roblox's thumbstick, Run | Grab, Jump |
-| Holding something | the same, and Axis above Run | Drop, Throw, Turn, Pocket, Stock all |
+| Holding something | the same | Drop, Throw, Turn, Pocket, Stock all |
 | Weapon out | thumbstick, Run | Attack, Aim, Reload, Take out |
 | Driving | Left, Right | Gas, Brake (hold to reverse), Drift, Horn, Lights, Get up |
 | Riding | look around by swiping | Get up, Glove box |
@@ -102,7 +132,10 @@ A button is a row in its `BUTTONS` table: input context, action, slot, and when 
 
 ## Settings
 
-`Kit.Settings.Options` lists them. Each is an attribute on the player (`SettingFieldOfView`). `Client.Core.SavedSettings`
+Three groups, one on screen at a time: **Sound**, **Camera**, **Comfort**. A row is a bar to drag (click anywhere on it to jump
+there; left and right on a gamepad) or a switch. The pieces are `Slider` and `Toggle` in `MenuTemplates`.
+
+`Kit.Settings.Options` lists them, each with its `Group`. Each is an attribute on the player (`SettingFieldOfView`). `Client.Core.SavedSettings`
 and `Systems.Trip.SettingsSave` save them. A new option needs a row in `Options` and its range in `SettingsSave`.
 
 ## Limits

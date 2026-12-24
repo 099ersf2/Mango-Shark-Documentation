@@ -2,6 +2,20 @@
 
 Every change, newest first.
 
+## 2026-12-23, easier to see, hear and feel
+
+- **What you can use lights up blue**, with its key and what it does right on it: cab doors, back doors, freezer, glove box,
+  the car shop desk, people, and things to pick up or buy ([UI](UI.md#highlights)).
+- **Look at a door of the van to use it**, from up to 17 studs away ([UI](UI.md#doors-of-the-van)).
+- **Settings remade**: three short groups, bars to drag and switches ([UI](UI.md#settings)). Close buttons only show an X.
+- **The mouse is hidden while you play.** Control sets it free. Shift lock is gone ([UI](UI.md#the-mouse)).
+- **Suspension**: the van floats over bumps, leans in corners, dips when it brakes ([Van](VAN.md#suspension)).
+- **More sounds**: road, tires, bumps, backing up, seat belt, landing items, birds, crickets, city traffic
+  ([Van](VAN.md#sounds)).
+- **Punching keeps what you hold in your hand.** The free hand punches.
+- **Turning things is one key.** The key that changed the axis is gone.
+- **One sign**: the Open / Closed sign hangs inside the back and stays put when the doors open. The one on the roof is gone.
+
 ## 2026-12-23, a new look
 
 - **Every screen is redrawn** as a corner shop on wheels: price tags, road signs, paper order tickets, and menus with an awning

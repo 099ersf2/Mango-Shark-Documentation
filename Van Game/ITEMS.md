@@ -20,7 +20,6 @@ Buying, carrying, pockets and stocking.
 | Put in a pocket | F | Y |
 | Closer or further | Mouse wheel | |
 | Turn it, hold to keep turning | R | D-pad right |
-| Change the way it turns | T | D-pad left |
 | Stock everything held or pocketed, near the van's shelves | G | B |
 | Take one out of the box pointed at | G | B |
 | Put the picked hotbar goods on a shelf | Left mouse button | R2 |
@@ -38,6 +37,9 @@ stuck behind something for 0.4 s, it slips out of your hands.
 
 `F` works while you drag: on a single thing, or one at a time out of a box. Pressed before the thing has reached your hands,
 it counts as soon as it does. Unpaid goods are refused.
+
+With something in your hand and somebody right in front of you, a click punches with the free hand and the thing stays where
+it is.
 
 Things with `Pocket = true` go into the inventory: 5 slots, 3 more with the Backpack pass. Boxes never fit.
 
@@ -94,7 +96,7 @@ goods. Loose cargo that comes to rest in the van is fixed to it, so it never fli
 
 A `PalletSpot` sells boxes and an `ItemSpot` sells single things. Buying takes three steps:
 
-1. Drag it off the pallet. A yellow tag shows its price.
+1. Drag it off the pallet (**Pick up to buy**). A yellow tag shows its price.
 2. Put it on the **counter**. The register adds up everything on it, from everybody.
 3. Press **Pay** at the register. The register and the tags turn green and say PAID, and a receipt lists what you got.
 
