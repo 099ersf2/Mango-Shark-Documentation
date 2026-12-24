@@ -46,8 +46,7 @@ Up to 14 cars drive on the main road around the van, 6 at night with their headl
 
 - They keep their distance and **brake for the van, players and people** on the road. Behind something that stands still they
   wait 2 seconds, then drive around it when the other lane is empty, or honk.
-- **They dodge.** A car that would meet the van within 3 seconds swerves to the free side, onto the shoulder if nobody walks
-  there. It also moves over for a van coming up fast from behind.
+- **They don't dodge.** A car stays in its lane and brakes when the van comes at it. Getting out of the way is up to you.
 - **On the wrong side of the road** oncoming cars honk at you.
 - **Bump into one** and the van loses about half its speed, with the usual crash damage. The car rolls to the side of the
   road with its lights blinking, waits 3 seconds and drives back into its lane. After three bumps it stays where it is.

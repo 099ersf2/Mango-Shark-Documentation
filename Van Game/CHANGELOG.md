@@ -11,8 +11,10 @@ Every change, newest first.
 - **Cars on the main road**, with bumps and near misses ([World](WORLD.md#traffic)).
 - **Police**: hit a customer or anybody in the street and somebody calls them. Leave the city, pay the fine, or fight back
   ([Police](POLICE.md)). Officers carry tasers, and a siren at the top of everybody's screen shows they are coming.
-- **Cars get out of your way** when you come at them, and honk when you drive on the wrong side. A car you hit shows the
-  damage and drives back onto the road.
+- **Police backup**: a minute after the police get to you they call another car, and a third a minute later
+  ([Police](POLICE.md#backup)).
+- **Cars honk** when you drive on the wrong side. They stay in their lane and brake for you. A car you hit shows the damage
+  and drives back onto the road.
 - **Changed**: customers in line can be hit with every weapon, not only fists.
 - **Families, children and grandparents can't be hurt**, by anything ([Customers](CUSTOMERS.md#who-cant-be-hurt)).
 - **Back doors shut by themselves** when you drive off, and 5 seconds after somebody opens them on the move.

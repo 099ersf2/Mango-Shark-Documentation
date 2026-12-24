@@ -23,6 +23,18 @@ What happens when a player hits a customer or somebody in the street.
 
 On the open road nobody calls: there is no police outside a city.
 
+## Backup
+
+**One minute after the first car gets to you, the police call for backup.** An officer says it into the radio, everybody gets
+a message, and another car with two more officers comes from the other side. A minute later a third one comes. There are
+never more than three cars and six officers.
+
+- The clock starts when the first car reaches you, not when it sets off, and it keeps running while you drive.
+- Backup doesn't change the fine. Paying it or leaving the city sends all of them away.
+- The siren shows how far away the nearest car is.
+- In `Content.Police`: `BACKUP_SECONDS`, `CARS_MAX`, `PLACES` (where each car keeps behind the van) and `SPREAD` (so officers
+  don't run inside each other). A fourth car needs one more entry in `PLACES` and two more in `SPREAD`.
+
 ## Tasers
 
 An officer within 24 studs shouts, aims for about a second and fires. The aim stops following you just before the shot, so
@@ -50,4 +62,5 @@ is never more than $500.
 1. In a city, punch somebody on the sidewalk. The siren shows after about 4 seconds, the red tag after 7.
 2. Stay parked: the car stops behind the van, two officers run at you and one aims a taser.
 3. Punch both until they see stars, then drive off. The car follows once they are back in it.
-4. Press `P` with enough cash: they drive away.
+4. Keep away from them for a minute: an officer calls for backup and a second car comes.
+5. Press `P` with enough cash: they all drive away.
