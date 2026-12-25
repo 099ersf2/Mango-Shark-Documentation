@@ -48,13 +48,13 @@ streets, at least two of them on the main road. The guide points at the nearest 
 
 `Client.World.SpotView` shows them to players:
 
-- **From far away**, a shaft of green light over each. The nearest one you face, within 900 studs, has a sign: "Sell here", how far
-  it is, and that the most customers come there.
-- **Within 200 studs** the sign also says what to do. In the box it says "Stop here!" until the van has stopped.
+- **From far away**, a shaft of green light over each, and nothing else.
+- **Within 10 ft** of the box, counted from the van's nose or from a player on foot, a sign: "Sell here", that the most customers come
+  there, and what to do. In the box it says "Stop here!" until the van has stopped.
 - **When the van stops there**: walls of light, confetti, coins, fireworks, a cheer, and a sign that says to open the shop, or to fill
   the shelves first when they are empty. The same spot waits 25 seconds before it does this again. With reduced motion only a ring shows.
 
-The distances are in `Content.World.SELLING`, the sign is `StarterGui.Templates.SpotBoard`.
+The distance is `SIGN_RANGE` in `Content.World.SELLING`, the sign is `StarterGui.Templates.SpotBoard`.
 
 Everywhere else the score counts: the best building near the van, plus 30% of all the others, plus a little inside a city. Scores and ranges are
 in `Content.Shop.TRAFFIC`.
