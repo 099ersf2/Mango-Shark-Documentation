@@ -170,8 +170,8 @@ On a shelf place, `Inside` names the switch it is behind, and `Fits` is the most
 
 ## Items
 
-A model in `ReplicatedStorage.Assets.Items` named after the item id (`Chips`, `Soda`) replaces its placeholder everywhere:
-in the hand, on shelves, in boxes and in the UI. The front is −Z.
+A model in `ReplicatedStorage.Assets.Items` named after the item id (`Chips`, `Soda`) is that item everywhere:
+in the hand, on shelves, in boxes and in the UI. [How to edit one](ITEMS.md#edit-an-item-or-its-box).
 
 ## Limits
 

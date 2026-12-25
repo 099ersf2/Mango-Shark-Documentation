@@ -2,6 +2,14 @@
 
 Every change, newest first.
 
+## 2026-12-24, item models and hands
+
+- **Every item is a model** in `ReplicatedStorage.Assets.Items`, and every closed box one in `Assets.Boxes`. Nothing is drawn by code
+  any more, so the team can [edit them](ITEMS.md#edit-an-item-or-its-box). `Content.ItemLooks` is gone.
+- **Opened boxes fill themselves** with the item's model.
+- **Fixed**: in third person, items and weapons sat hidden in front of the chest. They are in the hand, beside the body, and
+  crates are carried with both hands.
+
 ## 2026-12-24, light, bodies and sidewalks
 
 - **Characters do what their player sees.** The head and arms follow the first-person view ([Items](ITEMS.md#the-body-follows-the-view)).

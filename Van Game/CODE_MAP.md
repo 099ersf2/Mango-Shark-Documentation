@@ -35,7 +35,7 @@ Every module has a header that explains it. This page says where to look.
 
 ## Content: `ReplicatedStorage.Content`
 
-`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `RoadProps`, `Voices`, `Streamer`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
+`Trip`, `Items`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `RoadProps`, `Voices`, `Streamer`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
 `Paints`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
 
 ## In the place
@@ -46,7 +46,7 @@ Every module has a header that explains it. This page says where to look.
 | `ServerStorage.VanModels` | `StarterVan`, `BigVan` and `LongVan` (in the game), `TestVan`, `TestVanMedium`, `TestVanLarge` |
 | `ServerStorage.StructureTools` | `NewMarkers`, `Check`, `CheckVan`, `OrganizeVan` |
 | `ReplicatedStorage.Assets.Items` | Item models, named after the item id |
-| `ReplicatedStorage.Assets.Boxes`, `OpenBoxes` | Cardboard boxes, closed and open |
+| `ReplicatedStorage.Assets.Boxes`, `OpenBoxes` | Closed boxes, one per item, and the plain open ones |
 | `ReplicatedStorage.Assets.Traffic` | The cars |
 | `ReplicatedStorage.Assets.Heads` | Dynamic heads for customers and robbers |
 | `ReplicatedStorage.Assets.Shop` | The placeholder counter, the register and the upgrade desk |

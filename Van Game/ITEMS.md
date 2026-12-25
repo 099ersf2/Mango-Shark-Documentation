@@ -8,7 +8,8 @@ Buying, carrying, pockets and stocking.
 | --- | --- |
 | Server | `Systems.Items`: `ItemService` (loose items), `Inventory`, `ShelfService`, `StoreService`, `CheckoutService`, `CargoService`, `ItemRequests` |
 | Client | `Client.Items`: `Holding`, `Interact`, `Targeting`, `ViewArms`, `ShelfViews`, `ShelfHints`, `ItemViews` |
-| Tuning | `Content.Items`, `Carry`, `Store`, `ItemLooks` |
+| Tuning | `Content.Items`, `Carry`, `Store` |
+| Models | `ReplicatedStorage.Assets.Items`, `Boxes` ([how to edit them](#boxes-and-their-models)) |
 | Packets | `Shared.Packets.Items` |
 
 ## Controls
@@ -64,13 +65,14 @@ The poses are in `Client.Items.HandPlaces`; swings are in `Client.Npc.WeaponView
 ## The body follows the view
 
 Everybody else, and you in third person, sees the avatar do the same. `Client.Items.BodyAim` turns the head and chest to where the
-player looks, and bends the real arms with `IKControl` to the places the first-person arms use. Change a pose once and both
-follow.
+player looks, and bends the real arms with `IKControl`. Things are held beside the body, so they can be seen from behind.
 
 | Doing | What others see |
 | --- | --- |
 | Looking around | Head and chest turn. In a seat only the head |
-| Holding, dragging, punching, a weapon | The same hands in the same place as in first person |
+| Something from the pockets, a weapon | In the right hand, beside the body: `BESIDE`, `ON_TOP` and `WEAPON` in `Client.Items.HandPlaces` |
+| Dragging | One hand on a small thing, both on a big one. It is closer than in first person: `THIRD_PERSON` in `Content.Carry` |
+| Punching, swinging, shooting | The same moves as in first person |
 | Driving | Hands on the wheel. A weapon is put away |
 | Knocked out, in the lobby or in a cutscene | Nothing: the animation plays |
 
@@ -82,11 +84,35 @@ attribute `Look`. It is only for looks: never aim or check a hit with it.
 | Folder in `ReplicatedStorage.Assets` | What is in it |
 | --- | --- |
 | `Items` | One model for each item id. `Candy2`, `Candy3` and so on are other looks of `Candy`, mixed on shelves |
-| `Boxes` | The closed boxes: `Large`, `Small`, `Frozen` |
-| `OpenBoxes` | A box named after the item, with goods in it that go away one by one. Without one, the open box named after its size is used |
+| `Boxes` | One closed box for each item sold by the box. `Large`, `Small`, `Frozen` are for items without their own |
+| `OpenBoxes` | The plain open boxes `Large`, `Small`, `Frozen`. The game fills them with the item's own model |
 
-`Box` in `Content.Items` says which box an item comes in. In an open box, the attribute `Unit` on a part says which piece it
-belongs to. `Shared.Items.ItemLooks` puts it all together.
+### Edit an item or its box
+
+1. Drag the model from `Assets.Items` or `Assets.Boxes` into Workspace.
+2. Change it: colors, meshes, new parts. Keep its name.
+3. Resize the invisible part `Hitbox` so it fits around everything. It is the size the game uses.
+4. Drag it back into the same folder. Delete the old one if you worked on a copy.
+
+It changes everywhere: in the hand, on shelves, in boxes, on pallets and in the UI. Opened boxes need no model.
+
+| In the model | What it does |
+| --- | --- |
+| Part `Hitbox` | The size and the middle. Invisible, and never shown in the game |
+| Attachment `Grip` in the Hitbox | Where the hand holds it. Without one: the middle |
+| Model attribute `Hold` = `OnTop` | It rests on top of the hand, like the pie |
+| Attachment `Muzzle` | Where shots come out: `Pistol`, `Taser` |
+| Part attribute `Detail` | Left out on shelves and in boxes, to keep them fast |
+| Part `Sticker` on a box | The game writes the name in its `Title` labels and the number in its `Count` labels |
+
+The front is −Z. A box's long side goes along X.
+
+To pack an opened box by hand, put a model named after the item in `OpenBoxes` and give its goods the number attribute `Unit`
+(1, 2, 3…). They go away one by one. Six items have one: `Chips`, `RedChips`, `Candy`, `Soda`, `Bloxiade`, `IceCream`. Delete it to
+let the game fill the box.
+
+An item without a model is a plain block of its `Size` and `Color`. `Shared.Items.ItemLooks` puts it all together. Pallets, price
+signs and price cards are still built there by code.
 
 ## Shelves and cargo
 

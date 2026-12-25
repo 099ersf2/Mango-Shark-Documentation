@@ -47,4 +47,4 @@ Food. The list is `Content.Awards`. Then the party poses in front of the van for
 ## Limits
 
 - Tested with one player: pies between friends, swapping places and riding in the back still have to be tried.
-- The items use simple stand-ins. A model of the same name in `Assets.Items` replaces one: `MysteryBox`, `CreamPie`, `BananaPeel`, `Firework`.
+- The items are simple models in `Assets.Items`, there to be [improved](ITEMS.md#edit-an-item-or-its-box): `MysteryBox`, `CreamPie`, `BananaPeel`, `Firework`.
