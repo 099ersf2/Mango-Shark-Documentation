@@ -11,6 +11,11 @@ the server checks that again for every command.
 | Client | `Client.Core.AdminConsole` |
 | Who | `UserIds` in `@Classes/Admins` |
 
+## On a phone
+
+Touch screens get a `>_` button beside the camera button that opens the bar. The server sends it to the people in `Classes.Admins`
+only. It is the model `ServerStorage.AdminButton`.
+
 ## Commands
 
 `players` takes a name, `.` for yourself or `*` for everybody.
@@ -21,6 +26,7 @@ the server checks that again for every command.
 | `fuel <percent>` | `gas` | Sets how full the tank is |
 | `fixvan <percent>` | `repair` | Sets the van's health |
 | `van <van>` | `vantier` | Swaps the van |
+| `lambo` | `supercar` | Puts a Lambo beside you, up to 150 mph. Only this command makes one; a second one replaces the first |
 | `upgrade <upgrade> <level>` | `vanpart` | Sets an upgrade |
 | `town <number>` | `city` | Takes everybody and the van to a town |
 | `skip <studs>` | `drive` | Moves everybody and the van along the road |

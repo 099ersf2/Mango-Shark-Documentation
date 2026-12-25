@@ -15,8 +15,8 @@ Popcorn = {
 },
 ```
 
-Then put a model named `Popcorn` in `ReplicatedStorage.Assets.Items`, and its closed box in `Assets.Boxes`. The easiest way is to
-duplicate a finished one and [change it](ITEMS.md#edit-an-item-or-its-box). Without them it is a plain block in a plain box;
+Then put a model named `Popcorn` in `ReplicatedStorage.Assets.Items`, and its open box in `Assets.OpenBoxes`. The easiest way is to
+duplicate a finished one and [change it](ITEMS.md#edit-an-item-or-its-box). The closed box needs no model. Without the others it is a plain block in a plain box;
 `Box = "Small"` or `"Frozen"` picks another plain one.
 
 ## Everything else

@@ -84,17 +84,17 @@ attribute `Look`. It is only for looks: never aim or check a hit with it.
 | Folder in `ReplicatedStorage.Assets` | What is in it |
 | --- | --- |
 | `Items` | One model for each item id. `Candy2`, `Candy3` and so on are other looks of `Candy`, mixed on shelves |
-| `Boxes` | One closed box for each item sold by the box. `Large`, `Small`, `Frozen` are for items without their own |
-| `OpenBoxes` | The plain open boxes `Large`, `Small`, `Frozen`. The game fills them with the item's own model |
+| `Boxes` | The plain closed boxes `Large`, `Small`, `Frozen`. The game sizes them and puts on the item's name and number |
+| `OpenBoxes` | One open box for each item, made by the team. `Large`, `Small`, `Frozen` are for items without their own: the game fills those |
 
 ### Edit an item or its box
 
-1. Drag the model from `Assets.Items` or `Assets.Boxes` into Workspace.
+1. Drag the model from `Assets.Items` or `Assets.OpenBoxes` into Workspace.
 2. Change it: colors, meshes, new parts. Keep its name.
 3. Resize the invisible part `Hitbox` so it fits around everything. It is the size the game uses.
 4. Drag it back into the same folder. Delete the old one if you worked on a copy.
 
-It changes everywhere: in the hand, on shelves, in boxes, on pallets and in the UI. Opened boxes need no model.
+It changes everywhere: in the hand, on shelves, in boxes, on pallets and in the UI. Closed boxes need no model.
 
 | In the model | What it does |
 | --- | --- |
@@ -103,13 +103,11 @@ It changes everywhere: in the hand, on shelves, in boxes, on pallets and in the 
 | Model attribute `Hold` = `OnTop` | It rests on top of the hand, like the pie |
 | Attachment `Muzzle` | Where shots come out: `Pistol`, `Taser` |
 | Part attribute `Detail` | Left out on shelves and in boxes, to keep them fast |
-| Part `Sticker` on a box | The game writes the name in its `Title` labels and the number in its `Count` labels |
 
 The front is −Z. A box's long side goes along X.
 
-To pack an opened box by hand, put a model named after the item in `OpenBoxes` and give its goods the number attribute `Unit`
-(1, 2, 3…). They go away one by one. Six items have one: `Chips`, `RedChips`, `Candy`, `Soda`, `Bloxiade`, `IceCream`. Delete it to
-let the game fill the box.
+An open box is named after its item. Give its goods the number attribute `Unit` (1, 2, 3…) and they go away one by one. The closed
+box takes its size from it.
 
 An item without a model is a plain block of its `Size` and `Color`. `Shared.Items.ItemLooks` puts it all together. Pallets, price
 signs and price cards are still built there by code.

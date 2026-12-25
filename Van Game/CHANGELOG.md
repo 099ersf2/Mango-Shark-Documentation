@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2026-12-24, Lambo, cab doors and a phone button
+
+- **The Lambo** comes from the admin command `lambo` and does 150 mph ([Admin commands](ADMIN.md)). It has the luxury car's sounds.
+- **Cab doors open when you look at them**, on the van and the Lambo, so you can see inside. Only on your own screen.
+- **Admins on a phone get a button** for the command bar.
+- **Open boxes are the team's models, closed ones are made by the game** ([Items](ITEMS.md#boxes-and-their-models)).
+
 ## 2026-12-24, item models and hands
 
 - **Every item is a model** in `ReplicatedStorage.Assets.Items`, and every closed box one in `Assets.Boxes`. Nothing is drawn by code
