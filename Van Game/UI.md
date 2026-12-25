@@ -57,8 +57,8 @@ the arrow returns to the grid. `Glovebox.Open("Paint")` goes straight to one.
 
 ### Voices
 
-People make sounds while their speech bubble writes itself: short random pieces of a mumbling clip, at a pitch that stays theirs.
-Kinds, clips and speed are in `Content.Voices`; `Client.Npc.Babble` plays them. Text between `*stars*` is silent.
+People make sounds while their speech bubble writes itself: the gibberish in `Assets.Sounds.Speach`, at a pitch that stays theirs.
+There are other recordings for questions, angry and scared people, and aliens. Who uses which is in `Content.Voices`; `Client.Npc.Babble` plays them. Text between `*stars*` is silent.
 
 `Guide.STEPS` is an ordered list; the first step that applies is shown. Add one there when a new system gives the party
 something to do.

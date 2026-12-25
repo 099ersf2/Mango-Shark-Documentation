@@ -11,7 +11,7 @@ Every module has a header that explains it. This page says where to look.
 | `World` | `Encounters` (what happens where on the road), `RoadEvents`, `WorldService` with `Planner` (decides where everything goes), `Builder` (makes it) and `Land` (hills, bridges, tunnels, rivers), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `WrongWay`, `Traffic`, `LooseParts`, `EmptyMarker` (the game's own pump or counter at an empty marker) |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `VanSwitches`, `MarkerPrompts` |
 | `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `ItemRequests`, `VanLink` |
-| `Npc` | `Hitchhikers` with `Aliens`, `CustomerService`, `RoadVisitors` (customers who come by car), `Pedestrians`, `Exits`, `Police`, `PoliceGuns`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `VanAround` (the way around the van), `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo` |
+| `Npc` | `Hitchhikers` with `Aliens`, `CustomerService`, `RoadVisitors` (customers who come by car), `Pedestrians`, `Exits`, `Police`, `PoliceGuns`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `VanAround` (the way around the van), `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo`, `Streamer` (the $25 cutscene) |
 | `Effects` | `EffectService` |
 | `Fun` | Mystery boxes, throwing, fireworks, the radio ([Toys](TOYS.md)) |
 
@@ -23,7 +23,7 @@ Every module has a header that explains it. This page says where to look.
 | `Audio` | `SoundGroups`, `Ambience`, `Landings`, `Cues` |
 | `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `TurboView`, `Movement`, `PropHits` (what stands beside the road), `PumpBlast` (gas pumps) |
 | `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
-| `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `Babble` (voices), `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView`, `PoliceGunView` |
+| `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `Babble` (voices), `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView`, `PoliceGunView`, `StreamerScene` (films the cutscene) |
 | `Fun` | What everybody sees of the toys and surprises |
 | `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage`, `SpotView` (the words, sign and party of selling spots) |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
@@ -35,7 +35,7 @@ Every module has a header that explains it. This page says where to look.
 
 ## Content: `ReplicatedStorage.Content`
 
-`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `RoadProps`, `Voices`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
+`Trip`, `Items`, `ItemLooks`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `RoadProps`, `Voices`, `Streamer`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
 `Paints`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
 
 ## In the place

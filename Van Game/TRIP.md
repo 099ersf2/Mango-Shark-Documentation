@@ -51,12 +51,24 @@ Under 20% the dashboard warns and beeps. **With an empty tank the van still craw
 **Out of fuel on the open road** sets `TripState.Stranded`. The party can:
 
 - pour in a gas can;
-- pay for a **tow** to the next city: 35% of the party's cash (`TowPrice`), at least $150. A party with less than that is towed **back to the last city** for free;
+- pay for a **tow** to the next city: 35% of the party's cash (`TowPrice`), at least $150. A party with less than that is towed **back to the last city** for free, and meets [the kind stranger](#the-kind-stranger);
 - use a **Roadside Rescue** (Robux): a full tank and a repair on the spot. See [Store](STORE.md).
 
-**Broke in a city** with nothing left to sell: a stranger gives the party $65, at most once every 5 minutes. That buys goods to sell, not a full tank.
+**Broke in a city** for 15 seconds, with nothing on the shelves and no paid boxes: the kind stranger comes, at most once every 5 minutes. The money buys goods to sell, not a full tank.
 With nothing left after that and an empty tank, it gets
 5% gas for free. Nobody can be stuck for good.
+
+### The kind stranger
+
+A cutscene for the whole party. Everybody walks up to somebody with a camera on a stick, who wants to give them $25, hands it to one of
+them, and takes a selfie. Then they notice they weren't recording, and do it again with $50. $75 together, because $25 doesn't buy a box of goods.
+
+- It waits until the van stands still with no robbers, police or road event around. After 45 seconds of that the money comes without the scene.
+- Players are lined up on open ground near the van and can't move. The whole UI is hidden except the line at the bottom.
+- Whatever goes wrong, the party gets all the money, and after 40 seconds at most everybody has their controls back.
+
+The shots, lines, amounts and the look are in `Content.Streamer`. `Systems.Npc.Streamer` runs it, `Client.Npc.StreamerScene` films it, and
+the gui is `StarterGui.Scene`. To see it: `cash -300` in a city, and wait 15 seconds ([Admin commands](ADMIN.md)).
 
 ## The wrong way
 

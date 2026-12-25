@@ -17,6 +17,16 @@ Who buys from the van, what they pay, and what happens when you punch them.
 
 Customers stand outside and never get in.
 
+## Hair and beards
+
+Meshes in `ReplicatedStorage.Assets.Hair`, in the folders Short, Long, Bun, Curly and Beard. A look in `Content.Customers` names a folder (`Hair = "Long"`),
+and each person gets one of its meshes in their own color. `Beard` is `true`, or the chance of one.
+
+To add one, put a mesh without texture in a folder. Its attribute `At` is where it sits on the head, `UnderHat` (true) says it fits under a hat.
+
+They come from these free models: Hair Pack - Males (553028519), SillySmori's Hair Pack (126787706289599), Beard Set by UndoneBuilder (1047751013),
+and a moustache (1027528983).
+
 ## Opening the shop
 
 **You choose when to sell.** Press `C` within 60 studs of the van (`Content.Shop.REACH`), in it or around it. On a

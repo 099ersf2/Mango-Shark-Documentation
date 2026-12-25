@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2026-12-24, the $25 cutscene
+
+- **A free tow says so**, and ends in town with a cutscene: somebody films themselves giving the party money ([The trip](TRIP.md#the-kind-stranger)). It replaces the silent $65.
+- **Hair and beards are meshes**, tinted per person ([Customers](CUSTOMERS.md#hair-and-beards)).
+- **New gibberish**: whole recordings instead of chopped pieces, with others for questions, anger, fear and aliens ([UI](UI.md#voices)).
+- **Fixed**: speech bubbles, price tags and the cash that pops up over a sale didn't show. Their templates are switched off in Studio and the copies stayed off.
+
 ## 2026-12-24, selling spots that explain themselves
 
 - **Green selling spots explain themselves**: "SELL HERE" on the ground, and a sign within 10 ft ([Customers](CUSTOMERS.md#where-to-park)).

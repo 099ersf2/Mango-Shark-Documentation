@@ -20,6 +20,7 @@
 - [ ] Eat, switch mode and stack on a phone and a gamepad.
 - [ ] The whole "harder road" update by driving: hitting each kind of thing, the lanes that merge, traffic on them, gas and money over a
   trip.
+- [ ] The $25 cutscene with two to four players, and on a phone.
 - [ ] The gibberish voices by ear, and the admin commands one by one.
 
 - [ ] Two to four players: shelves, revive, raids, riding, one leaving mid-trip.
