@@ -53,7 +53,9 @@ in `Content.Shop.TRAFFIC`.
   minutes and worth little, so move on to the next one. The bell uses the same people.
 - **People walking in the street** come over when they are close enough: up to 420 studs from a selling spot, 120 to 240
   elsewhere. Whoever bought something walks on, and may come back after 7 minutes.
-- **On the open road** somebody comes walking along the road now and then.
+- **On the open road** they come by car. It pulls over behind the van's line or ahead of the van, somebody gets out on the side
+  away from the road and lines up. Afterwards they walk back and drive off. Without room to park, or with the van further than 95
+  studs from the road, somebody comes walking instead. `VISIT_` numbers in `Content.Traffic`.
 
 ## The people of a city
 

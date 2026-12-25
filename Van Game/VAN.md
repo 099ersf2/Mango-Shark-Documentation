@@ -47,13 +47,14 @@ ground) and `Cues` (seat belt, low fuel, shop opening, switching the view). One-
 ## Riding
 
 Two seats: the driver and one passenger. The Big Van has a third, a bean bag in the back. Everybody else rides in the back, where they can walk and look around while the
-van drives. Seats can be taken from the back, also on the move.
+van drives. Seats can be taken from the back, also on the move: `Y` (a button on touch) takes the free passenger seat from anywhere
+in the back.
 
 - A rider is fixed to the van, and their own device moves them along its floor. Corners, bumps and crashes can't throw
   them out, and nobody can jump out.
-- Walls, shelves and the freezer block the way. The open back doors do too while the van moves.
+- Walls, shelves and the freezer block the way, loose goods don't. The open back doors do too while the van moves.
 - When it parks they walk normally again, and a ramp behind the open doors leads out.
-- Only the thing they look at can be used, and its key stays still under the crosshair instead of shaking with the van.
+- Only the thing they look at can be used, what is right under the crosshair first, and its key stays still under the crosshair instead of shaking with the van.
 - In third person the camera stays inside the back. The body fades when a wall pushes the camera into it.
 
 Speeds and margins are in `Content.Vans`, `Ride`. The server (`Systems.Van.Riders`) keeps every rider inside the

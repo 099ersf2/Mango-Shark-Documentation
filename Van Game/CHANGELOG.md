@@ -2,6 +2,16 @@
 
 Every change, newest first.
 
+## 2026-12-24, gas pumps and roadside customers
+
+- **Gas pumps blow up** when a van hits one at more than 10 mph ([World](WORLD.md#gas-pumps)).
+- **Customers on the open road come by car**, park beside the road, and drive off afterwards ([Customers](CUSTOMERS.md)).
+- **The back of a moving van**: faster walking, loose goods no longer block the way, and `Y` sits you up front ([The van](VAN.md#riding)).
+- **Keys that are always there are at the bottom right**, with Punch. The tips for the view and the shop are gone ([UI](UI.md)).
+- **Fixed**: prompts in the back of a moving van were missing or belonged to the wrong thing. The game used an old position of
+  the freezer, the lamp and the seats.
+- **Fixed**: people came out of houses from above the door.
+
 ## 2026-12-24, hills and rivers
 
 - **Hills and mountains**, climbs with dips on the way up, and long descents ([World](WORLD.md#hills-tunnels-and-rivers)).

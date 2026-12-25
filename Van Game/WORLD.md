@@ -86,6 +86,12 @@ beside the road.
 Slower than that and the van stops against it. Losing a lot of speed at once is a crash and costs health on top. What broke stays
 broken for the trip. All numbers are in `Content.RoadProps`.
 
+### Gas pumps
+
+A pump that is hit at more than 10 mph blows up. That costs the van a quarter of its health and throws it back. The pump back to
+back with it goes too. People on foot nearby are hurt and thrown over, and passers-by run. The pump is back after a minute, once
+the van is out of the way. Slower than that, the van just stops against it. Numbers: `PumpBlast` in `Content.Vans`.
+
 The driver's device decides (`Client.Van.PropHits`), the server checks and takes the health (`Systems.World.RoadProps`).
 
 **Your own props** in `ServerStorage.Structures.Prop` count as a tree. Give the model the attribute `RoadProp` with another name from

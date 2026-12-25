@@ -38,7 +38,8 @@ or the main button; red is stop or trouble; blue is the car shop.
 | Top right | Customers' orders | `Orders` |
 | In the world | A green sign on the place the next step is about | `Guide` |
 | Middle | What you point at: name, detail and the main action | `Crosshair` |
-| Bottom left | Every other key that works right now | `Keys` |
+| Bottom right | Keys that are always there: driving, sitting, weapons, Punch, Free the mouse | `Keys` |
+| Bottom left | Keys that come and go with what you hold | `Keys` |
 | Right | The receipt after paying | `Purchases` |
 | Bottom | Pockets that hold something. In a seat: speed, van and gas | `Hotbar`, `Dashboard` |
 
