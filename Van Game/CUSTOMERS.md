@@ -27,6 +27,28 @@ To add one, put a mesh without texture in a folder. Its attribute `At` is where 
 They come from these free models: Hair Pack - Males (553028519), SillySmori's Hair Pack (126787706289599), Beard Set by UndoneBuilder (1047751013),
 and a moustache (1027528983).
 
+## Clothes
+
+Garments are models in `ReplicatedStorage.Assets.Clothes`, 26 of them. A look in `Content.Customers`, `Robbers`, `Police` or
+`Streamer` names what it wears:
+
+| Field | What |
+| --- | --- |
+| `Top`, `Bottom`, `Shoes` | One garment, or a list to pick from: `Top = { "Jacket", "Tee" }` |
+| `Shirt`, `Pants`, `ShoeColor` | Their colors |
+| `Main`, `Trim` | The top's second color, and what is under an open jacket |
+| `Wear` | More garments with a color: `{ Apron = green, Tie = red }` |
+
+**Your own garment:** add a Model whose pieces have these attributes. `Client.Npc.NpcRig` puts it on.
+
+| Attribute | What |
+| --- | --- |
+| `Limb` | `Torso`, `Head`, `Arm` or `Leg`. Arms and legs are made for the right side, the left is mirrored |
+| `At` | CFrame from the middle of that limb |
+| `Paint` | Which color it takes: `Skin`, `Shirt`, `Pants`, `Shoes`, `Main`, `Trim`, or `Own` for the garment's |
+| `Shade` | Lighter (up to 1) or darker (down to -1) |
+| `Tucked` | True for a belt: hidden under a top that hangs over it |
+
 ## Opening the shop
 
 **You choose when to sell.** Press `C` within 60 studs of the van (`Content.Shop.REACH`), in it or around it. On a

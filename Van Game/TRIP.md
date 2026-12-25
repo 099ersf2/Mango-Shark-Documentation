@@ -100,9 +100,16 @@ Cash is whole dollars, shared by the party and gone when the trip ends. Only `Wa
 At a `GiftDesk` marker in the last city every player picks **a gift the party can afford and who it is for**
 (`Content.Gifts`):
 
-- **Give it** to Mom, Dad, Grandma, a little sibling, a teacher or a best friend: the player earns **Hearts**, kept
-  forever, and gets a letter back.
-- **Keep it**: it becomes a trophy.
+- **Give it** to a friend in the party, or to somebody at home: the most **Tix**, kept forever, and a letter back. A
+  friend in the party is told who gave them what.
+- **Keep it**: it becomes a trophy, for fewer Tix.
+
+| Gift | Price | Tix for giving | Tix for keeping |
+| --- | --- | --- | --- |
+| Handwritten Letter | Free | 10 | 5 |
+| Gold Watch | $4,000 | 40 | 20 |
+| Dream Car | $8,000 | 90 | 40 |
+| Beach House | $14,000 | 170 | 70 |
 
 One choice each, made against the party's whole cash, so nobody spends a friend's share. A free handwritten letter is
 always on the table. Once somebody has chosen, the others have 90 s. Then `Packets.Trip.Results` shows what each player

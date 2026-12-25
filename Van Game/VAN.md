@@ -102,6 +102,29 @@ view and speed lines (`StarterGui.SpeedLines`). The reduced motion setting leave
 On the test vans, words say what each part is for: **DRIVER** and **RIDERS** on the cab doors, **GAS** over the fuel cap. Handles and shelf edges are yellow. A trip starts behind the van with its back doors open.
 They are the `Labels` folder in each test van.
 
+## Trailers
+
+The Big Van pulls one trailer, the Road Train two. Each hangs on a hinge and moves by itself: it cuts corners, swings out when
+the cab whips around, and climbs a hill after the cab. Backing up folds it slowly, up to a limit.
+
+A trailer in a van model is a Model named `Trailer1` or `Trailer2`. How it feels is `Trailer` in `Content.Vans`.
+
+The trailers still belong to the cab's body, and only the hinge turns (`Shared.Van.VanTrailers`). So they can't be torn off, people
+and goods ride in them steadily, and only one body goes over the network.
+
+## Pallets
+
+The Road Train's flatbed has two pallets for crates, wheels and other things.
+
+- Throw or drop something on one and it snaps into a neat stack. Or hold it, look at the pallet and press `T`, the welding key:
+  a green box shows the place.
+- A pallet holds up to 35 small things or 15 large ones (`Pallet` in `Content.Vans`).
+- The load stays put while driving. Grab takes a thing off.
+- After changing to a van without pallets, the things lie beside it.
+
+`Shared.Van.PalletStack` finds the places, `Systems.Items.PalletService` keeps them. A pallet is a part named `PalletZone1`, `PalletZone2`
+and so on: its bottom is the top of the wood.
+
 ## Fuel, damage and doors
 
 - [The fuel promise](TRIP.md#the-fuel-promise) covers the tank. A full one costs $120.
@@ -158,9 +181,9 @@ Sold at the `UpgradeDesk` with the van on the lift.
 | Turbo Engines | $900 | 2 | Three rockets and a red button |
 | Big Van | $2,200 | 3 | 16 shelf places (8 before), 8 more with Extra Shelves, and a third seat |
 | Big Engine | $2,000 | 3 | 115 studs/s |
-| Large Van | $3,800 | 4 | Hidden until it has a real model |
+| Road Train | $3,800 | 4 | A second trailer with [pallets](#pallets) |
 
-The Big Van is the tier `Medium` in `Content.Vans`. To sell the third size, remove `Hidden` from its tier.
+The Big Van is the tier `Medium` in `Content.Vans`, the Road Train is `Large`. `Hidden` on a tier takes it out of the shop.
 
 An upgrade rebuilds the van in place. Stock, loose boxes and seated people stay.
 
@@ -175,13 +198,14 @@ the windscreen, on every device.
    over 5% left (measured: 5.3%).
 2. Get out while the van still rolls: you stand beside it at once, and it parks within a second of stopping.
 3. Stand in the back while somebody drives, and walk into every wall and the open doors. You stay inside.
-4. Let the tank run dry: the Out of gas menu opens and a tow leaves you inside the next city.
+4. `van Large` in the [admin bar](ADMIN.md), then drive around a bend: both trailers follow, and what is on the pallets stays there.
+5. Let the tank run dry: the Out of gas menu opens and a tow leaves you inside the next city.
 
 ## Limits
 
 - Filling up is tested with touch in Studio's simulator, not on a real phone or with a controller.
 - Buying the Big Van at the desk with real money is not tested. The swap itself is.
-- Walking in the back is not tested with a second player, a phone or a controller.
+- Walking in the back, trailers too, is not tested with a second player, a phone or a controller.
 - The back is 5.9 studs high. Very tall avatars can touch the roof.
 - Not tested with a second player. Getting out was tested with 120 ms of lag set in Studio; the rest was not.
 - The Van and HeldItem collision groups still collide. If a held box ever shakes the van, start there.

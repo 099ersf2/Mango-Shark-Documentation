@@ -19,7 +19,7 @@ All four are made and on sale. To change a price, name or icon, edit the item on
 
 ## Rules
 
-- No random items. Nothing that beats the free way by more than time. Hearts are never sold.
+- No random items. Nothing that beats the free way by more than time. Tix are never sold.
 - Never a purchase window while driving or fighting. The free option is always shown as clearly as the paid one.
 - Prices differ by region, so never write one in code or UI: ask `Data.Client.ObserveProductInfo`.
 

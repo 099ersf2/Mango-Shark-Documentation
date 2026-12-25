@@ -2,6 +2,15 @@
 
 Every change, newest first.
 
+## 2026-12-24, trailers, pallets and Tix
+
+- **The bigger vans pull real trailers** that hang on hinges and follow the cab ([The van](VAN.md#trailers)).
+- **The third van is for sale**: the Road Train, with a flatbed whose [pallets](VAN.md#pallets) hold almost anything.
+- **Garage doors roll up** when the van drives at them, and a `PlayerDoor` swings on a hinge ([Structures](STRUCTURES.md#doors-that-open)).
+- **The upgrade desk has a model**: a workbench with tools and a screen.
+- **New clothes for everybody**: modelled garments, not painted blocks ([Customers](CUSTOMERS.md#clothes)).
+- **Tix instead of Hearts.** Everybody keeps their balance. Friends in the party can be given gifts, and keeping one pays a few Tix too ([The trip](TRIP.md#the-ending)).
+
 ## 2026-12-24, the $25 cutscene
 
 - **A free tow says so**, and ends in town with a cutscene: somebody films themselves giving the party money ([The trip](TRIP.md#the-kind-stranger)). It replaces the silent $65.

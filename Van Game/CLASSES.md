@@ -11,7 +11,7 @@ Six classes, each with four levels, and the team shop that the Recycler feeds.
 | Content | `Content.Classes`, `Content.Recycling` |
 | Saved in | `Classes`, `Class` and `ClassLevels` in `Content.Progress`. Recycling points and team upgrades are never saved |
 
-Buy a class with Hearts, pick it in the lobby, and level it up with more Hearts. It is locked during a trip. Every number is in
+Buy a class with Tix, pick it in the lobby, and level it up with more Tix. It is locked during a trip. Every number is in
 `Content.Classes`.
 
 ## The classes
@@ -88,10 +88,10 @@ A new perk also needs its text in `PERKS`. A team upgrade is a row in `Content.R
 
 ## Test it
 
-`hearts . 3000` in the [admin bar](ADMIN.md) pays for everything, and `points 200` for all team upgrades. In Studio, `StudioLobby = true` on the
+`tix me 3000` in the [admin bar](ADMIN.md) pays for everything, and `points 200` for all team upgrades. In Studio, `StudioLobby = true` on the
 workspace opens the lobby, where a class can be picked.
 
 ## Limits
 
 - Tested with one player. A friend's boxes, vest and bites on your screen still have to be seen.
-- Prices in Hearts are a first guess.
+- Prices in Tix are a first guess.

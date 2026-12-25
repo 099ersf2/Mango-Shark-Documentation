@@ -19,7 +19,7 @@ shelves, and drive 150,000 studs (about 26 miles) to the last city, where everyo
    and [robbers](ROBBERS.md) come when you stop.
 6. **Upgrade** the van at car shops. Five legs later, choose a gift ([The ending](TRIP.md#the-ending)).
 
-Skills, Hearts and paint are kept forever ([Skills, Hearts and paint](PROGRESSION.md)). [Daily challenges, a collection book and hard trips](GOALS.md) are
+Skills, Tix and paint are kept forever ([Skills, Tix and paint](PROGRESSION.md)). [Daily challenges, a collection book and hard trips](GOALS.md) are
 reasons to come back, and [toys](TOYS.md) are for laughing on the way.
 
 ## Find a page

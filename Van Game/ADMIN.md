@@ -37,7 +37,7 @@ the server checks that again for every command.
 | `reputation <amount>` | `rep` | Raises or lowers reputation |
 | `heal <players>` | `revive` | Heals players and gets them up |
 | `god <players> <on>` | `safe` | Nothing can hurt them until it is off |
-| `hearts <players> <amount>` | `givehearts` | Gives Hearts. **Saved** |
+| `tix <players> <amount>` | `givetix`, `hearts` | Gives Tix. **Saved** |
 | `xp <players> <skill> <amount>` | `givexp` | Gives skill XP. **Saved** |
 
 Type `help` in the bar for Cmdr's own commands.

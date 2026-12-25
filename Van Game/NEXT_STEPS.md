@@ -3,7 +3,7 @@
 ## For the owner
 
 - [ ] Make two badges and put their ids in `Content.Endings` ([The trip](TRIP.md#two-endings)).
-- [ ] Look over the class prices in Hearts ([Classes](CLASSES.md)).
+- [ ] Look over the class prices in Tix ([Classes](CLASSES.md)).
 - [ ] A scene for the FBI ending: only the text, the receipt and the badge differ now.
 - [ ] Replace the stand-ins of the road events, hitchhikers and toys (each page lists its own).
 - [ ] Model the trading post (`RoadStore`), a store out on the road.
@@ -20,6 +20,9 @@
 - [ ] Eat, switch mode and stack on a phone and a gamepad.
 - [ ] The whole "harder road" update by driving: hitting each kind of thing, the lanes that merge, traffic on them, gas and money over a
   trip.
+- [ ] Riding in a trailer while a friend drives: walking, the bean bag, the back doors, the turbo.
+- [ ] Stacking on the pallets on a phone and a gamepad, and with two people at once.
+- [ ] Giving a gift to a friend of the party.
 - [ ] The $25 cutscene with two to four players, and on a phone.
 - [ ] The gibberish voices by ear, and the admin commands one by one.
 
@@ -46,7 +49,6 @@
 - [ ] Punching with a gamepad and on a phone, and two people fighting one customer.
 - [ ] Traffic, police and near misses with two or more players, and on a phone.
 - [ ] How the five kinds of spot feel over a whole trip, and whether reputation moves too fast.
-- [ ] The Medium and Large vans on the road, after their signs and dials were moved.
 
 ## Ideas
 

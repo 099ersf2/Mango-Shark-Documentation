@@ -12,10 +12,10 @@
 | **City driving burns nothing** | Looking for the right store shouldn't strand anybody |
 | **Losing is always bounded** | A raid takes 10% at most, a party that can't pay a tow is brought back to the last town, a broke party gets a little help. Friends quit when one mistake ends an hour |
 | **Knocked out, not dead** | Waiting out a friend's trip isn't fun |
-| **Cash ends with the trip; skills, Hearts and paint stay** | Every trip starts fair, and there is still a reason to come back |
+| **Cash ends with the trip; skills, Tix and paint stay** | Every trip starts fair, and there is still a reason to come back |
 | **Each player picks a gift against the whole cash** | No arguing over a shared pot at the end |
-| **Giving earns Hearts, keeping earns a trophy** | Both are worth having, so the choice means something |
-| **Hearts are never sold** | Buying generosity would ruin it |
+| **Giving earns the most Tix, keeping earns a trophy and a few** | Both are worth having, so the choice means something |
+| **Tix are never sold** | Buying generosity would ruin it |
 | **NPCs without Humanoids** | Thirteen people cost almost nothing, so phones cope |
 | **Goods are paid at a counter, not when you grab them** | Money leaving at a click was easy to miss. A counter gives a clear moment: price, pay, PAID |
 | **Hold to drag, let go to drop** | It is how the games our players know work, and the hand says what the item does |

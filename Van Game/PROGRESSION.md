@@ -1,4 +1,4 @@
-# Skills, Hearts and paint
+# Skills, Tix and paint
 
 What a player keeps forever. Cash, stock and the van last one trip.
 
@@ -34,10 +34,10 @@ to know about skills to feed them. Levels are mirrored to the player attributes 
 
 **A new perk:** add it to a skill in `Content.Skills`, then ask for it with `GetPerk` where it matters.
 
-## Hearts and paint
+## Tix and paint
 
-Hearts come only from giving gifts away at [the end of a trip](TRIP.md#the-ending). They are never sold. They buy paint
-for the van. The van wears the party leader's paint.
+Tix come only from the gifts at [the end of a trip](TRIP.md#the-ending). They are never sold. They buy paint, horns and
+classes. In the save they are still called `Hearts`, their old name, so nobody lost any. The van wears the party leader's paint.
 
 A van part is painted when it has the attribute `Paint = true`, or `Paint = "Trim"` for the trim color. This works on any
 van model.

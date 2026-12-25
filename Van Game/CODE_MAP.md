@@ -8,9 +8,9 @@ Every module has a header that explains it. This page says where to look.
 | --- | --- |
 | `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `Reputation`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave`, `Classes`, `ClassEffects`, `Recycling`, `Fines`, `Challenges`, `Collection`, `HardMode` |
 | `Party` | `PartyService`, `Travel` (every teleport), `ServerRole`, `Lobby` |
-| `World` | `Encounters` (what happens where on the road), `RoadEvents`, `WorldService` with `Planner` (decides where everything goes), `Builder` (makes it) and `Land` (hills, bridges, tunnels, rivers), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `WrongWay`, `Traffic`, `LooseParts`, `EmptyMarker` (the game's own pump or counter at an empty marker) |
+| `World` | `Encounters` (what happens where on the road), `RoadEvents`, `WorldService` with `Planner` (decides where everything goes), `Builder` (makes it) and `Land` (hills, bridges, tunnels, rivers), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `WrongWay`, `Traffic`, `LooseParts`, `EmptyMarker` (the game's own pump, counter or upgrade desk at an empty marker), `ShopDoors` (garage and shop doors) |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `VanSwitches`, `MarkerPrompts` |
-| `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `ItemRequests`, `VanLink` |
+| `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `PalletService`, `ItemRequests`, `VanLink` |
 | `Npc` | `Hitchhikers` with `Aliens`, `CustomerService`, `RoadVisitors` (customers who come by car), `Pedestrians`, `Exits`, `Police`, `PoliceGuns`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `VanAround` (the way around the van), `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo`, `Streamer` (the $25 cutscene) |
 | `Effects` | `EffectService` |
 | `Fun` | Mystery boxes, throwing, fireworks, the radio ([Toys](TOYS.md)) |
@@ -21,17 +21,17 @@ Every module has a header that explains it. This page says where to look.
 | --- | --- |
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings`, `Pointer` (the mouse cursor), `StudioKeys` (F in Studio), `AdminConsole` |
 | `Audio` | `SoundGroups`, `Ambience`, `Landings`, `Cues` |
-| `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `TurboView`, `Movement`, `PropHits` (what stands beside the road), `PumpBlast` (gas pumps) |
-| `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
+| `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `TurboView`, `Trailers`, `Movement`, `PropHits` (what stands beside the road), `PumpBlast` (gas pumps) |
+| `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van, stacking on pallets), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `Babble` (voices), `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView`, `PoliceGunView`, `StreamerScene` (films the cutscene) |
 | `Fun` | What everybody sees of the toys and surprises |
-| `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage`, `SpotView` (the words, sign and party of selling spots) |
+| `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage`, `SpotView` (the words, sign and party of selling spots), `ShopDoorView` (garage and shop doors) |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`
 
 `TripState`, `Packets` (`Trip`, `Party`, `Van`, `Items`, `Npc`), `UnreliablePackets`, `Extensions`, `Data`, `World`
-(`RoadPath`, `Relief`: the hills, `Cities`, `Biomes`, `PropTag`), `Van` (`VanModel`, `VanPhysics`), `Items` (`ItemLooks`, `ShelfLayout`, `ShelfPlaces`: which places on a shelf are taken), `Npc.Motion`.
+(`RoadPath`, `Relief`: the hills, `Cities`, `Biomes`, `PropTag`), `Van` (`VanModel`, `VanPhysics`, `VanTrailers`, `PalletStack`), `Items` (`ItemLooks`, `ShelfLayout`, `ShelfPlaces`: which places on a shelf are taken), `Npc.Motion`.
 
 ## Content: `ReplicatedStorage.Content`
 
@@ -43,12 +43,13 @@ Every module has a header that explains it. This page says where to look.
 | Where | What |
 | --- | --- |
 | `ServerStorage.Structures.<Kind>` | The owner's buildings. Empty folders use flat pads |
-| `ServerStorage.VanModels` | `StarterVan` and `BigVan` (in the game), `TestVan`, `TestVanMedium`, `TestVanLarge` |
+| `ServerStorage.VanModels` | `StarterVan`, `BigVan` and `LongVan` (in the game), `TestVan`, `TestVanMedium`, `TestVanLarge` |
 | `ServerStorage.StructureTools` | `NewMarkers`, `Check`, `CheckVan`, `OrganizeVan` |
 | `ReplicatedStorage.Assets.Items` | Item models, named after the item id |
 | `ReplicatedStorage.Assets.Boxes`, `OpenBoxes` | Cardboard boxes, closed and open |
 | `ReplicatedStorage.Assets.Traffic` | The cars |
 | `ReplicatedStorage.Assets.Heads` | Dynamic heads for customers and robbers |
-| `ReplicatedStorage.Assets.Shop` | The placeholder counter and the register |
+| `ReplicatedStorage.Assets.Shop` | The placeholder counter, the register and the upgrade desk |
+| `ReplicatedStorage.Assets.Clothes` | What people wear |
 | `ReplicatedStorage.Input` | Input actions and their keys |
 | `ReplicatedStorage.TripState` | The trip's shared attributes |

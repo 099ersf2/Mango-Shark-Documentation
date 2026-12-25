@@ -37,7 +37,7 @@ Hold the throw button for a stronger throw.
 ## Radio and horns
 
 - **Radio**: `N`, or the button on a phone. Everybody in the van hears it and can change it. Five stations and one of nothing but kazoos.
-- **Horns**: chosen under the paints. The driver's own horn sounds. Two are free, the others cost Hearts.
+- **Horns**: chosen under the paints. The driver's own horn sounds. Two are free, the others cost Tix.
 
 ## Awards and the photo
 

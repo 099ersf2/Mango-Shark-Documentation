@@ -62,13 +62,24 @@ at random.
 | `Checkout` | The counter where goods are paid for. Make the marker as big as your counter: its top is where goods lie, and the game puts a register on its right end. Without one, a counter appears near the front |
 | `LootSpot` | Something small and free, sometimes |
 | `CarLift` | Where the van parks to be upgraded |
-| `UpgradeDesk` | Opens the upgrade menu |
+| `UpgradeDesk` | Opens the upgrade menu. An empty marker gets the game's workbench (`Assets.Shop.UpgradeDesk`), its front toward −Z |
 | `RobberSpot` | Where robbers may come from |
 | `GiftDesk` | Where the ending is chosen |
 | `SignText` | The city's or the store's name is written on its front |
 
 A model may also have the attributes `Weight` (how often it is picked), `Biomes` ("Desert, Coast"), `MinDistance`,
 `MaxDistance` and `MinSpacing`.
+
+## Doors that open
+
+Name the part, and it works. No marker, no script.
+
+| Part name | What it does |
+| --- | --- |
+| `CarDoor` | A garage door. Rolls up when the van drives at it from up to 46 studs, and stays up while the van is there |
+| `PlayerDoor` | Swings on its side edge, away from whoever walks up, and falls shut behind them. Attribute `HingeRight = true` moves the hinge |
+
+One part is one whole door: make it exactly as big as the opening. The game draws the slats, the rail and the handles in its color.
 
 ## Shelves that sell
 
@@ -107,8 +118,9 @@ test pump on empty pads is `ReplicatedStorage.Assets.Shop.Pump`. All of these ar
 
 ## Build the van
 
-The vans in the game are in `ServerStorage.VanModels`: `StarterVan`, made from the `Van` model in Workspace, and `BigVan`, made
-from `Semi`. After changing one of those models, stop the game and run `require(game.ServerStorage.StructureTools.OrganizeVan)()` in the command bar. It builds
+The vans in the game are in `ServerStorage.VanModels`: `StarterVan`, made from the `Van` model in Workspace, `BigVan`, made
+from `Semi`, and `LongVan`, with two trailers. All three were finished by hand (trailers, dashboard) and have the attribute `ByHand`, which stops the tool from
+replacing them. Take it off to build one anew from Workspace, without those changes. After changing one of those models, stop the game and run `require(game.ServerStorage.StructureTools.OrganizeVan)()` in the command bar. It builds
 both again and leaves the originals alone. Keep the names of the groups in `Van`: the tool finds the pieces by them. The cab of
 `Semi` is recognised by being the same as the cab of `Van`, so change them together.
 The height of the cab may differ: the tool measures it from the driver's seat.
