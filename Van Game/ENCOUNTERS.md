@@ -1,6 +1,6 @@
 # On the open road
 
-What happens between two towns: robbers in a pickup, animals, flat tires, storms, a broken road and hitchhikers.
+What happens between two towns: robbers in a pickup, animals, flat tires, storms, fog, a broken road and hitchhikers.
 
 ## At a glance
 
@@ -27,6 +27,7 @@ driving. On a [hard trip](GOALS.md#hard-trips) they are 30% closer.
 | Animals | Cows, ducks or a goat on the road | Honk and steer around. A hit costs 4% of the van's health; the animal is fine |
 | Flat tire | The van pulls to one side and does 45 studs/s at most | Stop and hold `E` at the wheel, or limp to town, where it is fixed |
 | Storm | Rain, less grip, and gusts that push after a warning | Slow down and hold on |
+| Fog | You only see the next bit of road, and it gets thicker and thinner. Numbers: `Fog` in `Content.RoadEvents` | Slow down and watch the road |
 | Broken road | A hole with a ramp in front of it | Jump at 40 MPH for a tip, or go around on the grass |
 | Police chase | Only with the gnome bandit aboard. A police car catches up and shoots | See below |
 

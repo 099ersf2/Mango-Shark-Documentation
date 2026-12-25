@@ -2,6 +2,11 @@
 
 Every change, newest first.
 
+## 2026-12-25, thick fog
+
+- **New road event: fog.** A bright bank of fog lies over about 4,200 studs of road. Cars and street lamps put their lights on, and a horn calls
+  far away ([Encounters](ENCOUNTERS.md)). Admins start it with `event Fog`.
+
 ## 2026-12-25, every trip is a new road
 
 - **Every trip has its own road and its own row of countries.** Before, only details changed ([World](WORLD.md#the-road)).
