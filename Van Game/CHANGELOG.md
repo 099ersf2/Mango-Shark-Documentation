@@ -2,6 +2,14 @@
 
 Every change, newest first.
 
+## 2026-12-24, shelves that sell
+
+- **Shelves in stores sell things.** One command fills them ([Structures](STRUCTURES.md#shelves-that-sell)).
+- **Only the item you look at lights up**, and that one is taken, in stores and in the van.
+- **The pocket prompt** only shows for things that are paid for, fit in a pocket and have room.
+- **Cars are solid** for players on foot ([World](WORLD.md#traffic)).
+- **Fixed**: F did nothing in a Studio playtest while something was selected in the Explorer.
+
 ## 2026-12-24, classes and police chases
 
 - **Six classes with four levels**: Bargainer, Bodybuilder, Stocker, Driver, Recycler and Police ([Classes](CLASSES.md)).

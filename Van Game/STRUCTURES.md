@@ -8,7 +8,7 @@ How to replace the flat pads and the test van with real models. No code needed.
 | --- | --- |
 | Buildings go in | `ServerStorage.Structures.<Kind>` |
 | Vans go in | `ServerStorage.VanModels` |
-| Tools | `ServerStorage.StructureTools`: `NewMarkers`, `Check`, `CheckVan` |
+| Tools | `ServerStorage.StructureTools`: `NewMarkers`, `StockShelves`, `Check`, `CheckVan` |
 
 A kind with no models uses a flat pad with its markers, so the game always runs. Several models in a folder are picked
 at random.
@@ -40,10 +40,10 @@ at random.
 | Kind | Must have | Can also have | Largest size | Most parts |
 | --- | --- | --- | --- | --- |
 | `House` | `Door`, `CustomerSpot` | `LootSpot` | 120 × 80 × 110 | 150 |
-| `Shop` | `Door`, `CustomerSpot` | `ItemSpot`, `Checkout`, `LootSpot`, `RobberSpot` | 140 × 80 × 110 | 200 |
-| `GasStation` | `Pump` | `ItemSpot`, `Checkout`, `SignText`, `RobberSpot` | 200 × 80 × 150 | 250 |
-| `BulkStore` | `PalletSpot`, `Checkout` | `ItemSpot`, `SignText`, `LootSpot`, `RobberSpot` | 420 × 120 × 320 | 600 |
-| `RoadStore` | `PalletSpot`, `Checkout` | `ItemSpot`, `SignText`, `LootSpot`, `RobberSpot` | 200 × 80 × 150 | 300 |
+| `Shop` | `Door`, `CustomerSpot` | `ShelfSpot`, `ItemSpot`, `Checkout`, `LootSpot`, `RobberSpot` | 140 × 80 × 110 | 200 |
+| `GasStation` | `Pump` | `ShelfSpot`, `ItemSpot`, `Checkout`, `SignText`, `RobberSpot` | 200 × 80 × 150 | 250 |
+| `BulkStore` | `PalletSpot`, `Checkout` | `ShelfSpot`, `ItemSpot`, `SignText`, `LootSpot`, `RobberSpot` | 420 × 120 × 320 | 600 |
+| `RoadStore` | `PalletSpot`, `Checkout` | `ShelfSpot`, `ItemSpot`, `SignText`, `LootSpot`, `RobberSpot` | 200 × 80 × 150 | 300 |
 | `CarShop` | `UpgradeDesk`, `CarLift` | `SignText`, `LootSpot` | 200 × 80 × 150 | 300 |
 | `Landmark` | | `LootSpot`, `RobberSpot` | 200 × 250 × 200 | 250 |
 | `Prop` | | | 60 × 120 × 60 | 25 |
@@ -58,6 +58,7 @@ at random.
 | `Pump` | The pump itself: gets a nozzle on a 26-stud hose, so the van must fit close by. See [Your own pump](#your-own-pump) |
 | `PalletSpot` | A pallet of boxes for sale |
 | `ItemSpot` | Single things for sale. Attribute `ItemId` or `Category` chooses what |
+| `ShelfSpot` | A board of a shelf that sells things. `StockShelves` makes these. See [Shelves that sell](#shelves-that-sell) |
 | `Checkout` | The counter where goods are paid for. Make the marker as big as your counter: its top is where goods lie, and the game puts a register on its right end. Without one, a counter appears near the front |
 | `LootSpot` | Something small and free, sometimes |
 | `CarLift` | Where the van parks to be upgraded |
@@ -68,6 +69,30 @@ at random.
 
 A model may also have the attributes `Weight` (how often it is picked), `Biomes` ("Desert, Coast"), `MinDistance`,
 `MaxDistance` and `MinSpacing`.
+
+## Shelves that sell
+
+1. Build the shelves as Models with "Shelf" in their name, such as `SnackShelf`. Boards must lie flat.
+2. Click the building, or only the shelves you want to fill.
+3. Open **View > Command Bar** and run one of these:
+
+    ```lua
+    require(game.ServerStorage.StructureTools.StockShelves)()          -- a mix
+    require(game.ServerStorage.StructureTools.StockShelves)("Snack")   -- one category
+    require(game.ServerStorage.StructureTools.StockShelves)("Soda")    -- one item
+    ```
+
+4. Every board now has a green see-through `ShelfSpot`. Copy the shelf and the copy sells too.
+5. Put the building in `ServerStorage.Structures.<Kind>`. If it was there already, replace it with the new one.
+
+Example: for a soda aisle, select two shelves and run the command with `"Soda"`. For the rest, select the others and run it
+without a name.
+
+Running it again replaces the markers. The names are in `Content.Items`. How full shelves are is `SHELF` in `Content.Store`:
+`FILL` is the share of places that have something, `STOCK` how many of a thing. What the mix has is `SHELVES`.
+
+Players carry things to the `Checkout` and pay there. A building with an empty `Pump` or `Checkout` marker gets the game's own
+pump or counter.
 
 ## Your own pump
 

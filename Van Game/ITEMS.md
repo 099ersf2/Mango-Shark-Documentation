@@ -42,7 +42,8 @@ it counts as soon as it does. Unpaid goods are refused.
 With something in your hand and somebody right in front of you, a click punches with the free hand and the thing stays where
 it is.
 
-Things with `Pocket = true` go into the inventory: 5 slots, 3 more with the Backpack pass. Boxes never fit.
+Things with `Pocket = true` go into the inventory: 5 slots, 3 more with the Backpack pass. Boxes never fit. The prompt only shows
+for something that is paid for, small enough, and has room.
 
 ## First-person arms
 
@@ -95,13 +96,13 @@ goods. Loose cargo that comes to rest in the van is fixed to it, so it never fli
 
 ## Stores
 
-A `PalletSpot` sells boxes and an `ItemSpot` sells single things. Buying takes three steps:
+A `PalletSpot` sells boxes, an `ItemSpot` sells single things, and a `ShelfSpot` is a shelf board with a few things on it. Buying takes three steps:
 
 1. Drag it off the pallet (**Pick up to buy**). A yellow tag shows its price.
 2. Put it on the **counter**. The register adds up everything on it, from everybody.
 3. Press **Pay** at the register. The register and the tags turn green and say PAID, and a receipt lists what you got.
 
-Unpaid goods can't be pocketed, stocked, sold or loaded. Taken 40 studs from the store, put in the van, or left lying for
+Nothing is bought straight off the shelf. Unpaid goods can't be pocketed, stocked, sold or loaded. Taken 40 studs from the store, put in the van, or left lying for
 60 s, they go back to their place. Stock doesn't come back when the building unloads.
 
 On the server an unpaid item has the attribute `Price`; paying swaps it for `Paid`. Ask `ItemService.IsUnpaid(item)`

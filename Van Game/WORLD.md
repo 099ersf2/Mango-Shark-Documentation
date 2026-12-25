@@ -101,7 +101,10 @@ Up to 14 cars drive on the main road around the van, 6 at night with their headl
   "NEAR MISS!", and "INSANE MISS!" under 1.6 studs. Another one within 9 seconds counts up. The driver gets a little
   Driver XP.
 
-Cars are not physical things. The server moves them as numbers along the road (`Traffic`), clients draw them
+Cars are solid for players on foot: they bump into them, can stand on them and get pushed. The van
+has its own rules, above.
+
+Cars are not moved by physics. The server moves them as numbers along the road (`Traffic`), clients draw them
 (`TrafficView`), and the driver's device works out bumps and misses (`CloseCalls`), which the server checks.
 
 **Your own cars**: `ReplicatedStorage.Assets.Traffic` has `Sedan`, `Hatchback`, `Pickup`, `BoxTruck`,
