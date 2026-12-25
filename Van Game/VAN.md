@@ -20,9 +20,14 @@ fuel. A parked van is anchored.
 Measured on the small van: 0 to 60 in 4.1 s, 85 studs/s at most, 83 studs to stop from top speed, a turning radius of 23.
 Those are from before the softer suspension.
 
+### Hills
+
+Hills slow the van down and speed it up, but with only 30% of the real pull (`HILL_PULL` in `Content.Vans`, `Handling`): Roblox gravity is so
+strong that no van would get up a mountain with all of it. A parked van doesn't roll away.
+
 ### Suspension
 
-Roads are flat, so `VanPhysics.Bump` puts small bumps under each wheel, the same on every screen. The body floats over them and
+Road surfaces are smooth, so `VanPhysics.Bump` puts small bumps under each wheel, the same on every screen. The body floats over them and
 the wheels follow the road. Bumps grow with speed and are bigger on grass, sand and dirt. The van leans in corners, dips when it
 brakes and squats when it pulls away.
 
@@ -30,7 +35,7 @@ brakes and squats when it pulls away.
 | --- | --- |
 | `REST_COMPRESSION` | More is softer |
 | `DAMPING` | Less keeps it bouncing longer |
-| `WAVE_HEIGHT`, `RIPPLE_HEIGHT` | The size of the long and short bumps. 0 is a flat road |
+| `WAVE_HEIGHT`, `RIPPLE_HEIGHT` | The size of the long and short bumps. 0 is a smooth road |
 | `LEAN`, `DIVE` | How much it leans in corners, and dips and squats |
 
 ### Sounds

@@ -6,10 +6,10 @@ The road, the cities and everything beside it, made from a seed.
 
 | | |
 | --- | --- |
-| Server | `Systems.World.WorldService` (`Planner`, `Builder`), `Traffic` |
-| Shared | `Shared.World.RoadPath`, `Cities`, `Biomes`: the same answers on server and client from the same seed |
+| Server | `Systems.World.WorldService` (`Planner`, `Builder`, `Land`), `Traffic` |
+| Shared | `Shared.World.RoadPath`, `Relief`, `Cities`, `Biomes`: the same answers on server and client from the same seed |
 | Client | `Client.World.Environment`: ground color, air, night, hills. `TrafficView`, `Client.Van.CloseCalls` |
-| Tuning | `Content.World`, `Content.Trip`, `Content.Traffic` |
+| Tuning | `Content.World`, `Content.Landscape`, `Content.Trip`, `Content.Traffic` |
 
 ## The road
 
@@ -21,6 +21,31 @@ There are 6 towns, one every 30,000 studs, counting the first and the last, each
 store and a car shop**, plus houses and shops on side streets. Houses, landmarks and props stand along the open road.
 
 Five kinds of country follow each other: Suburbs, Farmland, Desert, Mountains, Coast.
+
+## Hills, tunnels and rivers
+
+Every drive between two towns has each of the first five, if there is room, and then a few more:
+
+| Kind | |
+| --- | --- |
+| Climb | Up in 2 to 4 steps with a dip after each, to the top, then down. 60 studs high in Farmland, up to 320 in the Mountains. About two in three have a tunnel through the top |
+| Descent | A short way up, then a long way down |
+| River | A level bridge with red arches |
+| Tunnel | Through a ridge, 320 to 800 studs long |
+| HighBridge | Up, over a river on tall legs, and down |
+| Hill, Rolling | One small hill, or a few in a row |
+
+Towns, gas stations, stores, houses and selling spots always stand on level ground. Yellow signs warn of steep hills and tunnels.
+
+`Relief` decides all of it from the seed, so every server and player has the same hills. `Land` builds the slopes, bridges, tunnels, peaks and
+rivers. How many, how high and how steep is in `Content.Landscape`.
+
+**Putting something on the road?** Its height changes now:
+
+- `path:GetCFrame(distance, side)` leans with the hill: for cars. `path:Upright(distance, side)` stands straight: for signs and people.
+- `WorldService.IsLevel(from, to)`: no hill, tunnel or bridge there. `WorldService.IsClear(from, to)`: a hill is fine, a tunnel or bridge is not.
+
+A van that lands in a river is put back on the road. Players can swim and climb out.
 
 ## Beside the open road
 
@@ -35,8 +60,8 @@ All of them are at least 2,500 studs from a town. A sign beside the trip strip s
 
 ## Two lanes each way
 
-One or two times on a leg the road gets a second lane on both sides for 1,000 to 2,400 studs, away from towns, buildings and selling
-spots. Each lane starts and ends like a real one:
+One or two times on a leg the road gets a second lane on both sides for 2,200 to 5,748 studs (a mile). It stays away from towns, stations,
+stores and selling spots, and runs over hills and bridges and through tunnels, which are wider there. Houses beside it stand further back. Each lane starts and ends like a real one:
 
 1. "KEEP RIGHT EXCEPT TO PASS" where it opens. Two yellow lines in the middle, white dashes between the lanes.
 2. Yellow signs before it ends: "RIGHT LANE ENDS" 900 studs before, the picture of it 430 studs before.

@@ -2,6 +2,14 @@
 
 Every change, newest first.
 
+## 2026-12-24, hills and rivers
+
+- **Hills and mountains**, climbs with dips on the way up, and long descents ([World](WORLD.md#hills-tunnels-and-rivers)).
+- **Tunnels, rivers and bridges**, with warning signs before tunnels and steep hills.
+- **Two lanes each way for up to a mile**, also over bridges and through tunnels ([World](WORLD.md#two-lanes-each-way)).
+- **Hills slow the van** and speed it up ([The van](VAN.md#hills)).
+- **Fixed**: with an empty tank, a van that had stopped didn't move again. It does 5 mph now, also from a standstill and uphill.
+
 ## 2026-12-24, shelves that sell
 
 - **Shelves in stores sell things.** One command fills them ([Structures](STRUCTURES.md#shelves-that-sell)).
