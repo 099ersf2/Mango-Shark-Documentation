@@ -59,7 +59,23 @@ hidden in first person.
 | A weapon | Right, and the left while reloading |
 | Driving | The avatar's own hands on the wheel (`Client.Items.Arms`) |
 
-The poses are at the top of `ViewArms`; swings are in `Client.Npc.WeaponView.Moves`.
+The poses are in `Client.Items.HandPlaces`; swings are in `Client.Npc.WeaponView.Moves`.
+
+## The body follows the view
+
+Everybody else, and you in third person, sees the avatar do the same. `Client.Items.BodyAim` turns the head and chest to where the
+player looks, and bends the real arms with `IKControl` to the places the first-person arms use. Change a pose once and both
+follow.
+
+| Doing | What others see |
+| --- | --- |
+| Looking around | Head and chest turn. In a seat only the head |
+| Holding, dragging, punching, a weapon | The same hands in the same place as in first person |
+| Driving | Hands on the wheel. A weapon is put away |
+| Knocked out, in the lobby or in a cutscene | Nothing: the animation plays |
+
+Each device sends its look up to 10 times a second (`UnreliablePackets.Look`), and `Systems.Items.Looks` shares it as the player
+attribute `Look`. It is only for looks: never aim or check a hit with it.
 
 ## Boxes and their models
 

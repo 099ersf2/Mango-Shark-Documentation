@@ -76,7 +76,7 @@ Name the part, and it works. No marker, no script.
 
 | Part name | What it does |
 | --- | --- |
-| `CarDoor` | A garage door. Rolls up when the van drives at it from up to 46 studs, and stays up while the van is there |
+| `CarDoor` | A garage door. Rolls up when the van drives at it from up to 46 studs. Shuts once the whole van, trailers included, stands still inside. Opens again when somebody gets in at the wheel or the van drives off. Never shuts on a player |
 | `PlayerDoor` | Swings on its side edge, away from whoever walks up, and falls shut behind them. Attribute `HingeRight = true` moves the hinge |
 
 One part is one whole door: make it exactly as big as the opening. The game draws the slats, the rail and the handles in its color.

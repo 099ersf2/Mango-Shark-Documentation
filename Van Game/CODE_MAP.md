@@ -10,7 +10,7 @@ Every module has a header that explains it. This page says where to look.
 | `Party` | `PartyService`, `Travel` (every teleport), `ServerRole`, `Lobby` |
 | `World` | `Encounters` (what happens where on the road), `RoadEvents`, `WorldService` with `Planner` (decides where everything goes), `Builder` (makes it) and `Land` (hills, bridges, tunnels, rivers), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `WrongWay`, `Traffic`, `LooseParts`, `EmptyMarker` (the game's own pump, counter or upgrade desk at an empty marker), `ShopDoors` (garage and shop doors) |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `VanSwitches`, `MarkerPrompts` |
-| `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `PalletService`, `ItemRequests`, `VanLink` |
+| `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `PalletService`, `ItemRequests`, `VanLink`, `Looks` (where players look) |
 | `Npc` | `Hitchhikers` with `Aliens`, `CustomerService`, `RoadVisitors` (customers who come by car), `Pedestrians`, `Exits`, `Police`, `PoliceGuns`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `VanAround` (the way around the van), `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo`, `Streamer` (the $25 cutscene) |
 | `Effects` | `EffectService` |
 | `Fun` | Mystery boxes, throwing, fireworks, the radio ([Toys](TOYS.md)) |
@@ -22,7 +22,7 @@ Every module has a header that explains it. This page says where to look.
 | `Core` | `ClientSignals`, `Input`, `DayNight`, `SavedSettings`, `Pointer` (the mouse cursor), `StudioKeys` (F in Studio), `AdminConsole` |
 | `Audio` | `SoundGroups`, `Ambience`, `Landings`, `Cues` |
 | `Van` | `VanDriver` (driving), `View` (the camera), `VanClient`, `VanVisuals`, `VanAudio`, `FuelCap`, `Riding`, `VanSwitches`, `TurboView`, `Trailers`, `Movement`, `PropHits` (what stands beside the road), `PumpBlast` (gas pumps) |
-| `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van, stacking on pallets), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
+| `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van, stacking on pallets), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `HandPlaces` (where hands go), `BodyAim` (the real body follows the view), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `Babble` (voices), `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView`, `PoliceGunView`, `StreamerScene` (films the cutscene) |
 | `Fun` | What everybody sees of the toys and surprises |
 | `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage`, `SpotView` (the words, sign and party of selling spots), `ShopDoorView` (garage and shop doors) |

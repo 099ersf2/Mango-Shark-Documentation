@@ -97,6 +97,27 @@ The driver's device decides (`Client.Van.PropHits`), the server checks and takes
 **Your own props** in `ServerStorage.Structures.Prop` count as a tree. Give the model the attribute `RoadProp` with another name from
 `Content.RoadProps`, and `Toughness` (studs a second) to choose yourself what breaks it.
 
+## Sidewalks
+
+In a city the sidewalk is a solid curb, 0.75 studs high. It ramps down to the road at side streets, garage doors, gas station
+openings and selling spots. Vans can drive over it. The numbers are `ROAD.SIDEWALK_HEIGHT` and `SIDEWALK_RAMP` in `Content.World`.
+
+## Light and air
+
+`Client.World.Environment` blends three looks by the hour: `DAY`, `GOLDEN_LOOK` (low sun) and `NIGHT_LOOK`. All of it is in
+`CINEMA` in `Content.World`.
+
+| To change | Edit |
+| --- | --- |
+| How bright it is | `Exposure` of each look, and `SHADE` for the shadows |
+| How strong colors are | `Saturation` |
+| Sun rays | `Rays` |
+| Haze far away | `Air` and `Haze` |
+| Blur far away | `FOCUS`: `Far` is how strong, `Distance` + `Radius` where it starts |
+| How dark nights are | `NIGHT.AMBIENT` and `NIGHT.BRIGHTNESS` |
+
+Roblox may leave out rays and blur on low graphics settings.
+
 ## Loading
 
 The whole trip is planned at once as plain data. The road is built in chunks ahead of the van and removed behind it, in

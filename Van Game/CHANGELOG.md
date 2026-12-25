@@ -2,6 +2,15 @@
 
 Every change, newest first.
 
+## 2026-12-24, light, bodies and sidewalks
+
+- **Characters do what their player sees.** The head and arms follow the first-person view ([Items](ITEMS.md#the-body-follows-the-view)).
+- **New light**: brighter and more colorful, with sun rays, sunsets and a light haze far away ([World](WORLD.md#light-and-air)).
+- **Garage doors shut** behind a parked van, and open when somebody gets back in or drives off ([Structures](STRUCTURES.md#doors-that-open)).
+- **Sidewalks are raised** to the height of the gas station's curb, with ramps at every entrance ([World](WORLD.md#sidewalks)).
+- **Gas stations stand right at the sidewalk**, with no empty lot in front.
+- The marker over the van says **Van**.
+
 ## 2026-12-24, trailers, pallets and Tix
 
 - **The bigger vans pull real trailers** that hang on hinges and follow the cab ([The van](VAN.md#trailers)).
