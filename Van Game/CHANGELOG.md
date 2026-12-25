@@ -2,9 +2,9 @@
 
 Every change, newest first.
 
-## 2026-12-24, selling spots you can read
+## 2026-12-24, selling spots that explain themselves
 
-- **Green selling spots explain themselves from far away**: a shaft of light and "SELL HERE" on the ground, and a sign within 10 ft ([Customers](CUSTOMERS.md#where-to-park)).
+- **Green selling spots explain themselves**: "SELL HERE" on the ground, and a sign within 10 ft ([Customers](CUSTOMERS.md#where-to-park)).
 - **Parking in one is a small party**: walls of light, confetti, coins, fireworks and a cheer.
 
 ## 2026-12-24, gas pumps and roadside customers

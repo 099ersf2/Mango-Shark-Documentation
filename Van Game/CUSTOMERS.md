@@ -48,7 +48,7 @@ streets, at least two of them on the main road. The guide points at the nearest 
 
 `Client.World.SpotView` shows them to players:
 
-- **From far away**, a shaft of green light over each, and nothing else.
+- **On the ground**, "SELL HERE" in the box, whose edge glows.
 - **Within 10 ft** of the box, counted from the van's nose or from a player on foot, a sign: "Sell here", that the most customers come
   there, and what to do. In the box it says "Stop here!" until the van has stopped.
 - **When the van stops there**: walls of light, confetti, coins, fireworks, a cheer, and a sign that says to open the shop, or to fill

@@ -25,7 +25,7 @@ Every module has a header that explains it. This page says where to look.
 | `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `Babble` (voices), `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView`, `PoliceGunView` |
 | `Fun` | What everybody sees of the toys and surprises |
-| `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage`, `SpotView` (the light, sign and party of selling spots) |
+| `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage`, `SpotView` (the words, sign and party of selling spots) |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`
