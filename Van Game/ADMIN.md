@@ -26,7 +26,8 @@ only. It is the model `ServerStorage.AdminButton`.
 | `fuel <percent>` | `gas` | Sets how full the tank is |
 | `fixvan <percent>` | `repair` | Sets the van's health |
 | `van <van>` | `vantier` | Swaps the van |
-| `lambo` | `supercar` | Puts a Lambo beside you, up to 150 mph. Only this command makes one; a second one replaces the first |
+| `lambo` | `supercar` | Puts a Lambo beside you, up to 150 mph. Only this command makes one |
+| `mustang` | `gt` | Puts a blue Mustang GT beside you, up to 150 mph. Only this command makes one. You have one car at a time: a new one replaces the last |
 | `upgrade <upgrade> <level>` | `vanpart` | Sets an upgrade |
 | `town <number>` | `city` | Takes everybody and the van to a town |
 | `skip <studs>` | `drive` | Moves everybody and the van along the road |

@@ -2,6 +2,12 @@
 
 Every change, newest first.
 
+## 2026-12-25, Mustang GT
+
+- **A blue Mustang GT** comes from the admin command `mustang` and does 150 mph ([Admin commands](ADMIN.md)). Its doors open outward.
+- An admin car's doors swing up or outward: `DoorLift` and `DoorSwing` in `Content.Cars`.
+- Admin cars spawned on a hill stand on the slope.
+
 ## 2026-12-25, solid vans and no shortcuts
 
 - **The bigger vans drive as one piece.** The trailer hinges are still there but switched off ([Trailers](VAN.md#trailers)).
