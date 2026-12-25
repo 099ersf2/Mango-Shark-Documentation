@@ -28,6 +28,7 @@ only. It is the model `ServerStorage.AdminButton`.
 | `van <van>` | `vantier` | Swaps the van |
 | `lambo` | `supercar` | Puts a Lambo beside you, up to 150 mph. Only this command makes one |
 | `mustang` | `gt` | Puts a blue Mustang GT beside you, up to 150 mph. Only this command makes one. You have one car at a time: a new one replaces the last |
+| `porsche` | `911` | Puts a black Porsche 911 beside you, up to 150 mph. Only this command makes one |
 | `upgrade <upgrade> <level>` | `vanpart` | Sets an upgrade |
 | `town <number>` | `city` | Takes everybody and the van to a town |
 | `skip <studs>` | `drive` | Moves everybody and the van along the road |

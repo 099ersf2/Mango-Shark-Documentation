@@ -2,6 +2,10 @@
 
 Every change, newest first.
 
+## 2026-12-25, Porsche 911
+
+- **A black Porsche 911** comes from the admin command `porsche` and does 150 mph ([Admin commands](ADMIN.md)).
+
 ## 2026-12-25, Mustang GT
 
 - **A blue Mustang GT** comes from the admin command `mustang` and does 150 mph ([Admin commands](ADMIN.md)). Its doors open outward.
