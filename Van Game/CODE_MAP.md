@@ -8,7 +8,7 @@ Every module has a header that explains it. This page says where to look.
 | --- | --- |
 | `Trip` | `TripService` (the trip from start to end), `Wallet`, `Skills`, `Reputation`, `TripStats`, `Ending`, `Paint`, `Store`, `Notify`, `PlayerData`, `SettingsSave`, `Classes`, `ClassEffects`, `Recycling`, `Fines`, `Challenges`, `Collection`, `HardMode` |
 | `Party` | `PartyService`, `Travel` (every teleport), `ServerRole`, `Lobby` |
-| `World` | `Encounters` (what happens where on the road), `RoadEvents`, `WorldService` with `Planner` (decides where everything goes), `Builder` (makes it) and `Land` (hills, bridges, tunnels, rivers), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `WrongWay`, `Traffic`, `LooseParts`, `EmptyMarker` (the game's own pump, counter or upgrade desk at an empty marker), `ShopDoors` (garage and shop doors) |
+| `World` | `Encounters` (what happens where on the road), `RoadEvents`, `WorldService` with `Planner` (decides where everything goes), `Builder` (makes it), `Land` (hills, tunnels, canyons, rivers), `Bridges`, `Scenery` (roadside places), `Plants` and `Parts`, `Trains` (railroad crossings), `Places` (where the store, pumps and selling spots are), `SellingSpots`, `WrongWay`, `Traffic`, `LooseParts`, `EmptyMarker` (the game's own pump, counter or upgrade desk at an empty marker), `ShopDoors` (garage and shop doors) |
 | `Van` | `VanService` (use this one), `VanCore`, `VanDrive`, `VanBuilder`, `VanMove`, `Riders`, `VanFuel`, `Pumps`, `VanShop`, `VanSwitches`, `MarkerPrompts`, `Cars` (admin cars) |
 | `Items` | `ItemService`, `Inventory`, `ShelfService`, `StoreService`, `CheckoutService` (the counter), `CargoService`, `PalletService`, `ItemRequests`, `VanLink`, `Looks` (where players look) |
 | `Npc` | `Hitchhikers` with `Aliens`, `CustomerService`, `RoadVisitors` (customers who come by car), `Pedestrians`, `Exits`, `Police`, `PoliceGuns`, `ShopService`, `Homes`, `AngryCustomers`, `RobberService`, `Loot`, `Brawl`, `NpcService`, `VanAround` (the way around the van), `WeaponService`, `HealthService`, `Goods`, `Targets`, `VanInfo`, `Streamer` (the $25 cutscene) |
@@ -25,7 +25,7 @@ Every module has a header that explains it. This page says where to look.
 | `Items` | `Holding` (the floating item), `Interact`, `Mounting` (welding to the van, stacking on pallets), `Targeting`, `Aim`, `ItemViews`, `ShelfViews`, `HandView`, `ViewArms` (first-person arms), `HandPlaces` (where hands go), `BodyAim` (the real body follows the view), `Arms` (hands on the wheel), `ShelfHints`, `Pockets` |
 | `Npc` | `NpcRig`, `NpcView`, `Faces`, `OrderBoard`, `Speech`, `Babble` (voices), `WeaponController`, `WeaponView`, `CombatFeedback`, `TaserView`, `PoliceGunView`, `StreamerScene` (films the cutscene) |
 | `Fun` | What everybody sees of the toys and surprises |
-| `World` | `RoadEvents`, `Environment`, `TrafficView`, `CarEngine` (what cars sound like), `CarDamage`, `SpotView` (the words, sign and party of selling spots), `ShopDoorView` (garage and shop doors) |
+| `World` | `RoadEvents`, `Environment`, `Falling` (snow, leaves, petals), `SceneryView` (windmills, balloons, trains), `TrafficView`, `CarEngine` (what cars sound like), `CarDamage`, `SpotView` (the words, sign and party of selling spots), `ShopDoorView` (garage and shop doors) |
 | `UI` | `Kit` (parts every screen uses), `Hud`, `Menus` |
 
 ## Shared: `ReplicatedStorage.Modules.Shared`
@@ -35,7 +35,7 @@ Every module has a header that explains it. This page says where to look.
 
 ## Content: `ReplicatedStorage.Content`
 
-`Trip`, `Items`, `Store`, `Carry`, `Vans`, `World`, `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `RoadProps`, `Voices`, `Streamer`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
+`Trip`, `Items`, `Store`, `Carry`, `Vans`, `World`, `Biomes` (kinds of country), `Landscape` (hills, tunnels, bridges), `Scenery` (surfaces and roadside places), `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `RoadProps`, `Voices`, `Streamer`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
 `Paints`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
 
 ## In the place

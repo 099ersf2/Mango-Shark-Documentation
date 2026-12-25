@@ -2,6 +2,17 @@
 
 Every change, newest first.
 
+## 2026-12-25, every trip is a new road
+
+- **Every trip has its own road and its own row of countries.** Before, only details changed ([World](WORLD.md#the-road)).
+- **10 new kinds of country**: Autumn, Redwoods, Canyonlands, Swamp, Savanna, Salt Flats, Volcano, Blossom, Flower Fields and Jungle, with
+  falling snow, leaves, petals, ash, dust and fireflies ([Kinds of country](WORLD.md#kinds-of-country)).
+- **8 new kinds of land**: plateaus, terraces, coasters, twin tunnels, canyons, cliffs, lakes and viaducts. Three new tunnel looks and seven new
+  bridges ([Hills, tunnels and rivers](WORLD.md#hills-tunnels-and-rivers)).
+- **6 road surfaces**, from dirt to brick ([Road surfaces](WORLD.md#road-surfaces)).
+- **18 kinds of roadside places**, and trains at railroad crossings ([Roadside places](WORLD.md#roadside-places)).
+- `BIOMES` moved from `Content.World` to `Content.Biomes`.
+
 ## 2026-12-25, Porsche 911
 
 - **A black Porsche 911** comes from the admin command `porsche` and does 150 mph ([Admin commands](ADMIN.md)).

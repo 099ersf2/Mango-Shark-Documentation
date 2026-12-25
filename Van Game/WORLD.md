@@ -6,39 +6,64 @@ The road, the cities and everything beside it, made from a seed.
 
 | | |
 | --- | --- |
-| Server | `Systems.World.WorldService` (`Planner`, `Builder`, `Land`), `Traffic` |
+| Server | `Systems.World.WorldService` (`Planner`, `Builder`, `Land`, `Bridges`, `Scenery`, `Plants`, `Parts`), `Trains`, `Traffic` |
 | Shared | `Shared.World.RoadPath`, `Relief`, `Cities`, `Biomes`: the same answers on server and client from the same seed |
-| Client | `Client.World.Environment`: ground color, air, night, hills. `TrafficView`, `Client.Van.CloseCalls` |
-| Tuning | `Content.World`, `Content.Landscape`, `Content.Trip`, `Content.Traffic` |
+| Client | `Client.World.Environment`: ground color, air, night, hills. `Falling`: snow, leaves, petals. `SceneryView`: windmills, balloons, trains. `TrafficView`, `Client.Van.CloseCalls` |
+| Tuning | `Content.World`, `Content.Biomes`, `Content.Landscape`, `Content.Scenery`, `Content.Trip`, `Content.Traffic` |
 
 ## The road
 
 The road is 150,000 studs long but folded into a wide spiral, so nothing is further than about 12,000 studs from the
-middle. Physics and cameras stay steady that way. No bend is tighter than a 1,000-stud radius, and two stretches of road
-are never closer than about 1,800 studs, so there are no shortcuts.
+middle. Physics and cameras stay steady that way. No bend is tighter than about a 460-stud radius, and two stretches of road
+are never closer than about 1,700 studs, so there are no shortcuts.
+
+**Every trip has its own road.** It changes style as it goes: Flowing, Straight, Winding or Sweeping (`PATH.STYLES` in `Content.World`),
+and half of all trips turn the other way around. For the same road twice while testing, set the attribute `TripSeed` on `workspace` in Edit, and
+clear it afterwards.
 
 There are 6 towns, one every 30,000 studs, counting the first and the last, each on a dead straight stretch. **Every city has a gas station, a bulk
 store and a car shop**, plus houses and shops on side streets. Houses, landmarks and props stand along the open road.
 
-Five kinds of country follow each other: Suburbs, Farmland, Desert, Mountains, Coast.
+## Kinds of country
+
+There are 15, and every trip draws its own row of them, each 11,000 to 23,000 studs long. Neighbors fit each other in warmth (`Heat`), so
+snow never touches desert.
+
+| | |
+| --- | --- |
+| The first five | Suburbs, Farmland, Desert, Mountains, Coast |
+| Newer | Autumn, Redwoods, Canyonlands, Swamp, Savanna, SaltFlats, Volcano, Blossom, FlowerFields, Jungle |
+
+Each has its own ground, plants, hills, air, light, town names, road surfaces and roadside places. Some have something in the air (`Falling`):
+snow, leaves, petals, ash, dust, or fireflies at night. It never falls inside the van, and stops in tunnels.
+
+**Adding one:** copy an entry in `Content.Biomes`, give it a new `Id` and change the values. Nothing else needs to know about it.
 
 ## Hills, tunnels and rivers
 
-Every drive between two towns has each of the first five, if there is room, and then a few more:
+Every drive between two towns has 6 to 9 of these, drawn by chance. What fits the country comes more often:
 
 | Kind | |
 | --- | --- |
 | Climb | Up in 2 to 4 steps with a dip after each, to the top, then down. 60 studs high in Farmland, up to 320 in the Mountains. About two in three have a tunnel through the top |
 | Descent | A short way up, then a long way down |
-| River | A level bridge with red arches |
-| Tunnel | Through a ridge, 320 to 800 studs long |
-| HighBridge | Up, over a river on tall legs, and down |
+| Plateau | Up, along the top, and down |
+| Terraces | Up in flat steps, and down |
+| Coaster | Hump after hump |
+| River | A level bridge: red arches, a covered bridge, a steel truss or old stone |
+| Lake | A long bridge over wide water: suspension, cable-stayed or a low causeway |
+| Tunnel | Through a ridge, 320 to 800 studs long: concrete, a cave, neon, or a gallery that is open on one side |
+| TwinTunnels | Two in a row |
+| Canyon | Rock walls on both sides, half of them with a natural arch over the road |
+| Cliff | A rock wall on one side |
+| HighBridge, Viaduct | Up, over a river or a valley on tall legs, and down |
 | Hill, Rolling | One small hill, or a few in a row |
 
 Towns, gas stations, stores, houses and selling spots always stand on level ground. Yellow signs warn of steep hills and tunnels.
+High stretches have guard rails.
 
-`Relief` decides all of it from the seed, so every server and player has the same hills. `Land` builds the slopes, bridges, tunnels, peaks and
-rivers. How many, how high and how steep is in `Content.Landscape`.
+`Relief` decides all of it from the seed, so every server and player has the same hills. `Land` builds the slopes, tunnels, canyons, peaks and
+rivers, `Bridges` the bridges. How many, how high and how steep is in `Content.Landscape`.
 
 **Putting something on the road?** Its height changes now:
 
@@ -46,6 +71,29 @@ rivers. How many, how high and how steep is in `Content.Landscape`.
 - `WorldService.IsLevel(from, to)`: no hill, tunnel or bridge there. `WorldService.IsClear(from, to)`: a hill is fine, a tunnel or bridge is not.
 
 A van that lands in a river is put back on the road. Players can swim and climb out.
+
+## Road surfaces
+
+Stretches of the open road are dirt with ruts, old cracked asphalt, concrete slabs, planks, brick or red rock. A sign warns where one begins.
+They only look different: the van drives the same on all of them. Which country has which is `Surfaces` in `Content.Biomes`; the looks are
+`SURFACES` in `Content.Scenery`.
+
+## Roadside places
+
+About 80 on a trip, in 18 kinds. `Scenes` in `Content.Biomes` says which country has which.
+
+| | |
+| --- | --- |
+| Over the road | Tree tunnels, overpasses, cable cars |
+| Across the road | Crossroads with a blinking light, railroad crossings |
+| Beside it | Power lines, billboards, orchards, flower fields, solar farms, wind farms, radio towers, picnic stops, rock buttes, ice with snowmen, lava, geysers |
+| In the sky | Hot-air balloons |
+
+**The train:** when the van or an admin car comes near a railroad crossing, the lights flash, the horn sounds and a train passes. It is always
+gone before the van gets there, and other cars wait for it.
+
+**Adding a kind:** an entry in `KINDS` of `Content.Scenery` (how long, how far from the road, how far apart), a function with the same name in `DRAW` of
+`WorldService.Scenery`, and the name in the `Scenes` of a country. For things that move, use the tags `WorldSpin`, `WorldFloat`, `WorldBlink` and `WorldGeyser`.
 
 ## Beside the open road
 

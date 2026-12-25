@@ -67,7 +67,7 @@ at random.
 | `GiftDesk` | Where the ending is chosen |
 | `SignText` | The city's or the store's name is written on its front |
 
-A model may also have the attributes `Weight` (how often it is picked), `Biomes` ("Desert, Coast"), `MinDistance`,
+A model may also have the attributes `Weight` (how often it is picked), `Biomes` ("Desert, Coast"; [all 15](WORLD.md#kinds-of-country)), `MinDistance`,
 `MaxDistance` and `MinSpacing`.
 
 ## Doors that open
