@@ -70,6 +70,13 @@ them, and takes a selfie. Then they notice they weren't recording, and do it aga
 The shots, lines, amounts and the look are in `Content.Streamer`. `Systems.Npc.Streamer` runs it, `Client.Npc.StreamerScene` films it, and
 the gui is `StarterGui.Scene`. To see it: `cash -300` in a city, and wait 15 seconds ([Admin commands](ADMIN.md)).
 
+## No shortcuts
+
+The road winds past itself, about 1,900 studs apart, so driving straight across the country would skip a big part of the trip.
+A van that gets 700 studs from its own stretch of road (850 beside a town) is put back where it left it, standing still. The sign
+that points back to the road comes well before that. Numbers: `WRONG_WAY.PUT_BACK` and `PUT_BACK_CITY` in `Content.World`; keep
+both under 900. It only counts for the van, not for people on foot or the admins' Lambo.
+
 ## The wrong way
 
 Drive back down the road for about 3 seconds or 150 studs and everybody in the van sees **WRONG WAY** with the name of the

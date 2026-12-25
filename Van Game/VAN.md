@@ -104,6 +104,10 @@ They are the `Labels` folder in each test van.
 
 ## Trailers
 
+**The hinges are switched off.** The Big Van and the Road Train each drive as one solid piece, held up by their front wheels and
+the last trailer's. They steer like a long truck: the Road Train needs about 105 studs to turn around, the Big Van about 50.
+To bring the hinges back, set `Trailer.HINGED = true` in `Content.Vans`. The rest of this section is how that works.
+
 The Big Van pulls one trailer, the Road Train two. Each hangs on a hinge and moves by itself: it cuts corners, swings out when
 the cab whips around, and climbs a hill after the cab. Backing up folds it slowly, up to a limit.
 

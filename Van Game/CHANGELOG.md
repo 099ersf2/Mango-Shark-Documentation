@@ -2,6 +2,12 @@
 
 Every change, newest first.
 
+## 2026-12-25, solid vans and no shortcuts
+
+- **The bigger vans drive as one piece.** The trailer hinges are still there but switched off ([Trailers](VAN.md#trailers)).
+- **No shortcuts across the country**: a van too far from its road is put back where it left it ([The trip](TRIP.md#no-shortcuts)).
+- A van that is put back or towed stands still, instead of rolling on with the speed it had.
+
 ## 2026-12-24, Lambo, cab doors and a phone button
 
 - **The Lambo** comes from the admin command `lambo` and does 150 mph ([Admin commands](ADMIN.md)). It has the luxury car's sounds.
