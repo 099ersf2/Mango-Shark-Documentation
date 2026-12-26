@@ -47,7 +47,7 @@ The numbers per country are in `Content.Landforms`.
 
 The road, towns and buildings stand on parts, as before. Terrain meets their edges.
 
-- **Where is the ground?** `Land.HeightAt(plan, distance, side)`. Never assume it is as high as the road.
+- **Where is the ground?** `Land.HeightAt(plan, distance, side, x, z)`. Never assume it is as high as the road.
 - **Something that needs level ground** adds an entry to `plan.Flats` while planning. The land eases into it.
 
 ### Trees, rocks and grass
