@@ -68,8 +68,13 @@ The HUD names the spot while the van stands or rolls slowly.
 | **Selling spot** | 3 s | 8 | Parked in a green box |
 | Great | 7 s | 6 | In front of a house or the bulk store |
 | Good | 12 s | 5 | On a city street with shops close by |
-| Quiet | 22 s | 3 | The edge of a city |
-| Bad | 45 s | 2 | The open road |
+| Sketchy | 8 s | 5 | At a gas station, off the road. See [Sketchy customers](#sketchy-customers) |
+| Side of the road | 17 s | 4 | Pulled over beside the main road |
+| Quiet | 24 s | 3 | Far from the road and from any building |
+| Bad | 45 s | 2 | **On** the asphalt of the main road, wherever that is |
+
+A green box beats everything. After that the asphalt is always Bad, a gas station is always Sketchy, and beside the road is never worse than
+"Side of the road". `ShopService.GetSpot` decides, `Content.Shop` has the numbers.
 
 Every wait is up to 25% shorter or longer, 25% quicker for each extra player, and changes with your
 [reputation](#reputation).
@@ -238,6 +243,24 @@ A few townspeople have a title in front of their name. In `Looks` of `Content.Cu
 `Looks` says which kind they are after.
 
 New looks go at the end of the list, because hitchhikers name them by number.
+
+## Sketchy customers
+
+Three in four customers at a gas station are odd ones (`SKETCHY_SHARE`). They come nowhere else.
+
+| Who | What they do |
+| --- | --- |
+| Tinfoil, Bathrobe, Mister | Strange but harmless. Two of them tip well |
+| Mad, Shady | Violent. They may start a fight 3 to 7 seconds after their order, and always do when they wait too long. Serve them fast |
+| Zombie | Slow, arms out in front. Sometimes violent |
+| Skeleton | Tips 2.5 times as much. Rarely violent |
+
+One who snaps goes for the nearest player, hits, and runs off with goods or cash, like an angry customer. Hitting back costs no reputation.
+Zombies and skeletons can be hit at any time without police or a bad name.
+
+In `Looks` of `Content.Customers`: `Sketchy` (how often), `Violent` (0 to 1), `Undead`, `Lines`, `Skin`, `Walk`, `Pace`. The rules of a
+fight are in `Snap`. The bones and rags are garments in `ReplicatedStorage.Assets.Clothes` (`Bones`, `ZombieRags`) and can be edited there.
+To see one, set the workspace attribute `ForceSketchy` to the number of a look in Studio.
 
 ## Limits
 

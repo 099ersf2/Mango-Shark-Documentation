@@ -174,8 +174,10 @@ Stop pouring early and the rest stays in the can. A can that isn't full can't go
 
 ## Spray paint
 
-Cans are found or bought in stores. Hold Grab and point at a panel of the van: it takes that color. Ten colors are sold, three per store.
-Paint is no longer bought in a menu; owners of the Paint Pack find its three special cans in the van. Numbers: `Spray` in `Content.Paints`.
+Cans are found or bought in stores. Hold one, point at the van and click: the **whole vehicle** takes that color at once, and the can is used up.
+Ten colors are sold, three per store. The color stays for the trip, on a bigger van too. No free cans lie in the van; owners of the Paint Pack
+get its three special cans in their pockets. Numbers: `Spray` in `Content.Paints`. Parts of a van model that take the color have the
+attribute `Paint`; a union also needs `UsePartColor` on.
 
 ## Welding things to the outside
 
@@ -236,7 +238,7 @@ the windscreen, on every device.
 2. Get out while the van still rolls: you stand beside it at once, and it parks within a second of stopping.
 3. Stand in the back while somebody drives, and walk into every wall and the open doors. You stay inside.
 4. `van Large` in the [admin bar](ADMIN.md), then drive around a bend: both trailers follow, and what is on the pallets stays there.
-5. Let the tank run dry: the Out of gas menu opens and a tow leaves you inside the next city.
+5. Let the tank run dry: the Out of gas menu opens. Paying $150 puts 20% in the tank and the van stays where it is.
 
 ## Limits
 

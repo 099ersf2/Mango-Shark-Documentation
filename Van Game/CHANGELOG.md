@@ -2,10 +2,21 @@
 
 Every change, newest first.
 
+## 2026-12-26, sketchy gas stations
+
+- **Out of gas**: $150 brings 20% of a tank to the van where it stands. It no longer takes the party to the next town ([The trip](TRIP.md)).
+- **Selling spots**: on the road is the bad spot, the side of the road is better, and gas stations are Sketchy ([Where to park](CUSTOMERS.md#where-to-park)).
+- **Sketchy customers**: weird ones, violent ones, a zombie and a skeleton ([Sketchy customers](CUSTOMERS.md#sketchy-customers)).
+- **Spray cans** paint the whole vehicle at once and are used up. No free cans in the van.
+- **Healing** only with a bandage. Health no longer comes back by itself.
+- No items on the Ferris wheel.
+
 ## 2026-12-25, explosions, spray paint and a better driving view
 
 - **Driving in first person**: a clear view over the dash, a small screen with speed, gear and gas, and hands on the wheel in every car.
   Nothing can be held while driving, and event signs are small.
+- While driving, an event that is going on shows its name in a small tag at the top, left of the distance sign. The police and robbers
+  use the same place.
 - **Gas pumps, gas cans and substations explode**, and power lines burn ([Blowing things up](WORLD.md#blowing-things-up)).
 - **Five gas cans, two bigger tanks and four sets of wheels** ([Van](VAN.md#gas-cans)). Tires and spare parts are sold only in car shops, on the shelves.
 - **Spray paint** replaces the Paint page ([Spray paint](VAN.md#spray-paint)).

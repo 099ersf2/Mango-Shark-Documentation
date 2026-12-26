@@ -36,7 +36,7 @@ walls before it hurts anybody. Teammates can't be hurt.
 ## Knocked out
 
 Nobody dies. At zero health you are out for 8 s and wake up beside the van. A teammate can hold `E` for 3 s to help you up
-sooner, for free. Health comes back by itself after 6 s without a hit; a bandage gives 50.
+sooner, for free. Health does not come back by itself: a bandage gives 50.
 
 ## Limits
 

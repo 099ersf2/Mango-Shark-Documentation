@@ -287,5 +287,6 @@ An explosion sets off other pumps, cans and transformers near it.
 ## The Ferris wheel
 
 The Ferris wheel beside the road can be ridden: `E` on the platform puts you into the next gondola at the bottom, once around takes 48 seconds,
-and you get out at the bottom. Two people fit in each. The model is `ReplicatedStorage.Assets.Landmarks.FerrisWheel`, the numbers are in
+and you get out at the bottom. Two people fit in each. Items can't be used on the ride: its seats have the attribute `NoItems`
+(`Shared.Items.BusySeat`), which works on any seat. The model is `ReplicatedStorage.Assets.Landmarks.FerrisWheel`, the numbers are in
 `Content.Ferris`.

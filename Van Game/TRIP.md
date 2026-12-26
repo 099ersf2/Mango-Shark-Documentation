@@ -51,7 +51,8 @@ Under 20% the dashboard warns and beeps. **With an empty tank the van still craw
 **Out of fuel on the open road** sets `TripState.Stranded`. The party can:
 
 - pour in a gas can;
-- pay for a **tow** to the next city: 35% of the party's cash (`TowPrice`), at least $150. A party with less than that is towed **back to the last city** for free, and meets [the kind stranger](#the-kind-stranger);
+- **buy some gas** for $150 (`FUEL_HELP_PRICE`): 20% of the tank (`FUEL_HELP_FRACTION`), brought to where the van stands. The van never moves ahead, so running dry on purpose skips nothing. It may not reach the next pump;
+- take a **free tow back to the last city**, for a party with less than $150. It leaves 5% in the tank, and they meet [the kind stranger](#the-kind-stranger);
 - use a **Roadside Rescue** (Robux): a full tank and a repair on the spot. See [Store](STORE.md).
 
 **Broke in a city** for 15 seconds, with nothing on the shelves and no paid boxes: the kind stranger comes, at most once every 5 minutes. The money buys goods to sell, not a full tank.

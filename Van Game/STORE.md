@@ -14,7 +14,7 @@ All four are made and on sale. To change a price, name or icon, edit the item on
 | --- | --- | --- | --- | --- |
 | `Rescue` | Product | 3751180251 | 29 | A full tank and a repair where the van stands. Only offered when stranded |
 | `Backpack` | Pass | 2132998484 | 95 | Three more inventory slots |
-| `PaintPack` | Pass | 2128718039 | 129 | Three special spray cans in the van on every trip |
+| `PaintPack` | Pass | 2128718039 | 129 | Three special spray cans in the owner's pockets on every trip |
 | `StarterPack` | Pass | 2132888704 | 149 | A bat, two bandages and a gas can at the start of every trip |
 
 ## Rules

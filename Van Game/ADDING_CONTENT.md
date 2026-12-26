@@ -23,7 +23,7 @@ duplicate a finished one and [change it](ITEMS.md#edit-an-item-or-its-box). The 
 
 | To change… | Edit |
 | --- | --- |
-| Trip length, tank, tow price, starting cash, day length | `Content.Trip` |
+| Trip length, tank, price of gas when stranded, starting cash, day length | `Content.Trip` |
 | Van speed, handling, upgrades and their prices | `Content.Vans` |
 | Tips, patience, how many people come | `Content.Customers` |
 | Raids | `Content.Robbers` |
