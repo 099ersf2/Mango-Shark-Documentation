@@ -72,13 +72,15 @@ checks that it happened. Nobody is ever held in the cab, where there is no room 
 
 `V` switches between first and third person. The look options are attributes that `Client.UI.Kit.Settings` writes.
 
-Whoever drives has both hands on the wheel (`Client.Items.Arms`), and the dash has dials for gas and speed.
+Whoever drives has both hands on the wheel (`Client.Items.Arms`) and can't hold anything: what was in the hands is put down in the van.
+In first person the eye sits high enough to see the road over the dash, and a small screen there shows speed, gear and gas
+(`View` in `Content.Vans`, `Client.Van.DriveFeel`).
 
 ## What's in it
 
 | Thing | What it does |
 | --- | --- |
-| Freezer | Four cold places, up to 24 small items each. Hold `E` for a second to open or close it; it also opens by itself when you use a place |
+| Freezer | Four cold places, up to 24 small items each. Only frozen goods go in. Hold `E` for half a second to open or close it; it also opens by itself when you use a place |
 | Curtain, lamp | Open and close, on and off, for everybody. From the passenger seat, `X` moves the curtain |
 | Glove box | The passenger opens it with `B`. Something small is in it at the start and again in every city |
 | Trophies | A cup appears after towns 1, 3 and 4 |
@@ -131,13 +133,13 @@ and so on: its bottom is the top of the wood.
 
 ## Fuel, damage and doors
 
-- [The fuel promise](TRIP.md#the-fuel-promise) covers the tank. A full one costs $120.
-  A gas can is 20% of a tank.
+- [The fuel promise](TRIP.md#the-fuel-promise) covers the tank. The first tank holds 50 litres and costs $120 to fill.
+  [Gas cans](#gas-cans) come in five sizes.
 - A crash costs health. Under half health the van gets slower, but it never stops for good. Spare Parts fix 35%; a car
   shop fixes everything for up to $80.
 - A flipped van can be turned over by hand, and turns itself after a while. **Unstick** in the menu puts it back on the
   road.
-- The back doors take a one second hold to open or close (`Doors.HOLD_SECONDS`).
+- The back doors take a half second hold to open or close (`Doors.HOLD_SECONDS`).
 - **The back doors shut by themselves** when the van drives off. Open them on the move and they shut again after 5 seconds.
 - Closed back doors slow robbers. Customers come when the [shop is open](CUSTOMERS.md#opening-the-shop).
 
@@ -158,6 +160,23 @@ paid for, and never on a full tank. One person fills at a time.
 | The nozzle's look | A Model named `GasNozzle` in `ReplicatedStorage.Assets.Items`, its spout along +Z |
 | The pump | [Your own pump](STRUCTURES.md#your-own-pump) |
 
+## Gas cans
+
+| Can | Litres | Price in the first town |
+| --- | --- | --- |
+| Tiny | 5 | $13 |
+| Small | 10 | $25 |
+| Medium | 15 | $37 |
+| Large | 20 | $49 |
+| Huge | 25 | $60 |
+
+Stop pouring early and the rest stays in the can. A can that isn't full can't go on a shelf. Cans [can explode](WORLD.md#blowing-things-up).
+
+## Spray paint
+
+Cans are found or bought in stores. Hold Grab and point at a panel of the van: it takes that color. Ten colors are sold, three per store.
+Paint is no longer bought in a menu; owners of the Paint Pack find its three special cans in the van. Numbers: `Spray` in `Content.Paints`.
+
 ## Welding things to the outside
 
 Hold a crate or anything else you paid for, stand outside, and point at a side or the roof. A green box shows where it will sit;
@@ -173,7 +192,8 @@ Limits are in `Content.Vans`, `Mount`. `Shared.Van.VanMount` finds the place, `C
 
 ## Upgrades
 
-Sold at the `UpgradeDesk` with the van on the lift.
+Sold at the `UpgradeDesk` with the van on the lift. The menu has two tabs, Upgrades and Wheels. Tires, spare parts, gas cans and spray
+paint are not in it: they stand on the [car shop's shelves](STRUCTURES.md#markers) and are paid for at its counter.
 
 | Upgrade | Price | From town | Gives |
 | --- | --- | --- | --- |
@@ -183,11 +203,24 @@ Sold at the `UpgradeDesk` with the van on the lift.
 | Extra Shelves | $400 | 1 | A second shelf, on the right side |
 | Tuned Engine | $700 | 2 | 100 studs/s |
 | Turbo Engines | $900 | 2 | Three rockets and a red button |
+| 80 L Tank | $350 | 1 | Fewer stops |
+| 120 L Tank | $950 | 2 | Skip a gas station. Filling it costs more too |
 | Big Van | $2,200 | 3 | 16 shelf places (8 before), 8 more with Extra Shelves, and a third seat |
 | Big Engine | $2,000 | 3 | 115 studs/s |
 | Road Train | $3,800 | 4 | A second trailer with [pallets](#pallets) |
 
 The Big Van is the tier `Medium` in `Content.Vans`, the Road Train is `Large`. `Hidden` on a tier takes it out of the shop.
+
+### Wheels
+
+| Set | Price | From town | Does |
+| --- | --- | --- | --- |
+| All-Terrain | $260 | 1 | Smoother off the road |
+| Chrome Spinners | $300 | 1 | Only looks |
+| Racing Slicks | $420 | 1 | More grip and pull, worse on dirt |
+| Monster Wheels | $900 | 2 | Much smoother off the road, and hitting roadside things costs 60% less health |
+
+Sets you own go back on for free. The models are in `ReplicatedStorage.Assets.Wheels`, the numbers in `Wheels` of `Content.Vans`.
 
 An upgrade rebuilds the van in place. Stock, loose boxes and seated people stay.
 

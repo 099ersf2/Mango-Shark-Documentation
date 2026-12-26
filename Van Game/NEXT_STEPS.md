@@ -2,6 +2,8 @@
 
 ## For the owner
 
+- [ ] Play through the newest features, which are built but not yet tried in a running game: explosions, burning power lines, the Ferris wheel
+      ride, spray paint, the new wheels and tanks, and the freezer's rule. Then with a friend and on a phone.
 - [ ] Make two badges and put their ids in `Content.Endings` ([The trip](TRIP.md#two-endings)).
 - [ ] Look over the class prices in Tix ([Classes](CLASSES.md)).
 - [ ] A scene for the FBI ending: only the text, the receipt and the badge differ now.

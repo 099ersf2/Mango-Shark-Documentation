@@ -2,6 +2,20 @@
 
 Every change, newest first.
 
+## 2026-12-25, explosions, spray paint and a better driving view
+
+- **Driving in first person**: a clear view over the dash, a small screen with speed, gear and gas, and hands on the wheel in every car.
+  Nothing can be held while driving, and event signs are small.
+- **Gas pumps, gas cans and substations explode**, and power lines burn ([Blowing things up](WORLD.md#blowing-things-up)).
+- **Five gas cans, two bigger tanks and four sets of wheels** ([Van](VAN.md#gas-cans)). Tires and spare parts are sold only in car shops, on the shelves.
+- **Spray paint** replaces the Paint page ([Spray paint](VAN.md#spray-paint)).
+- **Exploring is a small game** with tools, sounds and flying boards. The bunker can be entered ([Exploring](EXPLORING.md#working-on-something)).
+- **The Ferris wheel can be ridden** ([The Ferris wheel](WORLD.md#the-ferris-wheel)).
+- **The menu** is a row of even squares on a darkened screen. Class and Recycle are hidden during a trip unless they matter.
+- The van's back doors and freezer open in half a second. Only frozen goods go in the freezer.
+- The first country is always green. The land can be driven on everywhere, a stuck van gets free, and nobody stays under the map.
+- No grass grows through the floors of buildings.
+
 ## 2026-12-25, land, caves and treasure
 
 - **The land is real terrain now**: hills, valleys, cliffs and shores instead of flat ground, with new trees, rocks, grass and flowers ([The land](WORLD.md#the-land)).

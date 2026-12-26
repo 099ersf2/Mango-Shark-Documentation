@@ -36,7 +36,7 @@ Every module has a header that explains it. This page says where to look.
 ## Content: `ReplicatedStorage.Content`
 
 `Trip`, `Items`, `Store`, `Carry`, `Vans`, `World`, `Biomes` (kinds of country), `Landscape` (hills, tunnels, bridges), `Scenery` (surfaces and roadside places), `Shop`, `Reputation`, `Customers`, `Pedestrians`, `Police`, `Traffic`, `RoadProps`, `Voices`, `Streamer`, `Robbers`, `Faces`, `Weapons`, `Skills`, `Gifts`,
-`Paints`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
+`Paints`, `Blasts` (explosions), `Ferris`, `Products`, `Progress` (saved fields), `Style`, `Icons`, `Effects.Registry`.
 
 ## In the place
 
@@ -49,6 +49,7 @@ Every module has a header that explains it. This page says where to look.
 | `ReplicatedStorage.Assets.Boxes`, `OpenBoxes` | The three plain closed boxes, and the open ones the team makes |
 | `ServerStorage.Cars` | Admin cars. Their numbers are in `Content.Cars` |
 | `ServerStorage.AdminButton` | The button that opens the command bar on a phone |
+| `ReplicatedStorage.Assets.Wheels`, `Tools`, `Landmarks` | Wheel sets, exploring tools, the Ferris wheel |
 | `ReplicatedStorage.Assets.Traffic` | The cars |
 | `ReplicatedStorage.Assets.Heads` | Dynamic heads for customers and robbers |
 | `ReplicatedStorage.Assets.Shop` | The placeholder counter, the register and the upgrade desk |

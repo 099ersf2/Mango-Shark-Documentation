@@ -270,3 +270,22 @@ puts something there while it loads must give it the attribute `KeepInGame`.
 
 - `TripState.NextCityDistance` is the distance to the next city's **limits**, not its center.
 - Cutting across country to another part of the spiral finds no road there.
+
+## Blowing things up
+
+`Systems.World.Breakables` runs every explosion; the numbers are in `Content.Blasts`.
+
+| Thing | How |
+| --- | --- |
+| Gas pump | Three punches, two hits with a bat, one shot, or the van at more than 10 mph. The police are called. A new pump comes after a minute |
+| Gas can | One shot. A bat has a 30% chance for each hit, a punch 7% |
+| Transformer at a substation | Hit it, shoot it twice or ram it. The other one follows, then the breakers, and the lights go out along the lines. Loot flies out |
+| Power line | A shot sets the wire, or the top of its pole, on fire. The wire snaps and falls. Standing under it hurts |
+
+An explosion sets off other pumps, cans and transformers near it.
+
+## The Ferris wheel
+
+The Ferris wheel beside the road can be ridden: `E` on the platform puts you into the next gondola at the bottom, once around takes 48 seconds,
+and you get out at the bottom. Two people fit in each. The model is `ReplicatedStorage.Assets.Landmarks.FerrisWheel`, the numbers are in
+`Content.Ferris`.

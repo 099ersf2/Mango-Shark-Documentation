@@ -52,8 +52,9 @@ kind is small and sits just above the speedometer: two at a time, and one while 
 
 ### The menu
 
-The Menu button opens a grid of squares: Party, Daily, Book, Paint, Skills, Class, Recycle, Store and Settings. A square opens its window, and
-the arrow returns to the grid. `Glovebox.Open("Paint")` goes straight to one.
+The Menu button opens a grid of squares: Party, Daily, Book, Horn, Skills, Class, Recycle, Store and Settings, in the middle of a darkened screen.
+During a trip Class is hidden, and Recycle shows only when somebody in the party is a Recycler. A square opens its window, and
+the arrow returns to the grid. `Glovebox.Open("Horn")` goes straight to one.
 
 ### Voices
 
@@ -71,7 +72,7 @@ model.
 
 ## The van in menus
 
-The car shop and the Paint page show the van itself, not a drawing. `ServerHelpers.VanDisplays` copies every van model, without
+The car shop shows the van itself, not a drawing. `ServerHelpers.VanDisplays` copies every van model, without
 scripts and physics, to `ReplicatedStorage.Assets.VanDisplays` when the server starts. Change a van model and the menus follow.
 
 ```lua
