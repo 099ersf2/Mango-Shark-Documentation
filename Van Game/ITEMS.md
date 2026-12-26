@@ -148,6 +148,8 @@ Nothing is bought straight off the shelf. Unpaid goods can't be pocketed, stocke
 On the server an unpaid item has the attribute `Price`; paying swaps it for `Paid`. Ask `ItemService.IsUnpaid(item)`
 before a new system uses an item.
 
+Treasure is only found, never sold in a store: see [Exploring and treasure](EXPLORING.md).
+
 ## Limits
 
 - Goods picked in the hotbar go on a shelf that has room when you click it. Put them away first to take something off.

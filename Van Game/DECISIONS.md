@@ -2,7 +2,7 @@
 
 | Decision | Why |
 | --- | --- |
-| **The road is folded into a spiral** | 150,000 studs in a line puts the van where physics and cameras start to shake. Folded, nothing is further than about 12,000 |
+| **The road is folded into a spiral** | 115,000 studs in a line puts the van where physics and cameras start to shake. Folded, nothing is further than about 12,000 |
 | **The driver's device runs the van** | Driving answers at once. The server checks it instead of simulating it |
 | **One force and one torque, not wheels on constraints** | Steady at 115 studs/s, and the same on every device |
 | **People standing are fixed to the van while it moves** | Characters slide and fall in fast vehicles. Being held still beats being thrown out |

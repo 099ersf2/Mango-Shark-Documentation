@@ -234,6 +234,9 @@ A few townspeople have a title in front of their name. In `Looks` of `Content.Cu
 - `Tips`: times the normal tip. The cowboy tips 2.2 times as much, the critic only 0.6.
 - `Fame`: extra reputation for a finished order. The critic brings 6, the star 4.
 
+**Collectors** come only while there is [treasure](EXPLORING.md) on the shelves. They want that one thing and pay 1.5 times its price. `Collector` in
+`Looks` says which kind they are after.
+
 New looks go at the end of the list, because hitchhikers name them by number.
 
 ## Limits

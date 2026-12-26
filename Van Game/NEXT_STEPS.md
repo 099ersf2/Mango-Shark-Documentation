@@ -40,7 +40,7 @@
 - [ ] Whether the open road has too much or too little going on (`SPACING` in `Content.Encounters`).
 - [ ] Challenges, collection and hard trips after leaving and coming back, in a live game.
 - [ ] How dragging feels by hand, on a mouse, a gamepad and a phone. It was tested with scripted input.
-- [ ] Six towns 30,000 studs apart: money and pace over a whole trip, and whether a leg is too long.
+- [ ] Six towns 23,000 studs apart: money and pace over a whole trip, and whether a leg is too long.
 - [ ] Buying at a trading post and at a roadside gas station.
 - [ ] Prompts in the back while somebody else really drives.
 - [ ] The Grab button pressing prompts, Weld and Curtain, on a phone.

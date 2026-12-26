@@ -1,7 +1,7 @@
 # Van Game
 
 A co-op road trip for one to four friends. Fill a van with goods, sell them from town to town, keep robbers off the
-shelves, and drive 150,000 studs (about 26 miles) to the last city, where everyone picks a gift for somebody.
+shelves, and drive 115,000 studs (about 20 miles) to the last city, where everyone picks a gift for somebody.
 
 !!! note "Status"
 

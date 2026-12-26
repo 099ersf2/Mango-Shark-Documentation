@@ -6,14 +6,14 @@ The road, the cities and everything beside it, made from a seed.
 
 | | |
 | --- | --- |
-| Server | `Systems.World.WorldService` (`Planner`, `Builder`, `Land`, `Bridges`, `Scenery`, `Plants`, `Parts`), `Trains`, `Traffic` |
+| Server | `Systems.World.WorldService` (`Planner`, `Builder`, `Landform`, `LandLoader`, `Land`, `Bridges`, `Nature`, `Caves`, `Scenery`, `Sites`, `PowerGrid`, `Plants`, `Parts`), `Trains`, `Traffic` |
 | Shared | `Shared.World.RoadPath`, `Relief`, `Cities`, `Biomes`: the same answers on server and client from the same seed |
-| Client | `Client.World.Environment`: ground color, air, night, hills. `Falling`: snow, leaves, petals. `SceneryView`: windmills, balloons, trains. `TrafficView`, `Client.Van.CloseCalls` |
-| Tuning | `Content.World`, `Content.Biomes`, `Content.Landscape`, `Content.Scenery`, `Content.Trip`, `Content.Traffic` |
+| Client | `Client.World.Environment`: air, night, cave light, far hills. `GroundCover`: grass and flowers near the player. `Falling`: snow, leaves, petals. `SceneryView`: windmills, balloons, trains. `TrafficView`, `Client.Van.CloseCalls` |
+| Tuning | `Content.World`, `Content.Biomes`, `Content.Landscape`, `Content.Landforms`, `Content.Nature`, `Content.Caves`, `Content.Scenery`, `Content.PowerGrid`, `Content.Trip`, `Content.Traffic` |
 
 ## The road
 
-The road is 150,000 studs long but folded into a wide spiral, so nothing is further than about 12,000 studs from the
+The road is 115,000 studs long but folded into a wide spiral, so nothing is further than about 12,000 studs from the
 middle. Physics and cameras stay steady that way. No bend is tighter than about a 460-stud radius, and two stretches of road
 are never closer than about 1,700 studs, so there are no shortcuts.
 
@@ -21,7 +21,7 @@ are never closer than about 1,700 studs, so there are no shortcuts.
 and half of all trips turn the other way around. For the same road twice while testing, set the attribute `TripSeed` on `workspace` in Edit, and
 clear it afterwards.
 
-There are 6 towns, one every 30,000 studs, counting the first and the last, each on a dead straight stretch. **Every city has a gas station, a bulk
+There are 6 towns, one every 23,000 studs, counting the first and the last, each on a dead straight stretch. **Every city has a gas station, a bulk
 store and a car shop**, plus houses and shops on side streets. Houses, landmarks and props stand along the open road.
 
 ## Kinds of country
@@ -38,6 +38,42 @@ Each has its own ground, plants, hills, air, light, town names, road surfaces an
 snow, leaves, petals, ash, dust, or fireflies at night. It never falls inside the van, and stops in tunnels.
 
 **Adding one:** copy an entry in `Content.Biomes`, give it a new `Id` and change the values. Nothing else needs to know about it.
+
+## The land
+
+The land beside the road is Roblox Terrain, shaped from the seed: rolling hills, valleys, cliffs, dunes, mesas and shores, different in every country.
+`Landform` works out the height anywhere, `LandLoader` writes it in squares around the van and the players, and removes it behind them.
+The numbers per country are in `Content.Landforms`.
+
+The road, towns and buildings stand on parts, as before. Terrain meets their edges.
+
+- **Where is the ground?** `Land.HeightAt(plan, distance, side)`. Never assume it is as high as the road.
+- **Something that needs level ground** adds an entry to `plan.Flats` while planning. The land eases into it.
+
+### Trees, rocks and grass
+
+`Nature` places trees and rocks in woods and clearings, `GroundCover` puts grass, ferns and flowers around each player on their own device, fewer on phones.
+What grows where is in `Content.Nature`.
+
+**Your own tree or rock:** put a model with the same name in `ReplicatedStorage.Assets.Nature`, for example `Oak`. A MeshPart named `Leaves`, `Trunk` or `Stone`
+gets the country's colors.
+
+## Underground roads
+
+Every trip has three long ones: about 3,600, 5,400 and 7,400 studs (up to 1.3 miles). The road goes down, runs through several caves and comes up again. A sign says
+how long it is.
+
+| Cave | |
+| --- | --- |
+| Old Mine | Timber frames, carts, crates |
+| Dripstone Cave | Stalactites and columns |
+| Great Hall | Very wide and high |
+| Crystal Bend | Glowing crystals |
+| Salt Hall | Salt pillars and chandeliers |
+| Mushroom Grotto | Glowing mushrooms, no lamps |
+| Fire Cave | Lava in trenches on both sides |
+
+Side caves lead off to [places to explore](EXPLORING.md). Which caves, how long and how wide is in `Content.Landscape`; what stands in them in `Content.Caves`.
 
 ## Hills, tunnels and rivers
 
@@ -62,8 +98,8 @@ Every drive between two towns has 6 to 9 of these, drawn by chance. What fits th
 Towns, gas stations, stores, houses and selling spots always stand on level ground. Yellow signs warn of steep hills and tunnels.
 High stretches have guard rails.
 
-`Relief` decides all of it from the seed, so every server and player has the same hills. `Land` builds the slopes, tunnels, canyons, peaks and
-rivers, `Bridges` the bridges. How many, how high and how steep is in `Content.Landscape`.
+`Relief` decides all of it from the seed, so every server and player has the same hills. `Landform` shapes the slopes, canyons, caves and
+rivers, `Land` the short tunnels, `Bridges` the bridges. How many, how high and how steep is in `Content.Landscape`.
 
 **Putting something on the road?** Its height changes now:
 
@@ -81,15 +117,18 @@ They only look different: the van drives the same on all of them. Which country 
 
 ## Roadside places
 
-About 80 on a trip, in 42 kinds. `Scenes` in `Content.Biomes` says which country has which.
+`Scenes` in `Content.Biomes` says which country has which. **Big sights come once in a trip**, about nine of them, and no other kind repeats within 11,000 studs.
 
 | | |
 | --- | --- |
 | Over the road | Tree tunnels, overpasses, cable cars, rock arches, red gates, party lights |
 | Across the road | Crossroads with a blinking light, railroad crossings |
-| Beside it | Power lines, billboards, orchards, flower fields, solar farms, wind farms, radio towers, picnic stops, rock buttes, ice with snowmen, lava, geysers, scarecrows, giant mushrooms, crystals, ruins, pinwheels, garden gnomes, pumpkins |
+| Beside it | Billboards, orchards, flower fields, solar farms, wind farms, radio towers, picnic stops, rock buttes, ice with snowmen, lava, geysers, scarecrows, giant mushrooms, crystals, ruins, pinwheels, garden gnomes, pumpkins |
 | Sights | A giant cow, a giant donut, a dinosaur, a lighthouse, an old mill, a Ferris wheel, a drive-in, a campsite, Car Henge, a water tower with the next town's name, a shipwreck, pyramids, telescopes, igloos |
 | In the sky | Hot-air balloons |
+
+**Power lines** (`PowerGrid`): rows of steel pylons cross the land for thousands of studs, wooden poles follow the road, and both meet at a fenced substation
+with transformers. Models: `Tower` and `Substation` in `ReplicatedStorage.Assets.PowerGrid`.
 
 **The train:** when the van or an admin car comes near a railroad crossing, the lights flash, the horn sounds and a train passes. It is always
 gone before the van gets there, and other cars wait for it.

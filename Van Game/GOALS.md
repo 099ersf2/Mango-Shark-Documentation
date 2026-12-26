@@ -20,8 +20,8 @@ A new one is a row in `Content.Challenges`. `Stat` is a name from `Stats.Add` ([
 
 ## Collection book
 
-Four pages: goods sold, hitchhikers met, events survived and surprises seen. What is missing shows as a silhouette with a hint. A full page gives 100 XP in
-every skill. Goods come from `Content.Items` by themselves; the others are rows in `Content.Collection`.
+Six pages: goods sold, hitchhikers met, events survived, surprises seen, [treasures and places](EXPLORING.md) found. What is missing shows as a silhouette with a hint. A full page gives 100 XP in
+every skill. Goods, treasures and places come from their own content by themselves; the others are rows in `Content.Collection`.
 
 ## Hard trips
 

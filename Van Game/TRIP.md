@@ -1,6 +1,6 @@
 # The trip
 
-One trip from the first city to the last: 150,000 studs of road (about 26 miles), six towns, five legs, one shared wallet.
+One trip from the first city to the last: 115,000 studs of road (about 20 miles), six towns, five legs, one shared wallet.
 
 ## At a glance
 

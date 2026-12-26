@@ -2,6 +2,17 @@
 
 Every change, newest first.
 
+## 2026-12-25, land, caves and treasure
+
+- **The land is real terrain now**: hills, valleys, cliffs and shores instead of flat ground, with new trees, rocks, grass and flowers ([The land](WORLD.md#the-land)).
+- **The trip is 20 miles** instead of 26: 115,000 studs, towns 23,000 apart. The tank still reaches every pump with 5% left.
+- **Three long underground roads** on every trip, with seven kinds of cave ([Underground roads](WORLD.md#underground-roads)).
+- **About 20 places to explore** on every trip and **32 treasures** to find and sell, with collectors who pay 1.5 times the price
+  ([Exploring and treasure](EXPLORING.md)).
+- **Power lines** run for thousands of studs and meet at a substation.
+- **Big sights come once in a trip.** No second dinosaur, no second Car Henge.
+- The collection book has two new pages: Treasures and Places.
+
 ## 2026-12-25, a road full of things
 
 - **51 new road events**: 31 courses of things on the road, 10 kinds of weather and sky, and 10 dares for the driver
