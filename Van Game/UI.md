@@ -48,7 +48,21 @@ The mark on the gas bar is how much the drive to the next city takes. The dials 
 ### Messages
 
 `Notify.Toast(player, text, kind)` on the server. Kind `Alert` is for what nobody may miss: big, at the top, two at most. Every other
-kind is small and sits just above the speedometer: two at a time, and one while the van drives.
+kind is small and sits just above the speedometer: two at a time, and one in a seat or on a phone. They take turns, and `Bad` ones don't wait.
+
+### Keeping it calm
+
+`Client.UI.Hud.Calm` knows when the screen has to stay quiet. A new card or sign asks it before it shows.
+
+| When | What makes room |
+| --- | --- |
+| At speed | Shop sign, stars, town card and XP bar. The yellow sign goes after 6 seconds |
+| There is a fine to pay | The siren beside the trip bar: the fine says it already |
+| A fine or no gas, on a phone | The town card |
+| An event, on foot | The yellow sign |
+| On foot | The card of a hitchhiker ahead |
+
+In a seat an event is told once in the strip at the top. Its small tag comes after that.
 
 ### The menu
 

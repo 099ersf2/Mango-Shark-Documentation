@@ -17,8 +17,20 @@ The van is one rigid body held up by four springs, one ray per wheel. `Shared.Va
 torque each frame. The **driver's own device** runs it, so it answers at once, and the server checks speed, jumps and
 fuel. A parked van is anchored.
 
-Measured on the small van: 0 to 60 in 4.1 s, 85 studs/s at most, 83 studs to stop from top speed, a turning radius of 23.
-Those are from before the softer suspension.
+Measured on the small van: 0 to 60 in 4.1 s, 85 studs/s at most, 83 studs to stop from top speed. The first and the last are from before the softer suspension.
+
+### Steering
+
+At full lock the small van turns in a circle with a radius of 19 studs, the Large one 40. The faster it goes, the less the wheels turn: at 52
+studs/s the small van's radius is 52.
+
+| `Content.Vans` | |
+| --- | --- |
+| `Handling.MAX_STEER_DEGREES`, `Trailer.SOLID_STEER_DEGREES` | How far the front wheels turn: small van and cars, bigger vans |
+| `Trailer.LEAST_TURN` | No vehicle turns tighter than this radius, measured at the rear axle |
+| `Handling.SIDE_ACCEL_LIMIT`, `SideAccel` of a tier | How hard a corner may pull at speed. Bigger vans have less |
+
+The cars have a `SideAccel` of their own in `Content.Cars`.
 
 ### Hills
 
@@ -37,6 +49,8 @@ brakes and squats when it pulls away.
 | `DAMPING` | Less keeps it bouncing longer |
 | `WAVE_HEIGHT`, `RIPPLE_HEIGHT` | The size of the long and short bumps. 0 is a smooth road |
 | `LEAN`, `DIVE` | How much it leans in corners, and dips and squats |
+
+In first person the view follows only the slow part of that (`steady` in `Client.Van.View`).
 
 ### Sounds
 
@@ -71,6 +85,8 @@ The player's own device does the step out (`Packets.Van.StepOut`), because it de
 checks that it happened. Nobody is ever held in the cab, where there is no room to stand.
 
 `V` switches between first and third person. The look options are attributes that `Client.UI.Kit.Settings` writes.
+
+Nobody can use items in a passenger seat, and the pockets are hidden there (`Shared.Items.BusySeat`). Standing in the back is fine.
 
 Whoever drives has both hands on the wheel (`Client.Items.Arms`) and can't hold anything: what was in the hands is put down in the van.
 In first person the eye sits high enough to see the road over the dash, and a small screen there shows speed, gear and gas

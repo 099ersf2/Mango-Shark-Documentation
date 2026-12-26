@@ -2,6 +2,18 @@
 
 Every change, newest first.
 
+## 2026-12-26, better moves, calmer screen, tighter turns
+
+- **Third person**: punching, swinging, shooting, reloading, throwing, healing, spraying and eating have poses of their own. The body turns to
+  the target, and hands reach what they hold ([The body follows the view](ITEMS.md#the-body-follows-the-view)).
+- **Calmer screen**: one message at a time in a seat and on phones, and nothing is said twice at once. At speed only what matters stays
+  ([Keeping it calm](UI.md#keeping-it-calm)).
+- **Tighter turns** for all vans and cars. The bigger vans still need more room ([Van](VAN.md#steering)).
+- **Less bounce** in first person.
+- **No items in passenger seats**, and the pockets are hidden there.
+- **No glowing paint**: Night Market is now a matte teal.
+- **Fixed**: the keys 6, 7 and 8 did not pick their pocket.
+
 ## 2026-12-26, sketchy gas stations
 
 - **Out of gas**: $150 brings 20% of a tank to the van where it stands. It no longer takes the party to the next town ([The trip](TRIP.md)).

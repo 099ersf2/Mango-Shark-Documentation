@@ -60,7 +60,7 @@ hidden in first person.
 | A weapon | Right, and the left while reloading |
 | Driving | The avatar's own hands on the wheel (`Client.Items.Arms`) |
 
-The poses are in `Client.Items.HandPlaces`; swings are in `Client.Npc.WeaponView.Moves`.
+The poses are in `Client.Items.HandPlaces`; swings in first person are in `Client.Npc.WeaponView.Moves`, everything in third person is in `Client.Items.BodyMoves`.
 
 ## The body follows the view
 
@@ -70,11 +70,15 @@ player looks, and bends the real arms with `IKControl`. Things are held beside t
 | Doing | What others see |
 | --- | --- |
 | Looking around | Head and chest turn. In a seat only the head |
-| Something from the pockets, a weapon | In the right hand, beside the body: `BESIDE`, `ON_TOP` and `WEAPON` in `Client.Items.HandPlaces` |
+| Something from the pockets, a weapon | In the right hand, beside the body: `BESIDE` and `ON_TOP` in `Client.Items.HandPlaces` |
 | Dragging | One hand on a small thing, both on a big one. It is closer than in first person: `THIRD_PERSON` in `Content.Carry` |
-| Punching, swinging, shooting | The same moves as in first person |
+| Punching, swinging, shooting, reloading | Moves made for third person, with both hands where they belong. The body turns to the target |
+| Healing, eating, spraying, throwing, pocketing | A short move with the thing in the hand. The server starts it: `Gestures.Play(player, "Heal", itemId)` |
 | Driving | Hands on the wheel. A weapon is put away |
 | Knocked out, in the lobby or in a cutscene | Nothing: the animation plays |
+
+Every move is in `Client.Items.BodyMoves`. To look at one, set the attribute `ForceMove` on `workspace` in Studio while playing: `Bat:0.13` freezes
+everybody 0.13 seconds into a swing. Clear it afterwards.
 
 Each device sends its look up to 10 times a second (`UnreliablePackets.Look`), and `Systems.Items.Looks` shares it as the player
 attribute `Look`. It is only for looks: never aim or check a hit with it.
