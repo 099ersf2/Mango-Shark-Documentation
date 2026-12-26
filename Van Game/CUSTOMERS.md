@@ -226,6 +226,16 @@ people cost about 0.015 ms of server time a frame.
 Measured with one player: first customer after 5 s and then one every 8 to 11 s at a Good spot, 21 s with 0.4 stars, and
 one customer in 80 s on the open road.
 
+## Special customers
+
+A few townspeople have a title in front of their name. In `Looks` of `Content.Customers`:
+
+- `Title`: the word before the name, such as "Big" or "Doctor".
+- `Tips`: times the normal tip. The cowboy tips 2.2 times as much, the critic only 0.6.
+- `Fame`: extra reputation for a finished order. The critic brings 6, the star 4.
+
+New looks go at the end of the list, because hitchhikers name them by number.
+
 ## Limits
 
 - Faces were checked in Studio, not yet in a published game.

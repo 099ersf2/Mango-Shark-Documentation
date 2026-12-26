@@ -29,6 +29,22 @@ Somebody with a bounty, or an alien, pays.
 
 **The gnome bandit** is wanted: about halfway to their stop the [police come after the van](ENCOUNTERS.md#the-police-chase).
 
+## What they like
+
+There are 29 personalities. A row in `Content.Hitchhikers` can have:
+
+| Field | What it does | Who |
+| --- | --- | --- |
+| `Likes = "Fast"` / `"Slow"` | Tips for driving over 85, or under 62 studs/s | Speed fan, scientist, coach / slow poke, birdwatcher, inspector |
+| `Likes = "Horn"` | Tips for honking | Horn lover |
+| `Likes = "Bumps"` / `"Smooth"` | Tips for crashes, or for having none | Thrill seeker, knight / baker, critic, whisperer |
+| `Likes = "Close"` | Tips for near misses | Stunt double |
+| `Fixes` / `Fuels` | Repairs or fuels the van every 18 seconds | Mechanic / oil baron |
+| `FareRange` | The fare is a surprise | The lucky one, magician, time traveler |
+| `Fame` | Extra reputation at their stop | Influencer, critic, superfan, coach |
+
+Their lines give away what they like. The tip is up to 90% of the fare (`LIKE_TIP`).
+
 ## Aliens
 
 About 3 in 10 hitchhikers are shapeshifters, 45% on a [hard trip](GOALS.md#hard-trips). There are clues: strange lines, a flash of green in the
@@ -55,4 +71,5 @@ In Studio set the workspace attributes `ForceEncounter = "Hitchhiker"` and `Forc
 
 ## Limits
 
+- The new riders: one ride was tried. The bigger tips and the help from the mechanic and the oil baron still have to be seen in play.
 - Tested with one player: friends saving each other, and touch and gamepad controls, still have to be tried.

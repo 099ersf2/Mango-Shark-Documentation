@@ -2,6 +2,18 @@
 
 Every change, newest first.
 
+## 2026-12-25, a road full of things
+
+- **51 new road events**: 31 courses of things on the road, 10 kinds of weather and sky, and 10 dares for the driver
+  ([Courses, skies and dares](ENCOUNTERS.md#courses-skies-and-dares)). Events are closer together: 1,900 to 4,200 studs apart.
+- **22 new hitchhikers.** Some tip more when you drive the way they like, some repair or fuel the van
+  ([What they like](HITCHHIKERS.md#what-they-like)).
+- **16 new looks and 24 new names for townspeople.** Some have a title and tip more, or bring extra reputation
+  ([Special customers](CUSTOMERS.md#special-customers)).
+- **24 new roadside places**, from a giant cow to pyramids ([Roadside places](WORLD.md#roadside-places)).
+- **10 new road surfaces**, from snow to a red carpet, and 14 new billboards ([Road surfaces](WORLD.md#road-surfaces)).
+- **7 new mystery box surprises** ([Toys](TOYS.md)).
+
 ## 2026-12-25, thick fog
 
 - **New road event: fog.** A bright bank of fog lies over about 4,200 studs of road. Cars and street lamps put their lights on, and a horn calls

@@ -74,19 +74,21 @@ A van that lands in a river is put back on the road. Players can swim and climb 
 
 ## Road surfaces
 
-Stretches of the open road are dirt with ruts, old cracked asphalt, concrete slabs, planks, brick or red rock. A sign warns where one begins.
+Stretches of the open road are dirt with ruts, old cracked asphalt, concrete slabs, planks, brick, red rock, cobbles, gravel, sand, snow, yellow brick, red carpet,
+steel, bubblegum, grass or marble. A sign warns where one begins.
 They only look different: the van drives the same on all of them. Which country has which is `Surfaces` in `Content.Biomes`; the looks are
 `SURFACES` in `Content.Scenery`.
 
 ## Roadside places
 
-About 80 on a trip, in 18 kinds. `Scenes` in `Content.Biomes` says which country has which.
+About 80 on a trip, in 42 kinds. `Scenes` in `Content.Biomes` says which country has which.
 
 | | |
 | --- | --- |
-| Over the road | Tree tunnels, overpasses, cable cars |
+| Over the road | Tree tunnels, overpasses, cable cars, rock arches, red gates, party lights |
 | Across the road | Crossroads with a blinking light, railroad crossings |
-| Beside it | Power lines, billboards, orchards, flower fields, solar farms, wind farms, radio towers, picnic stops, rock buttes, ice with snowmen, lava, geysers |
+| Beside it | Power lines, billboards, orchards, flower fields, solar farms, wind farms, radio towers, picnic stops, rock buttes, ice with snowmen, lava, geysers, scarecrows, giant mushrooms, crystals, ruins, pinwheels, garden gnomes, pumpkins |
+| Sights | A giant cow, a giant donut, a dinosaur, a lighthouse, an old mill, a Ferris wheel, a drive-in, a campsite, Car Henge, a water tower with the next town's name, a shipwreck, pyramids, telescopes, igloos |
 | In the sky | Hot-air balloons |
 
 **The train:** when the van or an admin car comes near a railroad crossing, the lights flash, the horn sounds and a train passes. It is always

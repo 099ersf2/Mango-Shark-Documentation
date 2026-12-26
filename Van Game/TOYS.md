@@ -17,7 +17,8 @@ Open one and **something random happens to everybody near it**, after 3 seconds 
 customer sometimes gives one.
 
 Giant heads, tiny heads, moon hops, balloons, everybody swaps places, chickens, a rain of bananas, a disco van, confetti, bouncing goods, bubbles, a hat for the
-van, a rain of cash, a boxing glove, a box in a box, and the rare Grand Finale.
+van, a rain of cash, a boxing glove, a box in a box, and the rare Grand Finale. Also raining ducks, planets around your head, crowns, hearts, a snow cloud, air guitar,
+and a tiny pit crew that repairs and fuels the van.
 
 **A new surprise** is a row in `Content.Surprises`, plus a module of the same name in `Systems.Fun.Surprises` (what the server does), in
 `Client.Fun.SurpriseView` (what people see), or both. What starts must always be undone by `Stop`.
