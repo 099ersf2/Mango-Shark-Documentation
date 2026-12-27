@@ -2,6 +2,11 @@
 
 Every change, newest first.
 
+## 2026-12-27, the Mango Shark suit
+
+- **A flying suit of armour for admins**: the command `suit`. It flies in piece by piece, has a display inside the helmet, punches, blasts, flies, and
+  finishes with a giant boxing glove ([The Mango Shark suit](SHARK_SUIT.md)).
+
 ## 2026-12-27, a real dev stream
 
 - **The developers' live stream** is a studio on its own lot now, in the first town after the start. Park on the pad and the developers rate the van;

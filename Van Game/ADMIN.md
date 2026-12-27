@@ -45,6 +45,7 @@ only. It is the model `ServerStorage.AdminButton`.
 | `cases <count>` | `deacases` | Sets how many D.E.A. cases the party has. 5 or more is the D.E.A. ending |
 | `dea <fbi>` | `deaending` | Plays the D.E.A. ending, right where the van is. `dea true` has the FBI in it |
 | `fbi` | `fbiending` | Plays the cutscene of the FBI ending, right where the van is |
+| `suit <gone> <player>` | `sharksuit`, `mangoshark` | Calls [the Mango Shark suit](SHARK_SUIT.md). `suit gone` removes it |
 | `points <amount>` | | Gives recycling points |
 | `mysterybox <player>` | `surprise` | Opens a mystery box |
 | `hour <hour>` | `time` | Sets the time of day |
