@@ -73,8 +73,8 @@ and hear the song from where the wearer stands, but keep their own view.
 The mask goes up and the arms rise. The pieces open a little, which shows the metal inside, and slide back. An empty suit with a hollow helmet
 stays standing.
 
-**Calling it back:** press `J`, or the button **Call suit** on touch, from 2 seconds after taking it off (`RECALL_AFTER` in `Content.SharkSuit`). It works
-on foot, and calls that same suit from wherever it stands. The command `suit` does the same. A controller has no button for it yet.
+**Calling it back:** press `J` (LB or L1 on a controller), or the button **Call suit** on touch, from 2 seconds after taking it off (`RECALL_AFTER` in `Content.SharkSuit`). It works
+on foot, and calls that same suit from wherever it stands. The command `suit` does the same.
 
 ## Fighting
 
