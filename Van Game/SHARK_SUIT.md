@@ -87,6 +87,29 @@ stays standing. `suit` then calls that same suit back, from wherever it stands.
 | How hard a hit feels | `IMPACT` |
 | The slow motion | `FINISH` |
 
+## Cars and props
+
+Everything the suit does damages vehicles, except the finisher. A dent shows where the blow came from, and a car without any health left smokes and stays where it is.
+
+- **Smash, slam and high beams** also knock a car off the road, as hitting it with the van does.
+- **The party's van** and cars from the admin commands lose health too. Nobody hits the van from inside it.
+- **Signs, lamps, trees and rocks** fly off as if a vehicle had hit them:
+
+| Attack | Knocks over |
+| --- | --- |
+| Punch | Posts, cones, bushes, barriers, bales, signs, lamps |
+| Blast | Also most trees |
+| Smash, slam | Also small rocks |
+| High beams | Nearly everything, big rocks too |
+
+Fists, bats and guns damage vehicles as well, without the suit. They don't knock props over.
+
+| To change | Where |
+| --- | --- |
+| How strong each attack is against props | `KNOCK` in `Content.SharkSuit` |
+| How much a car takes, and when it gets a dent | `HEALTH`, `DENT_FROM`, `SHOVE_FROM` in `Content.Traffic` |
+| How much the van takes | `VAN_SHARE` in `Content.Traffic` |
+
 ## Bodycam off
 
 The finisher, a scene of about 7 seconds. The wearer can't be hurt meanwhile.
@@ -96,7 +119,7 @@ The finisher, a scene of about 7 seconds. The wearer can't be hurt meanwhile.
 3. "BODYCAM OFF": a black screen, a lot of noise, and a few short flickers of what goes on.
 4. The picture comes back. The foes rain from the sky, the suit shrugs, and an incident report says something like "They tripped."
 
-It beats robbers and other attackers within 32 studs. It never hits customers, families, children or grandparents.
+It beats robbers and other attackers within 48 studs. It never hits customers, families, children or grandparents.
 
 ## The scan
 
@@ -110,6 +133,17 @@ Looking at somebody shows a small card next to them: a status, a name, their moo
 | POLICE, blue | Officers |
 
 A hitchhiker who is secretly a bandit is not given away.
+
+Looking at a vehicle shows what it is, how fast it goes, and what is left of its hull. The party's van also shows its gas.
+
+| Status | Which |
+| --- | --- |
+| CIVILIAN, green | Cars on the road |
+| YOUR VAN or FRIENDLY, green | The party's van, cars from the admin commands |
+| DAMAGED, yellow | One of those with less than half its hull |
+| POLICE, blue | Patrol cars |
+| HOSTILE, red | The robbers' car |
+| WRECKED, red | Any car without hull |
 
 ## Good to know
 

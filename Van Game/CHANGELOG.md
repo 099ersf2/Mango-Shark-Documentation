@@ -13,6 +13,8 @@ Every change, newest first.
 - **Heavier fights**: a smash on the third punch, a jump to the foe, and slow motion for the last one ([Fighting](SHARK_SUIT.md#fighting)).
 - **A new finisher**: the suit turns its body camera off first ([Bodycam off](SHARK_SUIT.md#bodycam-off)).
 - **The scan**: look at somebody to see whether they are innocent or hostile ([The scan](SHARK_SUIT.md#the-scan)).
+- **Vehicles take damage** from every weapon and from the suit, with dents, smoke and wrecks. The suit also knocks signs, trees and rocks over
+  ([Cars and props](SHARK_SUIT.md#cars-and-props)). The scan shows what a vehicle is and what is left of it.
 - **Police who are leaving** come back when somebody hits them or anybody else ([Police](POLICE.md#when-they-leave)).
 
 ## 2026-12-27, a real dev stream
