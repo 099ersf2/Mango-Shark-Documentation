@@ -6,6 +6,10 @@ Every change, newest first.
 
 - **A flying suit of armour for admins**: the command `suit`. It flies in piece by piece, has a display inside the helmet, punches, blasts, flies, and
   finishes with a giant boxing glove ([The Mango Shark suit](SHARK_SUIT.md)).
+- **Calling it is a scene now**, with rock music: the pieces come out of the sky and dive on to the beat ([Putting it on](SHARK_SUIT.md#putting-it-on)).
+- **500 mph**: the boost lasts until forward is let go, the fast sound never stops while it does, and the world loads ahead
+  ([Flying](SHARK_SUIT.md#flying)).
+- **More to do in it**: high beams, a slam out of the air, barrel rolls, and blasts that find their target. The voice is louder.
 
 ## 2026-12-27, a real dev stream
 
