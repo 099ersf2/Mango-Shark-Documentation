@@ -309,3 +309,20 @@ A streaming studio on the right side of the main road, just inside the first tow
 | Screens, lights, cards | `Client.World.DevStreamView` |
 
 `Planner` gives it a lot before it places the shops, so it never stands on a street.
+
+### Behind the stage
+
+Whoever walks behind the screens is caught by the **Dev Enforcement Agency**. An orange door opens, a chief and two agents step out, and the chief
+prunes them: they glow, break up into blocks, and drop out of a second door in front of the stage. Nothing is lost.
+
+- It is a cutscene for those behind the stage only. The rest of the party plays on, and sees it happen.
+- Friends who go together are caught together. Whoever was pruned before gets a shorter one.
+- With the van parked before the step, the second door opens further along.
+
+| To change | Where |
+| --- | --- |
+| Lines, shots, names, clothes, how long | `Content.DevAgency` |
+| The door | The model `ReplicatedStorage.Assets.DevAgency.TimeDoor` |
+| Helmet, vest and stick | `AgencyHelmet`, `AgencyVest`, `PruneStick` in `Assets.Clothes` |
+| Who gets caught, and where they come out | `Systems.World.DevAgency` |
+| Camera, doors opening, breaking up | `Client.Npc.DevAgencyScene` |

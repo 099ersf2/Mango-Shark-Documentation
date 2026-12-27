@@ -40,6 +40,7 @@ only. It is the model `ServerStorage.AdminButton`.
 | `police <on> <player>` | `cops` | Sends the police, or calls them off |
 | `fines <count>` | | Sets how many fines the party has had |
 | `devstream` | `stream` | Takes everybody and the van to the developers' live stream |
+| `prune` | `agency` | Puts you behind the stage of the dev stream. Use `devstream` first |
 | `fbi` | `fbiending` | Plays the cutscene of the FBI ending, right where the van is |
 | `points <amount>` | | Gives recycling points |
 | `mysterybox <player>` | `surprise` | Opens a mystery box |
