@@ -290,3 +290,22 @@ The Ferris wheel beside the road can be ridden: `E` on the platform puts you int
 and you get out at the bottom. Two people fit in each. Items can't be used on the ride: its seats have the attribute `NoItems`
 (`Shared.Items.BusySeat`), which works on any seat. The model is `ReplicatedStorage.Assets.Landmarks.FerrisWheel`, the numbers are in
 `Content.Ferris`.
+
+## The dev stream
+
+A streaming studio on the right side of the main road, just inside the first town after the start, on every trip. The developers' own avatars sit at the desks.
+
+- **Rate that van**: stop on the pad. Each developer gives 1 to 10 points: **looks** (paint, wheels, upgrades, size), **shape** (health) and
+  **business** (reputation, goods on the shelves). Chat sends $2 a point, $60 at most.
+- **Come back with a better van** and chat pays the difference. The same score pays nothing.
+- **Drive off early** and there is no money, but you can try again.
+- **They notice things**: horns, near misses, crashes, and whoever walks onto the stage. Chat goes wild and more people watch.
+
+| To change | Where |
+| --- | --- |
+| Lines, points in dollars, who sits where, which town | `Content.DevStream` |
+| How it looks | The model `ServerStorage.Structures.DevStream.DevStudio`. Keep the names of its parts and the `Footprint` |
+| What gives points | `points` in `Systems.World.DevStream` |
+| Screens, lights, cards | `Client.World.DevStreamView` |
+
+`Planner` gives it a lot before it places the shops, so it never stands on a street.

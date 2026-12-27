@@ -2,6 +2,12 @@
 
 Every change, newest first.
 
+## 2026-12-27, a real dev stream
+
+- **The developers' live stream** is a studio on its own lot now, in the first town after the start. Park on the pad and the developers rate the van;
+  chat sends the points in dollars ([The dev stream](WORLD.md#the-dev-stream)). Admins get there with `devstream`.
+- **Fixed**: the old stand blocked a side street.
+
 ## 2026-12-26, the FBI ending, more hitchhikers
 
 - **The FBI ending has a cutscene**: roadblock, mugshots and bars ([Two endings](TRIP.md#two-endings)). Admins start it with `fbi`.
