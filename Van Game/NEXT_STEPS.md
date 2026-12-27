@@ -7,7 +7,7 @@
 - [ ] Watch whether violent customers at gas stations come too often, and whether 20% of a tank for $150 feels fair.
 - [ ] Make two badges and put their ids in `Content.Endings` ([The trip](TRIP.md#two-endings)).
 - [ ] Look over the class prices in Tix ([Classes](CLASSES.md)).
-- [ ] A scene for the FBI ending: only the text, the receipt and the badge differ now.
+- [ ] Replace the stand-ins of the FBI cutscene (`Assets.FbiEnding`), and watch it with a full party.
 - [ ] Replace the stand-ins of the road events, hitchhikers and toys (each page lists its own).
 - [ ] Model the trading post (`RoadStore`), a store out on the road.
 - [ ] Model the buildings ([Building structures and the van](STRUCTURES.md)).

@@ -64,6 +64,8 @@ kind is small and sits just above the speedometer: two at a time, and one in a s
 
 In a seat an event is told once in the strip at the top. Its small tag comes after that.
 
+In a low window the key list at the bottom left leaves out the least needed keys, so it never covers the cards above it.
+
 ### The menu
 
 The Menu button opens a grid of squares: Party, Daily, Book, Horn, Skills, Class, Recycle, Store and Settings, in the middle of a darkened screen.

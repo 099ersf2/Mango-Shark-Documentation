@@ -19,6 +19,9 @@ Strangers beside the open road who want a ride. Most are only odd. Some are alie
 3. A card on the HUD shows where they want to get out. **Slow down under 5 mph near the glowing spot** (75 studs along the road) and they get out and pay.
 4. Miss it and they complain, get out in the next town and pay less.
 
+There are **three on every drive between two cities**, the first soon after leaving town. The next one waits until the last has got out.
+`MaxPerLeg` and `Each` of `Hitchhiker` in `Content.Encounters` say how many.
+
 What they say shows in a speech bubble over their head, for everybody in the van.
 
 One rider at a time. Each personality has its own lines, fare and habits: a snack thief takes things off the shelves, a sleepy one

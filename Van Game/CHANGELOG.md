@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2026-12-26, the FBI ending, more hitchhikers
+
+- **The FBI ending has a cutscene**: roadblock, mugshots and bars ([Two endings](TRIP.md#two-endings)). Admins start it with `fbi`.
+- **Three hitchhikers on every drive**. They used to share their places with all other road events, so many drives had none
+  ([Hitchhikers](HITCHHIKERS.md#a-ride)).
+- **Fixed**: long names ran into the price on the receipt, and the key list covered the cards in a low window.
+
 ## 2026-12-26, better moves, calmer screen, tighter turns
 
 - **Third person**: punching, swinging, shooting, reloading, throwing, healing, spraying and eating have poses of their own. The body turns to

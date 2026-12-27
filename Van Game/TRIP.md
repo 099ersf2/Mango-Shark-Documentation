@@ -69,7 +69,8 @@ them, and takes a selfie. Then they notice they weren't recording, and do it aga
 - Whatever goes wrong, the party gets all the money, and after 40 seconds at most everybody has their controls back.
 
 The shots, lines, amounts and the look are in `Content.Streamer`. `Systems.Npc.Streamer` runs it, `Client.Npc.StreamerScene` films it, and
-the gui is `StarterGui.Scene`. To see it: `cash -300` in a city, and wait 15 seconds ([Admin commands](ADMIN.md)).
+the gui is `StarterGui.Scene`. What every cutscene shares is in `Systems.Npc.SceneCast` (who is in it, out of the van, at their marks) and
+`Client.Npc.SceneStage` (camera, black bars, text). To see it: `cash -300` in a city, and wait 15 seconds ([Admin commands](ADMIN.md)).
 
 ## No shortcuts
 
@@ -131,6 +132,15 @@ Decided when the van reaches the last city, and shown on the receipt. `TripState
 | --- | --- |
 | Normal | The party made it |
 | FBI | The party made it with 10 fines or more |
+
+The FBI ending starts with **a cutscene** at the city line: a roadblock with two cars, a helicopter and five agents in sunglasses. The party
+stands before the van with their hands up, hears what they did, gets a mugshot each with a charge, and the bars come down. Then
+everybody is free in front of the van, and the gift desk works as always.
+
+- It takes about 25 seconds, and about 3 more for each extra player. The road is empty meanwhile.
+- The lines, charges, agents and places are in `Content.FbiEnding`. `Systems.Npc.FbiScene` runs it, `Client.Npc.FbiEndingScene` films it.
+- The car, helicopter, height chart, name sign and bars are stand-ins in `Assets.FbiEnding`. Replace them there.
+- To see it: the admin command `fbi`, anywhere on the road ([Admin commands](ADMIN.md)).
 
 Each can give a Roblox badge to everybody there: put its id in `Content.Endings`. With `0` there is no badge.
 
