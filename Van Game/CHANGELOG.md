@@ -8,11 +8,15 @@ Every change, newest first.
   chat sends the points in dollars ([The dev stream](WORLD.md#the-dev-stream)). Admins get there with `devstream`.
 - **The Dev Enforcement Agency**: go behind the stage, and agents step out of an orange door and prune you
   ([Behind the stage](WORLD.md#behind-the-stage)). Admins get there with `devstream`, then `prune`.
-- **Fixed**: the old stand blocked a side street.
+- **They come for the van too**: drive too far off the road, and the agency prunes the whole van and puts it back
+  ([No shortcuts](TRIP.md#no-shortcuts)). Admins see it with `stray`.
+- **The D.E.A. ending**: after five cases on one trip, the party ends up in the agency's headquarters, in another dimension. If the FBI was waiting
+  too, it gets pruned first ([Three endings](TRIP.md#three-endings)). Admins start it with `dea`, or `dea true` with the FBI.
+- **Fixed**: the old stand blocked a side street, and the largest van had a solid black plate far beside it that made it drive oddly.
 
 ## 2026-12-26, the FBI ending, more hitchhikers
 
-- **The FBI ending has a cutscene**: roadblock, mugshots and bars ([Two endings](TRIP.md#two-endings)). Admins start it with `fbi`.
+- **The FBI ending has a cutscene**: roadblock, mugshots and bars ([Two endings](TRIP.md#three-endings)). Admins start it with `fbi`.
 - **Three hitchhikers on every drive**. They used to share their places with all other road events, so many drives had none
   ([Hitchhikers](HITCHHIKERS.md#a-ride)).
 - **Fixed**: long names ran into the price on the receipt, and the key list covered the cards in a low window.
@@ -187,7 +191,7 @@ Every change, newest first.
 - **The gnome bandit brings a police chase** about halfway to their stop ([On the open road](ENCOUNTERS.md#the-police-chase)).
 - **Police shoot at the van**, in town too, and players shoot back out of the open back doors ([Police](POLICE.md#shooting-at-the-van)).
 - **Hitchhikers talk in speech bubbles** ([Hitchhikers](HITCHHIKERS.md#a-ride)).
-- **Two endings**, Normal and FBI, each with a badge ([The trip](TRIP.md#two-endings)).
+- **Two endings**, Normal and FBI, each with a badge ([The trip](TRIP.md#three-endings)).
 - **An empty tank still does 5 mph**, and the van beeps when gas is low ([The trip](TRIP.md#the-fuel-promise)).
 - **The Back button is an arrow.** The yellow sign leads to the gift desk in the last town.
 - **Admin commands** `points` and `fines` ([Admin commands](ADMIN.md)).

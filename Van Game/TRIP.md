@@ -75,9 +75,15 @@ the gui is `StarterGui.Scene`. What every cutscene shares is in `Systems.Npc.Sce
 ## No shortcuts
 
 The road winds past itself, about 1,900 studs apart, so driving straight across the country would skip a big part of the trip.
-A van that gets 700 studs from its own stretch of road (850 beside a town) is put back where it left it, standing still. The sign
+A van that gets 700 studs from its own stretch of road (850 beside a town) is put back where it left it. The sign
 that points back to the road comes well before that. Numbers: `WRONG_WAY.PUT_BACK` and `PUT_BACK_CITY` in `Content.World`; keep
 both under 900. It only counts for the van, not for people on foot or the admins' Lambo.
+
+It is a cutscene: the Dev Enforcement Agency ([Behind the stage](WORLD.md#behind-the-stage)) steps out of its orange door, prunes the van with
+everybody in it, and it rolls out of a larger door on the road. The van is locked until the scene is over. After the first time it is shorter.
+
+- Lines and shots: `VanScript`, `VanAgain` and what follows in `Content.DevAgency`.
+- `Systems.World.DevAgencyVan` runs it, `Client.Npc.DevAgencyVanScene` films it. To see it: `stray`, then drive a bit.
 
 ## The wrong way
 
@@ -124,7 +130,7 @@ One choice each, made against the party's whole cash, so nobody spends a friend'
 always on the table. Once somebody has chosen, the others have 90 s. Then `Packets.Trip.Results` shows what each player
 did, with one award each.
 
-### Two endings
+### Three endings
 
 Decided when the van reaches the last city, and shown on the receipt. `TripState.Ending` has it.
 
@@ -132,6 +138,7 @@ Decided when the van reaches the last city, and shown on the receipt. `TripState
 | --- | --- |
 | Normal | The party made it |
 | FBI | The party made it with 10 fines or more |
+| D.E.A. | The party made it with 5 D.E.A. cases or more, whatever the fines |
 
 The FBI ending starts with **a cutscene** at the city line: a roadblock with two cars, a helicopter and five agents in sunglasses. The party
 stands before the van with their hands up, hears what they did, gets a mugshot each with a charge, and the bars come down. Then
@@ -141,6 +148,22 @@ everybody is free in front of the van, and the gift desk works as always.
 - The lines, charges, agents and places are in `Content.FbiEnding`. `Systems.Npc.FbiScene` runs it, `Client.Npc.FbiEndingScene` films it.
 - The car, helicopter, height chart, name sign and bars are stand-ins in `Assets.FbiEnding`. Replace them there.
 - To see it: the admin command `fbi`, anywhere on the road ([Admin commands](ADMIN.md)).
+
+**A D.E.A. case** is one visit of the Dev Enforcement Agency: a group caught behind the stage of the dev stream, or the van put back on the
+road. The party shares the count (`TripState.AgencyCases`), and it is on the receipt. It starts at 0 on every trip.
+
+The D.E.A. ending starts at the city line too. The agents step out of their door, the chief says the party has been a real headache, and everybody
+is pruned. It goes on in the headquarters, in another dimension. Everybody stays there and picks a gift at the **Lost and Found**.
+
+- With 10 fines as well, the FBI's roadblock comes first, and the agency prunes the FBI with its cars and helicopter.
+- It takes about 30 seconds, and about 20 more with the FBI.
+- Whoever joins late or dies is in the town, and uses the gift desk there.
+- The lines, places, air and agents are in `Content.AgencyEnding`; the FBI's part is `CutShort` in `Content.FbiEnding`. The limits are
+  `AGENCY_CASES` and `FBI_FINES` in `Content.Endings`.
+- `Systems.Npc.AgencyEnding` runs it, `Client.Npc.AgencyEndingScene` films it, `Systems.Trip.AgencyCases` counts.
+- The headquarters is the model `ReplicatedStorage.Assets.DevAgency.Headquarters`. Change anything in it, but keep the parts `Root` and
+  `GiftDesk`, the folder `Flyers` and the tag `AgencyHQ`. The agents' places are measured from `Root`.
+- To see it: `dea` or `dea true`. For the real one: `cases 5`, `town 5`, and drive in.
 
 Each can give a Roblox badge to everybody there: put its id in `Content.Endings`. With `0` there is no badge.
 

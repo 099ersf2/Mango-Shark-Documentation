@@ -317,6 +317,7 @@ prunes them: they glow, break up into blocks, and drop out of a second door in f
 
 - It is a cutscene for those behind the stage only. The rest of the party plays on, and sees it happen.
 - Friends who go together are caught together. Whoever was pruned before gets a shorter one.
+- It counts as one D.E.A. case. Five on one trip change [the ending](TRIP.md#three-endings).
 - With the van parked before the step, the second door opens further along.
 
 | To change | Where |

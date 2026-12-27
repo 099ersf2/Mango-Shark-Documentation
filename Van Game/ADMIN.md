@@ -41,6 +41,9 @@ only. It is the model `ServerStorage.AdminButton`.
 | `fines <count>` | | Sets how many fines the party has had |
 | `devstream` | `stream` | Takes everybody and the van to the developers' live stream |
 | `prune` | `agency` | Puts you behind the stage of the dev stream. Use `devstream` first |
+| `stray` | `offroad` | Puts the van far off the road. Drive a bit, and the Dev Enforcement Agency comes for it |
+| `cases <count>` | `deacases` | Sets how many D.E.A. cases the party has. 5 or more is the D.E.A. ending |
+| `dea <fbi>` | `deaending` | Plays the D.E.A. ending, right where the van is. `dea true` has the FBI in it |
 | `fbi` | `fbiending` | Plays the cutscene of the FBI ending, right where the van is |
 | `points <amount>` | | Gives recycling points |
 | `mysterybox <player>` | `surprise` | Opens a mystery box |
