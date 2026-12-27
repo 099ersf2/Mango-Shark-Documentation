@@ -75,6 +75,19 @@ how long it is.
 
 Side caves lead off to [places to explore](EXPLORING.md). Which caves, how long and how wide is in `Content.Landscape`; what stands in them in `Content.Caves`.
 
+- **Extra lanes** make the cave wider by themselves.
+- **Behind the rock** stands a dark shell of parts (`CaveShell`, in `WorldService.Land`). It shows, and holds the van, where the terrain isn't loaded yet.
+  Its numbers are `SHELL` in `Content.Landscape`.
+- **The sky is black** more than 450 studs from either end (`CAVE` in `Content.World`, the sky is `Assets.CaveSky`), because weak devices don't draw rock
+  far ahead.
+
+### No holes, no land on the road
+
+- **The road first:** `LandLoader` writes the land along the road ahead of the van before the land to the sides (`ROAD_AHEAD`, `ROAD_FIRST` in
+  `Content.Landforms`).
+- **On each device** `Client.World.LandGuard` compares the land around the player with the plan. It fills holes, also in cave walls and ceilings, and
+  takes away what is left over.
+
 ## Hills, tunnels and rivers
 
 Every drive between two towns has 6 to 9 of these, drawn by chance. What fits the country comes more often:

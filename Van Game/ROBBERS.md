@@ -31,7 +31,20 @@ They give up after 80 s, or when the van drives off.
 | Pistol | 25 | $350. 8 rounds; needs Ammo |
 
 The swing or shot shows at once on your screen. The server checks the weapon, the pace, the distance, the direction and
-walls before it hurts anybody. Teammates can't be hurt.
+walls before it hurts anybody. Teammates and the party's van can't be hurt.
+
+### Signs, lamps, trees and rocks
+
+A weapon also hits what stands beside the road. Blows add up until it falls: `Force` in `Content.Weapons` for each blow, against the thing's toughness
+in `Content.RoadProps`.
+
+| | Post | Lamp | Tree |
+| --- | --- | --- | --- |
+| Punch (18) | 1 | 3 | 3 to 4 |
+| Bat (34) | 1 | 2 | 2 |
+| Pistol (20) | 1 | 3 | 3 |
+
+The taser does nothing to them.
 
 ## Knocked out
 

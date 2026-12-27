@@ -2,6 +2,16 @@
 
 Every change, newest first.
 
+## 2026-12-27, a road without holes
+
+- **Fixed: rock on the outer lanes** where a wide road runs through a cave. Caves are as wide as their road now
+  ([Underground roads](WORLD.md#underground-roads)).
+- **Fixed: holes and land without collision** in live games. The land along the road loads first, and each device repairs its own
+  ([No holes](WORLD.md#no-holes-no-land-on-the-road)).
+- **Underground stays dark**: solid rock behind the terrain and a black sky, instead of daylight in the distance.
+- **Fists, bats and guns knock over** signs, lamps, trees and rocks. The van takes no damage from them any more ([Weapons](ROBBERS.md#weapons)).
+- **A button calls the suit back**: `J`, or **Call suit** on touch ([Taking it off](SHARK_SUIT.md#taking-it-off)).
+
 ## 2026-12-27, the Mango Shark suit
 
 - **A flying suit of armour for admins**: the command `suit`. It flies in piece by piece, has a display inside the helmet, punches, blasts, flies, and

@@ -71,7 +71,10 @@ and hear the song from where the wearer stands, but keep their own view.
 ## Taking it off
 
 The mask goes up and the arms rise. The pieces open a little, which shows the metal inside, and slide back. An empty suit with a hollow helmet
-stays standing. `suit` then calls that same suit back, from wherever it stands.
+stays standing.
+
+**Calling it back:** press `J`, or the button **Call suit** on touch, from 2 seconds after taking it off (`RECALL_AFTER` in `Content.SharkSuit`). It works
+on foot, and calls that same suit from wherever it stands. The command `suit` does the same. A controller has no button for it yet.
 
 ## Fighting
 
@@ -92,7 +95,7 @@ stays standing. `suit` then calls that same suit back, from wherever it stands.
 Everything the suit does damages vehicles, except the finisher. A dent shows where the blow came from, and a car without any health left smokes and stays where it is.
 
 - **Smash, slam and high beams** also knock a car off the road, as hitting it with the van does.
-- **The party's van** and cars from the admin commands lose health too. Nobody hits the van from inside it.
+- **The party's van** and cars from the admin commands lose health too. Only the suit does that to the van: fists, bats and guns just clank. Nobody hits the van from inside it.
 - **Signs, lamps, trees and rocks** fly off as if a vehicle had hit them:
 
 | Attack | Knocks over |
@@ -102,13 +105,13 @@ Everything the suit does damages vehicles, except the finisher. A dent shows whe
 | Smash, slam | Also small rocks |
 | High beams | Nearly everything, big rocks too |
 
-Fists, bats and guns damage vehicles as well, without the suit. They don't knock props over.
+Fists, bats and guns damage cars and knock props over as well, without the suit ([Weapons](ROBBERS.md#weapons)). They can't hurt the van.
 
 | To change | Where |
 | --- | --- |
 | How strong each attack is against props | `KNOCK` in `Content.SharkSuit` |
 | How much a car takes, and when it gets a dent | `HEALTH`, `DENT_FROM`, `SHOVE_FROM` in `Content.Traffic` |
-| How much the van takes | `VAN_SHARE` in `Content.Traffic` |
+| How much the van takes from the suit | `VAN_SHARE` in `Content.Traffic` |
 
 ## Bodycam off
 
