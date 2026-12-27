@@ -5,11 +5,15 @@ Every change, newest first.
 ## 2026-12-27, the Mango Shark suit
 
 - **A flying suit of armour for admins**: the command `suit`. It flies in piece by piece, has a display inside the helmet, punches, blasts, flies, and
-  finishes with a giant boxing glove ([The Mango Shark suit](SHARK_SUIT.md)).
+  has a finisher ([The Mango Shark suit](SHARK_SUIT.md)).
 - **Calling it is a scene now**, with rock music: the pieces come out of the sky and dive on to the beat ([Putting it on](SHARK_SUIT.md#putting-it-on)).
 - **500 mph**: the boost lasts until forward is let go, the fast sound never stops while it does, and the world loads ahead
   ([Flying](SHARK_SUIT.md#flying)).
 - **More to do in it**: high beams, a slam out of the air, barrel rolls, and blasts that find their target. The voice is louder.
+- **Heavier fights**: a smash on the third punch, a jump to the foe, and slow motion for the last one ([Fighting](SHARK_SUIT.md#fighting)).
+- **A new finisher**: the suit turns its body camera off first ([Bodycam off](SHARK_SUIT.md#bodycam-off)).
+- **The scan**: look at somebody to see whether they are innocent or hostile ([The scan](SHARK_SUIT.md#the-scan)).
+- **Police who are leaving** come back when somebody hits them or anybody else ([Police](POLICE.md#when-they-leave)).
 
 ## 2026-12-27, a real dev stream
 

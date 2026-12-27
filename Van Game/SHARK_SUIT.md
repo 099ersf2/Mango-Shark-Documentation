@@ -8,24 +8,24 @@ An armoured suit with a shark's helmet, for admins only. The command `suit` call
 | --- | --- |
 | Command | `suit` (also `sharksuit`, `mangoshark`), `suit gone` to remove it |
 | Server | `Systems.Npc.SharkSuit` |
-| Client | `Client.Suit.SuitView`, `SuitControl`, `SuitHud`, `SuitScene` |
+| Client | `Client.Suit.SuitView`, `SuitControl`, `SuitHud`, `SuitScene`, `SuitImpact`, `SuitBodyCam`, `SuitScan` |
 | Tuning | `Content.SharkSuit` |
 | Packets | `Shared.Packets.Suit` |
-| Models | `Assets.SharkSuit` (pieces, boxing glove, spring, "BONK!", `Ring`, the song `CallSong`) |
+| Models | `Assets.SharkSuit` (pieces, `Ring`, the song `CallSong`) |
 | Sounds | `Assets.IronSuit` |
-| Screens | `StarterGui.SuitHud`, `StarterGui.SuitMask` |
+| Screens | `StarterGui.SuitHud`, `SuitMask`, `SuitBars`, `StarterGui.Scene.BodyCam` |
 
 ## Keys
 
 | Key | What it does |
 | --- | --- |
-| Left mouse | Punch |
+| Left mouse | Punch. The third in a row is a smash that hits everybody in front |
 | Right mouse | Tap: blast out of the palm. Hold for 0.9 seconds: the high beams, every 6 seconds |
 | `F` | Fly, and land. From 22 studs up or more it is a slam. Flying steeply down to the ground lands too |
 | `Space` | Up, while flying |
 | Sprint | Boost, while flying forward. One tap is enough: it lasts until forward is let go |
 | A side, twice | Barrel roll, while flying |
-| `G` | BONK, the finisher. Every 14 seconds, standing on the ground. In the air it is a slam |
+| `G` | Bodycam off, the finisher. Every 18 seconds, standing on the ground. In the air it is a slam |
 | `H` | Mask up or down |
 | `T` | Take the suit off |
 
@@ -73,10 +73,43 @@ and hear the song from where the wearer stands, but keep their own view.
 The mask goes up and the arms rise. The pieces open a little, which shows the metal inside, and slide back. An empty suit with a hollow helmet
 stays standing. `suit` then calls that same suit back, from wherever it stands.
 
-## BONK
+## Fighting
 
-A windmill of the arms, then a giant boxing glove on a spring shoots out of the chest. Robbers and other attackers in front fly into the sky, twinkle, and
-fall back down. It never hits customers, families, children or grandparents.
+- **Third punch**: a smash into the ground. It throws up to five foes, with pieces of the ground.
+- **Closing in**: a punch at somebody hostile 6 to 18 studs away jumps to them first.
+- **Every hit** stops the picture for a moment, shakes it and kicks the view. Stronger attacks do it more.
+- **The last foe standing** goes down in slow motion, with black bars and dull sound.
+- **Charging the high beams** darkens the world.
+
+| To change | Where in `Content.SharkSuit` |
+| --- | --- |
+| Damage, reach and speed of each attack | `PUNCH`, `SMASH`, `BLAST`, `BEAM`, `SLAM`, `BODYCAM` |
+| How hard a hit feels | `IMPACT` |
+| The slow motion | `FINISH` |
+
+## Bodycam off
+
+The finisher, a scene of about 7 seconds. The wearer can't be hurt meanwhile.
+
+1. The suit cracks its knuckles.
+2. The view goes to its body camera, and a hand covers the lens.
+3. "BODYCAM OFF": a black screen, a lot of noise, and a few short flickers of what goes on.
+4. The picture comes back. The foes rain from the sky, the suit shrugs, and an incident report says something like "They tripped."
+
+It beats robbers and other attackers within 32 studs. It never hits customers, families, children or grandparents.
+
+## The scan
+
+Looking at somebody shows a small card next to them: a status, a name, their mood, what they are doing, and a bar with their health.
+
+| Status | Who |
+| --- | --- |
+| INNOCENT, green | Customers and people in the street |
+| AGGRESSIVE or UNVERIFIED, yellow | Angry customers, hitchhikers |
+| HOSTILE, THIEF or NOT HUMAN, red | Robbers and other attackers |
+| POLICE, blue | Officers |
+
+A hitchhiker who is secretly a bandit is not given away.
 
 ## Good to know
 

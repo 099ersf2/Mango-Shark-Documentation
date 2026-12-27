@@ -23,6 +23,13 @@ What happens when a player hits a customer or somebody in the street.
 
 On the open road nobody calls: there is no police outside a city.
 
+## When they leave
+
+After a paid fine, an arrest or a call-off, the officers walk back to their car and drive off. Until they are out of sight:
+
+- Hit one of them, and they all turn around. The fine starts again, plus the extra for hitting an officer.
+- When somebody else is hit and the police get called, the same officers come back. No new car is sent.
+
 ## Backup
 
 **One minute after the first car gets to you, the police call for backup.** An officer says it into the radio, everybody gets
