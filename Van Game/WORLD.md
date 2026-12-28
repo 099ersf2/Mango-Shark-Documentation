@@ -135,7 +135,7 @@ They only look different: the van drives the same on all of them. Which country 
 | | |
 | --- | --- |
 | Over the road | Tree tunnels, overpasses, cable cars, rock arches, red gates, party lights |
-| Across the road | Crossroads with a blinking light, railroad crossings |
+| Across the road | [Crossroads](#the-crossroads), [railroads](#the-train) |
 | Beside it | Billboards, orchards, flower fields, solar farms, wind farms, radio towers, picnic stops, rock buttes, ice with snowmen, lava, geysers, scarecrows, giant mushrooms, crystals, ruins, pinwheels, garden gnomes, pumpkins |
 | Sights | A giant cow, a giant donut, a dinosaur, a lighthouse, an old mill, a Ferris wheel, a drive-in, a campsite, Car Henge, a water tower with the next town's name, a shipwreck, pyramids, telescopes, igloos |
 | In the sky | Hot-air balloons |
@@ -143,8 +143,27 @@ They only look different: the van drives the same on all of them. Which country 
 **Power lines** (`PowerGrid`): rows of steel pylons cross the land for thousands of studs, wooden poles follow the road, and both meet at a fenced substation
 with transformers. Models: `Tower` and `Substation` in `ReplicatedStorage.Assets.PowerGrid`.
 
-**The train:** when the van or an admin car comes near a railroad crossing, the lights flash, the horn sounds and a train passes. It is always
-gone before the van gets there, and other cars wait for it.
+### The train
+
+Twice a trip a railroad crosses the road at a slant, between two tunnels. When the van comes near, the horn sounds, the lamps flash, the gates come
+down, and a long freight train comes out of the hill ahead. It is timed to reach the crossing just after a van that keeps its speed.
+
+| You | What happens |
+| --- | --- |
+| Cross just before it | $25 to $90, more for a closer call |
+| Wait at the gates | Two or three things fall off the train for you |
+| Lose the race | The van is thrown back and loses 14% health. It never ends the trip |
+| Stand on the rails | You tumble away |
+| Honk | It toots back |
+
+Gates break when something drives through them, and other cars wait. Numbers: `TRAIN` and `RAILS` in `Content.Scenery`. Models:
+`ReplicatedStorage.Assets.Train`; each needs the attribute `Length`. Code: `Systems.World.Trains`, `Shared.World.TrainLine`, `Client.World.TrainView`.
+To see it: `goto train` ([Admin commands](ADMIN.md)).
+
+### The crossroads
+
+Two roads meet, with curbs, crosswalks, signs, a bus stop, a dumpster and a phone booth. The traffic lights work and other cars stop at red; the times are
+`LIGHTS` in `Content.Scenery`.
 
 **Adding a kind:** an entry in `KINDS` of `Content.Scenery` (how long, how far from the road, how far apart), a function with the same name in `DRAW` of
 `WorldService.Scenery`, and the name in the `Scenes` of a country. For things that move, use the tags `WorldSpin`, `WorldFloat`, `WorldBlink` and `WorldGeyser`.
@@ -296,6 +315,17 @@ puts something there while it loads must give it the attribute `KeepInGame`.
 | Power line | A shot sets the wire, or the top of its pole, on fire. The wire snaps and falls. Standing under it hurts |
 
 An explosion sets off other pumps, cans and transformers near it.
+
+### Blackout
+
+A substation that blows up leaves **the next town without power** for the rest of the trip:
+
+- Street lamps, signs and houses are dark. Only candles stay lit. A town with power glows at night, so the difference shows from far away.
+- Gas is pumped by hand, at half the speed.
+- People talk about it, and at night they walk around with flashlights.
+- Customers wait 15% less long and pay 15% more. Nothing is closed.
+
+Numbers and lines: `Content.Blackout`. Code: `Shared.World.Blackout` (which towns), `Client.World.BlackoutView`, `Client.World.TownLights`.
 
 ## The Ferris wheel
 

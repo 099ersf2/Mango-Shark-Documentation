@@ -22,6 +22,16 @@ Reasons to stop the van: places away from the road, each with something to do an
 A trip has about 20 places: 3 or 4 on every leg, and 4 in side caves of the [underground roads](WORLD.md#underground-roads). None repeats within a trip.
 What was opened stays open for the whole trip and never pays twice.
 
+## Seeing where something is
+
+- **A yellow chest pin** hangs over places with loot, from 380 studs. Close up, the nearest one says what to do, such as "Rob it, or blow it up: the next
+  town goes dark". It goes when the place is empty. At most three show, and no words while driving fast.
+- **Signs** at the road have a yellow LOOT plate.
+- **Small loot**: some scarecrows, suitcases, dumpsters and so on can be searched once a trip. What is in them is `Content.RoadLoot`; `Shared.World.RoadLoot`
+  marks a model as one.
+
+Code: `Client.World.PlaceMarks`. Look: `StarterGui.Templates.PlaceMark`.
+
 ## Working on something
 
 Tap `E` at the prompt to start. A mark runs along a bar: press again in the yellow part for a strong beat, in its middle for a perfect one.

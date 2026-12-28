@@ -50,6 +50,11 @@ The mark on the gas bar is how much the drive to the next city takes. The dials 
 `Notify.Toast(player, text, kind)` on the server. Kind `Alert` is for what nobody may miss: big, at the top, two at most. Every other
 kind is small and sits just above the speedometer: two at a time, and one in a seat or on a phone. They take turns, and `Bad` ones don't wait.
 
+### How long words stay
+
+`Content.Reading` decides it for every popup, speech bubble and cutscene line: 3.5 to 10 seconds, longer for longer text. In a cutscene a line stays 2 to 4 seconds
+after its last letter. New UI with words uses `Reading.For(text)`.
+
 ### Keeping it calm
 
 `Client.UI.Hud.Calm` knows when the screen has to stay quiet. A new card or sign asks it before it shows.

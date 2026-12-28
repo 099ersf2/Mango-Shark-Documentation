@@ -32,6 +32,7 @@ only. It is the model `ServerStorage.AdminButton`.
 | `upgrade <upgrade> <level>` | `vanpart` | Sets an upgrade |
 | `town <number>` | `city` | Takes everybody and the van to a town |
 | `skip <studs>` | `drive` | Moves everybody and the van along the road |
+| `goto <what>` | `visit` | Takes everybody and the van to the next `train`, `crossroads`, `plant` or `scarecrows`, or a place to explore such as `Bunker` |
 | `tovan <players>` | `bring` | Puts players beside the van |
 | `item <item> <count> <players>` | `giveitem`, `give` | Gives something |
 | `event <event>` | `roadevent` | Starts something on the road ahead |

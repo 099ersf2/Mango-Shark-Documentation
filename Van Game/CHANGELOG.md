@@ -2,6 +2,15 @@
 
 Every change, newest first.
 
+## 2026-12-27, trains and blackouts
+
+- **Blowing up a power plant** turns the lights off in the next town ([Blackout](WORLD.md#blackout)). Towns with power glow at night.
+- **A new train**: race it, wait for it, or get hit by it ([The train](WORLD.md#the-train)).
+- **New crossroads** with working traffic lights ([The crossroads](WORLD.md#the-crossroads)).
+- **Loot is marked**: a yellow pin over places worth a stop, and what to do there ([Seeing where something is](EXPLORING.md#seeing-where-something-is)).
+- **Popups and cutscene lines stay longer**, depending on their length ([How long words stay](UI.md#how-long-words-stay)).
+- **Admin command** `goto` ([Admin commands](ADMIN.md)).
+
 ## 2026-12-27, a road without holes
 
 - **Fixed: rock on the outer lanes** where a wide road runs through a cave. Caves are as wide as their road now
