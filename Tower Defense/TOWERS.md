@@ -2,9 +2,9 @@
 
 !!! info "Status"
 
-    Rebuilt 2026-12-28 on the owner's models in `ReplicatedStorage.Assets.Towers`. Checked without a playtest:
-    scripts compile, requires resolve, every level's model is found, and models stand flush on ground and cliffs.
-    Attacks, units and abilities not played yet.
+    On the owner's models in `ReplicatedStorage.Assets.Towers`. Played in Studio 2026-12-29: placing, upgrading,
+    targeting and selling, with Sniper, Snowballer and Pyromancer. The other towers and the abilities ran only in a
+    server simulation.
 
 ## At a glance
 
@@ -34,10 +34,31 @@ with (`Range`, `Damage`, `PlacementCost`…). The game ignores them, so changing
 | Farm | `Farm` | $250 | 5 | None: pays $75–850 after each wave | Ground only | — |
 | DJ Booth | `DJ` | $300 | 5 | Support: towers in range attack 10–30% faster, see camo from 3 | Any | Drop the Beat: +50% for 10 s (3) |
 | Military Base | `Base` | $400 | 4 | Spawner: sends Hummers up the path during waves | Ground only | Reinforcements: 2 Hummers now (3) |
+| Sniper | `Sniper` | $200 | 5 | One enemy, very hard, far away | Hill, cliff | Headshot: 6× damage to the strongest in range (3) |
 
-The level-1 stats come from the attributes the models had. Later levels and the upgrade costs are Claude's first
+Most level-1 stats come from the attributes the models had. Later levels and the upgrade costs are Claude's first
 pass. Tune them in the modules. Selling gives back `SELL_REFUND` (60%) of everything spent on the tower. The
 `Mortar` folder's models are spelled `MoaterLvl1`–`MoaterLvl4`, and the modules use that spelling.
+
+On 2026-12-29 Pyromancer and Snowballer got more range and later-level damage, and Mortar more damage, because mixed
+defenses kept losing to the wave 10 boss in simulated matches. They no longer match the models' attributes.
+
+### Combos
+
+Mortar and Sniper are `Heavy`. A heavy hit sets off what another tower started:
+
+| Combo | On | Does |
+| --- | --- | --- |
+| Shatter | An enemy that is frozen, or thawed under 1.25 s ago | 50% more damage |
+| Flashpoint | A burning enemy | Twice the burn it had left, at once |
+
+The numbers are `BRITTLE_TIME`, `SHATTER_BONUS` and `FLASHPOINT` in `Config`. Set `Heavy = true` on any tower to let it
+set them off.
+
+### Score
+
+Each tower counts what it dealt and beat (attributes `DamageDone`, `Kills`). The panel shows it, and the results
+screen names the top tower.
 
 ### Hummers (Military Base units)
 
@@ -98,12 +119,14 @@ Humanoid name and health bars.
 
 | Intent | Keyboard and mouse | Gamepad | Touch |
 | --- | --- | --- | --- |
-| Pick a tower | Click a hotbar slot, or 1–6 | D-pad left / right | Tap a slot |
+| Pick a tower | Click a hotbar slot, or 1–7 | D-pad left / right | Tap a slot |
 | Aim | Mouse | Screen center | Drag a finger; the preview stays where it was |
 | Place / select | Left click | R2 | PLACE button / tap a tower |
 | Turn | R | L1 | TURN |
 | Cancel | Q | B | CANCEL |
 | Upgrade / ability | E / F | Y / X | Panel buttons |
+| Match speed / auto skip | G / H | D-pad down / L2 | SPEED / AUTO buttons |
+| Rift card | 1–3 or click | Select, then A | Tap |
 
 The actions are in `ReplicatedStorage.Inputs.TowerDefense` (Input Action System). The preview is the level-1 model.
 It shows green where the tower fits and red with the reason where it doesn't, and its range ring grows on high

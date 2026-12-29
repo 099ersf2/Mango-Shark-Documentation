@@ -2,6 +2,22 @@
 
 Every change, newest first.
 
+## 2026-12-29
+
+- **New interface, Astral Rift** ([Interface](UI.md)): every game screen rebuilt in an original anime-inspired cosmic
+  style, with a universe and stars for each tower. The old UI is in `ServerStorage.OldTowerDefenseUI`.
+- **Rift cards** ([Rift cards](RIFTS.md)): after wave 2 and every 4 waves, players vote for one of three cards.
+- **Match speed** 1×, 2× and 3×, **AUTO** skip, and **cash for skipping a break** ([Match](MATCH.md)).
+- **Combos** ([Towers](TOWERS.md#combos)): Mortar and Sniper shatter frozen enemies and ignite burning ones.
+- **Tower scores**, the top tower on the results screen, and a **saved record** for waves cleared.
+- **Endless mode** after winning.
+- **Balance**: smaller first four waves. Pyromancer range 7–13 → 10–14, Snowballer 7–15 → 10–16, both with more damage
+  from level 2 or 3. Mortar damage 8/10/12/20 → 12/20/36/75. Warlord armor 5 → 3 and health 350 → 300. In simulated
+  matches, mixed defenses went from losing around wave 10 to often winning.
+- **Documented** what was in the place but not here: Sniper, Troll, Summoner, Broodmother, Overlord, the win at wave 30
+  and the next-wave line.
+- Checked in solo playtests with no console errors, and every script compiles. Not checked: [Next steps](NEXT_STEPS.md).
+
 ## 2026-12-28
 
 - **Pyromancer is a continuous splash flame** ([Towers](TOWERS.md)). It deals `Damage / Cooldown` per second to

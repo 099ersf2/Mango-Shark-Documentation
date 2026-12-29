@@ -4,18 +4,18 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Not verified yet
 
-- [ ] Balance: the towers' ranges (7–15, from the models) are short for this map's 8-stud path and 8 studs/s
-  enemies. In the first playtest, wave 1 Runners reached the base. Options: a narrower path, slower enemies, or
-  longer ranges.
-- [ ] A full playtest: a wave spawns, towers shoot, kills and wave bonuses pay, the base takes damage, game over
-  resets the match.
-- [ ] Every tower's attack and ability (Mortar shells landing where the target will be, Hummers ramming); the Warlord's stun; Medic heals; Splitter split; Guard shield; Berserker.
-- [ ] Placing with a gamepad (screen center) and on a phone (PLACE button).
-- [ ] Two players: shared rewards, skip voting, a late joiner's cash.
-- [ ] Balance past wave 10, and the upgrade costs past level 1 (Claude's first pass).
+- [ ] A whole 30-wave match played by a person. Balance past wave 5 comes from simulated matches only (no rift cards).
+- [ ] Two or more players: slowest speed, skip, rift and endless votes, shared rewards, a late joiner's cash.
+- [ ] Shatter on screen, and Mortar, DJ Booth, Farm and Military Base in a live match. Abilities on real targets.
+- [ ] Gamepad: placing, picking a rift card, D-pad down (speed) and L2 (auto).
+- [ ] A real phone. SPEED and AUTO are only about 20 px tall on an iPhone 16, so they are hard to tap.
+
+## Balance to watch
+
+- [ ] In simulation, all-Pyromancer dies around waves 9 to 20, and an early Farm can lose by wave 6.
 
 ## Planned
 
-- [ ] Sounds for shots and hits (`Content.Effects.Registry`).
+- [ ] Delete `ServerStorage.OldTowerDefenseUI` once the owner is happy with the new UI.
 - [ ] Enemy models (`Assets.Enemies` is empty; the game uses the simple ones in `Assets.TowerDefense.Enemies`).
 - [ ] Tower animations (the models have Humanoids and Animators but no animations).

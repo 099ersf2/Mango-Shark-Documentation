@@ -2,8 +2,7 @@
 
 !!! info "Status"
 
-    Built 2026-12-28. Wave building checked in Edit mode (waves 1, 5, 10, 20, 30). Enemy movement, passives and
-    abilities not played yet.
+    Waves 1 to 5 played in Studio 2026-12-29. Later waves and bosses ran only in a server simulation in Edit mode.
 
 ## At a glance
 
@@ -28,24 +27,26 @@
 | Splitter | 11 | Splits into 3 Minis on death |
 | Guard | 13 | Shield (40 at wave 1) taken before health |
 | Berserker | 15 | Below half health, runs 1.8× faster |
-| Warlord (boss) | 10, 20, 30… | Armor 5, can't really be slowed, stuns towers within 15 studs for 3 s every 8 s |
+| Troll | 17 | Heals 4% a second unless it is burning |
+| Summoner | 22 | Calls 2 Minis every 6 s |
+| Warlord (boss) | 10 | Armor 3, can't be slowed, stuns towers within 15 studs for 3 s every 8 s |
+| Broodmother (boss) | 20 | No armor; 3 Minis every 5 s |
+| Overlord (last boss) | 30, then every 10 | Armor 8, stuns within 16 studs, 1.4× faster below 40% health |
 
 Health, speed, reward and base damage are wave-1 values in each enemy's file; the header of
 `Content.TowerDefense.Enemies` lists every field.
 
 ## Waves
 
-`Waves.Build(wave)` gives each wave a budget (`6 + 3.5 × wave + 0.6 × wave^1.6`) and buys enemies that have unlocked
-with it, at random, in groups; an enemy that unlocked in the last 3 waves is picked twice as often. Every 10th wave
-adds one Warlord per 10 waves, with 60% of the budget for the rest.
+`Waves.Build(wave)` gives each wave a budget (`6 + 3.5 × wave + 0.6 × wave^1.6`; the first four are 6, 9, 14 and 19)
+and buys enemies that have unlocked with it, at random, in groups; an enemy that unlocked in the last 3 waves is
+picked twice as often. Every 10th wave has one boss, with 60% of the budget for the rest.
 
-| Wave | Enemies (one sample) | Health ×  |
-| --- | --- | --- |
-| 1 | 10 | 1.00 |
-| 5 | 19 | 1.79 |
-| 10 | 15 + boss | 3.32 |
-| 20 | 32 + 2 bosses | 8.18 |
-| 30 | 56 + 3 bosses | 15.44 |
+| Wave | 1 | 5 | 10 | 20 | 30 |
+| --- | --- | --- | --- | --- | --- |
+| Health × | 1.00 | 1.42 | 2.09 | 3.97 | 6.55 |
+
+Past wave 30 (endless mode) health also multiplies by 1.06 every wave.
 
 Speed grows 1% a wave (at most +35%) and rewards 4% a wave. Spawning waits while `MAX_ENEMIES` (160) are alive.
 

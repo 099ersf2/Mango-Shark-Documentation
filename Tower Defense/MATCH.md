@@ -2,8 +2,8 @@
 
 !!! info "Status"
 
-    Built 2026-12-28. Checked without a playtest: every script compiles and every aliased require resolves. Not
-    played yet; see [Next steps](NEXT_STEPS.md).
+    Played in Studio 2026-12-29 (solo): a win, a loss, speeds, auto skip, a rift and endless mode. Not tested with
+    more than one player.
 
 ## At a glance
 
@@ -12,8 +12,9 @@
 | Module | `ServerScriptService.Modules.Systems.TowerDefense.GameService`, `.Cash` |
 | Client | `ReplicatedStorage.Modules.Client.TowerDefense.Hud` |
 | Tuning | `ReplicatedStorage.Content.TowerDefense.Config` |
-| Packets | `Packets.TowerDefense.Skip`, `Packets.TowerDefense.Announce` |
-| State | Attributes on `Workspace.TowerDefense`: `State`, `Wave`, `BaseHealth`, `BaseMaxHealth`, `CountdownEnd`, `EnemiesLeft`, `SkipVotes`, `SkipNeeded` |
+| Packets | `Packets.TowerDefense.Skip`, `Speed`, `Auto`, `Endless`, `Announce` |
+| State | Attributes on `Workspace.TowerDefense`: `State`, `Wave`, `BaseHealth`, `BaseMaxHealth`, `CountdownEnd`, `EnemiesLeft`, `NextWave`, `SkipVotes`, `SkipNeeded`, `Speed`, `Endless`, `EndlessVotes`, `EndlessNeeded`, `Won`, `Result…` |
+| Saved | `Shared.TowerDefenseData`: `TowerDefense.BestWave`, `TowerDefense.Wins` |
 
 ## How a match runs
 
@@ -22,11 +23,14 @@
 3. **Wave**: enemies spawn from [Content.TowerDefense.Waves](ENEMIES.md#waves) and walk the path to the base.
 4. **Break**: when the wave is cleared, every player gets `WAVE_BONUS + WAVE_BONUS_PER_WAVE × wave` ($72 after wave
    1), and Farms pay their owners. Then `WAVE_BREAK` (8 s) and the next wave.
-5. **GameOver**: an enemy that reaches the end takes its `BaseDamage` off the base (100 health). At 0 the match ends,
+5. **Rift**: after some waves, before the break, players vote for a [rift card](RIFTS.md).
+6. **GameOver**: an enemy that reaches the end takes its `BaseDamage` off the base (100 health). At 0 the match ends,
    every player earns `COINS_PER_WAVE` (5) saved Coins per wave cleared, and after `GAME_OVER_TIME` (12 s) a new match
    starts with every tower and enemy cleared.
 
-The waves never end: they keep getting bigger and stronger until the base falls.
+Clearing `FINAL_WAVE` (30) wins the match and pays `VICTORY_COINS` (100) more. On the victory screen players can vote
+KEEP GOING (`SKIP_SHARE` of them) for **endless mode**: same towers, no last wave, and enemy health also grows 6% per
+wave past 30.
 
 ## Cash
 
@@ -39,9 +43,23 @@ pays its reward to **every** player (co-op), so nobody steals kills. A player wh
 The SKIP button under the top bar votes to end the countdown early. It ends once `SKIP_SHARE` (half, at least one)
 of the loaded players voted; alone, one press skips.
 
+Skipping a **break** pays every player for the time left: `EARLY_CASH + EARLY_CASH_PER_WAVE × waves cleared` per
+second. The button shows the amount. The first countdown pays nothing.
+
+**AUTO** votes to skip every break for that player.
+
+## Match speed
+
+The SPEED button cycles 1×, 2× and 3×. The match runs at the **slowest** speed any player picked, and at 1× on the
+results screen. The button shows your own pick in brackets while somebody holds it back.
+
+Everything timed in a match uses `Shared.TowerDefense.MatchClock`, not server time: `MatchClock.Now()` for times,
+`MatchClock.Delay()` for delays. New match code must do the same, or it breaks at 2× and 3×. The rift vote is the one
+exception.
+
 ## HUD
 
-`StarterGui.TowerDefense.Top` shows the wave, the status and countdown, the base's health bar, cash and enemies left.
+See [Interface](UI.md). `StarterGui.TowerDefense.Top` shows the wave, the status and countdown, the base's health bar, cash and enemies left.
 Banners (`Announce`) say each wave, the new enemy it brings, bosses, cleared waves and game over. The base has its own
 health bar over its core (`Map.Blockers.Base.Core.HealthBar`).
 

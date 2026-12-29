@@ -1,13 +1,13 @@
 # Tower Defense
 
 A co-op tower defense game built on the [Game Template](../game-templates/game-template.md). Players place towers
-on three height levels around a winding path, upgrade them and use their abilities, while endless waves of stronger
-enemies walk to the base. The match is lost when the base is destroyed.
+on three height levels around a winding path, upgrade them and use their abilities, while 30 waves of stronger and
+stronger enemies walk to the base. Its theme is a multiverse: every tower comes from its own universe. The match is
+lost when the base is destroyed.
 
 !!! info "Status"
 
-    Built 2026-12-28. Checked without a playtest: every script compiles, every aliased require resolves, and the
-    placement rules and wave builder were probed in Edit mode. Nothing is played yet; see [Next steps](NEXT_STEPS.md).
+    Playable. Short solo matches played in Studio 2026-12-29; still open: [Next steps](NEXT_STEPS.md).
 
 ## At a glance
 
@@ -35,9 +35,11 @@ enemies walk to the base. The match is lost when the base is destroyed.
 
 1. **Get ready.** 25 seconds and $350 to place the first towers. Higher ground gives more range; some towers need it.
 2. **Defend.** Each wave walks the path. Every kill pays every player.
-3. **Grow.** Clearing a wave pays a bonus and Farms pay out. Upgrade towers (4 levels), set their targeting, use their
+3. **Grow.** Clearing a wave pays a bonus and Farms pay out. Upgrade towers (4 or 5 levels), set their targeting, use their
    abilities.
-4. **Survive.** Waves grow bigger and stronger, with new enemies and a boss every 10 waves, until the base falls.
+4. **Bend the rules.** Every few waves a rift opens and players vote for a [card](RIFTS.md).
+5. **Survive.** Waves grow bigger and stronger, with new enemies and a boss every 10 waves. Clearing wave 30
+   wins; then you can keep going in endless mode.
    Saved Coins are paid for every wave cleared.
 
 ## System guides
@@ -45,5 +47,7 @@ enemies walk to the base. The match is lost when the base is destroyed.
 | Guide | Covers |
 | --- | --- |
 | [Match, cash and the base](MATCH.md) | `GameService`, `Cash`, states, countdowns and skipping, rewards, game over, the HUD |
-| [Towers and placement](TOWERS.md) | `TowerService`, `Placement`, the six towers, adding a tower, heights, controls, attacking, abilities |
-| [Enemies and waves](ENEMIES.md) | `EnemyService`, the nine enemies, passives and abilities, wave building, movement |
+| [Towers and placement](TOWERS.md) | `TowerService`, `Placement`, the seven towers, adding a tower, heights, controls, attacking, abilities |
+| [Enemies and waves](ENEMIES.md) | `EnemyService`, the enemies and bosses, passives and abilities, wave building, movement |
+| [Rift cards](RIFTS.md) | `RiftService`, the cards, voting, multipliers |
+| [Interface](UI.md) | The Astral Rift look, the parts of the UI, key badges |
