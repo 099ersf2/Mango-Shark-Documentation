@@ -9,6 +9,7 @@ systems that can be dropped into any of them.
 | --- | --- | --- |
 | **Gun Game** (SiegeBlox) | A first-person tactical shooter based on Rainbow Six Siege: 1v1 and 5v5 Siege, Ranked, Clear House, Recruit Training, bots, a lobby with parties | [Gun Game overview](Gun%20Game/index.md) |
 | **Christmas Game** | A co-op Christmas tree lot tycoon: order trees, put them out, check customers out and load their cars, raise turkeys, grow the lot with friends | [Christmas Game overview](Christmas%20Game/index.md) |
+| **Tower Defense** | A tower defense game, just started: the Game Template is installed, no game systems yet | [Tower Defense overview](Tower%20Defense/index.md) |
 
 New games get their own folder at the top of this repository; [New game docs](game-templates/new-game-docs.md) says how.
 
@@ -35,6 +36,7 @@ Both are also kept, ready to save again, in the Gun Game place under `ServerStor
 | Home | `home/` | This page |
 | Gun Game | `Gun Game/` | Everything about one game: its rules for AI agents (`CLAUDE.md`), code map, system guides, API, changelog |
 | Christmas Game | `Christmas Game/` | The same for the Christmas tree lot game |
+| Tower Defense | `Tower Defense/` | The same for the tower defense game |
 | Game templates | `game-templates/` | The Game Template asset, and the docs layout a new game copies |
 | Separate systems | `systems/` | Drop-in assets that work in any game built on the template |
 

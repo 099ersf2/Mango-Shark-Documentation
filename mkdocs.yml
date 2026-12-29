@@ -212,6 +212,19 @@ nav:
           - Performance: Christmas Game/PERFORMANCE.md
           - Security: Christmas Game/SECURITY.md
           - Changelog: Christmas Game/CHANGELOG.md
+  - Tower Defense:
+      - Overview: Tower Defense/index.md
+      - Get started:
+          - AI coding guide: Tower Defense/AI_CODING_GUIDE.md
+          - Claude project context: Tower Defense/CLAUDE.md
+          - Code map: Tower Defense/CODE_MAP.md
+          - Documentation authoring: Tower Defense/DOC_TEMPLATE.md
+          - Next steps: Tower Defense/NEXT_STEPS.md
+      - Reference:
+          - Design decisions: Tower Defense/DECISIONS.md
+          - Performance: Tower Defense/PERFORMANCE.md
+          - Security: Tower Defense/SECURITY.md
+          - Changelog: Tower Defense/CHANGELOG.md
   - Game templates:
       - game-templates/index.md
       - Game Template asset: game-templates/game-template.md
