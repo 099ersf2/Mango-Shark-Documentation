@@ -248,6 +248,39 @@ nav:
           - Performance: Van Game/PERFORMANCE.md
           - Security: Van Game/SECURITY.md
           - Changelog: Van Game/CHANGELOG.md
+  - "Iron Man [Suits]":
+      - Overview: Iron Man Suits/index.md
+      - Get started:
+          - AI coding guide: Iron Man Suits/AI_CODING_GUIDE.md
+          - Claude project context: Iron Man Suits/CLAUDE.md
+          - Code map: Iron Man Suits/CODE_MAP.md
+          - Documentation authoring: Iron Man Suits/DOC_TEMPLATE.md
+          - Next steps: Iron Man Suits/NEXT_STEPS.md
+      - Heroes:
+          - Heroes and controls: Iron Man Suits/HEROES.md
+          - Power suit: Iron Man Suits/POWER_SUIT.md
+          - Titan: Iron Man Suits/TITAN.md
+          - Weaver: Iron Man Suits/WEAVER.md
+          - Size Shift: Iron Man Suits/SIZE_SHIFT.md
+          - Dread: Iron Man Suits/DREAD.md
+          - Thor: Iron Man Suits/THOR.md
+          - Onyx: Iron Man Suits/ONYX.md
+          - Finishers: Iron Man Suits/FINISHERS.md
+      - Game:
+          - Opponents: Iron Man Suits/OPPONENTS.md
+          - Combat: Iron Man Suits/COMBAT.md
+          - UI: Iron Man Suits/UI.md
+          - Admin commands: Iron Man Suits/ADMIN.md
+      - API:
+          - Iron Man Suits/api/index.md
+          - Server systems: Iron Man Suits/api/server.md
+          - Packets: Iron Man Suits/api/packets.md
+          - Attributes: Iron Man Suits/api/attributes.md
+      - Reference:
+          - Design decisions: Iron Man Suits/DECISIONS.md
+          - Performance: Iron Man Suits/PERFORMANCE.md
+          - Security: Iron Man Suits/SECURITY.md
+          - Changelog: Iron Man Suits/CHANGELOG.md
   - Game templates:
       - game-templates/index.md
       - Game Template asset: game-templates/game-template.md

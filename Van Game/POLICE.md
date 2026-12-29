@@ -65,7 +65,7 @@ While the van drives faster than 11 mph, an officer leans out of the car window 
 
 ## Fines and the FBI
 
-`Systems.Trip.Fines` counts every fine. Ten on one trip change [the ending](TRIP.md#two-endings): the FBI is waiting at the last city. With a [Police player](CLASSES.md) aboard nobody is fined.
+`Systems.Trip.Fines` counts every fine. Ten on one trip change [the ending](TRIP.md#three-endings): the FBI is waiting at the last city. With a [Police player](CLASSES.md) aboard nobody is fined.
 
 ## Tasers
 

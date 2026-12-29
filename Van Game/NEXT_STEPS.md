@@ -5,7 +5,7 @@
 - [ ] Play through what is built but not yet tried in a running game: burning power lines, the bigger tanks, and spray paint on the vans' doors
       and hood. Then everything with a friend and on a phone.
 - [ ] Watch whether violent customers at gas stations come too often, and whether 20% of a tank for $150 feels fair.
-- [ ] Make two badges and put their ids in `Content.Endings` ([The trip](TRIP.md#two-endings)).
+- [ ] Make two badges and put their ids in `Content.Endings` ([The trip](TRIP.md#three-endings)).
 - [ ] Look over the class prices in Tix ([Classes](CLASSES.md)).
 - [ ] Replace the stand-ins of the FBI cutscene (`Assets.FbiEnding`), and watch it with a full party.
 - [ ] Replace the stand-ins of the road events, hitchhikers and toys (each page lists its own).
