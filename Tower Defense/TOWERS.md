@@ -28,7 +28,7 @@ with (`Range`, `Damage`, `PlacementCost`…). The game ignores them, so changing
 
 | Tower | Folder | Cost | Levels | Attack | Heights | Ability (level) |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pyromancer | `Pyromancer` | $100 | 5 | Splash, short, burns | Ground, hill | Firestorm: everything in range burns 3× for 5 s (4) |
+| Pyromancer | `Pyromancer` | $100 | 5 | Continuous splash flame, burns | Ground, hill | Firestorm: everything in range burns 3× for 5 s (4) |
 | Snowballer | `Snowballer` | $125 | 5 | Splash, freezes 0.25–0.65 s | Any | Deep Freeze: freezes everything in range 2.5 s, bosses 0.75 s (3) |
 | Mortar | `Mortar` | $125 | 4 | Splash, long range; shells land after 1.15 s where the target will be | Cliff only | Barrage: 5 shells (3) |
 | Farm | `Farm` | $250 | 5 | None: pays $75–850 after each wave | Ground only | — |
@@ -116,6 +116,11 @@ Each frame, every tower that isn't stunned and has finished its cooldown attacks
 1. It picks a target in range by its targeting mode (First, Last, Strongest, Closest).
 2. It hits that target (Single), or everything within its Splash of it.
 3. Hits apply Slow, Freeze and Burn.
+
+The Pyromancer is continuous (`Continuous = true` in its module). While it has a target, it deals
+`Damage / Cooldown` per second (4/s at level 1) to everything within its Splash of that target, every frame, and
+keeps them burning. Clients get a flame effect every 0.1 s, so it shows as one steady stream. Any tower can be made
+continuous the same way.
 
 Mortar shells are different: they're aimed where the target will be after `Flight` seconds, and they splash there
 when they land. Clients draw the shell's arc.

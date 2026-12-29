@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-28
 
+- **Pyromancer is a continuous splash flame** ([Towers](TOWERS.md)). It deals `Damage / Cooldown` per second to
+  everything in splash range of its target, instead of a shot every 0.5 s. Any tower can use the new `Continuous`
+  field. Checked in a server simulation: it burned down three bunched Runners as they passed.
 - **Fixed: picking a tower did nothing.** `Client.TowerDefense.Build` had two functions named `Start`: the one that
   starts placing a tower, and the loader's start-up hook. The hook won, so picking a tower built a second hotbar
   instead of placing. The placing function is now `Build.Begin`. Checked in a playtest: picking from the hotbar
