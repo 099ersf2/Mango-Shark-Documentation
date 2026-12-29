@@ -1,0 +1,133 @@
+# Towers and placement
+
+!!! info "Status"
+
+    Rebuilt 2026-12-28 on the owner's models in `ReplicatedStorage.Assets.Towers`. Checked without a playtest:
+    scripts compile, requires resolve, every level's model is found, and models stand flush on ground and cliffs.
+    Attacks, units and abilities not played yet.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Module | `ServerScriptService.Modules.Systems.TowerDefense.TowerService` (units: `UnitService`) |
+| Placement rules | `ReplicatedStorage.Modules.Shared.TowerDefense.Placement` (server and client use the same check) |
+| Models helper | `ReplicatedStorage.Modules.Shared.TowerDefense.Models` (clones and stands the owner's models) |
+| Client | `Client.TowerDefense.Build` (hotbar, placing), `Client.TowerDefense.TowerPanel` (selected tower) |
+| Stats | `ReplicatedStorage.Content.TowerDefense.Towers`, one ModuleScript per tower; units in `Content.TowerDefense.Units` |
+| Models | `ReplicatedStorage.Assets.Towers.<Folder>.<Model>`, one model per level |
+| Packets | `Packets.TowerDefense.Place / Upgrade / Sell / Target / Ability`, `UnreliablePackets.TDShot` |
+
+## Stats live in modules, not attributes
+
+Every number (cost, damage, range, cooldown, splash, burn, freeze, income, units) is in the tower's own module in
+`Content.TowerDefense.Towers`. Nothing is read from model attributes. The models still have the attributes they came
+with (`Range`, `Damage`, `PlacementCost`…). The game ignores them, so changing one does nothing. Change the module.
+
+## The towers
+
+| Tower | Folder | Cost | Levels | Attack | Heights | Ability (level) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pyromancer | `Pyromancer` | $100 | 5 | Splash, short, burns | Ground, hill | Firestorm: everything in range burns 3× for 5 s (4) |
+| Snowballer | `Snowballer` | $125 | 5 | Splash, freezes 0.25–0.65 s | Any | Deep Freeze: freezes everything in range 2.5 s, bosses 0.75 s (3) |
+| Mortar | `Mortar` | $125 | 4 | Splash, long range; shells land after 1.15 s where the target will be | Cliff only | Barrage: 5 shells (3) |
+| Farm | `Farm` | $250 | 5 | None: pays $75–850 after each wave | Ground only | — |
+| DJ Booth | `DJ` | $300 | 5 | Support: towers in range attack 10–30% faster, see camo from 3 | Any | Drop the Beat: +50% for 10 s (3) |
+| Military Base | `Base` | $400 | 4 | Spawner: sends Hummers up the path during waves | Ground only | Reinforcements: 2 Hummers now (3) |
+
+The level-1 stats come from the attributes the models had. Later levels and the upgrade costs are Claude's first
+pass. Tune them in the modules. Selling gives back `SELL_REFUND` (60%) of everything spent on the tower. The
+`Mortar` folder's models are spelled `MoaterLvl1`–`MoaterLvl4`, and the modules use that spelling.
+
+### Hummers (Military Base units)
+
+Stats are in `Content.TowerDefense.Units`. Models are in `Assets.Towers.Hummer` (`HummerLvl1`–`HummerLvl3`).
+
+- A Hummer drives from the base toward the enemies' spawn.
+- Each enemy it touches takes damage equal to the Hummer's health left, and the Hummer loses that enemy's health
+  plus shield. At 0 health it's gone.
+- The level-3 Hummer also shoots the nearest enemy in 15 studs, for 2 damage every 0.25 s.
+- A base keeps up to `MaxAlive` Hummers out at once. Kills by Hummers count for the base's owner.
+- The `Car` folder (driver and gunner rigs) isn't used. The Hummer models already include their driver.
+
+## Adding a tower
+
+1. Put its models in `ReplicatedStorage.Assets.Towers.<Folder>`, one per level. The model can be built facing any
+   way. The game stands it on the center of its `Space` part (or of its bounding box), resting on its lowest visible
+   part. Invisible parts (`Aoe`, `Space`) are fine.
+2. Add a ModuleScript to `Content.TowerDefense.Towers`, named after the tower's `Id`. Copy `Pyromancer` or
+   `Snowballer` as a start. Set `ModelFolder` to the folder, and each level's `Model` to that level's model name.
+3. Set `Attack` to `Single`, `Splash`, `Income`, `Support` or `Spawner`, and `Heights` to where it may stand.
+   `Footprint` is half its width in studs (half the `Space` part's size).
+4. The header of `Content.TowerDefense.Towers` lists every field. `Order` sets its place in the hotbar.
+5. A new ability also needs its code in `TowerService` (`useAbility`) and an effect in `Client.TowerDefense.Visuals`.
+   Everything else needs no code.
+
+## Placement and height
+
+The map has three height levels, set by the `Height` attribute of each part in `Workspace.TowerDefense.Map.Placement`:
+
+| Height | Parts | Range |
+| --- | --- | --- |
+| 0 Ground | `Ground` | ×1 |
+| 1 Hill | `HillA`…`HillG` (top 4 studs up) | ×1.15 |
+| 2 Cliff | `CliffB`, `CliffC`, `CliffD` (top 9 studs up) | ×1.3 |
+
+A tower may stand where:
+
+- its whole footprint fits flat on one surface of an allowed height;
+- it's off the path;
+- it's clear of blockers (`Map.Blockers`: the base, the spawns, ramps) and of other towers.
+
+Range is measured on the ground plane, so a tower on a cliff isn't penalised for being high. To add a hill, add a
+part to `Map.Placement` with `Height = 1`.
+
+## A placed tower
+
+A placed tower is a Model in `Workspace.TowerDefense.Towers` that holds:
+
+- **Visual:** the level's model, swapped for the next level's model on upgrade.
+- **Hitbox:** an invisible part the size of its footprint. The model's pivot is its footprint on the ground.
+
+Its live state is kept as attributes: `TowerId`, `Level`, `Owner`, `Target`, `Height`, `Range` (with the height
+bonus), `Buff`, `SeesCamo`, `AbilityReadyAt` and `StunnedUntil`. Its stats are not attributes. When the game uses a
+model, it anchors it and turns off collisions and queries. It also removes the model's ClickDetectors and hides its
+Humanoid name and health bars.
+
+## Controls
+
+| Intent | Keyboard and mouse | Gamepad | Touch |
+| --- | --- | --- | --- |
+| Pick a tower | Click a hotbar slot, or 1–6 | D-pad left / right | Tap a slot |
+| Aim | Mouse | Screen center | Drag a finger; the preview stays where it was |
+| Place / select | Left click | R2 | PLACE button / tap a tower |
+| Turn | R | L1 | TURN |
+| Cancel | Q | B | CANCEL |
+| Upgrade / ability | E / F | Y / X | Panel buttons |
+
+The actions are in `ReplicatedStorage.Inputs.TowerDefense` (Input Action System). The preview is the level-1 model.
+It shows green where the tower fits and red with the reason where it doesn't, and its range ring grows on high
+ground.
+
+## Attacking
+
+Each frame, every tower that isn't stunned and has finished its cooldown attacks:
+
+1. It picks a target in range by its targeting mode (First, Last, Strongest, Closest).
+2. It hits that target (Single), or everything within its Splash of it.
+3. Hits apply Slow, Freeze and Burn.
+
+Mortar shells are different: they're aimed where the target will be after `Flight` seconds, and they splash there
+when they land. Clients draw the shell's arc.
+
+Camo and armor work like this:
+
+- Only towers that see camo can target camo enemies. A tower sees camo from its own level, or from a DJ Booth at
+  level 3 or higher. Splash still hits camo enemies.
+- Armor takes its value off every hit, but a hit always does at least 25% of its damage.
+- Pierce ignores armor and does double damage to shields.
+
+## Limits
+
+- Each player can have `MAX_TOWERS_PER_PLAYER` (30) towers. A player's towers are removed when they leave.
+- The models have Humanoids but no animations play.

@@ -220,6 +220,10 @@ nav:
           - Code map: Tower Defense/CODE_MAP.md
           - Documentation authoring: Tower Defense/DOC_TEMPLATE.md
           - Next steps: Tower Defense/NEXT_STEPS.md
+      - Game:
+          - Match, cash and the base: Tower Defense/MATCH.md
+          - Towers and placement: Tower Defense/TOWERS.md
+          - Enemies and waves: Tower Defense/ENEMIES.md
       - Reference:
           - Design decisions: Tower Defense/DECISIONS.md
           - Performance: Tower Defense/PERFORMANCE.md

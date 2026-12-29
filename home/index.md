@@ -9,7 +9,7 @@ systems that can be dropped into any of them.
 | --- | --- | --- |
 | **Gun Game** (SiegeBlox) | A first-person tactical shooter based on Rainbow Six Siege: 1v1 and 5v5 Siege, Ranked, Clear House, Recruit Training, bots, a lobby with parties | [Gun Game overview](Gun%20Game/index.md) |
 | **Christmas Game** | A co-op Christmas tree lot tycoon: order trees, put them out, check customers out and load their cars, raise turkeys, grow the lot with friends | [Christmas Game overview](Christmas%20Game/index.md) |
-| **Tower Defense** | A tower defense game, just started: the Game Template is installed, no game systems yet | [Tower Defense overview](Tower%20Defense/index.md) |
+| **Tower Defense** | A co-op tower defense game: towers on three height levels, upgrades and abilities, endless waves with bosses | [Tower Defense overview](Tower%20Defense/index.md) |
 
 New games get their own folder at the top of this repository; [New game docs](game-templates/new-game-docs.md) says how.
 

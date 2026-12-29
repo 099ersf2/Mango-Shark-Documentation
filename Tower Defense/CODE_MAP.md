@@ -1,7 +1,29 @@
 # Code map
 
-Where every module lives. The game so far is the [Game Template](../game-templates/game-template.md#what-is-in-it)
-as installed on 2026-12-28; add each system here as it lands.
+Where every module lives: the [Game Template](../game-templates/game-template.md#what-is-in-it) as installed on
+2026-12-28, plus the tower defense systems.
+
+## Tower defense
+
+| Where | Holds |
+| --- | --- |
+| `ServerScriptService.Modules.Systems.TowerDefense.GameService` | Match flow, waves, rewards, the base, game over; runs every frame ([Match](MATCH.md)) |
+| `…Systems.TowerDefense.EnemyService` | Enemies: spawn, move, damage, passives, abilities ([Enemies](ENEMIES.md)) |
+| `…Systems.TowerDefense.TowerService` | Towers: place, upgrade, sell, target, attack, abilities ([Towers](TOWERS.md)) |
+| `…Systems.TowerDefense.UnitService` | Military Base units (Hummers): drive up the path, ram, shoot |
+| `…Systems.TowerDefense.Cash` | Match cash in the player's `Cash` attribute |
+| `ReplicatedStorage.Modules.Shared.TowerDefense.Placement` | Where a tower may stand (server and client) |
+| `ReplicatedStorage.Modules.Shared.TowerDefense.Models` | Clones the owner's tower models and stands them on a spot |
+| `ReplicatedStorage.Modules.Shared.Packets.TowerDefense`, `UnreliablePackets.TowerDefense` | The packets |
+| `ReplicatedStorage.Modules.Client.TowerDefense.Hud` / `Build` / `TowerPanel` / `Visuals` | HUD, hotbar and placing, the selected tower, effects |
+| `ReplicatedStorage.Content.TowerDefense.Config` / `Towers` / `Units` / `Enemies` / `Waves` | Tuning and definitions; every tower stat |
+| `ReplicatedStorage.Assets.Towers` | The owner's tower models, one per level, and the Hummer units |
+| `ReplicatedStorage.Assets.TowerDefense` | Enemy models and the health bar (its old `Towers` folder is unused) |
+| `ReplicatedStorage.Inputs.TowerDefense` | Input actions |
+| `StarterGui.TowerDefense` | The HUD, hotbar, placing bar, tower panel |
+| `Workspace.TowerDefense` | `Map` (Placement, Path, Waypoints, Blockers), `Towers`, `Units`, `Enemies`, `Effects`; match state attributes |
+
+## From the template
 
 | Where | Holds |
 | --- | --- |
@@ -15,4 +37,3 @@ as installed on 2026-12-28; add each system here as it lands.
 | `ReplicatedStorage.Assets` | Sounds, Vfx, UI, Models |
 | `ServerScriptService.Modules.Services` | PlayerJoin, SettingsService, CmdrSetup |
 | `ServerScriptService.Modules.Systems` | Effects, Combat |
-| `Workspace.HummerVisualTemplates` | The owner's vehicle models |

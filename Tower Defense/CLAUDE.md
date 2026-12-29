@@ -6,7 +6,7 @@ and [For AI agents](../ai-agents.md) for the rules every Mango Shark game shares
 
 ## The project
 
-- **What it is:** a tower defense game. The place is "Tower Defense": placeId `128406905074726`, universe
+- **What it is:** a co-op tower defense game with endless waves. The place is "Tower Defense": placeId `128406905074726`, universe
   `10796722876`.
 - **Built on:** the [Game Template](../game-templates/game-template.md), installed 2026-12-28. No separate systems are
   installed.
@@ -20,7 +20,7 @@ and [For AI agents](../ai-agents.md) for the rules every Mango Shark game shares
 1. **Loading:** everything loads through `ReplicatedStorage.ModuleLoader`. Never add a Script or LocalScript. Client
    modules get `ClientOnly`.
 2. **Code style:** `--!strict`, a `--[[ ]]` header, typed functions, `UPPER_CASE` constants at the top.
-3. **UI:** built in Studio under `StarterGui.Main` or as templates in `Assets.UI.Templates`, never by
+3. **UI:** built in Studio under `StarterGui.TowerDefense` (the owner removed the template's `Main`) or as templates in `Assets.UI.Templates`, never by
    scripts while the game runs. Building it once in Edit mode with execute Luau counts.
 4. **Trust:** the server decides; clients send intent only.
 5. **Networking:** only through `Shared.Packets` / `Shared.UnreliablePackets`. A system adds its own group as a child
@@ -29,7 +29,7 @@ and [For AI agents](../ai-agents.md) for the rules every Mango Shark game shares
    `Data.Client` is read-only; the client asks the server to change its data.
 7. **Inputs:** every feature works on keyboard and mouse, gamepad and touch.
 8. **Off limits:** `ModuleLoader`, the `Start` scripts, `Packages/`, `Utilities/`, and the owner's models
-   (`Workspace.HummerVisualTemplates`, `ReplicatedStorage.Assets.Models`).
+   (`ReplicatedStorage.Assets.Models`, `Assets.Towers`: the game clones them, never edits them).
 9. **Publishing:** never publish without the user asking.
 10. **Docs, every change:** the system page, `CHANGELOG.md`, `NEXT_STEPS.md`, then `mkdocs build --strict`.
 11. **Privacy:** treat the user's personal details as private.
@@ -44,14 +44,19 @@ and [For AI agents](../ai-agents.md) for the rules every Mango Shark game shares
 
 | Area | Where |
 | --- | --- |
-| Server systems | `ServerScriptService.Modules.Systems.*`: Effects, Combat (from the template) |
-| Client | `ReplicatedStorage.Modules.Client.*`: the template's Effects, Audio, Settings, Core |
-| Shared | `ReplicatedStorage.Modules.Shared.*`: Packets, Extensions, Data, PlayerSettings |
-| Content | `ReplicatedStorage.Content.*`: Effects.Registry, Theme, Icons |
+| Server systems | `ServerScriptService.Modules.Systems.TowerDefense.*`: GameService, EnemyService, TowerService, UnitService, Cash |
+| Client | `ReplicatedStorage.Modules.Client.TowerDefense.*`: Hud, Build, TowerPanel, Visuals |
+| Shared | `ReplicatedStorage.Modules.Shared.*`: Packets (+ `Packets.TowerDefense`), UnreliablePackets (+ `TowerDefense`), `TowerDefense.Placement`, `TowerDefense.Models`, Data |
+| Content | `ReplicatedStorage.Content.TowerDefense.*`: Config, Towers, Units, Enemies, Waves |
 
 ## Key facts you'll need
 
 - **Damage:** `Combat.ApplyHit(humanoid, dmg, { Attacker, Item })`. Every death fires `Combat.Death`.
+- **Enemies don't use Humanoids or Combat:** `EnemyService.Damage(enemy, amount, pierce, source)` deals damage;
+  towers find enemies with `EnemyService.InRange`.
+- **Tower stats** are only in `Content.TowerDefense.Towers` (one module per tower); never read stats from model
+  attributes. Models are `Assets.Towers.<ModelFolder>.<Level.Model>`.
+- **Placement** is one shared check, `Shared.TowerDefense.Placement.Check`; change the rules there only.
 - **Saved data:** DataStore `TowerDefenseData`. New fields go in a module tagged `ScribeFragment`, never in
   `Shared.Data` itself.
 
