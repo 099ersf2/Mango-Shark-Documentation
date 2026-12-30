@@ -38,7 +38,7 @@ Health, speed, reward and base damage are wave-1 values in each enemy's file; th
 
 ![Glitch, Medic and Summoner](assets/img/glitch-and-summoner.jpg){ loading=lazy }
 
-**Glitch** is a slime torn between worlds. `Client.TowerDefense.Visuals.GlitchFx` moves its parts: `Cyan` and `Pink` (its copies)
+**Glitch** is a slime torn between worlds. It is see-through because of its camo: it fades in and out, and shows best when it jumps. `Client.TowerDefense.Visuals.GlitchFx` moves its parts: `Cyan` and `Pink` (its copies)
 sway and stay on its left and right as the camera sees it, `SliceLow` and `SliceHigh` slide, and every second or two it all jumps apart for a moment. Pixels drift off it, and when it
 dies the copies float apart, matching its sound. Only looks: where it is and what can hit it don't change.
 
