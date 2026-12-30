@@ -75,7 +75,7 @@ About seven seconds at the start of a match, before wave 1:
 
 1. A rift opens in the travel tunnel and grows into the map.
 2. The camera flies over the map. Its name lands with the mode, the waves, the bosses and the base's health.
-3. A card drops in for each player: their first equipped tower (with its skin), level, name and all their towers.
+3. A card drops in for each player: their profile picture, border and effect, level, name and all their towers.
 4. DEFEND! lands and the camera goes to the player. SKIP jumps here.
 
 | | |
