@@ -12,6 +12,7 @@ Every change, newest first.
 - **Easier selecting**: a click or tap near a tower counts, and PC shows an outline first.
 - **Interface redrawn in SVG** ([Interface](UI.md)): shard panels, bigger cards with centered characters, names and
   prices, new key badges, and the next level's stats in the tower panel.
+- **Smaller on PC**: the hotbar, top bar and tower panel take less of the screen and no longer grow with a wide window.
 - **Only bosses are announced ahead of a wave.** Other waves no longer say what is coming.
 - **Assets folder reorganized**: `Enemies`, `Towers`, `Units`, `UI`, `Vfx`, `Sounds`. `Assets.TowerDefense` is gone.
 - Placing, selecting and upgrading were seen working in a PC playtest with no console errors. Phones: not yet.

@@ -35,6 +35,9 @@ with two broken-off corners, a cyan to gold rim, and a nebula, stars and print d
 - Each tower module has a `Universe` (name, two colors and `Scene`, the picture on its card), a `Tier` (stars), and
   an optional `Portrait` (`Zoom`, `Lift`, `View`) that frames the character. The character is centered on its `Space`
   part, so a long gun doesn't push it to one side.
+- `Hotbar`, `Top` and `Controls` fit inside a share of the screen's width and height, whichever is smaller, so a wide
+  window doesn't blow them up. The hotbar is 15% of the height on PC. On a phone the open tower panel hides the
+  hotbar and `Controls`.
 - A part with `PhoneSize` and `PhonePosition` attributes uses them on screens under 520 px tall
   (`Client.TowerDefense.Layout`).
 
