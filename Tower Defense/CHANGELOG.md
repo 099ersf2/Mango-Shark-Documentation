@@ -11,7 +11,8 @@ Every change, newest first.
 - **Infinite cards redone** to match the mockup: rays that shoot out one by one, two comets racing around the edge, rising
   embers and a breathing halo.
 - **Featured card redone** to match the mockup, **shards shine** everywhere in the shop and inventory, and VIP, 2X Coins and
-  2X XP have new icons.
+  2X XP have new icons. Pass, Coin and shard pictures float when
+  their card is hovered, and always in the preview.
 - **Moving backgrounds** in every menu, on cards and on panels ([Interface](UI.md#moving-backgrounds)).
 - **Infinite towers**: stronger Pyromancer, Minigunner and Snowballer with two powers each and animated cards, unlocked with
   Infinite Shards from bosses and wins. Their characters are placeholders.
