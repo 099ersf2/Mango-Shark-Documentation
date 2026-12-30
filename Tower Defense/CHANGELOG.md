@@ -17,7 +17,8 @@ Every change, newest first.
 - **Assets folder reorganized**: `Enemies`, `Towers`, `Units`, `UI`, `Vfx`, `Sounds`. `Assets.TowerDefense` is gone.
 - **Phones**: the cash stays visible while a tower is open, and nothing sits under the joystick or jump button.
 - **Wave banner removed.** Bosses, cleared waves and rift cards show a short line of text, and "Defend the base" is gone.
-- **Top bar** slightly bigger on PC. On phones it keeps to the safe area and beside Roblox's buttons, and the cash has
+- **PC interface** about 12% bigger again: hotbar, top bar, buttons, tower panel and messages.
+- **Top bar**: on phones it keeps to the safe area and beside Roblox's buttons, and the cash has
   a fixed place at the top left.
 - Checked in playtests with no console errors: placing, selecting and upgrading on PC, and on a simulated iPhone 16
   tapping a card, dragging a tower out, tapping a spot, dragging the preview, PLACE, turning the camera while placing

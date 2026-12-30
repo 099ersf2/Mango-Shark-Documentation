@@ -36,7 +36,7 @@ with two broken-off corners, a cyan to gold rim, and a nebula, stars and print d
   an optional `Portrait` (`Zoom`, `Lift`, `View`) that frames the character. The character is centered on its `Space`
   part, so a long gun doesn't push it to one side.
 - `Hotbar`, `Top` and `Controls` fit inside a share of the screen's width and height, whichever is smaller, so a wide
-  window doesn't blow them up. The hotbar is 15% of the height on PC. On a phone the open tower panel hides the
+  window doesn't blow them up. The hotbar is 17% of the height on PC. On a phone the open tower panel hides the
   cards, `Controls` and Roblox's joystick and jump button. The cash stays on screen.
 - Phones keep to the safe area, clear of the notch and rounded corners, with `Top` and `Controls` placed beside
   Roblox's own buttons. A computer uses the whole window. `Client.TowerDefense.Layout` does both.
