@@ -2,6 +2,11 @@
 
 Every change, newest first.
 
+## 2026-12-30
+
+- **New lobby song** ([Match](MATCH.md#music)): Between Worlds is now dark futuristic trap with a chopped synthetic voice,
+  because the first version was not cool enough. Same name and place in `Assets.Sounds.Music.Lobby`, new `SoundId`.
+
 ## 2026-12-29
 
 - **Music** ([Match](MATCH.md#music)): six original songs, uploaded to the group. The lobby, matches, boss waves, wins and
