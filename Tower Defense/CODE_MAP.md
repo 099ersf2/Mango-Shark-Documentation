@@ -34,6 +34,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Client.Lobby.Cutscene` | The stage both use: sound, SKIP and CONTINUE, confetti, fireworks, titles |
 | `ReplicatedStorage.Modules.Client.Core.Backdrop` | Moving backgrounds ([Interface](UI.md#moving-backgrounds)) |
 | `ReplicatedFirst.TravelTunnel` | The flight on the travel screen ([Interface](UI.md#the-travel-screen)) |
+| `ReplicatedStorage.Modules.Client.TowerDefense.MatchIntro` | The [match enter screen](UI.md#the-match-enter-screen) |
 | `ReplicatedStorage.Modules.Client.Core.VipNames` | Gold chat name for VIP |
 | `ReplicatedStorage.Content.TowerDefense.Shop` / `ShopArt` | What is sold and tower prices; the pictures |
 | `ReplicatedStorage.Modules.Shared.ShopData` | Saved shards, owned towers and loadouts (Scribe fragment) |

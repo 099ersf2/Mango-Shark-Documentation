@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Match enter screen** ([Interface](UI.md#the-match-enter-screen)): a rift opens in the travel tunnel, the camera flies over the map, its name and
+  the party's cards land, then DEFEND! New: `Client.TowerDefense.MatchIntro`, `UILoader.MatchIntro`, `Intro` on a map. The
+  first countdown is now 30 seconds. Checked in Studio on PC. Not tried: a real party, a real teleport, a phone, a gamepad.
 - **Admin panel and commands** ([Admin tools](ADMIN.md)): look up any player by user id or username, see and change their save,
   ban, kick, message, go to or bring them, on any server. Cmdr now opens with F2: the server had it, but no client ever started
   it. 45 commands of the game's own. Match servers now know their own id, so they can be joined. Checked in Studio on PC with

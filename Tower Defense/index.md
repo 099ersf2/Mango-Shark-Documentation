@@ -33,7 +33,7 @@ lost when the base is destroyed.
 
 ## The game loop
 
-1. **Get ready.** 25 seconds and $350 to place the first towers. Higher ground gives more range; some towers need it.
+1. **Get ready.** 30 seconds and $350 to place the first towers. Higher ground gives more range; some towers need it.
 2. **Defend.** Each wave walks the path. Every kill pays every player.
 3. **Grow.** Clearing a wave pays a bonus and Farms pay out. Upgrade towers (4 or 5 levels), set their targeting, use their
    abilities.

@@ -4,6 +4,7 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Not verified yet
 
+- [ ] The match enter screen with a real party after a real teleport, on a phone and with a gamepad.
 - [ ] The admin tools in a published server: a ban and unban, changing an offline player's save, and GO TO, BRING, KICK and an
       edit for a player on another server and in a match. Also on a phone and with a gamepad.
 - [ ] Glitch's effects on a phone, and whether players still spot it easily in a busy wave.

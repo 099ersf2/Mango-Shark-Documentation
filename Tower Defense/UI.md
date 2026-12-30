@@ -69,6 +69,33 @@ color at every new universe, and the neon infinity symbol with two lights racing
 
 Checked in Studio on PC and at phone size. A real teleport doesn't work in Studio, so that is not tested.
 
+## The match enter screen
+
+About seven seconds at the start of a match, before wave 1:
+
+1. A rift opens in the travel tunnel and grows into the map.
+2. The camera flies over the map. Its name lands with the mode, the waves, the bosses and the base's health.
+3. A card drops in for each player: their first equipped tower (with its skin), level, name and all their towers.
+4. DEFEND! lands and the camera goes to the player. SKIP jumps here.
+
+| | |
+| --- | --- |
+| Code, with every time and size as a constant on top | `Client.TowerDefense.MatchIntro` |
+| Screen | `UILoader.MatchIntro`, templates `Assets.UI.Templates.IntroCard` and `IntroTower` |
+| The flight of a map | its `Intro` in `Content.TowerDefense.Maps` |
+| Sound of the big words | effect `TDIntroSlam` |
+| Art | `Tower Defense/Images/match-enter/build.py` in the owner's folder |
+
+- It waits for the party and everyone's towers. Somebody who joins with too little of the countdown left doesn't see it.
+- The first countdown is 30 seconds instead of 25, because the intro takes some of it.
+- **A new map** needs an `Intro`: where the camera starts and ends, where it looks, and `Image`, a square picture from the start with a
+  field of view of 117, so it lines up with the real view when the rift is open. Without one the rift is plain light.
+- Reduced Motion: no flight, no flashes, no slams.
+- To see it in Studio, set the Workspace attribute `TestMatch` to `Kingdom,Campaign`.
+
+Checked in Studio on PC: the whole sequence, SKIP, two modes, 60 fps. Four cards were checked with copies of one card.
+Not tried: a real party, a real teleport, a phone, a gamepad.
+
 ## The pictures are SVG
 
 The sources are in the owner's `Tower Defense/Images/astral-rift-svg/` folder. Roblox can't show SVG files, so

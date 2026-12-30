@@ -19,7 +19,7 @@
 ## How a match runs
 
 1. **Waiting**: no player has finished loading (`Player.Presence` is not `Connected`).
-2. **Intermission**: `FIRST_INTERMISSION` (25 s) to place towers. Every player starts with `START_CASH` ($350).
+2. **Intermission**: `FIRST_INTERMISSION` (30 s) to place towers, of which the [enter screen](UI.md#the-match-enter-screen) takes about 7. Every player starts with `START_CASH` ($350).
 3. **Wave**: enemies spawn from [Content.TowerDefense.Waves](ENEMIES.md#waves) and walk the path to the base.
 4. **Break**: when the wave is cleared, every player gets `WAVE_BONUS + WAVE_BONUS_PER_WAVE × wave` ($72 after wave
    1), and Farms pay their owners. Then `WAVE_BREAK` (8 s) and the next wave.
