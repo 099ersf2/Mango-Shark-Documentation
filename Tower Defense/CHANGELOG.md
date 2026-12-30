@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Infinite towers have their own place and sell sounds** ([Sounds and art](SOUNDS_AND_ART.md#sound-effects)), heard by everyone near.
+  `TowerService` sends `TDEffect` kinds `PlacedInfinite` and `SoldInfinite`. Checked in a Studio match on PC: both play at once,
+  and a normal tower keeps its thump. Not heard on a phone or in a published server, and Roblox was still reviewing the audio.
 - **Match enter screen** ([Interface](UI.md#the-match-enter-screen)): a rift opens in the travel tunnel, the camera flies over the map, its name and
   the party's cards land, then DEFEND! New: `Client.TowerDefense.MatchIntro`, `UILoader.MatchIntro`, `Intro` on a map. The
   first countdown is now 30 seconds. Checked in Studio on PC. Not tried: a real party, a real teleport, a phone, a gamepad.

@@ -40,6 +40,8 @@ How the game picks a song: [Match](MATCH.md#music).
 | **Skill Max** | Buying a skill's last level | <audio controls preload="none" src="../assets/audio/Skill_Max.ogg"></audio> | [File](assets/audio/Skill_Max.ogg) |
 | **Upgrade** | Upgrading a tower in a match, a little higher at levels 3 and 4 | <audio controls preload="none" src="../assets/audio/Upgrade.ogg"></audio> | [File](assets/audio/Upgrade.ogg) |
 | **Upgrade Max** | A tower's last level | <audio controls preload="none" src="../assets/audio/Upgrade_Max.ogg"></audio> | [File](assets/audio/Upgrade_Max.ogg) |
+| **Infinite Place** | Placing an Infinite tower, instead of the normal thump (`TDInfinitePlace`) | <audio controls preload="none" src="../assets/audio/Infinite_Place.ogg"></audio> | [File](assets/audio/Infinite_Place.ogg) |
+| **Infinite Sell** | Selling an Infinite tower (`TDInfiniteSell`); normal towers have no sell sound | <audio controls preload="none" src="../assets/audio/Infinite_Sell.ogg"></audio> | [File](assets/audio/Infinite_Sell.ogg) |
 | **Firework** | Four of them are inside Infinite Unlock | <audio controls preload="none" src="../assets/audio/Firework.ogg"></audio> | [File](assets/audio/Firework.ogg) |
 
 ### Interface sounds
