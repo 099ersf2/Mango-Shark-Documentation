@@ -64,4 +64,6 @@ and [For AI agents](../ai-agents.md) for the rules every Mango Shark game shares
 
 - Command-bar and execute-Luau code gets its own copy of every module; reach live state through attributes or a
   temporary Script.
+- Before **every** Play that changes saved data, check that `ScribeNoSave` is `true`. Someone else in the place can clear it
+  between two tests, and then the test changes your real save.
 - Leave `ScribeNoSave` off in a place that was never published: it kicks the player.

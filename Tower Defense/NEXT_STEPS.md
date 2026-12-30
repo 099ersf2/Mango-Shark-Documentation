@@ -4,8 +4,15 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Not verified yet
 
+- [ ] Daily rewards on a phone, with a gamepad and in a published server; the pop-up after coming back from a match and staying
+      closed in a first session; a repeat turning into Coins; starting over after day 28.
+- [ ] Sunkeeper and Moon Reaper balance, and how all their attacks look, in whole matches.
+- [ ] The music in a real boss fight, next to a DJ Booth's own beat, and in a published server once Roblox has reviewed the songs.
 - [ ] How a placed Infinite tower's glow looks in a match (Studio was minimized during the test).
 - [ ] The shop and inventory with a gamepad and on a real phone; any Robux purchase; VIP, 2X Coins and 2X XP.
+- [ ] The Infinite and pass cutscenes on a real phone and with a gamepad.
+- [ ] The pack animation on a real phone, with a gamepad, and after a purchase on the Roblox site.
+- [ ] A pass cutscene after a real Robux purchase, with the shop open, and after a real pre-roll ad.
 - [ ] Infinite tower balance and shard prices in whole matches; shards paid after a real win.
 - [ ] The skill tree with a party (shared upgrades use the best level), with a gamepad, and on a real phone.
 - [ ] Skill tree prices and balance: 44,050 Coins for everything, and a maxed player is much stronger in every mode.
@@ -23,7 +30,6 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Planned
 
-- [ ] Create the Robux products and passes, after the owner agrees on names and prices, and put their ids in `Content.TowerDefense.Shop`.
 - [ ] New characters for the Infinite towers: the current art and models are placeholders ([Shop](SHOP.md#infinite-towers)).
 - [ ] Towers for the Anime, Superhero and Arcade categories.
 - [ ] Delete `ServerStorage.OldTowerDefenseUI` and `AstralRiftFirstUI` once the owner is happy with the new UI.

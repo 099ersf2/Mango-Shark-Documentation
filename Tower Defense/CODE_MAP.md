@@ -21,7 +21,15 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ServerScriptService.Modules.Systems.Lobby.SkillService` | Loads and sells skill tree levels |
 | `…Systems.TowerDefense.ShopService` | Unlocks towers, pays Infinite Shards, pass boosts ([Shop](SHOP.md)) |
 | `ReplicatedStorage.Modules.Client.Lobby.Store` / `StoreShop` / `StoreInventory` / `StoreCards` | The shop and the inventory |
+| `…Systems.TowerDefense.DailyService` | Gives [daily rewards](DAILY.md), saves worn skins, uses up boosts |
+| `ReplicatedStorage.Modules.Client.Lobby.DailyRewards` | The daily rewards screen, its reveal and pop-up |
+| `ReplicatedStorage.Content.TowerDefense.Daily` / `Skins` | The 28 rewards; the tower skins |
+| `ReplicatedStorage.Modules.Shared.DailyData` | Saved day, boosts and skins (Scribe fragment) |
 | `ReplicatedStorage.Modules.Client.Lobby.LiveFrame` | The rays, comets, embers and halo around Infinite cards and the featured banner |
+| `ReplicatedStorage.Modules.Client.Lobby.InfiniteUnlock` | The [cutscene](SHOP.md#unlock-cutscene) of unlocking an Infinite tower |
+| `ReplicatedStorage.Modules.Client.Lobby.PassUnlock` | The [cutscenes](SHOP.md#pass-cutscenes) of getting VIP, 2X Coins and 2X XP |
+| `ReplicatedStorage.Modules.Client.Lobby.PackClaim` | The [animation](SHOP.md#pack-animation) of bought Coins and Shards, and CLAIM |
+| `ReplicatedStorage.Modules.Client.Lobby.Cutscene` | The stage both use: sound, SKIP and CONTINUE, confetti, fireworks, titles |
 | `ReplicatedStorage.Modules.Client.Core.Backdrop` | Moving backgrounds ([Interface](UI.md#moving-backgrounds)) |
 | `ReplicatedFirst.TravelTunnel` | The flight on the travel screen ([Interface](UI.md#the-travel-screen)) |
 | `ReplicatedStorage.Modules.Client.Core.VipNames` | Gold chat name for VIP |
@@ -30,6 +38,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Shared.TowerDefenseData` | Saved best wave and wins (Scribe fragment) |
 | `ReplicatedStorage.Modules.Shared.Packets.TowerDefense`, `UnreliablePackets.TowerDefense` | The packets |
 | `ReplicatedStorage.Modules.Client.TowerDefense.Hud` / `Build` / `TowerPanel` / `Picker` / `Layout` / `RiftCards` / `KeyHints` / `Visuals` | HUD, hotbar and placing, the selected tower, which tower a click meant, phone sizes, rift cards, key badges, effects (`Visuals` has `MeshFx` and `FightFx`) |
+| `ReplicatedStorage.Modules.Client.Core.Music` | The background [music](MATCH.md#music); its songs are in `Assets.Sounds.Music` |
 | `ReplicatedStorage.Content.TowerDefense.Config` / `Towers` / `Units` / `Enemies` / `Waves` / `Rifts` | Tuning and definitions; every tower stat |
 | `ReplicatedStorage.Assets.Towers` | The owner's tower models, one folder per tower, one model per level |
 | `ReplicatedStorage.Assets.Units` | The owner's unit models: `Hummer`, and the unused `Car` drivers |

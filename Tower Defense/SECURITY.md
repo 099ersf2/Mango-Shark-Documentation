@@ -21,3 +21,9 @@ owned by the player. Cash, damage, rewards and the base are server-only.
 server reads the price, the Coins or shards and the ownership itself, with no yield between check and payment.
 `SaveSet` saves what the server has equipped, not a list from the client. `SetLoadout` refuses towers the player doesn't
 own. Robux items are granted only by Scribe's receipt handling.
+
+`SeenPass` uses the same bucket. It takes a pass's `Key`, is refused for a pass the player doesn't own, and only marks its cutscene as
+watched.
+
+`SeenPack` uses it too. It takes a pack's `Key`, is refused for a pack that isn't in `data.Shop.Unclaimed`, and pays nothing: the pack was
+paid by its receipt.

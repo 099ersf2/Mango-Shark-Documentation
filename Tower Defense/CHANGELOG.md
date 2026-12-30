@@ -4,11 +4,48 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Daily rewards** ([Daily rewards](DAILY.md)): 28 days of Coins, shards, boosts, five skins and two towers that are never sold,
+  Sunkeeper (day 7) and Moon Reaper (day 28). The menu opens by itself when a reward is waiting and closes after the claim.
+  Checked in Studio on PC with saving off: claims, reveals, the pop-up, a worn skin, and both towers in a match. Not tried:
+  a phone, a gamepad, a published server.
+- **Boosts add up**: a daily 2X with the matching pass makes 3X, not 4X.
+- **Inventory**: Infinite towers come last, and locked ones are wrapped in glowing chains of infinity signs with a padlock.
+  The border of a picked card no longer cuts through its slot number.
 - **Travel screen redone** ([Interface](UI.md#the-travel-screen)): a colorful flight through a multiverse tunnel with an
   animated infinity symbol. It keeps moving while the match loads.
+- **New main theme, battle songs and a calm lobby song** ([Match](MATCH.md#music)), in the style of Between Worlds because the owner
+  loves that one. Rift Runners and Glitch in the Sky replace Across Every Sky and Hold the Rift in matches. The lobby starts with
+  Between Worlds, then plays Between the Stars and Every World At Once. Songs now overlap for a second instead
+  of leaving a gap. Checked in Studio: every switch in the lobby and in a match, and a stand-in boss that brings in World Eater and
+  gives way again. Not heard in a published server.
+- **Pack animation** ([Shop](SHOP.md#pack-animation)): bought Coins and Shards burst out of their bundle and fly into the counter,
+  which counts up in a second. Packs bought on the Roblox site or never shown ask to be claimed first, one by one. New:
+  `Client.Lobby.PackClaim`, packet `SeenPack`, save field `Unclaimed`. Pass cutscenes now also wait for the loading screen to
+  be gone. Checked in Studio on PC with simulated packs: three waiting packs, each claimed on its own with the right totals,
+  60 fps. Not tried: a purchase on the Roblox site, a phone, a gamepad.
+- **16 new sounds** ([Sounds and art](SOUNDS_AND_ART.md#interface-sounds)): eight for buttons and menus, and eight for unlocking and
+  equipping towers, buying Coins and Shards, skills and tower upgrades. Upgrades climb in pitch and end with a bigger sound.
+  All of them load in Studio, and nearly all were heard being played by the game there.
+
+- **Pass cutscenes** ([Shop](SHOP.md#pass-cutscenes)): VIP, 2X Coins and 2X XP each have a cutscene and a sound, with confetti and
+  fireworks. They also play for passes bought on the Roblox site or given while the player was away, and wait for a pre-roll
+  ad to end. New: `Client.Lobby.PassUnlock`, `Client.Lobby.Cutscene` (split out of `InfiniteUnlock`), packet `SeenPass`, save
+  field `SeenPasses`. Checked in Studio on PC: all three on joining with an unseen pass, one after another, each marked as seen,
+  nothing for passes already seen, and the Infinite cutscene still works. Not tried: a real purchase, a real ad, a phone, a gamepad.
+- **[Sounds and art](SOUNDS_AND_ART.md)**: the music and sounds can be played in these docs, next to the SVG drawings.
+- **Infinite unlock cutscene** ([Shop](SHOP.md#unlock-cutscene)): shards fill the spinning normal tower, it bursts into its
+  Infinite card, and confetti and four fireworks go off with a new 10-second sound. Checked in Studio on PC: a real unlock
+  with shards, all three towers, SKIP and CONTINUE, no console errors. Not tried on a real phone or with a gamepad.
+- **New win music** ([Match](MATCH.md#music)): a deep hum that swells into the World Eater boss riff, 10 seconds long, replaces
+  the first Rift Sealed in the `TDVictory` effect. Checked in Studio with a simulated win.
+- **New lobby song** ([Match](MATCH.md#music)): Between Worlds is now dark futuristic trap with a chopped synthetic voice,
+  because the first version was not cool enough. Same name and place in `Assets.Sounds.Music.Lobby`, new `SoundId`.
 
 ## 2026-12-29
 
+- **Music** ([Match](MATCH.md#music)): six original songs, uploaded to the group. The lobby, matches, boss waves, wins and
+  losses each have their own, and they follow the Music slider. Checked solo in Studio with simulated match states: lobby
+  loop, song order, wave 10 boss, break, win and loss. Not heard in a real boss fight or a published server.
 - **Shop and inventory** ([Shop](SHOP.md)): full-screen SHOP and TOWERS menus with instant previews, search, filters,
   categories and three saved loadouts. Sniper, DJ Booth, Military Base and Minigunner must now be unlocked. The ten Robux
   products and three passes are on sale (2026-12-30), the Starter Pack for 17 Robux.

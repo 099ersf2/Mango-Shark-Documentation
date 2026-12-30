@@ -47,9 +47,11 @@ lost when the base is destroyed.
 | Guide | Covers |
 | --- | --- |
 | [Match, cash and the base](MATCH.md) | `GameService`, `Cash`, states, countdowns and skipping, rewards, game over, the HUD |
-| [Towers and placement](TOWERS.md) | `TowerService`, `Placement`, the seven towers, adding a tower, heights, controls, attacking, abilities |
+| [Towers and placement](TOWERS.md) | `TowerService`, `Placement`, the towers, adding a tower, heights, controls, attacking, abilities |
 | [Enemies and waves](ENEMIES.md) | `EnemyService`, the enemies and bosses, passives and abilities, wave building, movement |
 | [Rift cards](RIFTS.md) | `RiftService`, the cards, voting, multipliers |
 | [Skill tree](SKILLS.md) | `SkillService`, `Perks`, permanent upgrades bought with Coins |
 | [Shop, inventory and Infinite towers](SHOP.md) | `ShopService`, unlocking towers, Infinite Shards, Robux items |
+| [Daily rewards and skins](DAILY.md) | `DailyService`, the 28 rewards, boosts, tower skins |
+| [Sounds and art](SOUNDS_AND_ART.md) | The music and sounds to play, and the SVG drawings |
 | [Interface](UI.md) | The Astral Rift look, the parts of the UI, key badges |

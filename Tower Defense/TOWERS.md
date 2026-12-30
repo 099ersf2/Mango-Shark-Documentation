@@ -35,6 +35,11 @@ with (`Range`, `Damage`, `PlacementCost`…). The game ignores them, so changing
 | DJ Booth | `DJ` | $300 | 5 | Support: towers in range attack 10–30% faster, see camo from 3 | Any | Drop the Beat: +50% for 10 s (3) |
 | Military Base | `Base` | $400 | 4 | Spawner: sends Hummers up the path during waves | Ground only | Reinforcements: 2 Hummers now (3) |
 | Sniper | `Sniper` | $200 | 5 | One enemy, very hard, far away | Hill, cliff | Headshot: 6× damage to the strongest in range (3) |
+| Sunkeeper | `Sunkeeper` | $900 | 5 | Splash, burns | Ground, hill | — |
+| Moon Reaper | `MoonReaper` | $1,900 | 5 | Splash, slows 15–30% | Ground, hill | — |
+
+Sunkeeper and Moon Reaper only come from [daily rewards](DAILY.md). They take turns with up to four attacks, and new ones arrive at
+levels 2, 3 and 5. Their models are built by `Models/daily-towers/build.py`.
 
 Most level-1 stats come from the attributes the models had. Later levels and the upgrade costs are Claude's first
 pass. Tune them in the modules. Selling gives back `SELL_REFUND` (60%) of everything spent on the tower. The

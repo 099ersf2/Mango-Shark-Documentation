@@ -15,8 +15,8 @@ the towers to bring. Some towers have an **Infinite** version, unlocked with Inf
 | --- | --- |
 | What is sold, tower prices, shard rewards | `ReplicatedStorage.Content.TowerDefense.Shop` |
 | Pictures | `ReplicatedStorage.Content.TowerDefense.ShopArt` |
-| Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started` (`Shared.ShopData`) |
-| Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower` and `SaveSet` |
+| Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started`, `SeenPasses`, `Unclaimed` (`Shared.ShopData`) |
+| Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower`, `SaveSet`, `SeenPass` and `SeenPack` |
 | Screen | `ReplicatedFirst.UILoader.Store`, templates `Assets.UI.Templates.Store…` and `InfiniteCard` |
 | Client | `Client.Lobby.Store` (opens, sizes, wallet), `StoreShop`, `StoreInventory`, `StoreCards`, `LiveFrame` (the light around Infinite cards) |
 
@@ -28,6 +28,7 @@ the towers to bring. Some towers have an **Infinite** version, unlocked with Inf
 | Sniper, DJ Booth, Military Base | 500, 1,000 and 1,500 Coins |
 | Minigunner | Free from player level 10, or Robux before that |
 | Infinite Snowballer, Pyromancer, Minigunner | 150, 300 and 500 Infinite Shards |
+| Sunkeeper, Moon Reaper | [Daily rewards](DAILY.md) only, days 7 and 28. They are never sold (`Daily` in `Shop.TOWERS`) |
 
 Players keep the towers they had equipped before towers were sold (`Started`). `LoadoutService` refuses a tower the
 player doesn't own.
@@ -55,9 +56,73 @@ A tower module of its own (`Towers.InfinitePyromancer`…) with these extra fiel
 | Minigunner | Bullet Storm: hits every enemy in range | Shredder |
 | Snowballer | Time Freeze: stops every enemy, bosses for half as long | Ice Blast |
 
+The inventory lists Infinite towers last. A locked one is wrapped in chains (`InfiniteCard.Chains`, drawn by
+`UI Mockups/inventory-shop/chains/build.py`): the glow pulses and the padlock sways.
+
 **The characters are placeholders.** The owner wants cooler ones. For a new character, upload a square picture with a clear
 background and change `ShopArt.Infinite.<Tower>.Hero`. For a new model, change `ModelFolder` and each level's
 `Model` in the tower module.
+
+## Unlock cutscene
+
+Unlocking an Infinite tower plays `Client.Lobby.InfiniteUnlock` over the menu. It follows the position of the sound
+`Assets.Sounds.InfiniteUnlock`, and the times are at the top of the module. A new sound needs new times. The stage itself
+(sound, SKIP, confetti, fireworks, titles) is `Client.Lobby.Cutscene`, shared with the [pass cutscenes](#pass-cutscenes).
+
+| Seconds | On screen |
+| --- | --- |
+| 0 to 5.2 | The normal tower spins as a dark shape. A shard lands on the hum's pulses and fills it from the feet up |
+| 5.2 | Everything stops, and the tower is pure light |
+| 5.45 | Blast: the Infinite card spins in, with confetti from both corners |
+| 6.07, 6.38, 6.69 | Three brass notes: its two powers, then UNLOCKED! |
+| 6.70, 7.30, 7.95, 8.45 | Fireworks, on the side where each is heard |
+
+SKIP jumps to the blast. CONTINUE appears at 7.2 seconds. The lobby song is silent meanwhile (`Music.Hush`). With Roblox's
+reduced motion setting there is no shake, a weaker flash and a slower spin.
+
+To watch it in Studio without paying, start the lobby and set the Workspace attribute `TestUnlock` to
+`InfinitePyromancer`, `InfiniteMinigunner` or `InfiniteSnowballer`.
+
+## Pass cutscenes
+
+Every pass has a cutscene with confetti and fireworks (`Client.Lobby.PassUnlock`), in time with its own sound:
+
+| Pass | On screen | Sound in `Assets.Sounds` |
+| --- | --- | --- |
+| VIP | Two vault doors open on golden light. The crown lights up under the player's name in gold, and each of the three fireworks brings a perk | `VipUnlock` |
+| 2X Coins | One coin drops, splits in two, and it rains coins. Two fireworks | `DoubleCoinsUnlock` |
+| 2X XP | Energy streaks into the badge until a beam shoots up. Two fireworks | `DoubleXPUnlock` |
+
+It plays in the lobby for any pass the player owns and has not seen it for, however they got it: bought in the shop, bought
+on the Roblox site, or given while they were away. Several wait for each other.
+
+1. `ShopService` watches all three passes with Scribe's `ObserveOwned`, and lists the unseen ones in the player's
+   attribute `NewPasses`. Trials don't count.
+2. The list is first set 2 seconds after `Player.Presence` becomes `Connected`, so nothing plays behind the loading screen or a
+   pre-roll ad.
+3. `Client.Lobby.Store` plays them, but not while the player stands on a party pad. When the pass appears on screen it sends
+   `SeenPass`, and the server adds the pass to `data.Shop.SeenPasses`. Leaving earlier means seeing it next time.
+
+Players who owned a pass before this was added see its cutscene once, on their next visit. To watch one in Studio, set the
+Workspace attribute `TestUnlock` to `VIP`, `DoubleCoins` or `DoubleXP` in the lobby. To test the ad, turn on **Show Preroll
+Ad** in the Player Emulator before playing.
+
+## Pack animation
+
+Bought Coins and Shards arrive with an animation (`Client.Lobby.PackClaim`): the bundle pops in and bursts, 30 coins or shards
+fly in arcs into the counter, and the counter counts up in one second. With the shop open they fly to its own counter,
+otherwise to one at the top of the screen. The Starter Pack's Coins use it too.
+
+- **Bought in this visit:** it plays by itself once Roblox's purchase window is closed.
+- **Bought on the Roblox site, given, or missed:** the bundle waits for the player to press CLAIM, then shows the amount.
+- Packs are never added together: each has its own claim, in the order they were bought.
+
+The Coins or Shards are paid the moment they are bought; claiming only shows them. The grant adds the pack's `Key` to
+`data.Shop.Unclaimed`, the shop's counters leave those amounts out, and `SeenPack` takes the pack off the list at the burst.
+It waits for the loading screen, a pre-roll ad, cutscenes and party pads. Passes play first.
+
+To watch it in Studio, set the Workspace attribute `TestUnlock` in the lobby to a pack's `Key`: `Shards400` asks to claim it,
+`Shards400 now` doesn't.
 
 ## Robux items
 
@@ -75,7 +140,8 @@ Roblox and put its number in `Id`. Buttons show the price Roblox gives, not `Rob
 A Coin pack stays cheaper than the shard pack of the same size step. A pack's Tag is how much more it gives per Robux than
 the smallest one: change it with the price. Icons are built by `Tower Defense/Icons/robux/build.py`.
 
-Passes: VIP (+25% Coins and XP, gold chat name), 2X Coins, 2X XP. `ShopService.Boost` multiplies what a match pays.
+Passes: VIP (+25% Coins and XP, gold chat name), 2X Coins, 2X XP. `ShopService.Boost` multiplies what a match pays. A
+[daily boost](DAILY.md#the-rewards) adds to the pass: 3X together, not 4X.
 
 ## Add things
 
