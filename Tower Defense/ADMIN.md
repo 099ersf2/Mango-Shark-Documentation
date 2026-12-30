@@ -4,8 +4,8 @@
 
     Built 2026-12-30. Checked solo in Studio on PC with saving off: the panel, edits on a player who is here, looking up someone who
     isn't, the command bar, the match commands, and that somebody who isn't an admin is refused. Not tried, because Studio can't: real bans and ban history, saving
-    a change to an offline player, and everything between servers (GO TO, BRING, KICK and edits elsewhere). Also not tried: a
-    phone, a gamepad.
+    a change to an offline player, and everything between servers (GO TO, BRING, KICK and edits elsewhere). The panel's layout
+    was checked on a simulated iPhone 14. Also not tried: a real phone, a gamepad.
 
 Admins look up any player by user id or username, see their save, and change it. They can also ban, kick, message and visit
 players on any server. Who is an admin: the list in `ReplicatedStorage.Modules.Classes.Admins`.
@@ -16,6 +16,8 @@ players on any server. Who is an admin: the list in `ReplicatedStorage.Modules.C
 | --- | --- |
 | Admin panel | F4, the ADMIN button in the top bar (touch too), or the command `adminpanel` |
 | Command bar (Cmdr) | F2, or COMMANDS in the panel. `help` lists every command |
+
+The ADMIN button hides while a full-screen menu is open, so it never covers a title. In a match on a phone it sits under the cash.
 
 ## The panel
 
@@ -29,6 +31,10 @@ Type a user id or a username, or pick somebody from the list of this server. A u
 | SKILLS | Raise or lower each upgrade. MAX ALL, RESET ALL |
 | PASSES | Give a pass's perks, or take back given ones. Only while the player is in the game |
 | HISTORY | Their bans, and what admins did to them (the last 40 actions) |
+
+The window stays under Roblox's top bar. On a phone it is **compact**: it fills the safe area, its top row sits beside Roblox's
+buttons, and everything is rearranged with larger buttons, so nothing has to be dragged. `arrange` in `Client.Core.Admin` holds
+those places. Something new in the panel needs a line there too.
 
 On the left: GO TO, BRING, MESSAGE, FREEZE, HEAL, RESPAWN, KICK, and BAN or UNBAN.
 

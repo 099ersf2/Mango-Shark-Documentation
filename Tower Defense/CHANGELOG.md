@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **The player's card in the lobby** ([Profile](PROFILE.md)) replaces the PROFILE button: what they wear, their name, level and XP bar, at the
+  top left. SHOP, TOWERS and DAILY are now one row under it, with SKILLS below.
+- **Admin panel on phones** ([The panel](ADMIN.md#the-panel)): the top row is clear of Roblox's buttons and the notch, and a player's
+  page fits the screen. The ADMIN button no longer covers menu titles, or the wave bar in a match on a phone. All checked in
+  Studio at 1538 x 866 and on a simulated iPhone 14, with saving off. Not tried: a real phone, a tablet, a gamepad.
 - **Profile screen** ([Profile and leaderboards](PROFILE.md)): 15 pictures, 10 borders and 10 effects to collect from VIP, daily
   rewards and playing; wins, losses, favorite towers, lifetime counts and the last six matches. New saved root `Profile`. Checked in
   Studio on PC with saving off. Not tried: a won or endless match, a party, a phone, a gamepad, a published server.

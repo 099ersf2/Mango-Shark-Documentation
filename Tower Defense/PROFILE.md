@@ -5,7 +5,8 @@
     Built 2026-12-30. Checked solo in Studio on PC with saving off: every page, equipping, the counts of a short match that was
     lost, the daily cards and both boards. Not tried: a won match, an endless match, a party, a phone, a gamepad, a published server.
 
-The PROFILE button in the lobby shows who a player is: a picture with a border and an effect they collected, their level, wins,
+A card at the top left of the lobby shows the picture, border and effect a player wears, their name, level and XP bar. Pressing
+it opens the profile, which shows who they are: a picture with a border and an effect they collected, their level, wins,
 losses, favorite towers, lifetime counts and last six matches. Two boards at the lobby's back rail rank the highest level and the
 best run.
 
@@ -18,7 +19,8 @@ best run.
 | Saved | `data.Profile` (`Shared.ProfileData`); the two lists in it are read and written by `Shared.TowerDefense.ProfileText` |
 | Server | `Systems.TowerDefense.ProfileService`; packet `Packets.Lobby.WearProfile` |
 | Screen | `ReplicatedFirst.UILoader.Profile`, templates `ProfilePortrait`, `ProfileTile`, `ProfileRun` in `Assets.UI.Templates` |
-| Client | `Client.Lobby.Profile` (the menu), `Client.Lobby.Portrait` (picture, border and effect, moving) |
+| Card in the lobby | `UILoader.Store.Buttons.Profile`, filled by `Client.Lobby.Profile`. `Client.Lobby.Store` places it under Roblox's top bar, with SHOP, TOWERS, DAILY and SKILLS below |
+| Client | `Client.Lobby.Profile` (the menu and the card), `Client.Lobby.Portrait` (picture, border and effect, moving) |
 | Boards | `Workspace.Lobby.Boards`, `Client.Lobby.Leaderboards`, `Leaderboards` in `Shared.Data` |
 
 ## Collecting
