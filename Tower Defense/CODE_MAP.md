@@ -19,6 +19,14 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Shared.TowerDefense.Mods` | The multipliers rift cards change |
 | `ReplicatedStorage.Modules.Shared.TowerDefense.Perks` | What a player's [skill tree](SKILLS.md) gives them (server and client) |
 | `ServerScriptService.Modules.Systems.Lobby.SkillService` | Loads and sells skill tree levels |
+| `…Systems.TowerDefense.ShopService` | Unlocks towers, pays Infinite Shards, pass boosts ([Shop](SHOP.md)) |
+| `ReplicatedStorage.Modules.Client.Lobby.Store` / `StoreShop` / `StoreInventory` / `StoreCards` | The shop and the inventory |
+| `ReplicatedStorage.Modules.Client.Lobby.LiveFrame` | The rays, comets, embers and halo around Infinite cards and the featured banner |
+| `ReplicatedStorage.Modules.Client.Lobby.InfiniteUnlock` | The [cutscene](SHOP.md#unlock-cutscene) of unlocking an Infinite tower |
+| `ReplicatedStorage.Modules.Client.Core.Backdrop` | Moving backgrounds ([Interface](UI.md#moving-backgrounds)) |
+| `ReplicatedStorage.Modules.Client.Core.VipNames` | Gold chat name for VIP |
+| `ReplicatedStorage.Content.TowerDefense.Shop` / `ShopArt` | What is sold and tower prices; the pictures |
+| `ReplicatedStorage.Modules.Shared.ShopData` | Saved shards, owned towers and loadouts (Scribe fragment) |
 | `ReplicatedStorage.Modules.Shared.TowerDefenseData` | Saved best wave and wins (Scribe fragment) |
 | `ReplicatedStorage.Modules.Shared.Packets.TowerDefense`, `UnreliablePackets.TowerDefense` | The packets |
 | `ReplicatedStorage.Modules.Client.TowerDefense.Hud` / `Build` / `TowerPanel` / `Picker` / `Layout` / `RiftCards` / `KeyHints` / `Visuals` | HUD, hotbar and placing, the selected tower, which tower a click meant, phone sizes, rift cards, key badges, effects (`Visuals` has `MeshFx` and `FightFx`) |
@@ -32,6 +40,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Inputs.TowerDefense` | Input actions |
 | `ReplicatedFirst.UILoader` | The whole interface ([Interface](UI.md)) |
 | `ServerStorage.OldTowerDefenseUI`, `AstralRiftFirstUI` | Older versions of the UI; safe to delete |
+| `ServerStorage.Retired.TowerMenu` | The old TOWERS panel, replaced by the inventory; safe to delete |
 | `Workspace.TowerDefense` | `Map` (Placement, Path, Waypoints, Blockers), `Towers`, `Units`, `Enemies`, `Effects`; match state attributes |
 
 ## From the template

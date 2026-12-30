@@ -43,6 +43,8 @@ pass. Tune them in the modules. Selling gives back `SELL_REFUND` (60%) of everyt
 On 2026-12-29 Pyromancer and Snowballer got more range and later-level damage, and Mortar more damage, because mixed
 defenses kept losing to the wave 10 boss in simulated matches. They no longer match the models' attributes.
 
+Three towers also have an Infinite version with its own stats and powers: [Infinite towers](SHOP.md#infinite-towers).
+
 ### Combos
 
 Mortar and Sniper are `Heavy`. A heavy hit sets off what another tower started:

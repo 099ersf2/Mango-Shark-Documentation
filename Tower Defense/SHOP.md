@@ -1,0 +1,105 @@
+# Shop, inventory and Infinite towers
+
+!!! info "Status"
+
+    Built 2026-12-29. Buying with Coins, unlocking with shards, equipping, saving a loadout, all six Infinite powers and
+    shards after a loss were checked solo in Studio. The Robux items were created 2026-12-30: grants,
+    prices and the purchase prompt were checked in Studio, but nobody has completed a purchase yet.
+
+The lobby's SHOP and TOWERS buttons open one full-screen menu. The shop previews whatever is pressed; the inventory picks
+the towers to bring. Some towers have an **Infinite** version, unlocked with Infinite Shards.
+
+## At a glance
+
+| | |
+| --- | --- |
+| What is sold, tower prices, shard rewards | `ReplicatedStorage.Content.TowerDefense.Shop` |
+| Pictures | `ReplicatedStorage.Content.TowerDefense.ShopArt` |
+| Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started` (`Shared.ShopData`) |
+| Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower` and `SaveSet` |
+| Screen | `ReplicatedFirst.UILoader.Store`, templates `Assets.UI.Templates.Store…` and `InfiniteCard` |
+| Client | `Client.Lobby.Store` (opens, sizes, wallet), `StoreShop`, `StoreInventory`, `StoreCards`, `LiveFrame` (the light around Infinite cards) |
+
+## Getting towers
+
+| Tower | How |
+| --- | --- |
+| Scout, Pyromancer, Snowballer, Mortar, Farm | Free |
+| Sniper, DJ Booth, Military Base | 500, 1,000 and 1,500 Coins |
+| Minigunner | Free from player level 10, or Robux before that |
+| Infinite Snowballer, Pyromancer, Minigunner | 150, 300 and 500 Infinite Shards |
+
+Players keep the towers they had equipped before towers were sold (`Started`). `LoadoutService` refuses a tower the
+player doesn't own.
+
+## Infinite Shards
+
+One kind for every Infinite tower. A match pays 3 for each boss beaten and 10 for a win, times the mode's Coins
+multiplier (`BOSS_SHARDS`, `WIN_SHARDS`). Shards are also sold for Robux.
+
+## Infinite towers
+
+A tower module of its own (`Towers.InfinitePyromancer`…) with these extra fields:
+
+| Field | Does |
+| --- | --- |
+| `Infinite` | `Of` (the normal tower), `Shards`, and `Perks`, the two powers its card shows |
+| `Kind` | The tower whose shots, muzzle and motion it uses |
+| `EndlessBurn` | Its burns last until the enemy is beaten |
+| `IgnoreShield` | Its hits skip shields |
+| `IceBlast` | An enemy it froze, beaten while frozen, damages the ones around it |
+
+| Tower | Ability | Passive |
+| --- | --- | --- |
+| Pyromancer | Supernova: burns every enemy on the map | Endless Fire |
+| Minigunner | Bullet Storm: hits every enemy in range | Shredder |
+| Snowballer | Time Freeze: stops every enemy, bosses for half as long | Ice Blast |
+
+**The characters are placeholders.** The owner wants cooler ones. For a new character, upload a square picture with a clear
+background and change `ShopArt.Infinite.<Tower>.Hero`. For a new model, change `ModelFolder` and each level's
+`Model` in the tower module.
+
+## Unlock cutscene
+
+Unlocking an Infinite tower plays `Client.Lobby.InfiniteUnlock` over the menu. It follows the position of the sound
+`Assets.Sounds.InfiniteUnlock`, and the times are at the top of the module. A new sound needs new times.
+
+| Seconds | On screen |
+| --- | --- |
+| 0 to 5.2 | The normal tower spins as a dark shape. A shard lands on the hum's pulses and fills it from the feet up |
+| 5.2 | Everything stops, and the tower is pure light |
+| 5.45 | Blast: the Infinite card spins in, with confetti from both corners |
+| 6.07, 6.38, 6.69 | Three brass notes: its two powers, then UNLOCKED! |
+| 6.70, 7.30, 7.95, 8.45 | Fireworks, on the side where each is heard |
+
+SKIP jumps to the blast. CONTINUE appears at 7.2 seconds. The lobby song is silent meanwhile (`Music.Hush`). With Roblox's
+reduced motion setting there is no shake, a weaker flash and a slower spin.
+
+To watch it in Studio without paying, start the lobby and set the Workspace attribute `TestUnlock` to
+`InfinitePyromancer`, `InfiniteMinigunner` or `InfiniteSnowballer`.
+
+## Robux items
+
+Listed in `Shop.ITEMS`. While `Id` is 0 the shop shows SOON and Scribe never hears of the item. To sell one, create it on
+Roblox and put its number in `Id`. Buttons show the price Roblox gives, not `Robux`. Never rename a `Key`.
+
+| Item | Robux | Id |
+| --- | --- | --- |
+| 50, 150, 400, 1,000 shards | 99, 249, 599, 1,299 | 3756007953, 3756007981, 3756007996, 3756008014 |
+| 500, 1,500, 4,000, 10,000 Coins | 59, 149, 349, 799 | 3756008041, 3756008063, 3756008078, 3756008107 |
+| Starter Pack (Sniper and 1,000 Coins, once) | 17 | 3756007684 |
+| Minigunner | 399 | 3756008131 |
+| VIP, 2X Coins, 2X XP (passes) | 299, 249, 199 | 2135406723, 2135428676, 2135179239 |
+
+A Coin pack stays cheaper than the shard pack of the same size step. A pack's Tag is how much more it gives per Robux than
+the smallest one: change it with the price. Icons are built by `Tower Defense/Icons/robux/build.py`.
+
+Passes: VIP (+25% Coins and XP, gold chat name), 2X Coins, 2X XP. `ShopService.Boost` multiplies what a match pays.
+
+## Add things
+
+- **A tower category:** set `Category` in the tower module (Classic, Anime, Superhero, Arcade). Empty categories say COMING SOON.
+- **An Infinite version:** copy an Infinite module, add its line to `ShopArt.Infinite`, and its background and logo to the sheets
+  drawn by `UI Mockups/inventory-shop/export.py`; the moving light by `export_live.py`,
+  the shard shine and the featured border by `export_shine.py`, the pass icons by `3d/passes.py` and `3d/passes_text.py`.
+- **The layout** is in design pixels, 1080 high; `Root.Unit` scales it. Never name a label `Name`: code can't reach it.

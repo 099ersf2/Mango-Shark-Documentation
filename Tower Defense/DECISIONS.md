@@ -2,6 +2,14 @@
 
 Why things are the way they are, newest first.
 
+## 2026-12-29: Infinite towers and the shop
+
+- **The owner approved** the animated borders and cards. The current Infinite characters are placeholders the owner doesn't
+  like yet; the art is one id per tower, so it can be swapped.
+- **One kind of shard** for every Infinite tower, earned by playing and also sold, so nobody has to pay to get one.
+- **Categories are worlds** (Classic, Anime, Superhero, Arcade), not difficulty.
+- **Pressing an item previews it.** Buying is only done from the preview, so nothing is bought by accident.
+
 ## 2026-12-29: a skill tree that hides what's far off
 
 - **Locked behind locked is invisible** (the owner): players see the next step, not the whole tree.

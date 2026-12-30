@@ -14,3 +14,10 @@ owned by the player. Cash, damage, rewards and the base are server-only.
 
 `Skip`, `Speed`, `Auto`, `RiftVote` and `Endless` only record that player's own choice. The server accepts only speeds in
 `Config.SPEEDS` and cards on offer, and works out votes, cash and the match speed itself.
+
+## Shop requests
+
+`UnlockTower` and `SaveSet` share a token bucket (8, refilled 3 a second). The client sends only a tower Id or a loadout number. The
+server reads the price, the Coins or shards and the ownership itself, with no yield between check and payment.
+`SaveSet` saves what the server has equipped, not a list from the client. `SetLoadout` refuses towers the player doesn't
+own. Robux items are granted only by Scribe's receipt handling.

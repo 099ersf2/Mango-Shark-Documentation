@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Infinite unlock cutscene** ([Shop](SHOP.md#unlock-cutscene)): shards fill the spinning normal tower, it bursts into its
+  Infinite card, and confetti and four fireworks go off with a new 10-second sound. Checked in Studio on PC: a real unlock
+  with shards, all three towers, SKIP and CONTINUE, no console errors. Not tried on a real phone or with a gamepad.
 - **New win music** ([Match](MATCH.md#music)): a deep hum that swells into the World Eater boss riff, 10 seconds long, replaces
   the first Rift Sealed in the `TDVictory` effect. Checked in Studio with a simulated win.
 - **New lobby song** ([Match](MATCH.md#music)): Between Worlds is now dark futuristic trap with a chopped synthetic voice,
@@ -14,6 +17,18 @@ Every change, newest first.
 - **Music** ([Match](MATCH.md#music)): six original songs, uploaded to the group. The lobby, matches, boss waves, wins and
   losses each have their own, and they follow the Music slider. Checked solo in Studio with simulated match states: lobby
   loop, song order, wave 10 boss, break, win and loss. Not heard in a real boss fight or a published server.
+- **Shop and inventory** ([Shop](SHOP.md)): full-screen SHOP and TOWERS menus with instant previews, search, filters,
+  categories and three saved loadouts. Sniper, DJ Booth, Military Base and Minigunner must now be unlocked. The ten Robux
+  products and three passes are on sale (2026-12-30), the Starter Pack for 17 Robux.
+- **Levels in the inventory**: arrows show a tower's numbers and look at every level.
+- **Infinite cards redone** to match the mockup: rays that shoot out one by one, two comets racing around the edge, rising
+  embers and a breathing halo.
+- **Featured card redone** to match the mockup, **shards shine** everywhere in the shop and inventory, and VIP, 2X Coins and
+  2X XP have new icons. Pass, Coin and shard pictures float when
+  their card is hovered, and always in the preview.
+- **Moving backgrounds** in every menu, on cards and on panels ([Interface](UI.md#moving-backgrounds)).
+- **Infinite towers**: stronger Pyromancer, Minigunner and Snowballer with two powers each and animated cards, unlocked with
+  Infinite Shards from bosses and wins. Their characters are placeholders.
 - **Skill tree** ([Skill tree](SKILLS.md)): the lobby's SKILLS panel is now a full-screen tree of 48 hexagonal upgrades in
   six branches, with hidden sections behind key upgrades and a neon infinity symbol behind it. Every upgrade works in
   matches, and all can now be bought. Checked solo in Studio at level 0 and at max; parties, gamepad and a real phone
