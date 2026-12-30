@@ -225,6 +225,7 @@ nav:
           - Towers and placement: Tower Defense/TOWERS.md
           - Enemies and waves: Tower Defense/ENEMIES.md
           - Rift cards: Tower Defense/RIFTS.md
+          - Skill tree: Tower Defense/SKILLS.md
           - Interface: Tower Defense/UI.md
       - Reference:
           - Design decisions: Tower Defense/DECISIONS.md

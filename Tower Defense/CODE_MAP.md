@@ -17,6 +17,8 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Shared.TowerDefense.Models` | Clones the owner's tower models and stands them on a spot |
 | `ReplicatedStorage.Modules.Shared.TowerDefense.MatchClock` | Match time, which runs at the match speed |
 | `ReplicatedStorage.Modules.Shared.TowerDefense.Mods` | The multipliers rift cards change |
+| `ReplicatedStorage.Modules.Shared.TowerDefense.Perks` | What a player's [skill tree](SKILLS.md) gives them (server and client) |
+| `ServerScriptService.Modules.Systems.Lobby.SkillService` | Loads and sells skill tree levels |
 | `ReplicatedStorage.Modules.Shared.TowerDefenseData` | Saved best wave and wins (Scribe fragment) |
 | `ReplicatedStorage.Modules.Shared.Packets.TowerDefense`, `UnreliablePackets.TowerDefense` | The packets |
 | `ReplicatedStorage.Modules.Client.TowerDefense.Hud` / `Build` / `TowerPanel` / `Picker` / `Layout` / `RiftCards` / `KeyHints` / `Visuals` | HUD, hotbar and placing, the selected tower, which tower a click meant, phone sizes, rift cards, key badges, effects (`Visuals` has `MeshFx` and `FightFx`) |

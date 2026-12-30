@@ -50,4 +50,5 @@ lost when the base is destroyed.
 | [Towers and placement](TOWERS.md) | `TowerService`, `Placement`, the seven towers, adding a tower, heights, controls, attacking, abilities |
 | [Enemies and waves](ENEMIES.md) | `EnemyService`, the enemies and bosses, passives and abilities, wave building, movement |
 | [Rift cards](RIFTS.md) | `RiftService`, the cards, voting, multipliers |
+| [Skill tree](SKILLS.md) | `SkillService`, `Perks`, permanent upgrades bought with Coins |
 | [Interface](UI.md) | The Astral Rift look, the parts of the UI, key badges |

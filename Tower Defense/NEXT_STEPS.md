@@ -4,6 +4,8 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Not verified yet
 
+- [ ] The skill tree with a party (shared upgrades use the best level), with a gamepad, and on a real phone.
+- [ ] Skill tree prices and balance: 44,050 Coins for everything, and a maxed player is much stronger in every mode.
 - [ ] A whole 30-wave match played by a person. Balance past wave 5 comes from simulated matches only (no rift cards).
 - [ ] Two or more players: slowest speed, skip, rift and endless votes, shared rewards, a late joiner's cash.
 - [ ] Shatter on screen, and Mortar, DJ Booth, Farm and Military Base in a live match. Abilities on real targets.

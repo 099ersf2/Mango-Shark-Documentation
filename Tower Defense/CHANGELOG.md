@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-29
 
+- **Skill tree** ([Skill tree](SKILLS.md)): the lobby's SKILLS panel is now a full-screen tree of 48 hexagonal upgrades in
+  six branches, with hidden sections behind key upgrades and a neon infinity symbol behind it. Every upgrade works in
+  matches, and all can now be bought. Checked solo in Studio at level 0 and at max; parties, gamepad and a real phone
+  are not tested.
 - **Easier placing** ([Towers](TOWERS.md#placement-and-height)): a tower takes up the rectangle it stands on instead of
   a wide circle, and the preview slides to the closest free spot. The invisible spawn pad no longer blocks building
   under it.

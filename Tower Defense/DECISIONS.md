@@ -2,6 +2,12 @@
 
 Why things are the way they are, newest first.
 
+## 2026-12-29: a skill tree that hides what's far off
+
+- **Locked behind locked is invisible** (the owner): players see the next step, not the whole tree.
+- **Key upgrades open hidden sections** (the owner): the tree grows as it is bought.
+- **The party shares the best level, not the sum**, so four maxed players don't get a base four times as strong.
+
 ## 2026-12-29: what the genre research led to
 
 - **Rift cards**: a choice between waves makes each match different. They are a shared vote, so co-op stays fair.
