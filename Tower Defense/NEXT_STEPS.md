@@ -7,6 +7,7 @@ Work still open, newest first. Remove an item once it is done and verified.
 - [ ] Daily rewards on a phone, with a gamepad and in a published server; the pop-up after coming back from a match and staying
       closed in a first session; a repeat turning into Coins; starting over after day 28.
 - [ ] Sunkeeper and Moon Reaper balance, and how all their attacks look, in whole matches.
+- [ ] The enemy death sounds in a busy wave with towers and music, on a phone, and once Roblox has reviewed them.
 - [ ] The music in a real boss fight, next to a DJ Booth's own beat, and in a published server once Roblox has reviewed the songs.
 - [ ] How a placed Infinite tower's glow looks in a match (Studio was minimized during the test).
 - [ ] The shop and inventory with a gamepad and on a real phone; any Robux purchase; VIP, 2X Coins and 2X XP.

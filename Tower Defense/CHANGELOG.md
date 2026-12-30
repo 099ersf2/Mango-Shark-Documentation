@@ -13,6 +13,9 @@ Every change, newest first.
   The border of a picked card no longer cuts through its slot number.
 - **Travel screen redone** ([Interface](UI.md#the-travel-screen)): a colorful flight through a multiverse tunnel with an
   animated infinity symbol. It keeps moving while the match loads.
+- **Enemy death sounds** ([Sounds and art](SOUNDS_AND_ART.md#enemy-deaths)): every enemy has its own, 15 in all, instead of one
+  squish for small and one for big. New packet `TDDeath` says which enemy died. Checked in a Studio match: every enemy plays the
+  right one at once, and 40 dying together play 7. Not heard with towers firing, on a phone, or in a published server.
 - **New main theme, battle songs and a calm lobby song** ([Match](MATCH.md#music)), in the style of Between Worlds because the owner
   loves that one. Rift Runners and Glitch in the Sky replace Across Every Sky and Hold the Rift in matches. The lobby starts with
   Between Worlds, then plays Between the Stars and Every World At Once. Songs now overlap for a second instead

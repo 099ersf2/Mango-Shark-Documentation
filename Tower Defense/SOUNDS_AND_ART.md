@@ -58,8 +58,33 @@ upgrade sounds are in its child `TowerDefense`.
 | **Tick** | Countdowns, and Coins or Shards landing | <audio controls preload="none" src="../assets/audio/UI_Tick.ogg"></audio> | [File](assets/audio/UI_Tick.ogg) |
 | **Notify** | Something arrived | <audio controls preload="none" src="../assets/audio/UI_Notify.ogg"></audio> | [File](assets/audio/UI_Notify.ogg) |
 
+### Enemy deaths
+
+Each enemy has its own sound. The server sends which enemy died (`UnreliablePackets.TDDeath`) and
+`Client.TowerDefense.Visuals` picks the sound from its `DEATHS` table, with a small random pitch change. The same sound can't
+repeat within 0.06 seconds. Ids and volumes are in `Content.Effects.Registry.TowerDefense`. An enemy missing from
+`DEATHS` uses the Runner's sounds.
+
+| Sound | Dies | Listen | |
+| --- | --- | --- | --- |
+| **Runner** | Runner, one of three at random | <audio controls preload="none" src="../assets/audio/Death_Slime_1.ogg"></audio> | [File](assets/audio/Death_Slime_1.ogg) |
+| **Runner 2** | Runner | <audio controls preload="none" src="../assets/audio/Death_Slime_2.ogg"></audio> | [File](assets/audio/Death_Slime_2.ogg) |
+| **Runner 3** | Runner | <audio controls preload="none" src="../assets/audio/Death_Slime_3.ogg"></audio> | [File](assets/audio/Death_Slime_3.ogg) |
+| **Small** | Speedy and Mini, one of two at random | <audio controls preload="none" src="../assets/audio/Death_Tiny_1.ogg"></audio> | [File](assets/audio/Death_Tiny_1.ogg) |
+| **Small 2** | Speedy and Mini | <audio controls preload="none" src="../assets/audio/Death_Tiny_2.ogg"></audio> | [File](assets/audio/Death_Tiny_2.ogg) |
+| **Heavy** | Tank and Troll | <audio controls preload="none" src="../assets/audio/Death_Heavy.ogg"></audio> | [File](assets/audio/Death_Heavy.ogg) |
+| **Glitch** | Ghost | <audio controls preload="none" src="../assets/audio/Death_Glitch.ogg"></audio> | [File](assets/audio/Death_Glitch.ogg) |
+| **Medic** | Medic | <audio controls preload="none" src="../assets/audio/Death_Medic.ogg"></audio> | [File](assets/audio/Death_Medic.ogg) |
+| **Splitter** | Splitter | <audio controls preload="none" src="../assets/audio/Death_Splitter.ogg"></audio> | [File](assets/audio/Death_Splitter.ogg) |
+| **Guard** | Guard | <audio controls preload="none" src="../assets/audio/Death_Guard.ogg"></audio> | [File](assets/audio/Death_Guard.ogg) |
+| **Berserker** | Berserker | <audio controls preload="none" src="../assets/audio/Death_Berserker.ogg"></audio> | [File](assets/audio/Death_Berserker.ogg) |
+| **Summoner** | Summoner | <audio controls preload="none" src="../assets/audio/Death_Summoner.ogg"></audio> | [File](assets/audio/Death_Summoner.ogg) |
+| **Warlord** | Warlord, heard across the map | <audio controls preload="none" src="../assets/audio/Death_Warlord.ogg"></audio> | [File](assets/audio/Death_Warlord.ogg) |
+| **Broodmother** | Broodmother, heard across the map | <audio controls preload="none" src="../assets/audio/Death_Broodmother.ogg"></audio> | [File](assets/audio/Death_Broodmother.ogg) |
+| **Overlord** | Overlord, heard across the map | <audio controls preload="none" src="../assets/audio/Death_Overlord.ogg"></audio> | [File](assets/audio/Death_Overlord.ogg) |
+
 Everything is made by code in the owner's `Tower Defense/Music/source/` folder: `ost.py`, `ost2.py`, `lobby.py`, `rift.py`, `rift2.py`, `rift3.py`, `sfx.py`,
-`firework.py`, `vip.py`, `passes.py`, `shop.py`, `upgrade.py`, `skill.py`, `ui.py` and `ui4.py`.
+`firework.py`, `vip.py`, `passes.py`, `shop.py`, `upgrade.py`, `skill.py`, `ui.py`, `ui4.py`, `deaths.py` and `glitch2.py`.
 
 ## Shop and inventory
 
