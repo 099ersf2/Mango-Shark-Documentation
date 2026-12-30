@@ -14,11 +14,11 @@ with two broken-off corners, a cyan to gold rim, and a nebula, stars and print d
 
 | Part | Shows |
 | --- | --- |
-| `Top` | Wave, base, enemies, status, and the next wave's boss (nothing for other waves) |
+| `Top` | Wave, base, enemies, a countdown when there is one, and the next wave's boss (nothing for other waves) |
 | `Controls` | SKIP, SPEED, AUTO, top right |
-| `Announce` | The slanted banner for waves and bosses |
+| `Announce` | A short line of text under the top bar: bosses in red, a cleared wave's bonus, rift cards. Normal waves start without one |
 | `Hotbar.Slots` | One card per tower (template `Assets.UI.Templates.TowerSlot`): the character, the name, the price. Dimmed when you can't buy it. Sized for eight cards |
-| `Hotbar.CashChip` | Match cash |
+| `Hotbar.CashChip` | Match cash. On a phone it moves to the top left, under Roblox's buttons |
 | `Hotbar.PlaceBar` | Place, turn and cancel while placing |
 | `DragPad` | Invisible, over the preview on touch: catches the finger that drags it |
 | `TowerPanel` | The selected tower: stats, traits, next level's stats in green, damage dealt, upgrade, sell, target, ability |
@@ -38,6 +38,8 @@ with two broken-off corners, a cyan to gold rim, and a nebula, stars and print d
 - `Hotbar`, `Top` and `Controls` fit inside a share of the screen's width and height, whichever is smaller, so a wide
   window doesn't blow them up. The hotbar is 15% of the height on PC. On a phone the open tower panel hides the
   cards, `Controls` and Roblox's joystick and jump button. The cash stays on screen.
+- Phones keep to the safe area, clear of the notch and rounded corners, with `Top` and `Controls` placed beside
+  Roblox's own buttons. A computer uses the whole window. `Client.TowerDefense.Layout` does both.
 - On a phone the hotbar and `PlaceBar` stay between the joystick and the jump button.
 - A part with `PhoneSize` and `PhonePosition` attributes uses them on screens under 520 px tall
   (`Client.TowerDefense.Layout`).
