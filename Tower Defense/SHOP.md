@@ -15,8 +15,8 @@ the towers to bring. Some towers have an **Infinite** version, unlocked with Inf
 | --- | --- |
 | What is sold, tower prices, shard rewards | `ReplicatedStorage.Content.TowerDefense.Shop` |
 | Pictures | `ReplicatedStorage.Content.TowerDefense.ShopArt` |
-| Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started` (`Shared.ShopData`) |
-| Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower` and `SaveSet` |
+| Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started`, `SeenPasses` (`Shared.ShopData`) |
+| Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower`, `SaveSet` and `SeenPass` |
 | Screen | `ReplicatedFirst.UILoader.Store`, templates `Assets.UI.Templates.Store…` and `InfiniteCard` |
 | Client | `Client.Lobby.Store` (opens, sizes, wallet), `StoreShop`, `StoreInventory`, `StoreCards`, `LiveFrame` (the light around Infinite cards) |
 
@@ -62,7 +62,8 @@ background and change `ShopArt.Infinite.<Tower>.Hero`. For a new model, change `
 ## Unlock cutscene
 
 Unlocking an Infinite tower plays `Client.Lobby.InfiniteUnlock` over the menu. It follows the position of the sound
-`Assets.Sounds.InfiniteUnlock`, and the times are at the top of the module. A new sound needs new times.
+`Assets.Sounds.InfiniteUnlock`, and the times are at the top of the module. A new sound needs new times. The stage itself
+(sound, SKIP, confetti, fireworks, titles) is `Client.Lobby.Cutscene`, shared with the [pass cutscenes](#pass-cutscenes).
 
 | Seconds | On screen |
 | --- | --- |
@@ -77,6 +78,30 @@ reduced motion setting there is no shake, a weaker flash and a slower spin.
 
 To watch it in Studio without paying, start the lobby and set the Workspace attribute `TestUnlock` to
 `InfinitePyromancer`, `InfiniteMinigunner` or `InfiniteSnowballer`.
+
+## Pass cutscenes
+
+Every pass has a cutscene with confetti and fireworks (`Client.Lobby.PassUnlock`), in time with its own sound:
+
+| Pass | On screen | Sound in `Assets.Sounds` |
+| --- | --- | --- |
+| VIP | Two vault doors open on golden light. The crown lights up under the player's name in gold, and each of the three fireworks brings a perk | `VipUnlock` |
+| 2X Coins | One coin drops, splits in two, and it rains coins. Two fireworks | `DoubleCoinsUnlock` |
+| 2X XP | Energy streaks into the badge until a beam shoots up. Two fireworks | `DoubleXPUnlock` |
+
+It plays in the lobby for any pass the player owns and has not seen it for, however they got it: bought in the shop, bought
+on the Roblox site, or given while they were away. Several wait for each other.
+
+1. `ShopService` watches all three passes with Scribe's `ObserveOwned`, and lists the unseen ones in the player's
+   attribute `NewPasses`. Trials don't count.
+2. The list is first set 2 seconds after `Player.Presence` becomes `Connected`, so nothing plays behind the loading screen or a
+   pre-roll ad.
+3. `Client.Lobby.Store` plays them, but not while the player stands on a party pad. When the pass appears on screen it sends
+   `SeenPass`, and the server adds the pass to `data.Shop.SeenPasses`. Leaving earlier means seeing it next time.
+
+Players who owned a pass before this was added see its cutscene once, on their next visit. To watch one in Studio, set the
+Workspace attribute `TestUnlock` to `VIP`, `DoubleCoins` or `DoubleXP` in the lobby. To test the ad, turn on **Show Preroll
+Ad** in the Player Emulator before playing.
 
 ## Robux items
 

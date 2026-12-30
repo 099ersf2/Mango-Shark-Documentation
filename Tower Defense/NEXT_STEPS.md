@@ -7,7 +7,8 @@ Work still open, newest first. Remove an item once it is done and verified.
 - [ ] The music in a real boss fight, next to a DJ Booth's own beat, and in a published server once Roblox has reviewed the songs.
 - [ ] How a placed Infinite tower's glow looks in a match (Studio was minimized during the test).
 - [ ] The shop and inventory with a gamepad and on a real phone; any Robux purchase; VIP, 2X Coins and 2X XP.
-- [ ] The Infinite unlock cutscene on a real phone and with a gamepad.
+- [ ] The Infinite and pass cutscenes on a real phone and with a gamepad.
+- [ ] A pass cutscene after a real Robux purchase, with the shop open, and after a real pre-roll ad.
 - [ ] Infinite tower balance and shard prices in whole matches; shards paid after a real win.
 - [ ] The skill tree with a party (shared upgrades use the best level), with a gamepad, and on a real phone.
 - [ ] Skill tree prices and balance: 44,050 Coins for everything, and a maxed player is much stronger in every mode.

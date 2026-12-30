@@ -22,10 +22,13 @@ How the game picks a song: [Match](MATCH.md#music).
 | Sound | Plays | Listen | |
 | --- | --- | --- | --- |
 | **Infinite Unlock** | The [unlock cutscene](SHOP.md#unlock-cutscene) | <audio controls preload="none" src="../assets/audio/Infinite_Unlock.ogg"></audio> | [File](assets/audio/Infinite_Unlock.ogg) |
+| **VIP** | Getting the [VIP pass](SHOP.md#pass-cutscenes) | <audio controls preload="none" src="../assets/audio/VIP_Unlock.ogg"></audio> | [File](assets/audio/VIP_Unlock.ogg) |
+| **2X Coins** | Getting the 2X Coins pass | <audio controls preload="none" src="../assets/audio/2X_Coins_Unlock.ogg"></audio> | [File](assets/audio/2X_Coins_Unlock.ogg) |
+| **2X XP** | Getting the 2X XP pass | <audio controls preload="none" src="../assets/audio/2X_XP_Unlock.ogg"></audio> | [File](assets/audio/2X_XP_Unlock.ogg) |
 | **Firework** | Four of them are inside Infinite Unlock | <audio controls preload="none" src="../assets/audio/Firework.ogg"></audio> | [File](assets/audio/Firework.ogg) |
 
-Everything is made by code in the owner's `Tower Defense/Music/source/` folder: `ost.py`, `ost2.py`, `lobby.py`, `sfx.py` and
-`firework.py`.
+Everything is made by code in the owner's `Tower Defense/Music/source/` folder: `ost.py`, `ost2.py`, `lobby.py`, `sfx.py`,
+`firework.py`, `vip.py` and `passes.py`.
 
 ## Shop and inventory
 

@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Pass cutscenes** ([Shop](SHOP.md#pass-cutscenes)): VIP, 2X Coins and 2X XP each have a cutscene and a sound, with confetti and
+  fireworks. They also play for passes bought on the Roblox site or given while the player was away, and wait for a pre-roll
+  ad to end. New: `Client.Lobby.PassUnlock`, `Client.Lobby.Cutscene` (split out of `InfiniteUnlock`), packet `SeenPass`, save
+  field `SeenPasses`. Checked in Studio on PC: all three on joining with an unseen pass, one after another, each marked as seen,
+  nothing for passes already seen, and the Infinite cutscene still works. Not tried: a real purchase, a real ad, a phone, a gamepad.
 - **[Sounds and art](SOUNDS_AND_ART.md)**: the music and sounds can be played in these docs, next to the SVG drawings.
 - **Infinite unlock cutscene** ([Shop](SHOP.md#unlock-cutscene)): shards fill the spinning normal tower, it bursts into its
   Infinite card, and confetti and four fireworks go off with a new 10-second sound. Checked in Studio on PC: a real unlock
