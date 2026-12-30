@@ -9,6 +9,9 @@ Every change, newest first.
   Studio on PC with saving off. Not tried: a won or endless match, a party, a phone, a gamepad, a published server.
 - **Leaderboards in the lobby** ([The boards](PROFILE.md#the-boards)): highest level and best run, kept by Scribe.
 - **Fixed**: `Shared.ReadOnly` blocked connecting to Scribe's client events (`OnLeaderboard` and three more).
+- **Infinite towers have their own place and sell sounds** ([Sounds and art](SOUNDS_AND_ART.md#sound-effects)), heard by everyone near.
+  `TowerService` sends `TDEffect` kinds `PlacedInfinite` and `SoldInfinite`. Checked in a Studio match on PC: both play at once,
+  and a normal tower keeps its thump. Not heard on a phone or in a published server, and Roblox was still reviewing the audio.
 - **Match enter screen** ([Interface](UI.md#the-match-enter-screen)): a rift opens in the travel tunnel, the camera flies over the map, its name and
   the party's cards land, then DEFEND! New: `Client.TowerDefense.MatchIntro`, `UILoader.MatchIntro`, `Intro` on a map. The
   first countdown is now 30 seconds. Checked in Studio on PC. Not tried: a real party, a real teleport, a phone, a gamepad.
