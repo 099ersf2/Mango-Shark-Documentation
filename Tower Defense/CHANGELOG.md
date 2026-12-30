@@ -15,7 +15,10 @@ Every change, newest first.
 - **Smaller on PC**: the hotbar, top bar and tower panel take less of the screen and no longer grow with a wide window.
 - **Only bosses are announced ahead of a wave.** Other waves no longer say what is coming.
 - **Assets folder reorganized**: `Enemies`, `Towers`, `Units`, `UI`, `Vfx`, `Sounds`. `Assets.TowerDefense` is gone.
-- Placing, selecting and upgrading were seen working in a PC playtest with no console errors. Phones: not yet.
+- **Phones**: the cash stays visible while a tower is open, and nothing sits under the joystick or jump button.
+- Checked in playtests with no console errors: placing, selecting and upgrading on PC, and on a simulated iPhone 16
+  tapping a card, dragging a tower out, tapping a spot, dragging the preview, PLACE, turning the camera while placing
+  and an off-center tap on a tower.
 
 - **New interface, Astral Rift** ([Interface](UI.md)): every game screen rebuilt in an original anime-inspired cosmic
   style, with a universe and stars for each tower. The old UI is in `ServerStorage.OldTowerDefenseUI`.

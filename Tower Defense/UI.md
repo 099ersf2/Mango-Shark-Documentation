@@ -2,8 +2,8 @@
 
 !!! info "Status"
 
-    Redrawn in SVG and played on PC 2026-12-29 (hotbar, placing, tower panel, wave 1). Not tried yet: phones, gamepad,
-    and the new pictures on the results and rift screens.
+    Redrawn in SVG and played 2026-12-29 on PC and on a simulated iPhone 16 (hotbar, placing, tower panel). Not tried
+    yet: a real phone and a gamepad.
 
 The look is original, inspired by anime game UIs, with a multiverse and cosmic theme. Everything is a **shard**: a slab
 with two broken-off corners, a cyan to gold rim, and a nebula, stars and print dots inside. Titles are loud.
@@ -37,7 +37,8 @@ with two broken-off corners, a cyan to gold rim, and a nebula, stars and print d
   part, so a long gun doesn't push it to one side.
 - `Hotbar`, `Top` and `Controls` fit inside a share of the screen's width and height, whichever is smaller, so a wide
   window doesn't blow them up. The hotbar is 15% of the height on PC. On a phone the open tower panel hides the
-  hotbar and `Controls`.
+  cards, `Controls` and Roblox's joystick and jump button. The cash stays on screen.
+- On a phone the hotbar and `PlaceBar` stay between the joystick and the jump button.
 - A part with `PhoneSize` and `PhonePosition` attributes uses them on screens under 520 px tall
   (`Client.TowerDefense.Layout`).
 

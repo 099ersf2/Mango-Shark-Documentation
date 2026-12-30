@@ -8,8 +8,8 @@ Work still open, newest first. Remove an item once it is done and verified.
 - [ ] Two or more players: slowest speed, skip, rift and endless votes, shared rewards, a late joiner's cash.
 - [ ] Shatter on screen, and Mortar, DJ Booth, Farm and Military Base in a live match. Abilities on real targets.
 - [ ] Gamepad: placing, picking a rift card, D-pad down (speed) and L2 (auto).
-- [ ] Phones: the new layout, dragging a tower out of the hotbar, tapping a spot, PLACE / TURN / CANCEL, picking towers.
-- [ ] The redrawn results and rift screens, and a boss announced before its wave.
+- [ ] A real phone (the touch controls passed on a simulated iPhone 16), and other phone and tablet sizes.
+- [ ] The results screen after a real match, and a boss announced before its wave.
 - [ ] Balance now that towers can stand closer together.
 
 ## Balance to watch
