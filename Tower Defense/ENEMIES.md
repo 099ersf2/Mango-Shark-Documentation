@@ -13,7 +13,7 @@
 | Waves | `ReplicatedStorage.Content.TowerDefense.Waves` |
 | Models | `ReplicatedStorage.Assets.Enemies.<Id>`: an invisible anchored `Root` with a `Body`, `Face` and sometimes `Gear` |
 | Path | `Workspace.TowerDefense.Map.Waypoints`: parts named `1`, `2`, `3`… |
-| Client | `Client.TowerDefense.Visuals` (health bars, shield bubbles, effects) |
+| Client | `Client.TowerDefense.Visuals` (health bars, shield bubbles, effects, [death sounds](SOUNDS_AND_ART.md#enemy-deaths)) |
 
 ## The enemies
 
