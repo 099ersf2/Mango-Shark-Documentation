@@ -26,6 +26,8 @@ with two broken-off corners, a cyan to gold rim, and a nebula, stars and print d
 | `Toast` | Short messages |
 | `Results` | Victory or defeat, the top tower, the record, KEEP GOING |
 
+The lobby's shop and inventory are the ScreenGui `Store` ([Shop](SHOP.md)).
+
 ## Style
 
 - Colors and fonts come from `Content.Theme` (Rift, Accent, Gold, Success, Danger…).
@@ -43,6 +45,14 @@ with two broken-off corners, a cyan to gold rim, and a nebula, stars and print d
 - On a phone the hotbar and `PlaceBar` stay between the joystick and the jump button.
 - A part with `PhoneSize` and `PhonePosition` attributes uses them on screens under 520 px tall
   (`Client.TowerDefense.Layout`).
+
+## Moving backgrounds
+
+`Client.Core.Backdrop` moves every picture tagged `Living`. The attribute `Living` says how: `Space` (flies through it, with
+stars), `Zoom`, `Dots`, `Sheen` (a light crosses it), `Spin`, `Pulse` or `Spike`. Give a new menu's background the tag and
+`Space`. Nothing runs while the picture is hidden.
+
+A wide button needs the attribute `HoverScale` (about 1.01 to 1.02), or it grows over its neighbor when hovered.
 
 ## The pictures are SVG
 

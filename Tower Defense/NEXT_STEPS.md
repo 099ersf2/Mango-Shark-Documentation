@@ -4,6 +4,9 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Not verified yet
 
+- [ ] How a placed Infinite tower's glow looks in a match (Studio was minimized during the test).
+- [ ] The shop and inventory with a gamepad and on a real phone; any Robux purchase; VIP, 2X Coins and 2X XP.
+- [ ] Infinite tower balance and shard prices in whole matches; shards paid after a real win.
 - [ ] The skill tree with a party (shared upgrades use the best level), with a gamepad, and on a real phone.
 - [ ] Skill tree prices and balance: 44,050 Coins for everything, and a maxed player is much stronger in every mode.
 - [ ] A whole 30-wave match played by a person. Balance past wave 5 comes from simulated matches only (no rift cards).
@@ -20,5 +23,8 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Planned
 
+- [ ] Create the Robux products and passes, after the owner agrees on names and prices, and put their ids in `Content.TowerDefense.Shop`.
+- [ ] New characters for the Infinite towers: the current art and models are placeholders ([Shop](SHOP.md#infinite-towers)).
+- [ ] Towers for the Anime, Superhero and Arcade categories.
 - [ ] Delete `ServerStorage.OldTowerDefenseUI` and `AstralRiftFirstUI` once the owner is happy with the new UI.
 - [ ] Tower animations (the models have Humanoids and Animators but no animations).

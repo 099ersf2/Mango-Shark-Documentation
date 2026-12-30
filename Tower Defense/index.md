@@ -51,4 +51,5 @@ lost when the base is destroyed.
 | [Enemies and waves](ENEMIES.md) | `EnemyService`, the enemies and bosses, passives and abilities, wave building, movement |
 | [Rift cards](RIFTS.md) | `RiftService`, the cards, voting, multipliers |
 | [Skill tree](SKILLS.md) | `SkillService`, `Perks`, permanent upgrades bought with Coins |
+| [Shop, inventory and Infinite towers](SHOP.md) | `ShopService`, unlocking towers, Infinite Shards, Robux items |
 | [Interface](UI.md) | The Astral Rift look, the parts of the UI, key badges |

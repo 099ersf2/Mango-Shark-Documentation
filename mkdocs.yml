@@ -226,6 +226,7 @@ nav:
           - Enemies and waves: Tower Defense/ENEMIES.md
           - Rift cards: Tower Defense/RIFTS.md
           - Skill tree: Tower Defense/SKILLS.md
+          - Shop and inventory: Tower Defense/SHOP.md
           - Interface: Tower Defense/UI.md
       - Reference:
           - Design decisions: Tower Defense/DECISIONS.md

@@ -4,6 +4,12 @@ Every change, newest first.
 
 ## 2026-12-29
 
+- **Shop and inventory** ([Shop](SHOP.md)): full-screen SHOP and TOWERS menus with instant previews, search, filters,
+  categories and three saved loadouts. Sniper, DJ Booth, Military Base and Minigunner must now be unlocked. Robux items
+  show SOON until they exist on Roblox.
+- **Moving backgrounds** in every menu, on cards and on panels ([Interface](UI.md#moving-backgrounds)).
+- **Infinite towers**: stronger Pyromancer, Minigunner and Snowballer with two powers each and animated cards, unlocked with
+  Infinite Shards from bosses and wins. Their characters are placeholders.
 - **Skill tree** ([Skill tree](SKILLS.md)): the lobby's SKILLS panel is now a full-screen tree of 48 hexagonal upgrades in
   six branches, with hidden sections behind key upgrades and a neon infinity symbol behind it. Every upgrade works in
   matches, and all can now be bought. Checked solo in Studio at level 0 and at max; parties, gamepad and a real phone
