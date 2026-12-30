@@ -4,7 +4,11 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Not verified yet
 
+- [ ] The admin tools in a published server: a ban and unban, changing an offline player's save, and GO TO, BRING, KICK and an
+      edit for a player on another server and in a match. Also on a phone and with a gamepad.
 - [ ] Glitch's effects on a phone, and whether players still spot it easily in a busy wave.
+- [ ] The Galaxy skin's small preview stays gray in Studio: Roblox answers "No asset content representation found" the first time.
+      In 3D its colors load. See whether it clears up by itself; if not, load it before the preview is drawn.
 - [ ] Daily rewards on a phone, with a gamepad and in a published server; the pop-up after coming back from a match and staying
       closed in a first session; a repeat turning into Coins; starting over after day 28.
 - [ ] Sunkeeper and Moon Reaper balance, and how all their attacks look, in whole matches.

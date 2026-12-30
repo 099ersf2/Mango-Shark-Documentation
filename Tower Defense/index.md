@@ -51,6 +51,7 @@ lost when the base is destroyed.
 | [Enemies and waves](ENEMIES.md) | `EnemyService`, the enemies and bosses, passives and abilities, wave building, movement |
 | [Rift cards](RIFTS.md) | `RiftService`, the cards, voting, multipliers |
 | [Skill tree](SKILLS.md) | `SkillService`, `Perks`, permanent upgrades bought with Coins |
+| [Admin tools](ADMIN.md) | `AdminService`, the admin panel (F4) and the commands (F2) |
 | [Shop, inventory and Infinite towers](SHOP.md) | `ShopService`, unlocking towers, Infinite Shards, Robux items |
 | [Daily rewards and skins](DAILY.md) | `DailyService`, the 28 rewards, boosts, tower skins |
 | [Sounds and art](SOUNDS_AND_ART.md) | The music and sounds to play, and the SVG drawings |

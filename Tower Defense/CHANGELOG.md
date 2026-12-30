@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Admin panel and commands** ([Admin tools](ADMIN.md)): look up any player by user id or username, see and change their save,
+  ban, kick, message, go to or bring them, on any server. Cmdr now opens with F2: the server had it, but no client ever started
+  it. 45 commands of the game's own. Match servers now know their own id, so they can be joined. Checked in Studio on PC with
+  saving off. Not tried: real bans, offline saves, anything between servers, a phone.
 - **Glitch replaces the Ghost, and the Summoner has a new look** ([Enemies](ENEMIES.md)). Glitch keeps the Ghost's camo, health, speed
   and wave, is see-through to show its camo, and has moving effects (new: `Visuals.GlitchFx`). The Summoner is a coach with a megaphone instead of a witch,
   because the owner doesn't want it to look like magic. The enemy Id `Ghost` is now `Glitch`. Checked in a Studio

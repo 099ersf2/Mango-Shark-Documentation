@@ -15,6 +15,14 @@ owned by the player. Cash, damage, rewards and the base are server-only.
 `Skip`, `Speed`, `Auto`, `RiftVote` and `Endless` only record that player's own choice. The server accepts only speeds in
 `Config.SPEEDS` and cards on offer, and works out votes, cash and the match speed itself.
 
+## Admin requests
+
+`Packets.Admin.Look` and `Act` check on every call that the sender is in `Classes.Admins`, then share a token bucket (20 per 5 s per
+admin). Cmdr's `BeforeRun` hook checks the same list. The action must be one the server knows, and `SaveEdits` checks every
+number and Id. The panel is in `ServerStorage` and copied only to admins, so other clients never have it. Admins can't be kicked or banned. Text players will read is
+filtered by Roblox. Every action that worked is written to the `AdminLog` DataStore. Checked in Studio: with the account off the
+list, both packets and the commands were refused and no panel arrived.
+
 ## Shop requests
 
 `UnlockTower` and `SaveSet` share a token bucket (8, refilled 3 a second). The client sends only a tower Id or a loadout number. The

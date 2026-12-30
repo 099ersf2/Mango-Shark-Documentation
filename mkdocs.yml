@@ -229,6 +229,7 @@ nav:
           - Shop and inventory: Tower Defense/SHOP.md
           - Daily rewards and skins: Tower Defense/DAILY.md
           - Interface: Tower Defense/UI.md
+          - Admin tools: Tower Defense/ADMIN.md
           - Sounds and art: Tower Defense/SOUNDS_AND_ART.md
       - Reference:
           - Design decisions: Tower Defense/DECISIONS.md
