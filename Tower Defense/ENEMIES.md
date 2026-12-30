@@ -22,7 +22,7 @@
 | Runner | 1 | — |
 | Speedy | 3 | Fast, fragile |
 | Tank | 5 | Armor 3, slow |
-| Ghost | 7 | Camo |
+| Glitch | 7 | Camo |
 | Medic | 9 | Heals enemies within 10 studs by 15% every 4 s |
 | Splitter | 11 | Splits into 3 Minis on death |
 | Guard | 13 | Shield (40 at wave 1) taken before health |
@@ -35,6 +35,16 @@
 
 Health, speed, reward and base damage are wave-1 values in each enemy's file; the header of
 `Content.TowerDefense.Enemies` lists every field.
+
+![Glitch, Medic and Summoner](assets/img/glitch-and-summoner.jpg){ loading=lazy }
+
+**Glitch** is a slime torn between worlds. `Client.TowerDefense.Visuals.GlitchFx` moves its parts: `Cyan` and `Pink` (its copies)
+sway and stay on its left and right as the camera sees it, `SliceLow` and `SliceHigh` slide, and every second or two it all jumps apart for a moment. Pixels drift off it, and when it
+dies the copies float apart, matching its sound. Only looks: where it is and what can hit it don't change.
+
+The **Summoner** is a coach: it shouts through a megaphone, with two Minis in its backpack.
+
+Both were made in Blender by code, in the owner's `Tower Defense/Models/enemies/` folder (`build.py`).
 
 ## Waves
 

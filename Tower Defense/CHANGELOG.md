@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Glitch replaces the Ghost, and the Summoner has a new look** ([Enemies](ENEMIES.md)). Glitch keeps the Ghost's camo, health, speed
+  and wave, and has moving effects (new: `Visuals.GlitchFx`). The Summoner is a coach with a megaphone instead of a witch,
+  because the owner doesn't want it to look like magic. The enemy Id `Ghost` is now `Glitch`. Checked in a Studio
+  match on PC: both models, the effects and the death, 60 fps with 40 Glitches at once. Not tried on a phone or in a published server.
 - **Daily rewards** ([Daily rewards](DAILY.md)): 28 days of Coins, shards, boosts, five skins and two towers that are never sold,
   Sunkeeper (day 7) and Moon Reaper (day 28). The menu opens by itself when a reward is waiting and closes after the claim.
   Checked in Studio on PC with saving off: claims, reveals, the pop-up, a worn skin, and both towers in a match. Not tried:

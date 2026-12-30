@@ -73,7 +73,7 @@ repeat within 0.06 seconds. Ids and volumes are in `Content.Effects.Registry.Tow
 | **Small** | Speedy and Mini, one of two at random | <audio controls preload="none" src="../assets/audio/Death_Tiny_1.ogg"></audio> | [File](assets/audio/Death_Tiny_1.ogg) |
 | **Small 2** | Speedy and Mini | <audio controls preload="none" src="../assets/audio/Death_Tiny_2.ogg"></audio> | [File](assets/audio/Death_Tiny_2.ogg) |
 | **Heavy** | Tank and Troll | <audio controls preload="none" src="../assets/audio/Death_Heavy.ogg"></audio> | [File](assets/audio/Death_Heavy.ogg) |
-| **Glitch** | Ghost | <audio controls preload="none" src="../assets/audio/Death_Glitch.ogg"></audio> | [File](assets/audio/Death_Glitch.ogg) |
+| **Glitch** | Glitch | <audio controls preload="none" src="../assets/audio/Death_Glitch.ogg"></audio> | [File](assets/audio/Death_Glitch.ogg) |
 | **Medic** | Medic | <audio controls preload="none" src="../assets/audio/Death_Medic.ogg"></audio> | [File](assets/audio/Death_Medic.ogg) |
 | **Splitter** | Splitter | <audio controls preload="none" src="../assets/audio/Death_Splitter.ogg"></audio> | [File](assets/audio/Death_Splitter.ogg) |
 | **Guard** | Guard | <audio controls preload="none" src="../assets/audio/Death_Guard.ogg"></audio> | [File](assets/audio/Death_Guard.ogg) |

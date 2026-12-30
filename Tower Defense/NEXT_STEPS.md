@@ -4,6 +4,7 @@ Work still open, newest first. Remove an item once it is done and verified.
 
 ## Not verified yet
 
+- [ ] Glitch's effects on a phone, and whether players still spot it easily in a busy wave.
 - [ ] Daily rewards on a phone, with a gamepad and in a published server; the pop-up after coming back from a match and staying
       closed in a first session; a repeat turning into Coins; starting over after day 28.
 - [ ] Sunkeeper and Moon Reaper balance, and how all their attacks look, in whole matches.
