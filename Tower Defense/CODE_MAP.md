@@ -22,6 +22,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Shared.TowerDefenseData` | Saved best wave and wins (Scribe fragment) |
 | `ReplicatedStorage.Modules.Shared.Packets.TowerDefense`, `UnreliablePackets.TowerDefense` | The packets |
 | `ReplicatedStorage.Modules.Client.TowerDefense.Hud` / `Build` / `TowerPanel` / `Picker` / `Layout` / `RiftCards` / `KeyHints` / `Visuals` | HUD, hotbar and placing, the selected tower, which tower a click meant, phone sizes, rift cards, key badges, effects (`Visuals` has `MeshFx` and `FightFx`) |
+| `ReplicatedStorage.Modules.Client.Core.Music` | The background [music](MATCH.md#music); its songs are in `Assets.Sounds.Music` |
 | `ReplicatedStorage.Content.TowerDefense.Config` / `Towers` / `Units` / `Enemies` / `Waves` / `Rifts` | Tuning and definitions; every tower stat |
 | `ReplicatedStorage.Assets.Towers` | The owner's tower models, one folder per tower, one model per level |
 | `ReplicatedStorage.Assets.Units` | The owner's unit models: `Hummer`, and the unused `Car` drivers |

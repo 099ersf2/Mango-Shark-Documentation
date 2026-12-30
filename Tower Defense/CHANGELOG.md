@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-29
 
+- **Music** ([Match](MATCH.md#music)): six original songs, uploaded to the group. The lobby, matches, boss waves, wins and
+  losses each have their own, and they follow the Music slider. Checked solo in Studio with simulated match states: lobby
+  loop, song order, wave 10 boss, break, win and loss. Not heard in a real boss fight or a published server.
 - **Skill tree** ([Skill tree](SKILLS.md)): the lobby's SKILLS panel is now a full-screen tree of 48 hexagonal upgrades in
   six branches, with hidden sections behind key upgrades and a neon infinity symbol behind it. Every upgrade works in
   matches, and all can now be bought. Checked solo in Studio at level 0 and at max; parties, gamepad and a real phone
