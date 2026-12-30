@@ -2,10 +2,15 @@
 
 Why things are the way they are, newest first.
 
+## 2026-12-30: the Infinites are cosmic, hooded and winged
+
+- **The owner approved** galaxy hoods with no hair showing, after disliking the hair in two rounds of concept art, with Roblox's own
+  face instead of a modelled one.
+- **Upgrades change the look:** wings, space object and effects grow with every level.
+
 ## 2026-12-29: Infinite towers and the shop
 
-- **The owner approved** the animated borders and cards. The current Infinite characters are placeholders the owner doesn't
-  like yet; the art is one id per tower, so it can be swapped.
+- **The owner approved** the animated borders and cards. The Infinite characters were placeholders until 2026-12-30.
 - **One kind of shard** for every Infinite tower, earned by playing and also sold, so nobody has to pay to get one.
 - **Categories are worlds** (Classic, Anime, Superhero, Arcade), not difficulty.
 - **Pressing an item previews it.** Buying is only done from the preview, so nothing is bought by accident.

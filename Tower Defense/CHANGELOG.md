@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **New models for the three Infinite towers** ([Models and effects](SHOP.md#models-and-effects)): hooded, winged characters with Roblox's
+  face, five looks each, with wings and effects that grow per level. They replace the placeholders, and their cards show them too.
+  Checked in a Studio match with saving off: placing, upgrading to level 5, shooting, throwing, 60 FPS on PC. Not tried: levels 2 to
+  4 in a match, the shop, inventory and unlock cutscene, a phone, many players' Infinites at once.
 - **The player's card in the lobby** ([Profile](PROFILE.md)) replaces the PROFILE button: what they wear, their name, level and XP bar, at the
   top left. SHOP, TOWERS and DAILY are now one row under it, with SKILLS below.
 - **Admin panel on phones** ([The panel](ADMIN.md#the-panel)): the top row is clear of Roblox's buttons and the notch, and a player's

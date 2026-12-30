@@ -59,9 +59,23 @@ A tower module of its own (`Towers.InfinitePyromancer`…) with these extra fiel
 The inventory lists Infinite towers last. A locked one is wrapped in chains (`InfiniteCard.Chains`, drawn by
 `UI Mockups/inventory-shop/chains/build.py`): the glow pulses and the padlock sways.
 
-**The characters are placeholders.** The owner wants cooler ones. For a new character, upload a square picture with a clear
-background and change `ShopArt.Infinite.<Tower>.Hero`. For a new model, change `ModelFolder` and each level's
-`Model` in the tower module.
+### Models and effects
+
+Pyromancer, Minigunner and Snowballer have their own models since 2026-12-30: galaxy hoods, the classic Roblox face, and wings, a
+star, black hole or ice planet, and effects that grow with each of the five levels. They are
+`Assets.Towers.Infinite<Tower>.Infinite<Tower>Lvl1` to `Lvl5`, made in Blender by `Models/infinites` (its README has the steps).
+
+| In a level's model | Is |
+| --- | --- |
+| Attribute `Cosmic` on the model | It brings its own effects. `InfiniteVfx`, `Models.Infinite` and the symbol and crystals on cards skip it (`Models.Cosmic(def)`) |
+| Attributes `Top`, `Muzzle` on the model | How high buff icons hang, and where shots leave it. With a `Barrel2` the two guns take turns |
+| A part with the attribute `Pivot` | `Visuals.Motion` turns it around that point: `Side` makes it a wing that flaps, `Axis` and `Spin` make it spin |
+| Anything named `Fx…` | Effects: `FxSwirl`, `FxWave`, `FxFlames`, `FxBolts`, `FxHalo`, `FxComet1`…, `FxRocks`, `FxRiftSwirl` and `FxBeam` (level 5) |
+
+Effects are ordinary emitters, trails and beams inside the models, so change them there in Studio. Keep `LightEmission` and
+`Brightness` low: in daylight, bloom turns brighter ones white. Pictures on cards and in the inventory are drawn from the level 5
+model without its `Fx…` parts. `Flames` in the tower module sets the Pyromancer's three flame colors. Reduced Motion stops the wings and
+rings. A new skin for one of these needs a `SurfaceAppearance` color map, since `Models.Paint` only changes `TextureID`.
 
 ## Unlock cutscene
 
