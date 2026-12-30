@@ -228,11 +228,81 @@ nav:
           - Skill tree: Tower Defense/SKILLS.md
           - Shop and inventory: Tower Defense/SHOP.md
           - Interface: Tower Defense/UI.md
+          - Sounds and art: Tower Defense/SOUNDS_AND_ART.md
       - Reference:
           - Design decisions: Tower Defense/DECISIONS.md
           - Performance: Tower Defense/PERFORMANCE.md
           - Security: Tower Defense/SECURITY.md
           - Changelog: Tower Defense/CHANGELOG.md
+  - Van Game:
+      - Overview: Van Game/index.md
+      - Get started:
+          - AI coding guide: Van Game/AI_CODING_GUIDE.md
+          - Claude project context: Van Game/CLAUDE.md
+          - Code map: Van Game/CODE_MAP.md
+          - Building structures and the van: Van Game/STRUCTURES.md
+          - Adding content: Van Game/ADDING_CONTENT.md
+          - Documentation authoring: Van Game/DOC_TEMPLATE.md
+          - Next steps: Van Game/NEXT_STEPS.md
+      - Game:
+          - The trip: Van Game/TRIP.md
+          - Party and lobby: Van Game/PARTY.md
+          - World: Van Game/WORLD.md
+          - Exploring and treasure: Van Game/EXPLORING.md
+          - Van: Van Game/VAN.md
+          - Items, carrying and shelves: Van Game/ITEMS.md
+          - Customers: Van Game/CUSTOMERS.md
+          - Robbers, weapons and health: Van Game/ROBBERS.md
+          - Police: Van Game/POLICE.md
+          - On the open road: Van Game/ENCOUNTERS.md
+          - Hitchhikers and aliens: Van Game/HITCHHIKERS.md
+          - Toys, awards and the group photo: Van Game/TOYS.md
+          - The Mango Shark suit: Van Game/SHARK_SUIT.md
+          - Classes and recycling: Van Game/CLASSES.md
+          - Challenges, collection and hard trips: Van Game/GOALS.md
+          - Skills, Tix and paint: Van Game/PROGRESSION.md
+          - Store: Van Game/STORE.md
+          - UI: Van Game/UI.md
+          - Admin commands: Van Game/ADMIN.md
+      - API: Van Game/api/index.md
+      - Reference:
+          - Design decisions: Van Game/DECISIONS.md
+          - Performance: Van Game/PERFORMANCE.md
+          - Security: Van Game/SECURITY.md
+          - Changelog: Van Game/CHANGELOG.md
+  - "Iron Man [Suits]":
+      - Overview: Iron Man Suits/index.md
+      - Get started:
+          - AI coding guide: Iron Man Suits/AI_CODING_GUIDE.md
+          - Claude project context: Iron Man Suits/CLAUDE.md
+          - Code map: Iron Man Suits/CODE_MAP.md
+          - Documentation authoring: Iron Man Suits/DOC_TEMPLATE.md
+          - Next steps: Iron Man Suits/NEXT_STEPS.md
+      - Heroes:
+          - Heroes and controls: Iron Man Suits/HEROES.md
+          - Power suit: Iron Man Suits/POWER_SUIT.md
+          - Titan: Iron Man Suits/TITAN.md
+          - Weaver: Iron Man Suits/WEAVER.md
+          - Size Shift: Iron Man Suits/SIZE_SHIFT.md
+          - Dread: Iron Man Suits/DREAD.md
+          - Thor: Iron Man Suits/THOR.md
+          - Onyx: Iron Man Suits/ONYX.md
+          - Finishers: Iron Man Suits/FINISHERS.md
+      - Game:
+          - Opponents: Iron Man Suits/OPPONENTS.md
+          - Combat: Iron Man Suits/COMBAT.md
+          - UI: Iron Man Suits/UI.md
+          - Admin commands: Iron Man Suits/ADMIN.md
+      - API:
+          - Iron Man Suits/api/index.md
+          - Server systems: Iron Man Suits/api/server.md
+          - Packets: Iron Man Suits/api/packets.md
+          - Attributes: Iron Man Suits/api/attributes.md
+      - Reference:
+          - Design decisions: Iron Man Suits/DECISIONS.md
+          - Performance: Iron Man Suits/PERFORMANCE.md
+          - Security: Iron Man Suits/SECURITY.md
+          - Changelog: Iron Man Suits/CHANGELOG.md
   - Game templates:
       - game-templates/index.md
       - Game Template asset: game-templates/game-template.md

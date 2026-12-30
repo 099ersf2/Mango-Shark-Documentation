@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="400" viewBox="0 0 320 400"><rect x="0" y="0" width="320" height="400" fill="#1B1236"/>
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#39f0ff"/><stop offset=".38" stop-color="#8b5cff"/><stop offset=".72" stop-color="#ff3fa4"/><stop offset="1" stop-color="#ffd84a"/></linearGradient>
+<linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22124f"/><stop offset="1" stop-color="#0c0726"/></linearGradient>
+<filter id="cloud" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".0065 .011" numOctaves="5" seed="11"/><feColorMatrix values="0 0 0 0 .95  0 0 0 0 .22  0 0 0 0 .72  2.6 0 0 0 -1.12"/></filter>
+<filter id="cloud2" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".008 .013" numOctaves="5" seed="29"/><feColorMatrix values="0 0 0 0 .15  0 0 0 0 .75  0 0 0 0 1  0 2.6 0 0 -1.2"/></filter>
+<filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.4 -.62"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(24)"><circle cx="6" cy="6" r="2.5" fill="#fff"/></pattern></defs>
+<polygon points="52.0,12.0 299.2,12.0 308.0,20.8 308.0,342.0 268.0,382.0 20.8,382.0 12.0,373.2 12.0,52.0" fill="none" stroke="#fff" stroke-width="22" stroke-linejoin="round" filter="url(#soft)"/><polygon points="52.0,12.0 299.2,12.0 308.0,20.8 308.0,342.0 268.0,382.0 20.8,382.0 12.0,373.2 12.0,52.0" fill="none" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>
+</svg>

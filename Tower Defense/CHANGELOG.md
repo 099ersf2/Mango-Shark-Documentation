@@ -4,6 +4,7 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **[Sounds and art](SOUNDS_AND_ART.md)**: the music and sounds can be played in these docs, next to the SVG drawings.
 - **Infinite unlock cutscene** ([Shop](SHOP.md#unlock-cutscene)): shards fill the spinning normal tower, it bursts into its
   Infinite card, and confetti and four fireworks go off with a new 10-second sound. Checked in Studio on PC: a real unlock
   with shards, all three towers, SKIP and CONTINUE, no console errors. Not tried on a real phone or with a gamepad.

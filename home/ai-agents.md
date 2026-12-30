@@ -3,7 +3,7 @@
 Start here when you work in this repository or on any Mango Shark game. It says which file to read for each kind of
 task, the rules every game shares, and how the docs site is built.
 
-*Updated 2026-12-22.*
+*Updated 2026-12-23.*
 
 ## What to read first
 
@@ -14,6 +14,8 @@ system it touches; the coding guide and the code map are for new code and for fi
 | --- | --- | --- |
 | **Gun Game** (SiegeBlox) | [CLAUDE.md](Gun%20Game/CLAUDE.md) | The system's page, [AI coding guide](Gun%20Game/AI_CODING_GUIDE.md), [Code map](Gun%20Game/CODE_MAP.md) |
 | **Christmas Game** (Run a Christmas Empire) | [CLAUDE.md](Christmas%20Game/CLAUDE.md) | The system's page, [AI coding guide](Christmas%20Game/AI_CODING_GUIDE.md), [Code map](Christmas%20Game/CODE_MAP.md) |
+| **Van Game** | [CLAUDE.md](Van%20Game/CLAUDE.md) | The system's page, [AI coding guide](Van%20Game/AI_CODING_GUIDE.md), [Code map](Van%20Game/CODE_MAP.md) |
+| **Iron Man [Suits]** | [CLAUDE.md](Iron%20Man%20Suits/CLAUDE.md) | The system's page, [AI coding guide](Iron%20Man%20Suits/AI_CODING_GUIDE.md), [Code map](Iron%20Man%20Suits/CODE_MAP.md) |
 | **Tower Defense** | [CLAUDE.md](Tower%20Defense/CLAUDE.md) | The system's page, [AI coding guide](Tower%20Defense/AI_CODING_GUIDE.md), [Code map](Tower%20Defense/CODE_MAP.md) |
 | **A new game** | [Game Template asset](game-templates/game-template.md), [New game docs](game-templates/new-game-docs.md) | The [CLAUDE.md starter](game-templates/claude-template.md), copied into the game's folder |
 | **The Game Template** | [Game Template asset](game-templates/game-template.md): what is in it, merge points, how to update it | |
@@ -89,6 +91,8 @@ How they are built, so a change keeps working:
 | `home/` (`docs_dir`) | `/` | The home page and this page |
 | `Gun Game/` | `/Gun Game/` | Everything about Gun Game |
 | `Christmas Game/` | `/Christmas Game/` | Everything about the Christmas Game (tree lot) |
+| `Van Game/` | `/Van Game/` | Everything about the Van Game (road trip) |
+| `Iron Man Suits/` | `/Iron Man Suits/` | Everything about Iron Man [Suits] (hero fighting) |
 | `Tower Defense/` | `/Tower Defense/` | Everything about Tower Defense |
 | `game-templates/` | `/game-templates/` | The Game Template, new game docs, the CLAUDE.md starter |
 | `systems/` | `/systems/` | Separate systems, one folder each |

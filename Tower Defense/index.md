@@ -52,4 +52,5 @@ lost when the base is destroyed.
 | [Rift cards](RIFTS.md) | `RiftService`, the cards, voting, multipliers |
 | [Skill tree](SKILLS.md) | `SkillService`, `Perks`, permanent upgrades bought with Coins |
 | [Shop, inventory and Infinite towers](SHOP.md) | `ShopService`, unlocking towers, Infinite Shards, Robux items |
+| [Sounds and art](SOUNDS_AND_ART.md) | The music and sounds to play, and the SVG drawings |
 | [Interface](UI.md) | The Astral Rift look, the parts of the UI, key badges |
