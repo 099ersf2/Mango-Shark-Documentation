@@ -7,13 +7,20 @@ the [documentation site](https://099ersf2.github.io/Mango-Shark-Documentation/);
 
 | Song | Plays | Listen | |
 | --- | --- | --- | --- |
-| **Between Worlds** | In the lobby, over and over | <audio controls preload="none" src="../assets/audio/02_Between_Worlds_Lobby.ogg"></audio> | [File](assets/audio/02_Between_Worlds_Lobby.ogg) |
-| **Across Every Sky** | In a match, in turn with the next | <audio controls preload="none" src="../assets/audio/01_Across_Every_Sky.ogg"></audio> | [File](assets/audio/01_Across_Every_Sky.ogg) |
-| **Hold the Rift** | In a match | <audio controls preload="none" src="../assets/audio/03_Hold_The_Rift_Battle.ogg"></audio> | [File](assets/audio/03_Hold_The_Rift_Battle.ogg) |
+| **Between Worlds** | First in the lobby | <audio controls preload="none" src="../assets/audio/02_Between_Worlds_Lobby.ogg"></audio> | [File](assets/audio/02_Between_Worlds_Lobby.ogg) |
+| **Between the Stars** | In the lobby, second: the calm one | <audio controls preload="none" src="../assets/audio/11_Between_The_Stars_Chill.ogg"></audio> | [File](assets/audio/11_Between_The_Stars_Chill.ogg) |
+| **Every World At Once** | In the lobby, third: the main theme | <audio controls preload="none" src="../assets/audio/08_Every_World_At_Once_Theme.ogg"></audio> | [File](assets/audio/08_Every_World_At_Once_Theme.ogg) |
+| **Rift Runners** | In a match, in turn with the next | <audio controls preload="none" src="../assets/audio/09_Rift_Runners_Battle.ogg"></audio> | [File](assets/audio/09_Rift_Runners_Battle.ogg) |
+| **Glitch in the Sky** | In a match | <audio controls preload="none" src="../assets/audio/10_Glitch_In_The_Sky_Battle.ogg"></audio> | [File](assets/audio/10_Glitch_In_The_Sky_Battle.ogg) |
 | **World Eater** | Boss waves, and while a boss is alive | <audio controls preload="none" src="../assets/audio/07_World_Eater_Boss.ogg"></audio> | [File](assets/audio/07_World_Eater_Boss.ogg) |
 | **Rift Sealed II** | A win | <audio controls preload="none" src="../assets/audio/05_Rift_Sealed_Victory.ogg"></audio> | [File](assets/audio/05_Rift_Sealed_Victory.ogg) |
 | **World Lost** | A loss | <audio controls preload="none" src="../assets/audio/06_World_Lost_Defeat.ogg"></audio> | [File](assets/audio/06_World_Lost_Defeat.ogg) |
+| **Across Every Sky** | Not in the game: the first main theme | <audio controls preload="none" src="../assets/audio/01_Across_Every_Sky.ogg"></audio> | [File](assets/audio/01_Across_Every_Sky.ogg) |
+| **Hold the Rift** | Not in the game: the first battle song | <audio controls preload="none" src="../assets/audio/03_Hold_The_Rift_Battle.ogg"></audio> | [File](assets/audio/03_Hold_The_Rift_Battle.ogg) |
 | **Anomaly** | Not in the game: an earlier boss song | <audio controls preload="none" src="../assets/audio/04_Anomaly_Boss.ogg"></audio> | [File](assets/audio/04_Anomaly_Boss.ogg) |
+
+The four newest songs belong together with Between Worlds: chopped synthetic voices, a gliding 808 bass, and one hero melody they
+all share.
 
 How the game picks a song: [Match](MATCH.md#music).
 
@@ -51,7 +58,7 @@ upgrade sounds are in its child `TowerDefense`.
 | **Tick** | Countdowns, and Coins or Shards landing | <audio controls preload="none" src="../assets/audio/UI_Tick.ogg"></audio> | [File](assets/audio/UI_Tick.ogg) |
 | **Notify** | Something arrived | <audio controls preload="none" src="../assets/audio/UI_Notify.ogg"></audio> | [File](assets/audio/UI_Notify.ogg) |
 
-Everything is made by code in the owner's `Tower Defense/Music/source/` folder: `ost.py`, `ost2.py`, `lobby.py`, `sfx.py`,
+Everything is made by code in the owner's `Tower Defense/Music/source/` folder: `ost.py`, `ost2.py`, `lobby.py`, `rift.py`, `rift2.py`, `rift3.py`, `sfx.py`,
 `firework.py`, `vip.py`, `passes.py`, `shop.py`, `upgrade.py`, `skill.py`, `ui.py` and `ui4.py`.
 
 ## Shop and inventory

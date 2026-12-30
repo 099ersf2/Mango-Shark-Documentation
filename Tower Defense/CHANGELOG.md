@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **New main theme, battle songs and a calm lobby song** ([Match](MATCH.md#music)), in the style of Between Worlds because the owner
+  loves that one. Rift Runners and Glitch in the Sky replace Across Every Sky and Hold the Rift in matches. The lobby starts with
+  Between Worlds, then plays Between the Stars and Every World At Once. Songs now overlap for a second instead
+  of leaving a gap. Checked in Studio: every switch in the lobby and in a match, and a stand-in boss that brings in World Eater and
+  gives way again. Not heard in a published server.
 - **Pack animation** ([Shop](SHOP.md#pack-animation)): bought Coins and Shards burst out of their bundle and fly into the counter,
   which counts up in a second. Packs bought on the Roblox site or never shown ask to be claimed first, one by one. New:
   `Client.Lobby.PackClaim`, packet `SeenPack`, save field `Unclaimed`. Pass cutscenes now also wait for the loading screen to

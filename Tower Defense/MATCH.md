@@ -67,12 +67,13 @@ health bar over its core (`Map.Blockers.Base.Core.HealthBar`).
 ## Music
 
 `Client.Core.Music` picks the song from `ServerRole`, `State`, `Wave` and the enemies' `Boss` attribute, and fades between
-songs. The songs are Sounds in `Assets.Sounds.Music`; change a song's `SoundId` or `Volume` there.
+songs. The songs are Sounds in `Assets.Sounds.Music`; change a song's `SoundId` or `Volume` there. The
+songs that take turns are listed in `PLAYLISTS` in the module; the next one fades in over the last second of the one before.
 
 | When | Song | Sound |
 | --- | --- | --- |
-| Lobby | Between Worlds, looped | `Lobby` |
-| Match | Across Every Sky, then Hold the Rift, in turn | `Theme`, `Battle` |
+| Lobby | Between Worlds, Between the Stars, then Every World At Once, in turn | `Lobby`, `LobbyChill`, `Theme` |
+| Match | Rift Runners, then Glitch in the Sky, in turn | `Battle`, `Battle2` |
 | A boss wave, or while a boss is alive | World Eater, looped | `Boss` |
 | Win | Rift Sealed, once | The `TDVictory` effect |
 | Loss | World Lost, once | The `TDDefeat` effect |
