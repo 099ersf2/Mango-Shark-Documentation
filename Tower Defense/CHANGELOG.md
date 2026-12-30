@@ -4,6 +4,8 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **New win music** ([Match](MATCH.md#music)): a deep hum that swells into the World Eater boss riff, 10 seconds long, replaces
+  the first Rift Sealed in the `TDVictory` effect. Checked in Studio with a simulated win.
 - **New lobby song** ([Match](MATCH.md#music)): Between Worlds is now dark futuristic trap with a chopped synthetic voice,
   because the first version was not cool enough. Same name and place in `Assets.Sounds.Music.Lobby`, new `SoundId`.
 
