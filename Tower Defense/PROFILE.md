@@ -21,6 +21,7 @@ best run.
 | Screen | `ReplicatedFirst.UILoader.Profile`, templates `ProfilePortrait`, `ProfileTile`, `ProfileRun` in `Assets.UI.Templates` |
 | Card in the lobby | `UILoader.Store.Buttons.Profile`, filled by `Client.Lobby.Profile`. `Client.Lobby.Store` places it under Roblox's top bar, with SHOP, TOWERS, DAILY and SKILLS below |
 | Client | `Client.Lobby.Profile` (the menu and the card), `Client.Lobby.Portrait` (picture, border and effect, moving) |
+| What others see | A player's attribute `Profile` (picture, border, effect), read with `Profile.Look`. The cards of the [match enter screen](UI.md#the-match-enter-screen) use it |
 | Boards | `Workspace.Lobby.Boards`, `Client.Lobby.Leaderboards`, `Leaderboards` in `Shared.Data` |
 
 ## Collecting

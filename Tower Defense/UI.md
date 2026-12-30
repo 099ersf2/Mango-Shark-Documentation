@@ -81,7 +81,7 @@ About seven seconds at the start of a match, before wave 1:
 | | |
 | --- | --- |
 | Code, with every time and size as a constant on top | `Client.TowerDefense.MatchIntro` |
-| Screen | `UILoader.MatchIntro`, templates `Assets.UI.Templates.IntroCard` and `IntroTower` |
+| Screen | `UILoader.MatchIntro`, templates `Assets.UI.Templates.IntroCard` and `IntroTower`. A card shows the player's own [profile](PROFILE.md) picture, border and effect, moving |
 | The flight of a map | its `Intro` in `Content.TowerDefense.Maps` |
 | Sound of the big words | effect `TDIntroSlam` |
 | Art | `Tower Defense/Images/match-enter/build.py` in the owner's folder |
