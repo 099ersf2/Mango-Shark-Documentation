@@ -7,6 +7,11 @@ Every change, newest first.
 - **Shop and inventory** ([Shop](SHOP.md)): full-screen SHOP and TOWERS menus with instant previews, search, filters,
   categories and three saved loadouts. Sniper, DJ Booth, Military Base and Minigunner must now be unlocked. Robux items
   show SOON until they exist on Roblox.
+- **Levels in the inventory**: arrows show a tower's numbers and look at every level.
+- **Infinite cards redone** to match the mockup: rays that shoot out one by one, two comets racing around the edge, rising
+  embers and a breathing halo.
+- **Featured card redone** to match the mockup, **shards shine** everywhere in the shop and inventory, and VIP, 2X Coins and
+  2X XP have new icons.
 - **Moving backgrounds** in every menu, on cards and on panels ([Interface](UI.md#moving-backgrounds)).
 - **Infinite towers**: stronger Pyromancer, Minigunner and Snowballer with two powers each and animated cards, unlocked with
   Infinite Shards from bosses and wins. Their characters are placeholders.

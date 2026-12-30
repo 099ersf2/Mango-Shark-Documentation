@@ -17,7 +17,7 @@ the towers to bring. Some towers have an **Infinite** version, unlocked with Inf
 | Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started` (`Shared.ShopData`) |
 | Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower` and `SaveSet` |
 | Screen | `ReplicatedFirst.UILoader.Store`, templates `Assets.UI.Templates.Store…` and `InfiniteCard` |
-| Client | `Client.Lobby.Store` (opens, sizes, wallet), `StoreShop`, `StoreInventory`, `StoreCards` |
+| Client | `Client.Lobby.Store` (opens, sizes, wallet), `StoreShop`, `StoreInventory`, `StoreCards`, `LiveFrame` (the light around Infinite cards) |
 
 ## Getting towers
 
@@ -69,5 +69,6 @@ Passes: VIP (+25% Coins and XP, gold chat name), 2X Coins, 2X XP. `ShopService.B
 
 - **A tower category:** set `Category` in the tower module (Classic, Anime, Superhero, Arcade). Empty categories say COMING SOON.
 - **An Infinite version:** copy an Infinite module, add its line to `ShopArt.Infinite`, and its background and logo to the sheets
-  drawn by `UI Mockups/inventory-shop/export.py`.
+  drawn by `UI Mockups/inventory-shop/export.py`; the moving light by `export_live.py`,
+  the shard shine and the featured border by `export_shine.py`, the pass icons by `3d/passes.py` and `3d/passes_text.py`.
 - **The layout** is in design pixels, 1080 high; `Root.Unit` scales it. Never name a label `Name`: code can't reach it.

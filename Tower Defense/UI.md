@@ -49,7 +49,8 @@ The lobby's shop and inventory are the ScreenGui `Store` ([Shop](SHOP.md)).
 ## Moving backgrounds
 
 `Client.Core.Backdrop` moves every picture tagged `Living`. The attribute `Living` says how: `Space` (flies through it, with
-stars), `Zoom`, `Dots`, `Sheen` (a light crosses it), `Spin`, `Pulse` or `Spike`. Give a new menu's background the tag and
+stars), `Zoom`, `Dots`, `Sheen` (a light crosses it), `Spin`, `Pulse`, `Spike`,
+`Drift` (the picture itself slowly moves, sharp), `Shine` (a light and glints on a shard icon) or `Text` (a light through a number). Give a new menu's background the tag and
 `Space`. Nothing runs while the picture is hidden.
 
 A wide button needs the attribute `HoverScale` (about 1.01 to 1.02), or it grows over its neighbor when hovered.

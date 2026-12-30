@@ -21,6 +21,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ServerScriptService.Modules.Systems.Lobby.SkillService` | Loads and sells skill tree levels |
 | `…Systems.TowerDefense.ShopService` | Unlocks towers, pays Infinite Shards, pass boosts ([Shop](SHOP.md)) |
 | `ReplicatedStorage.Modules.Client.Lobby.Store` / `StoreShop` / `StoreInventory` / `StoreCards` | The shop and the inventory |
+| `ReplicatedStorage.Modules.Client.Lobby.LiveFrame` | The rays, comets, embers and halo around Infinite cards and the featured banner |
 | `ReplicatedStorage.Modules.Client.Core.Backdrop` | Moving backgrounds ([Interface](UI.md#moving-backgrounds)) |
 | `ReplicatedStorage.Modules.Client.Core.VipNames` | Gold chat name for VIP |
 | `ReplicatedStorage.Content.TowerDefense.Shop` / `ShopArt` | What is sold and tower prices; the pictures |
