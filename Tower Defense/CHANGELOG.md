@@ -2,6 +2,11 @@
 
 Every change, newest first.
 
+## 2026-12-30
+
+- **Travel screen redone** ([Interface](UI.md#the-travel-screen)): a colorful flight through a multiverse tunnel with an
+  animated infinity symbol. It keeps moving while the match loads.
+
 ## 2026-12-29
 
 - **Shop and inventory** ([Shop](SHOP.md)): full-screen SHOP and TOWERS menus with instant previews, search, filters,

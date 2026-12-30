@@ -23,6 +23,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Client.Lobby.Store` / `StoreShop` / `StoreInventory` / `StoreCards` | The shop and the inventory |
 | `ReplicatedStorage.Modules.Client.Lobby.LiveFrame` | The rays, comets, embers and halo around Infinite cards and the featured banner |
 | `ReplicatedStorage.Modules.Client.Core.Backdrop` | Moving backgrounds ([Interface](UI.md#moving-backgrounds)) |
+| `ReplicatedFirst.TravelTunnel` | The flight on the travel screen ([Interface](UI.md#the-travel-screen)) |
 | `ReplicatedStorage.Modules.Client.Core.VipNames` | Gold chat name for VIP |
 | `ReplicatedStorage.Content.TowerDefense.Shop` / `ShopArt` | What is sold and tower prices; the pictures |
 | `ReplicatedStorage.Modules.Shared.ShopData` | Saved shards, owned towers and loadouts (Scribe fragment) |

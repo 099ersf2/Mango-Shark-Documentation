@@ -55,6 +55,20 @@ stars), `Zoom`, `Dots`, `Sheen` (a light crosses it), `Spin`, `Pulse`, `Spike`,
 
 A wide button needs the attribute `HoverScale` (about 1.01 to 1.02), or it grows over its neighbor when hovered.
 
+## The travel screen
+
+Going to a match or back flies through a multiverse tunnel: nebulas, star streaks, planets and galaxies, a sky that changes
+color at every new universe, and the neon infinity symbol with two lights racing around it.
+
+- The pictures and words are in `UILoader.TravelScreen.Cover`. `ReplicatedFirst.TravelTunnel` moves them; speeds, sizes and colors
+  are constants at its top. Reduced Motion slows it down and removes the flashes.
+- `Client.Lobby.TravelScreen` shows it before the trip. `ReplicatedFirst.LoadingScreen` keeps flying in the match server
+  until the match is loaded (`TravelTunnel.Arrive`). Coming back to the lobby shows the normal loading screen.
+- The art is painted by `Tower Defense/Images/travel-tunnel/build.py` in the owner's folder.
+- Roblox text stops at 100 px, so the map's name is scaled with `UIScale`.
+
+Checked in Studio on PC and at phone size. A real teleport doesn't work in Studio, so that is not tested.
+
 ## The pictures are SVG
 
 The sources are in the owner's `Tower Defense/Images/astral-rift-svg/` folder. Roblox can't show SVG files, so
