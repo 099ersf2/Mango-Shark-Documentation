@@ -27,6 +27,11 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Client.Lobby.DailyRewards` | The daily rewards screen, its reveal and pop-up |
 | `ReplicatedStorage.Content.TowerDefense.Daily` / `Skins` | The 28 rewards; the tower skins |
 | `ReplicatedStorage.Modules.Shared.DailyData` | Saved day, boosts and skins (Scribe fragment) |
+| `…Systems.TowerDefense.ProfileService` | Counts what players do in a match for their [profile](PROFILE.md), checks what they wear |
+| `ReplicatedStorage.Modules.Client.Lobby.Profile` / `Portrait` | The profile screen; the moving picture, border and effect |
+| `ReplicatedStorage.Modules.Client.Lobby.Leaderboards` | Fills the two boards in the lobby |
+| `ReplicatedStorage.Content.TowerDefense.Profile` / `ProfileArt` | What there is to collect and how; where its art is |
+| `ReplicatedStorage.Modules.Shared.ProfileData` / `TowerDefense.ProfileText` | Saved profile (Scribe fragment); its lists as text |
 | `ReplicatedStorage.Modules.Client.Lobby.LiveFrame` | The rays, comets, embers and halo around Infinite cards and the featured banner |
 | `ReplicatedStorage.Modules.Client.Lobby.InfiniteUnlock` | The [cutscene](SHOP.md#unlock-cutscene) of unlocking an Infinite tower |
 | `ReplicatedStorage.Modules.Client.Lobby.PassUnlock` | The [cutscenes](SHOP.md#pass-cutscenes) of getting VIP, 2X Coins and 2X XP |

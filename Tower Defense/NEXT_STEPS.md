@@ -10,6 +10,8 @@ Work still open, newest first. Remove an item once it is done and verified.
 - [ ] Glitch's effects on a phone, and whether players still spot it easily in a busy wave.
 - [ ] The Galaxy skin's small preview stays gray in Studio: Roblox answers "No asset content representation found" the first time.
       In 3D its colors load. See whether it clears up by itself; if not, load it before the preview is drawn.
+- [ ] Profile and leaderboards: a won match, one that goes on into endless, a party of two, a phone, a gamepad, a published server.
+- [ ] Real art for the profile pictures. They reuse tower art for now.
 - [ ] Daily rewards on a phone, with a gamepad and in a published server; the pop-up after coming back from a match and staying
       closed in a first session; a repeat turning into Coins; starting over after day 28.
 - [ ] Sunkeeper and Moon Reaper balance, and how all their attacks look, in whole matches.

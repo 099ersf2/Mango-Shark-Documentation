@@ -54,5 +54,6 @@ lost when the base is destroyed.
 | [Admin tools](ADMIN.md) | `AdminService`, the admin panel (F4) and the commands (F2) |
 | [Shop, inventory and Infinite towers](SHOP.md) | `ShopService`, unlocking towers, Infinite Shards, Robux items |
 | [Daily rewards and skins](DAILY.md) | `DailyService`, the 28 rewards, boosts, tower skins |
+| [Profile and leaderboards](PROFILE.md) | `ProfileService`, pictures, borders, effects, match history, the lobby boards |
 | [Sounds and art](SOUNDS_AND_ART.md) | The music and sounds to play, and the SVG drawings |
 | [Interface](UI.md) | The Astral Rift look, the parts of the UI, key badges |

@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Profile screen** ([Profile and leaderboards](PROFILE.md)): 15 pictures, 10 borders and 10 effects to collect from VIP, daily
+  rewards and playing; wins, losses, favorite towers, lifetime counts and the last six matches. New saved root `Profile`. Checked in
+  Studio on PC with saving off. Not tried: a won or endless match, a party, a phone, a gamepad, a published server.
+- **Leaderboards in the lobby** ([The boards](PROFILE.md#the-boards)): highest level and best run, kept by Scribe.
+- **Fixed**: `Shared.ReadOnly` blocked connecting to Scribe's client events (`OnLeaderboard` and three more).
 - **Match enter screen** ([Interface](UI.md#the-match-enter-screen)): a rift opens in the travel tunnel, the camera flies over the map, its name and
   the party's cards land, then DEFEND! New: `Client.TowerDefense.MatchIntro`, `UILoader.MatchIntro`, `Intro` on a map. The
   first countdown is now 30 seconds. Checked in Studio on PC. Not tried: a real party, a real teleport, a phone, a gamepad.

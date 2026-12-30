@@ -29,6 +29,8 @@ One reward a day for 28 days, with a big one every seventh day. Two towers and f
 
 ## The rewards
 
+Some days also give a picture, border or effect for the [profile](PROFILE.md#collecting), on top of what is below.
+
 | Week | Days 1 to 6 | Day 7 |
 | --- | --- | --- |
 | 1 | 100 Coins, 3X XP (1 match), 200 Coins, Neon Scout, 300 Coins, 3 shards | **Sunkeeper** |
