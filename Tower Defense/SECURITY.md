@@ -24,3 +24,6 @@ own. Robux items are granted only by Scribe's receipt handling.
 
 `SeenPass` uses the same bucket. It takes a pass's `Key`, is refused for a pass the player doesn't own, and only marks its cutscene as
 watched.
+
+`SeenPack` uses it too. It takes a pack's `Key`, is refused for a pack that isn't in `data.Shop.Unclaimed`, and pays nothing: the pack was
+paid by its receipt.

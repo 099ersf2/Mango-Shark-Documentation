@@ -24,6 +24,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Client.Lobby.LiveFrame` | The rays, comets, embers and halo around Infinite cards and the featured banner |
 | `ReplicatedStorage.Modules.Client.Lobby.InfiniteUnlock` | The [cutscene](SHOP.md#unlock-cutscene) of unlocking an Infinite tower |
 | `ReplicatedStorage.Modules.Client.Lobby.PassUnlock` | The [cutscenes](SHOP.md#pass-cutscenes) of getting VIP, 2X Coins and 2X XP |
+| `ReplicatedStorage.Modules.Client.Lobby.PackClaim` | The [animation](SHOP.md#pack-animation) of bought Coins and Shards, and CLAIM |
 | `ReplicatedStorage.Modules.Client.Lobby.Cutscene` | The stage both use: sound, SKIP and CONTINUE, confetti, fireworks, titles |
 | `ReplicatedStorage.Modules.Client.Core.Backdrop` | Moving backgrounds ([Interface](UI.md#moving-backgrounds)) |
 | `ReplicatedStorage.Modules.Client.Core.VipNames` | Gold chat name for VIP |

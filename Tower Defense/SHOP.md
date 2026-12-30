@@ -15,8 +15,8 @@ the towers to bring. Some towers have an **Infinite** version, unlocked with Inf
 | --- | --- |
 | What is sold, tower prices, shard rewards | `ReplicatedStorage.Content.TowerDefense.Shop` |
 | Pictures | `ReplicatedStorage.Content.TowerDefense.ShopArt` |
-| Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started`, `SeenPasses` (`Shared.ShopData`) |
-| Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower`, `SaveSet` and `SeenPass` |
+| Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started`, `SeenPasses`, `Unclaimed` (`Shared.ShopData`) |
+| Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower`, `SaveSet`, `SeenPass` and `SeenPack` |
 | Screen | `ReplicatedFirst.UILoader.Store`, templates `Assets.UI.Templates.Store…` and `InfiniteCard` |
 | Client | `Client.Lobby.Store` (opens, sizes, wallet), `StoreShop`, `StoreInventory`, `StoreCards`, `LiveFrame` (the light around Infinite cards) |
 
@@ -102,6 +102,23 @@ on the Roblox site, or given while they were away. Several wait for each other.
 Players who owned a pass before this was added see its cutscene once, on their next visit. To watch one in Studio, set the
 Workspace attribute `TestUnlock` to `VIP`, `DoubleCoins` or `DoubleXP` in the lobby. To test the ad, turn on **Show Preroll
 Ad** in the Player Emulator before playing.
+
+## Pack animation
+
+Bought Coins and Shards arrive with an animation (`Client.Lobby.PackClaim`): the bundle pops in and bursts, 30 coins or shards
+fly in arcs into the counter, and the counter counts up in one second. With the shop open they fly to its own counter,
+otherwise to one at the top of the screen. The Starter Pack's Coins use it too.
+
+- **Bought in this visit:** it plays by itself once Roblox's purchase window is closed.
+- **Bought on the Roblox site, given, or missed:** the bundle waits for the player to press CLAIM, then shows the amount.
+- Packs are never added together: each has its own claim, in the order they were bought.
+
+The Coins or Shards are paid the moment they are bought; claiming only shows them. The grant adds the pack's `Key` to
+`data.Shop.Unclaimed`, the shop's counters leave those amounts out, and `SeenPack` takes the pack off the list at the burst.
+It waits for the loading screen, a pre-roll ad, cutscenes and party pads. Passes play first.
+
+To watch it in Studio, set the Workspace attribute `TestUnlock` in the lobby to a pack's `Key`: `Shards400` asks to claim it,
+`Shards400 now` doesn't.
 
 ## Robux items
 

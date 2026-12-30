@@ -25,10 +25,34 @@ How the game picks a song: [Match](MATCH.md#music).
 | **VIP** | Getting the [VIP pass](SHOP.md#pass-cutscenes) | <audio controls preload="none" src="../assets/audio/VIP_Unlock.ogg"></audio> | [File](assets/audio/VIP_Unlock.ogg) |
 | **2X Coins** | Getting the 2X Coins pass | <audio controls preload="none" src="../assets/audio/2X_Coins_Unlock.ogg"></audio> | [File](assets/audio/2X_Coins_Unlock.ogg) |
 | **2X XP** | Getting the 2X XP pass | <audio controls preload="none" src="../assets/audio/2X_XP_Unlock.ogg"></audio> | [File](assets/audio/2X_XP_Unlock.ogg) |
+| **Tower Unlock** | Unlocking a normal tower | <audio controls preload="none" src="../assets/audio/Tower_Unlock.ogg"></audio> | [File](assets/audio/Tower_Unlock.ogg) |
+| **Equip** | A tower locks into its slot | <audio controls preload="none" src="../assets/audio/Equip.ogg"></audio> | [File](assets/audio/Equip.ogg) |
+| **Buy Coins** | The [pack animation](SHOP.md#pack-animation) of Coins | <audio controls preload="none" src="../assets/audio/Buy_Coins.ogg"></audio> | [File](assets/audio/Buy_Coins.ogg) |
+| **Buy Shards** | The pack animation of Shards | <audio controls preload="none" src="../assets/audio/Buy_Shards.ogg"></audio> | [File](assets/audio/Buy_Shards.ogg) |
+| **Skill** | Buying a skill level | <audio controls preload="none" src="../assets/audio/Skill.ogg"></audio> | [File](assets/audio/Skill.ogg) |
+| **Skill Max** | Buying a skill's last level | <audio controls preload="none" src="../assets/audio/Skill_Max.ogg"></audio> | [File](assets/audio/Skill_Max.ogg) |
+| **Upgrade** | Upgrading a tower in a match, a little higher at levels 3 and 4 | <audio controls preload="none" src="../assets/audio/Upgrade.ogg"></audio> | [File](assets/audio/Upgrade.ogg) |
+| **Upgrade Max** | A tower's last level | <audio controls preload="none" src="../assets/audio/Upgrade_Max.ogg"></audio> | [File](assets/audio/Upgrade_Max.ogg) |
 | **Firework** | Four of them are inside Infinite Unlock | <audio controls preload="none" src="../assets/audio/Firework.ogg"></audio> | [File](assets/audio/Firework.ogg) |
 
+### Interface sounds
+
+Played by `Client.Core.UIFeel` on every button and menu. Their ids and volumes are in `Content.Effects.Registry`; the tower
+upgrade sounds are in its child `TowerDefense`.
+
+| Sound | Plays | Listen | |
+| --- | --- | --- | --- |
+| **Hover** | The mouse over a button | <audio controls preload="none" src="../assets/audio/UI_Hover.ogg"></audio> | [File](assets/audio/UI_Hover.ogg) |
+| **Press** | A button goes down | <audio controls preload="none" src="../assets/audio/UI_Press.ogg"></audio> | [File](assets/audio/UI_Press.ogg) |
+| **Open** | A menu opens | <audio controls preload="none" src="../assets/audio/UI_Open.ogg"></audio> | [File](assets/audio/UI_Open.ogg) |
+| **Close** | A menu closes | <audio controls preload="none" src="../assets/audio/UI_Close.ogg"></audio> | [File](assets/audio/UI_Close.ogg) |
+| **Confirm** | Something went through | <audio controls preload="none" src="../assets/audio/UI_Confirm.ogg"></audio> | [File](assets/audio/UI_Confirm.ogg) |
+| **Error** | Refused | <audio controls preload="none" src="../assets/audio/UI_Error.ogg"></audio> | [File](assets/audio/UI_Error.ogg) |
+| **Tick** | Countdowns, and Coins or Shards landing | <audio controls preload="none" src="../assets/audio/UI_Tick.ogg"></audio> | [File](assets/audio/UI_Tick.ogg) |
+| **Notify** | Something arrived | <audio controls preload="none" src="../assets/audio/UI_Notify.ogg"></audio> | [File](assets/audio/UI_Notify.ogg) |
+
 Everything is made by code in the owner's `Tower Defense/Music/source/` folder: `ost.py`, `ost2.py`, `lobby.py`, `sfx.py`,
-`firework.py`, `vip.py` and `passes.py`.
+`firework.py`, `vip.py`, `passes.py`, `shop.py`, `upgrade.py`, `skill.py`, `ui.py` and `ui4.py`.
 
 ## Shop and inventory
 

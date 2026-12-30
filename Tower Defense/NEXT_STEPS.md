@@ -8,6 +8,7 @@ Work still open, newest first. Remove an item once it is done and verified.
 - [ ] How a placed Infinite tower's glow looks in a match (Studio was minimized during the test).
 - [ ] The shop and inventory with a gamepad and on a real phone; any Robux purchase; VIP, 2X Coins and 2X XP.
 - [ ] The Infinite and pass cutscenes on a real phone and with a gamepad.
+- [ ] The pack animation on a real phone, with a gamepad, and after a purchase on the Roblox site.
 - [ ] A pass cutscene after a real Robux purchase, with the shop open, and after a real pre-roll ad.
 - [ ] Infinite tower balance and shard prices in whole matches; shards paid after a real win.
 - [ ] The skill tree with a party (shared upgrades use the best level), with a gamepad, and on a real phone.

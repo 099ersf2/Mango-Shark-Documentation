@@ -4,6 +4,15 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Pack animation** ([Shop](SHOP.md#pack-animation)): bought Coins and Shards burst out of their bundle and fly into the counter,
+  which counts up in a second. Packs bought on the Roblox site or never shown ask to be claimed first, one by one. New:
+  `Client.Lobby.PackClaim`, packet `SeenPack`, save field `Unclaimed`. Pass cutscenes now also wait for the loading screen to
+  be gone. Checked in Studio on PC with simulated packs: three waiting packs, each claimed on its own with the right totals,
+  60 fps. Not tried: a purchase on the Roblox site, a phone, a gamepad.
+- **16 new sounds** ([Sounds and art](SOUNDS_AND_ART.md#interface-sounds)): eight for buttons and menus, and eight for unlocking and
+  equipping towers, buying Coins and Shards, skills and tower upgrades. Upgrades climb in pitch and end with a bigger sound.
+  All of them load in Studio, and nearly all were heard being played by the game there.
+
 - **Pass cutscenes** ([Shop](SHOP.md#pass-cutscenes)): VIP, 2X Coins and 2X XP each have a cutscene and a sound, with confetti and
   fireworks. They also play for passes bought on the Roblox site or given while the player was away, and wait for a pre-roll
   ad to end. New: `Client.Lobby.PassUnlock`, `Client.Lobby.Cutscene` (split out of `InfiniteUnlock`), packet `SeenPass`, save
