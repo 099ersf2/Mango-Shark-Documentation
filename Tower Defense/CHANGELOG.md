@@ -4,6 +4,18 @@ Every change, newest first.
 
 ## 2026-12-29
 
+- **Easier placing** ([Towers](TOWERS.md#placement-and-height)): a tower takes up the rectangle it stands on instead of
+  a wide circle, and the preview slides to the closest free spot. The invisible spawn pad no longer blocks building
+  under it.
+- **Touch controls redone**: drag a tower out of the hotbar or tap a spot. The preview stays put while the camera turns,
+  and turning the camera no longer counts as a tap.
+- **Easier selecting**: a click or tap near a tower counts, and PC shows an outline first.
+- **Interface redrawn in SVG** ([Interface](UI.md)): shard panels, bigger cards with centered characters, names and
+  prices, new key badges, and the next level's stats in the tower panel.
+- **Only bosses are announced ahead of a wave.** Other waves no longer say what is coming.
+- **Assets folder reorganized**: `Enemies`, `Towers`, `Units`, `UI`, `Vfx`, `Sounds`. `Assets.TowerDefense` is gone.
+- Placing, selecting and upgrading were seen working in a PC playtest with no console errors. Phones: not yet.
+
 - **New interface, Astral Rift** ([Interface](UI.md)): every game screen rebuilt in an original anime-inspired cosmic
   style, with a universe and stars for each tower. The old UI is in `ServerStorage.OldTowerDefenseUI`.
 - **Rift cards** ([Rift cards](RIFTS.md)): after wave 2 and every 4 waves, players vote for one of three cards.

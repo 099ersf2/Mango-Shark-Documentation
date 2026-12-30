@@ -11,7 +11,7 @@
 | Module | `ServerScriptService.Modules.Systems.TowerDefense.EnemyService` |
 | Definitions | `ReplicatedStorage.Content.TowerDefense.Enemies`, one child ModuleScript per enemy |
 | Waves | `ReplicatedStorage.Content.TowerDefense.Waves` |
-| Models | `ReplicatedStorage.Assets.TowerDefense.Enemies.<Id>`: an anchored `Root` with welded parts |
+| Models | `ReplicatedStorage.Assets.Enemies.<Id>`: an invisible anchored `Root` with a `Body`, `Face` and sometimes `Gear` |
 | Path | `Workspace.TowerDefense.Map.Waypoints`: parts named `1`, `2`, `3`… |
 | Client | `Client.TowerDefense.Visuals` (health bars, shield bubbles, effects) |
 

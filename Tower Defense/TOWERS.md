@@ -13,7 +13,7 @@
 | Module | `ServerScriptService.Modules.Systems.TowerDefense.TowerService` (units: `UnitService`) |
 | Placement rules | `ReplicatedStorage.Modules.Shared.TowerDefense.Placement` (server and client use the same check) |
 | Models helper | `ReplicatedStorage.Modules.Shared.TowerDefense.Models` (clones and stands the owner's models) |
-| Client | `Client.TowerDefense.Build` (hotbar, placing), `Client.TowerDefense.TowerPanel` (selected tower) |
+| Client | `Client.TowerDefense.Build` (hotbar, placing), `Client.TowerDefense.Picker` (which tower a click meant), `Client.TowerDefense.TowerPanel` (selected tower) |
 | Stats | `ReplicatedStorage.Content.TowerDefense.Towers`, one ModuleScript per tower; units in `Content.TowerDefense.Units` |
 | Models | `ReplicatedStorage.Assets.Towers.<Folder>.<Model>`, one model per level |
 | Packets | `Packets.TowerDefense.Place / Upgrade / Sell / Target / Ability`, `UnreliablePackets.TDShot` |
@@ -62,14 +62,14 @@ screen names the top tower.
 
 ### Hummers (Military Base units)
 
-Stats are in `Content.TowerDefense.Units`. Models are in `Assets.Towers.Hummer` (`HummerLvl1`–`HummerLvl3`).
+Stats are in `Content.TowerDefense.Units`. Models are in `Assets.Units.Hummer` (`HummerLvl1`–`HummerLvl3`).
 
 - A Hummer drives from the base toward the enemies' spawn.
 - Each enemy it touches takes damage equal to the Hummer's health left, and the Hummer loses that enemy's health
   plus shield. At 0 health it's gone.
 - The level-3 Hummer also shoots the nearest enemy in 15 studs, for 2 damage every 0.25 s.
 - A base keeps up to `MaxAlive` Hummers out at once. Kills by Hummers count for the base's owner.
-- The `Car` folder (driver and gunner rigs) isn't used. The Hummer models already include their driver.
+- The `Assets.Units.Car` folder (driver and gunner rigs) isn't used. The Hummer models already include their driver.
 
 ## Adding a tower
 
@@ -79,8 +79,9 @@ Stats are in `Content.TowerDefense.Units`. Models are in `Assets.Towers.Hummer` 
 2. Add a ModuleScript to `Content.TowerDefense.Towers`, named after the tower's `Id`. Copy `Pyromancer` or
    `Snowballer` as a start. Set `ModelFolder` to the folder, and each level's `Model` to that level's model name.
 3. Set `Attack` to `Single`, `Splash`, `Income`, `Support` or `Spawner`, and `Heights` to where it may stand.
-   `Footprint` is half its width in studs (half the `Space` part's size).
-4. The header of `Content.TowerDefense.Towers` lists every field. `Order` sets its place in the hotbar.
+   `Base` is half its width and depth in studs where it touches the ground, facing +X. Placement uses only this.
+   `Footprint` only sizes its effects.
+4. Give its `Universe` a `Scene` picture ([Interface](UI.md)). The header of `Content.TowerDefense.Towers` lists every field. `Order` sets its place in the hotbar.
 5. A new ability also needs its code in `TowerService` (`useAbility`) and an effect in `Client.TowerDefense.Visuals`.
    Everything else needs no code.
 
@@ -96,9 +97,16 @@ The map has three height levels, set by the `Height` attribute of each part in `
 
 A tower may stand where:
 
-- its whole footprint fits flat on one surface of an allowed height;
+- its whole base, a rectangle turned with the tower, fits flat on one surface of an allowed height;
 - it's off the path;
-- it's clear of blockers (`Map.Blockers`: the base, the spawns, ramps) and of other towers.
+- it's clear of blockers (`Map.Blockers`: the base, the spawns, ramps) and of other towers' bases.
+
+The base is what touches the ground, so a gun or an arm may hang over an edge. It used to be a circle about 3.3 studs
+wide around a body of 2 × 2.2, which refused spots that looked free. Towers can now also stand closer together.
+
+If the aimed spot is taken, `Placement.Nearest` slides the preview to the closest free one, up to 2.5 studs away with a
+mouse and 4 with a finger. On a 3-stud grid of the map (2026-12-29), a Pyromancer fits on 1,961 of 3,136 points, and
+2,502 with sliding. A search took about 2 ms at worst.
 
 Range is measured on the ground plane, so a tower on a cliff isn't penalised for being high. To add a hill, add a
 part to `Map.Placement` with `Height = 1`.
@@ -108,7 +116,7 @@ part to `Map.Placement` with `Height = 1`.
 A placed tower is a Model in `Workspace.TowerDefense.Towers` that holds:
 
 - **Visual:** the level's model, swapped for the next level's model on upgrade.
-- **Hitbox:** an invisible part the size of its footprint. The model's pivot is its footprint on the ground.
+- **Hitbox:** an invisible part the size of its base. The model's pivot is its footprint on the ground.
 
 Its live state is kept as attributes: `TowerId`, `Level`, `Owner`, `Target`, `Height`, `Range` (with the height
 bonus), `Buff`, `SeesCamo`, `AbilityReadyAt` and `StunnedUntil`. Its stats are not attributes. When the game uses a
@@ -119,8 +127,8 @@ Humanoid name and health bars.
 
 | Intent | Keyboard and mouse | Gamepad | Touch |
 | --- | --- | --- | --- |
-| Pick a tower | Click a hotbar slot, or 1–7 | D-pad left / right | Tap a slot |
-| Aim | Mouse | Screen center | Drag a finger; the preview stays where it was |
+| Pick a tower | Click a hotbar slot, or 1–8 | D-pad left / right | Tap a slot, or drag it onto the map |
+| Aim | Mouse | Screen center | Drag the preview, or tap a spot |
 | Place / select | Left click | R2 | PLACE button / tap a tower |
 | Turn | R | L1 | TURN |
 | Cancel | Q | B | CANCEL |
@@ -131,6 +139,12 @@ Humanoid name and health bars.
 The actions are in `ReplicatedStorage.Inputs.TowerDefense` (Input Action System). The preview is the level-1 model.
 It shows green where the tower fits and red with the reason where it doesn't, and its range ring grows on high
 ground.
+
+On touch the preview stays where it is in the world, so the camera can be turned while placing. Turning the camera never
+counts as a tap. While dragging, the preview rides above the finger.
+
+Selecting doesn't need an exact hit. `Picker` takes the tower closest to the click on screen, with 16 px of extra room
+for a mouse, 38 for a finger and 60 for a gamepad. On PC the tower under the pointer gets an outline.
 
 ## Attacking
 

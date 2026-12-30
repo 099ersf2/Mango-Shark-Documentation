@@ -59,8 +59,9 @@ exception.
 
 ## HUD
 
-See [Interface](UI.md). `StarterGui.TowerDefense.Top` shows the wave, the status and countdown, the base's health bar, cash and enemies left.
-Banners (`Announce`) say each wave, the new enemy it brings, bosses, cleared waves and game over. The base has its own
+See [Interface](UI.md). `UILoader.TowerDefense.Top` shows the wave, the status and countdown, the base's health bar and enemies left. `NextWave` names a coming boss
+and is empty for every other wave, so players find out what a normal wave holds when it arrives.
+Banners (`Announce`) say each wave's number, bosses by name, cleared waves and game over. The base has its own
 health bar over its core (`Map.Blockers.Base.Core.HealthBar`).
 
 ## Limits

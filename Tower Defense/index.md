@@ -18,7 +18,7 @@ lost when the base is destroyed.
 | Saves | Scribe on ProfileStore, DataStore `TowerDefenseData` (`ProfileStoreIndex` in `Shared.Data`) |
 | Code | `ServerScriptService.Modules.Systems.TowerDefense`, `ReplicatedStorage.Modules.Client.TowerDefense`, `ReplicatedStorage.Modules.Shared.TowerDefense`, `ReplicatedStorage.Content.TowerDefense` |
 | Map | `Workspace.TowerDefense.Map`: `Placement` (heights), `Path`, `Waypoints`, `Blockers` (base, spawns) |
-| UI | Built in Studio: `StarterGui.TowerDefense`, slot template `Assets.UI.Templates.TowerSlot`; inputs `ReplicatedStorage.Inputs.TowerDefense` |
+| UI | Built in Studio: `ReplicatedFirst.UILoader`, slot template `Assets.UI.Templates.TowerSlot`; inputs `ReplicatedStorage.Inputs.TowerDefense` |
 | Assets | Source files (icons, images, models, marketing) in the owner's `Tower Defense/` folder next to this repository |
 
 ## Start here

@@ -15,7 +15,7 @@ changes the rest of the match for everyone.
 | Module | `ServerScriptService.Modules.Systems.TowerDefense.RiftService` |
 | Cards | `ReplicatedStorage.Content.TowerDefense.Rifts` |
 | Effects | `ReplicatedStorage.Modules.Shared.TowerDefense.Mods` (multipliers, as `Mod<Name>` attributes) |
-| Client | `Client.TowerDefense.RiftCards`; UI `StarterGui.TowerDefense.RiftVote` and `RiftList` |
+| Client | `Client.TowerDefense.RiftCards`; UI `UILoader.RiftScreen.RiftVote` and `UILoader.TowerDefense.RiftList` |
 | Packet | `Packets.TowerDefense.RiftVote` |
 | State | `Workspace.TowerDefense`: `RiftCards`, `RiftVotes`, `RiftEnd`, `Rifts`; player: `RiftVote` |
 

@@ -2,22 +2,27 @@
 
 !!! info "Status"
 
-    Built 2026-12-29 and played at 1366×768. The iPhone 16 layout was only checked in the editor. Not tried: gamepad
-    and real touch.
+    Redrawn in SVG and played on PC 2026-12-29 (hotbar, placing, tower panel, wave 1). Not tried yet: phones, gamepad,
+    and the new pictures on the results and rift screens.
 
-The look is original, inspired by anime game UIs, with a multiverse and cosmic theme: dark nebula panels, slanted
-buttons, neon edges and loud titles.
+The look is original, inspired by anime game UIs, with a multiverse and cosmic theme. Everything is a **shard**: a slab
+with two broken-off corners, a cyan to gold rim, and a nebula, stars and print dots inside. Titles are loud.
 
-## Parts of `StarterGui.TowerDefense`
+## Parts of `ReplicatedFirst.UILoader.TowerDefense`
+
+`UILoader` moves its ScreenGuis (`TowerDefense`, `RiftScreen`) into the player's PlayerGui as the game loads.
 
 | Part | Shows |
 | --- | --- |
-| `Top` | Wave, base, cash, enemies, status, SKIP, SPEED, AUTO, the next wave |
+| `Top` | Wave, base, enemies, status, and the next wave's boss (nothing for other waves) |
+| `Controls` | SKIP, SPEED, AUTO, top right |
 | `Announce` | The slanted banner for waves and bosses |
-| `Hotbar` | One card per tower (template `Assets.UI.Templates.TowerSlot`) |
-| `PlaceBar` | Place, turn and cancel while placing |
-| `TowerPanel` | The selected tower: stats, traits, damage dealt, upgrade, sell, target, ability |
-| `RiftVote`, `RiftList` | The rift cards, and the ones taken this match ([Rift cards](RIFTS.md)) |
+| `Hotbar.Slots` | One card per tower (template `Assets.UI.Templates.TowerSlot`): the character, the name, the price. Dimmed when you can't buy it. Sized for eight cards |
+| `Hotbar.CashChip` | Match cash |
+| `Hotbar.PlaceBar` | Place, turn and cancel while placing |
+| `DragPad` | Invisible, over the preview on touch: catches the finger that drags it |
+| `TowerPanel` | The selected tower: stats, traits, next level's stats in green, damage dealt, upgrade, sell, target, ability |
+| `RiftScreen.RiftVote`, `RiftList` | The rift cards, and the ones taken this match ([Rift cards](RIFTS.md)) |
 | `Toast` | Short messages |
 | `Results` | Victory or defeat, the top tower, the record, KEEP GOING |
 
@@ -26,8 +31,21 @@ buttons, neon edges and loud titles.
 - Colors and fonts come from `Content.Theme` (Rift, Accent, Gold, Success, Danger…).
 - A button is a TextButton with empty text, a `Skin` image tinted by `ImageColor3`, and a `Label`.
 - Key badges have a `KeyFor` attribute naming an input action. `Client.TowerDefense.KeyHints` writes the right key for
-  the device in use.
-- Each tower module has a `Universe` (name and two card colors) and a `Tier` (stars).
-- The source images are in the owner's `Tower Defense/Images/astral-rift/` folder.
+  the device in use and widens the badge for longer words.
+- Each tower module has a `Universe` (name, two colors and `Scene`, the picture on its card), a `Tier` (stars), and
+  an optional `Portrait` (`Zoom`, `Lift`, `View`) that frames the character. The character is centered on its `Space`
+  part, so a long gun doesn't push it to one side.
+- A part with `PhoneSize` and `PhonePosition` attributes uses them on screens under 520 px tall
+  (`Client.TowerDefense.Layout`).
 
-The UI from before is kept in `ServerStorage.OldTowerDefenseUI`. Delete it once the new one is approved.
+## The pictures are SVG
+
+The sources are in the owner's `Tower Defense/Images/astral-rift-svg/` folder. Roblox can't show SVG files, so
+`build.py` writes each SVG and renders it to `png/`, which is what gets uploaded. To change one, edit `build.py`, run
+`python build.py <name>`, upload the PNG and put its id on the image.
+
+- Roblox shrinks pictures wider than 1024 px, so measure a `SliceCenter` on the shrunk size.
+- A new tower needs a card scene: add a function and a line to the list of universes in `build.py`.
+
+Older versions are in `ServerStorage.AstralRiftFirstUI` and `ServerStorage.OldTowerDefenseUI`. Delete them once this one
+is approved.

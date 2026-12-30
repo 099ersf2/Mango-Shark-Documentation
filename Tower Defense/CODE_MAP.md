@@ -19,13 +19,16 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Shared.TowerDefense.Mods` | The multipliers rift cards change |
 | `ReplicatedStorage.Modules.Shared.TowerDefenseData` | Saved best wave and wins (Scribe fragment) |
 | `ReplicatedStorage.Modules.Shared.Packets.TowerDefense`, `UnreliablePackets.TowerDefense` | The packets |
-| `ReplicatedStorage.Modules.Client.TowerDefense.Hud` / `Build` / `TowerPanel` / `RiftCards` / `KeyHints` / `Visuals` | HUD, hotbar and placing, the selected tower, rift cards, key badges, effects (`Visuals` has `MeshFx` and `FightFx`) |
+| `ReplicatedStorage.Modules.Client.TowerDefense.Hud` / `Build` / `TowerPanel` / `Picker` / `Layout` / `RiftCards` / `KeyHints` / `Visuals` | HUD, hotbar and placing, the selected tower, which tower a click meant, phone sizes, rift cards, key badges, effects (`Visuals` has `MeshFx` and `FightFx`) |
 | `ReplicatedStorage.Content.TowerDefense.Config` / `Towers` / `Units` / `Enemies` / `Waves` / `Rifts` | Tuning and definitions; every tower stat |
-| `ReplicatedStorage.Assets.Towers` | The owner's tower models, one per level, and the Hummer units |
-| `ReplicatedStorage.Assets.TowerDefense` | Enemy models and the health bar (its old `Towers` folder is unused) |
+| `ReplicatedStorage.Assets.Towers` | The owner's tower models, one folder per tower, one model per level |
+| `ReplicatedStorage.Assets.Units` | The owner's unit models: `Hummer`, and the unused `Car` drivers |
+| `ReplicatedStorage.Assets.Enemies` | One slime model per enemy `Id` |
+| `ReplicatedStorage.Assets.UI.Templates` | Cloned UI: `TowerSlot`, `EnemyBar` and the template's own |
+| `ReplicatedStorage.Assets.Vfx` / `Sounds` | Effects and their meshes; sounds |
 | `ReplicatedStorage.Inputs.TowerDefense` | Input actions |
-| `StarterGui.TowerDefense` | The whole interface ([Interface](UI.md)) |
-| `ServerStorage.OldTowerDefenseUI` | Backup of the UI before Astral Rift; safe to delete |
+| `ReplicatedFirst.UILoader` | The whole interface ([Interface](UI.md)) |
+| `ServerStorage.OldTowerDefenseUI`, `AstralRiftFirstUI` | Older versions of the UI; safe to delete |
 | `Workspace.TowerDefense` | `Map` (Placement, Path, Waypoints, Blockers), `Towers`, `Units`, `Enemies`, `Effects`; match state attributes |
 
 ## From the template
