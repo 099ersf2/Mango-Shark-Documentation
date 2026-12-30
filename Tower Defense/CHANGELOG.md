@@ -5,8 +5,8 @@ Every change, newest first.
 ## 2026-12-29
 
 - **Shop and inventory** ([Shop](SHOP.md)): full-screen SHOP and TOWERS menus with instant previews, search, filters,
-  categories and three saved loadouts. Sniper, DJ Booth, Military Base and Minigunner must now be unlocked. Robux items
-  show SOON until they exist on Roblox.
+  categories and three saved loadouts. Sniper, DJ Booth, Military Base and Minigunner must now be unlocked. The ten Robux
+  products and three passes are on sale (2026-12-30), the Starter Pack for 17 Robux.
 - **Levels in the inventory**: arrows show a tower's numbers and look at every level.
 - **Infinite cards redone** to match the mockup: rays that shoot out one by one, two comets racing around the edge, rising
   embers and a breathing halo.

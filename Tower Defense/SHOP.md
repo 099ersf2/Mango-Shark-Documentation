@@ -3,7 +3,8 @@
 !!! info "Status"
 
     Built 2026-12-29. Buying with Coins, unlocking with shards, equipping, saving a loadout, all six Infinite powers and
-    shards after a loss were checked solo in Studio. No Robux item exists on Roblox yet, so all of them show SOON.
+    shards after a loss were checked solo in Studio. The Robux items were created 2026-12-30: grants,
+    prices and the purchase prompt were checked in Studio, but nobody has completed a purchase yet.
 
 The lobby's SHOP and TOWERS buttons open one full-screen menu. The shop previews whatever is pressed; the inventory picks
 the towers to bring. Some towers have an **Infinite** version, unlocked with Infinite Shards.
@@ -62,6 +63,17 @@ background and change `ShopArt.Infinite.<Tower>.Hero`. For a new model, change `
 
 Listed in `Shop.ITEMS`. While `Id` is 0 the shop shows SOON and Scribe never hears of the item. To sell one, create it on
 Roblox and put its number in `Id`. Buttons show the price Roblox gives, not `Robux`. Never rename a `Key`.
+
+| Item | Robux | Id |
+| --- | --- | --- |
+| 50, 150, 400, 1,000 shards | 99, 249, 599, 1,299 | 3756007953, 3756007981, 3756007996, 3756008014 |
+| 500, 1,500, 4,000, 10,000 Coins | 59, 149, 349, 799 | 3756008041, 3756008063, 3756008078, 3756008107 |
+| Starter Pack (Sniper and 1,000 Coins, once) | 17 | 3756007684 |
+| Minigunner | 399 | 3756008131 |
+| VIP, 2X Coins, 2X XP (passes) | 299, 249, 199 | 2135406723, 2135428676, 2135179239 |
+
+A Coin pack stays cheaper than the shard pack of the same size step. A pack's Tag is how much more it gives per Robux than
+the smallest one: change it with the price. Icons are built by `Tower Defense/Icons/robux/build.py`.
 
 Passes: VIP (+25% Coins and XP, gold chat name), 2X Coins, 2X XP. `ShopService.Boost` multiplies what a match pays.
 
