@@ -138,7 +138,9 @@ Glint's wings in a match are flat parts with a loop of nine flame pictures: `Tex
 
 ## Unlock cutscene
 
-Unlocking an Infinite tower plays `Client.Lobby.InfiniteUnlock` over the menu. It follows the position of the sound
+Unlocking any of the six Infinite towers plays `Client.Lobby.InfiniteUnlock` over the menu, with the tower's own card, colors and `Wide`
+picture. The two boxes under the card come from `Cards.PerksOf`: an Infinite's powers, or its DPS and range at the last level for the
+Anime ones, which have none. It follows the position of the sound
 `Assets.Sounds.InfiniteUnlock`, and the times are at the top of the module. A new sound needs new times. The stage itself
 (sound, SKIP, confetti, fireworks, titles) is `Client.Lobby.Cutscene`, shared with the [pass cutscenes](#pass-cutscenes).
 

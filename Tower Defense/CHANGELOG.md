@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-31
 
+- **The Anime Infinites get the unlock cutscene** ([Unlock cutscene](SHOP.md#unlock-cutscene)): unlocking Galaxor, Glint or Lagoro only showed a
+  line of text. Now their normal tower fills with shards and bursts into the Infinite card, like the first three. Checked in Studio on PC:
+  all three, SKIP and CONTINUE, a real unlock of Galaxor with saving off, and Infinite Pyromancer again. Not tried: a phone.
 - **Full screen backgrounds for the Anime Infinites** ([The Anime Infinites](SHOP.md#the-anime-infinites)): Galaxor, Glint and Lagoro had plain space
   behind them in the shop and inventory. Now Galaxor has the void in cracked space, Glint comets over a burning horizon, Lagoro the
   moon over curled clouds. Checked in Studio on PC: all three in the inventory, Galaxor and Lagoro in the shop. Not tried: a phone.
