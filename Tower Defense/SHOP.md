@@ -9,6 +9,12 @@
 The lobby's SHOP and TOWERS buttons open one full-screen menu. The shop previews whatever is pressed; the inventory picks
 the towers to bring. Some towers have an **Infinite** version, unlocked with Infinite Shards.
 
+**BACK** is a large pink button at the top left, in the same place in the shop's preview and the profile's CUSTOMIZE page. A
+preview opened from the inventory goes back to the inventory. X closes the whole menu.
+
+**On a phone** (a menu under 520 px tall) the inventory has its own layout, in `StoreInventory`: three columns, tabs that swipe
+sideways, and a right side placed by `arrangeDetail` with the skins beside the tower. Buttons there aim for 44 px.
+
 ## At a glance
 
 | | |

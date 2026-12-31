@@ -4,6 +4,9 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Inventory on phones, and a BACK button that stands out:** on a phone the picked tower's buttons were 26 to 30 px tall, now 42 to 44.
+  BACK was dark on dark and in another corner on the profile; now it is large, pink and always top left, and a shop page opened from
+  the inventory returns there. Checked in Studio at 734 x 372 and on PC. Not tried: a real phone, a gamepad.
 - **The match enter screen shows each player's profile:** their picture, border and effect, moving, instead of their first tower. It
   never did, because only the owner's client knew what they wear; now the server shares it as the attribute `Profile`. Checked alone in
   a Studio match with saving off. Not tried: several players, a phone.
