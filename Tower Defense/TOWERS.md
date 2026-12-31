@@ -115,7 +115,8 @@ no longer used.
 2. Add a ModuleScript to `Content.TowerDefense.Towers`, named after the tower's `Id`. Copy `Pyromancer` or
    `Snowballer` as a start. Set `ModelFolder` to the folder, and each level's `Model` to that level's model name.
 3. Set `Attack` to `Single`, `Splash`, `Income`, `Support` or `Spawner`, and `Heights` to where it may stand.
-   `Base` is half its width and depth in studs where it touches the ground, facing +X. Placement uses only this.
+   `Base` is half its width and depth in studs where it touches the ground, facing +X. Placement uses this and
+   `Room`: studs around its middle that other towers' `Room` stays out of (1.5 when left out; 3 for wings, 2 for a wide weapon).
    `Footprint` only sizes its effects.
 4. Give its `Universe` a `Scene` picture ([Interface](UI.md)). The header of `Content.TowerDefense.Towers` lists every field. `Order` sets its place in the hotbar.
 5. A new ability also needs its code in `TowerService` (`useAbility`) and an effect in `Client.TowerDefense.Visuals`.
@@ -139,6 +140,9 @@ A tower may stand where:
 
 The base is what touches the ground, so a gun or an arm may hang over an edge. It used to be a circle about 3.3 studs
 wide around a body of 2 × 2.2, which refused spots that looked free. Towers can now also stand closer together.
+
+Two towers stand at least both their `Room`s apart (`Placement.Room`), so wings don't cover a neighbour. It is a circle because towers
+turn to their enemies, and it doesn't count for the path or walls.
 
 If the aimed spot is taken, `Placement.Nearest` slides the preview to the closest free one, up to 2.5 studs away with a
 mouse and 4 with a finger. On a 3-stud grid of the map (2026-12-29), a Pyromancer fits on 1,961 of 3,136 points, and

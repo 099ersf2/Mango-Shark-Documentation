@@ -4,6 +4,17 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Towers stand further apart, winged ones most** ([Placement](TOWERS.md#placement-and-height)): wings covered the tower next to them. Each
+  tower now keeps a circle around it free of others: 3 studs for all six Infinites, 2 for wide weapons (Zarek, Sunkeeper, Moon Reaper),
+  1.5 for the rest. While placing, winged and wide towers show it as a ring. Paths and walls are as close as before. Checked in a Studio
+  match on PC: 6 studs between Infinites, 4.5 to a Scout, 3 between Scouts, and the red and green rings. Not tried: a phone.
+- **The first three Infinites' wings move too** ([Models and effects](SHOP.md#models-and-effects)): on the cards and the featured banner of
+  Pyromancer, Snowballer and Minigunner the wings beat and the orbs and rings turn. In matches the wings beat wider and give off stars
+  and flames, or mist for the Snowballer, at every level. Checked in Studio on PC with
+  saving off: the shop, and a match with all three at level 5 and Pyromancer at level 1, 60 frames a second. Not tried: a phone.
+- **No more thin flickering lines on the Anime Infinites' cards:** the pieces sat too close together on their sheets, so a small card
+  showed slivers of their neighbours. Every piece and flame picture now has empty space around it. The dotted
+  lines in Glint's aura are gone too: they jumped from picture to picture.
 - **Moving cards and wings for the Anime Infinites** ([The Anime Infinites](SHOP.md#the-anime-infinites)): the borders, wings and
   effects of Galaxor, Glint and Lagoro were still pictures. Now the wings flap, Glint's aura burns, crystals and clouds drift, planets
   turn, lightning strikes and light runs around the frames. In matches their wings beat wider and give off stars, flames or lightning at

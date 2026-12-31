@@ -82,7 +82,8 @@ Effects are ordinary emitters, trails and beams inside the models, so change the
 `Brightness` low: in daylight, bloom turns brighter ones white. Pictures on cards and in the inventory are drawn from the level 5
 model without its `Fx…` parts. They are framed by the character, not the wings, so it is as big as on a normal tower's picture, and the wings
 reach over the edge (`COSMIC_FIT` and `COSMIC_OVER` in `Build`; `Lift` in the tower's `Portrait` moves it up or down). `Flames` in the tower module sets the Pyromancer's three flame colors. Reduced Motion stops the wings and
-rings. A new skin for one of these needs a `SurfaceAppearance` color map, since `Models.Paint` only changes `TextureID`.
+rings. On the cards and the featured banner the wings beat and the orbs and rings turn as in a match: `Build.InfiniteArt` returns the function that
+moves them, and both use `Motion.Turned`. Pictures elsewhere, such as the hotbar, stand still. A new skin for one of these needs a `SurfaceAppearance` color map, since `Models.Paint` only changes `TextureID`.
 
 ### The Anime Infinites
 
@@ -104,11 +105,12 @@ instead of a 3D view.
 
 The cards move piece by piece (`Client.Lobby.LiveArt`). The border and the character are cut into layers in
 `Assets.UI.Templates.InfiniteLive.<tower id>`, and each layer's attributes say how it moves (`Move`: `Flap`, `Spin`, `Bolt`, `Flame` and more),
-so a new card needs no code. `Border` and `Hero` in `ShopArt.Named` are now only the still pictures for a card without layers. Only cards on
+so a new card needs no code. Leave at least 16 empty pixels around every piece on a sheet: with less, a small card shows its neighbours as thin
+flickering lines. `Border` and `Hero` in `ShopArt.Named` are now only the still pictures for a card without layers. Only cards on
 screen move, a locked card dims the character but not the border, and Reduced Motion holds everything still.
 
 Glint's wings in a match are flat parts with a loop of nine flame pictures: `Texture`s with the attribute `Flame`, played by
-`Visuals.Motion`. Every sheet has a mirrored copy, because a `Texture` can't be flipped. `Beat` on a wing makes it beat wider and `Lag` later.
+`Visuals.Motion`. Every sheet has a mirrored copy, because a `Texture` can't be flipped. `Beat` on a wing makes it beat wider and `Lag` later; all six Infinites have `Beat` 1.7.
 
 ## Unlock cutscene
 
