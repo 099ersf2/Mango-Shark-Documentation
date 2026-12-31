@@ -26,7 +26,6 @@ Work still open, newest first. Remove an item once it is done and verified.
 - [ ] Profile cards on the match enter screen with two to four players, and on a phone.
 - [ ] The frame rate of the new Infinite, Classic and Anime models on a real phone with many placed.
 - [ ] Levels 2 to 4 of the new Classic models in a match.
-- [ ] The Infinite Lagoro's punch, after `Visuals.Fist` learned to use a separate fist.
 - [ ] Models of their own for Slate and Decado (hidden until then) and for Ionix and Super Ionix, which still look like the old Scout.
 - [ ] Infinite tower balance and shard prices in whole matches; shards paid after a real win.
 - [ ] The skill tree with a party (shared upgrades use the best level), with a gamepad, and on a real phone.
