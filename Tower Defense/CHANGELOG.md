@@ -4,6 +4,13 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **New models for the Anime characters** ([Anime models](TOWERS.md#anime-models)): Galaxor, Glint, Lagoro, Sylvar and Zarek, levels 1
+  to 5. Same characters, better made, with Roblox's face. Everyone is as tall as the Classic characters, not counting hair and hats. The
+  Infinites are unchanged. Lagoro and Zarek now breathe and move, which they never did: their old models had no `Glow`. Checked in a
+  Studio match on PC with saving off: placing, level 5, all five doing damage, Lagoro's punch. Not tried: the Infinite Lagoro's punch
+  after this change, a phone.
+- **Slate and Decado are hidden** (`Hidden` in their tower files): they still looked like the old Scout. Players who own one keep it in
+  their save. Delete the line to bring one back.
 - **New models for every Classic character** ([Classic models](TOWERS.md#classic-models)): Scout, Minigunner, Sniper, Pyromancer,
   Snowballer, Mortar and DJ Booth, 34 levels in all, with Roblox's face and gear that grows per level. Their five skins were redrawn to
   fit. Farm and Military Base are unchanged. Checked in Studio on PC with saving off: levels 1 and 5 in a match (shooting, throwing,

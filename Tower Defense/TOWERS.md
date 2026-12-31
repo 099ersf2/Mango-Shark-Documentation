@@ -92,6 +92,20 @@ asset ids), have 4,000 to 17,000 triangles per level, and share one palette pict
 | `Torso`, `Head`, `ArmL`, `ArmR`, `Ball` | The DJ and the disco ball, moved by `Visuals.Dance`. Its joints are constants there |
 | Attribute `Muzzle` | Where shots leave the model |
 
+## Anime models
+
+Levels 1 to 5 of Galaxor, Glint, Lagoro, Sylvar and Zarek were remodeled on 2026-12-30 by `Models/anime` (its README has the steps and
+asset ids). They have 7,000 to 16,000 triangles per level and one palette picture. Their feet are at 0 and their heads end at 3.12 studs,
+like the Classic characters'; only hair and hats go higher.
+
+| In a level's model | Is |
+| --- | --- |
+| `Space`, `Body`, `Glow` | As in the Classic models |
+| `Light` | Flames and lights in more than one color: the palette with an emissive mask (SurfaceAppearance) |
+| `Fist` | Lagoro's left fist. `Visuals.Fist` sends a copy of it to the enemy from the attribute `Socket`, his wrist |
+
+The Infinite Lagoro (level 6) is one mesh without a `Fist`, so `Visuals.Fist` still cuts his fist out of it.
+
 ## Adding a tower
 
 1. Put its models in `ReplicatedStorage.Assets.Towers.<Folder>`, one per level. The model can be built facing any
