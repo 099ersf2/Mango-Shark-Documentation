@@ -2,6 +2,12 @@
 
 Every change, newest first.
 
+## 2026-12-31
+
+- **Full screen backgrounds for the Anime Infinites** ([The Anime Infinites](SHOP.md#the-anime-infinites)): Galaxor, Glint and Lagoro had plain space
+  behind them in the shop and inventory. Now Galaxor has the void in cracked space, Glint comets over a burning horizon, Lagoro the
+  moon over curled clouds. Checked in Studio on PC: all three in the inventory, Galaxor and Lagoro in the shop. Not tried: a phone.
+
 ## 2026-12-30
 
 - **The loading screen shows a random Infinite and a random tower**: one of the six Infinites on the left with its wings, orbs and rings

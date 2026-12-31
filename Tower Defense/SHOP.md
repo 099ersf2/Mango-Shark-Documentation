@@ -123,6 +123,10 @@ the shared frame, rays and comets. `Border` and `Hero` share one canvas, `ShopAr
 card sits on a lower `ZIndex`, so its border never covers the button of the card above. `Icon` is the picture everywhere else,
 instead of a 3D view.
 
+`Wide` is the picture that fills the screen behind the tower in the shop and inventory, as the first three Infinites have
+(`UI Mockups/anime-infinites/backs_wide.py`). `ShopArt.WideOf` gives it for any tower, `ShopArt.WideTint` how much it is darkened. The
+screen shows only about x 12 to 77% and y 17 to 82% of it, less height on wide screens, so keep what matters in there.
+
 The cards move piece by piece (`Client.Lobby.LiveArt`). The border and the character are cut into layers in
 `Assets.UI.Templates.InfiniteLive.<tower id>`, and each layer's attributes say how it moves (`Move`: `Flap`, `Spin`, `Bolt`, `Flame` and more),
 so a new card needs no code. Leave at least 16 empty pixels around every piece on a sheet: with less, a small card shows its neighbours as thin
