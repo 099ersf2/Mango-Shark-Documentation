@@ -78,6 +78,20 @@ Stats are in `Content.TowerDefense.Units`. Models are in `Assets.Units.Hummer` (
 - A base keeps up to `MaxAlive` Hummers out at once. Kills by Hummers count for the base's owner.
 - The `Assets.Units.Car` folder (driver and gunner rigs) isn't used. The Hummer models already include their driver.
 
+## Classic models
+
+The seven Classic characters were remodeled on 2026-12-30. They are made in Blender by `Models/classic` (its README has the steps and
+asset ids), have 4,000 to 17,000 triangles per level, and share one palette picture, which also holds the face.
+
+| In a level's model | Is |
+| --- | --- |
+| `Space` | The middle of the tower on the ground |
+| `Body`, `Glow` | The painted part, and the Neon part. `Visuals.Motion` needs both, so low levels have a tiny hidden `Glow` |
+| `Barrel`, `Arm`, `Snow` | The Minigunner's spinning barrel; the Snowballer's throwing arm and snowball |
+| `Flame` | The Pyromancer's pale inner flame. A skin tints it (`Models.Paint`) |
+| `Torso`, `Head`, `ArmL`, `ArmR`, `Ball` | The DJ and the disco ball, moved by `Visuals.Dance`. Its joints are constants there |
+| Attribute `Muzzle` | Where shots leave the model |
+
 ## Adding a tower
 
 1. Put its models in `ReplicatedStorage.Assets.Towers.<Folder>`, one per level. The model can be built facing any

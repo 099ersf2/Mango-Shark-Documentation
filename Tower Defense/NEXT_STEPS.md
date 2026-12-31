@@ -24,7 +24,8 @@ Work still open, newest first. Remove an item once it is done and verified.
 - [ ] The pack animation on a real phone, with a gamepad, and after a purchase on the Roblox site.
 - [ ] A pass cutscene after a real Robux purchase, with the shop open, and after a real pre-roll ad.
 - [ ] Profile cards on the match enter screen with two to four players, and on a phone.
-- [ ] The frame rate of the new Infinite models on a real phone with several placed.
+- [ ] The frame rate of the new Infinite and Classic models on a real phone with many placed.
+- [ ] Levels 2 to 4 of the new Classic models in a match.
 - [ ] Infinite tower balance and shard prices in whole matches; shards paid after a real win.
 - [ ] The skill tree with a party (shared upgrades use the best level), with a gamepad, and on a real phone.
 - [ ] Skill tree prices and balance: 44,050 Coins for everything, and a maxed player is much stronger in every mode.

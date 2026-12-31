@@ -47,7 +47,7 @@ A skin is another palette picture for a tower, so one picture fits all its level
 picks it under the tower in the inventory. The server checks it, saves it in `Worn` and lists it in the player attribute
 `Skins`; a placed tower carries the attribute `Skin`. Blue Fire also changes the flames (`Shot`).
 
-**Add a skin:** draw the palette with `Models/daily-towers/skins.py`, upload it, add a line to `Skins.LIST`, and give it out in
+**Add a skin:** draw the palette with `Models/classic/atlas.py`, upload it, add a line to `Skins.LIST`, and give it out in
 `Daily.REWARDS`. Never rename an `Id`: saves use it.
 
 ## Test it

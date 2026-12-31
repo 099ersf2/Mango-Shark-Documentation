@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **New models for every Classic character** ([Classic models](TOWERS.md#classic-models)): Scout, Minigunner, Sniper, Pyromancer,
+  Snowballer, Mortar and DJ Booth, 34 levels in all, with Roblox's face and gear that grows per level. Their five skins were redrawn to
+  fit. Farm and Military Base are unchanged. Checked in Studio on PC with saving off: levels 1 and 5 in a match (shooting, throwing,
+  dancing, the skins), the inventory and the shop. Not tried: levels 2 to 4 in a match, a phone.
 - **Bigger Infinite pictures:** the camera fit the wings too, so the character was half as big as on other towers. Now it is about the same
   size everywhere. Checked in the inventory, shop and hotbar on PC, and the inventory at phone size.
 - **Inventory on phones, and a BACK button that stands out:** on a phone the picked tower's buttons were 26 to 30 px tall, now 42 to 44.
