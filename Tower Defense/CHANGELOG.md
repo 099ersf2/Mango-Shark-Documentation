@@ -4,6 +4,8 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Bigger Infinite pictures:** the camera fit the wings too, so the character was half as big as on other towers. Now it is about the same
+  size everywhere. Checked in the inventory, shop and hotbar on PC, and the inventory at phone size.
 - **Inventory on phones, and a BACK button that stands out:** on a phone the picked tower's buttons were 26 to 30 px tall, now 42 to 44.
   BACK was dark on dark and in another corner on the profile; now it is large, pink and always top left, and a shop page opened from
   the inventory returns there. Checked in Studio at 734 x 372 and on PC. Not tried: a real phone, a gamepad.

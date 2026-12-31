@@ -80,7 +80,8 @@ star, black hole or ice planet, and effects that grow with each of the five leve
 
 Effects are ordinary emitters, trails and beams inside the models, so change them there in Studio. Keep `LightEmission` and
 `Brightness` low: in daylight, bloom turns brighter ones white. Pictures on cards and in the inventory are drawn from the level 5
-model without its `Fx…` parts. `Flames` in the tower module sets the Pyromancer's three flame colors. Reduced Motion stops the wings and
+model without its `Fx…` parts. They are framed by the character, not the wings, so it is as big as on a normal tower's picture, and the wings
+reach over the edge (`COSMIC_FIT` and `COSMIC_OVER` in `Build`; `Lift` in the tower's `Portrait` moves it up or down). `Flames` in the tower module sets the Pyromancer's three flame colors. Reduced Motion stops the wings and
 rings. A new skin for one of these needs a `SurfaceAppearance` color map, since `Models.Paint` only changes `TextureID`.
 
 ## Unlock cutscene
