@@ -104,7 +104,8 @@ like the Classic characters'; only hair and hats go higher.
 | `Light` | Flames and lights in more than one color: the palette with an emissive mask (SurfaceAppearance) |
 | `Fist` | Lagoro's left fist. `Visuals.Fist` sends a copy of it to the enemy from the attribute `Socket`, his wrist |
 
-The Infinite Lagoro (level 6) is one mesh without a `Fist`, so `Visuals.Fist` still cuts his fist out of it.
+The Infinite versions have [models of their own](SHOP.md#the-anime-infinites). Infinite Lagoro has a `Fist` too. The old level 6 models are
+no longer used.
 
 ## Adding a tower
 

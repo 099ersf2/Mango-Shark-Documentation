@@ -84,6 +84,24 @@ model without its `Fx…` parts. They are framed by the character, not the wings
 reach over the edge (`COSMIC_FIT` and `COSMIC_OVER` in `Build`; `Lift` in the tower's `Portrait` moves it up or down). `Flames` in the tower module sets the Pyromancer's three flame colors. Reduced Motion stops the wings and
 rings. A new skin for one of these needs a `SurfaceAppearance` color map, since `Models.Paint` only changes `TextureID`.
 
+### The Anime Infinites
+
+Infinite Galaxor, Glint and Lagoro (`OPVoidcaster`, `OPCometRanger`, `OPTidebreaker`) got their own models on 2026-12-30:
+`Assets.Towers.InfiniteGalaxor`, `InfiniteGlint` and `InfiniteLagoro`, five levels each, made by `Models/anime-infinites` (its README has the
+steps). They are the [Anime characters](TOWERS.md#anime-models) in cosmic clothes and work like the models above. Their old looks are still
+`GojoLvl6`, `GokuLvl6` and `LuffyLvl6`.
+
+| Tower | Theme | Its own effects |
+| --- | --- | --- |
+| Galaxor | Galaxy: crystal wings, a galaxy over his head | Comets, a galaxy that opens behind him at level 5 |
+| Glint | Gray hair and a blue and purple aura for wings. No rocks or comets | Flames of aura from the ground, `FxFlames` |
+| Lagoro | Clouds and a moon, not water. His fist is bigger at level 5 | Mist, `FxMist`, and gold bolts |
+
+Each card has its own background, border and character: `Back`, `Border`, `Hero` and `Icon` in `ShopArt.Named`. A card with a `Border` skips
+the shared frame, rays and comets. `Border` and `Hero` share one canvas, `ShopArt.CANVAS` times the card, so both reach over its edge. The
+card sits on a lower `ZIndex`, so its border never covers the button of the card above. `Icon` is the picture everywhere else,
+instead of a 3D view.
+
 ## Unlock cutscene
 
 Unlocking an Infinite tower plays `Client.Lobby.InfiniteUnlock` over the menu. It follows the position of the sound

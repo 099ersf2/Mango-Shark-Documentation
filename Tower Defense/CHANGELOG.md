@@ -4,6 +4,10 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **New models and cards for the three Anime Infinites** ([The Anime Infinites](SHOP.md#the-anime-infinites)): Galaxor, Glint and Lagoro
+  match their new Anime characters, with wings and effects that grow over five levels. Before, every level looked the same. Each
+  card has its own background and border. Checked in Studio on PC with saving off: placing and upgrading to level 5, damage, wings,
+  Lagoro's fist, the shop, the inventory and its preview. Not tried: a phone, the hotbar, many placed at once.
 - **New models for the Anime characters** ([Anime models](TOWERS.md#anime-models)): Galaxor, Glint, Lagoro, Sylvar and Zarek, levels 1
   to 5. Same characters, better made, with Roblox's face. Everyone is as tall as the Classic characters, not counting hair and hats. The
   Infinites are unchanged. Lagoro and Zarek now breathe and move, which they never did: their old models had no `Glow`. Checked in a
