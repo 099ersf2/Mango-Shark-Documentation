@@ -22,7 +22,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ServerScriptService.Modules.Systems.Admin` | Admin tools: AdminService, SaveEdits, MatchAdmin, AdminLog ([Admin tools](ADMIN.md)) |
 | `ReplicatedStorage.Modules.Client.Core.Admin` | Cmdr on the client and the admin panel; its UI is `ServerStorage.AdminUI` |
 | `…Systems.TowerDefense.ShopService` | Unlocks towers, pays Infinite Shards, pass boosts ([Shop](SHOP.md)) |
-| `ReplicatedStorage.Modules.Client.Lobby.Store` / `StoreShop` / `StoreInventory` / `StoreCards` | The shop and the inventory |
+| `ReplicatedStorage.Modules.Client.Lobby.Store` / `StoreShop` / `StoreInventory` / `StoreCards` / `StorePrice` / `StoreConfirm` | The shop and the inventory, [buying](SHOP.md#buying) |
 | `…Systems.TowerDefense.DailyService` | Gives [daily rewards](DAILY.md), saves worn skins, uses up boosts |
 | `ReplicatedStorage.Modules.Client.Lobby.DailyRewards` | The daily rewards screen, its reveal and pop-up |
 | `ReplicatedStorage.Content.TowerDefense.Daily` / `Skins` | The 28 rewards; the tower skins |

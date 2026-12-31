@@ -4,6 +4,16 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Buying takes fewer presses** ([Buying](SHOP.md#buying)): the green UNLOCK under an Infinite card was only a picture, and a locked tower in
+  the inventory said VIEW IN SHOP. Now UNLOCK is a button, the inventory shows the price and sells the tower, and the green price on a
+  shop tile opens Roblox's purchase at once. Pressing a locked tower twice no longer opens the shop.
+- **Shards are never spent without asking:** a popup shows what the player has, the cost and what is left, everywhere an Infinite is unlocked.
+- **Six shop tabs instead of eight:** TOWERS holds Classic, Anime and Superhero.
+- **No more "Infinite yield" warning for a Humanoid** at the start: `AnimationHandler` waited for a character that was already gone, to preload
+  an empty list. All of this checked in Studio on PC with saving off: every tower's price and what its button does, unlocking the
+  Snowballer, cancelling, the tabs, a coin pack's button. Not tried: a phone, a gamepad, a finished Robux purchase.
+- **Locked Infinites are as bright as owned ones** on their cards: the dark tint dulled their art, and the lock and the button already say it.
+  Other locked towers stay dark. Checked in the shop and inventory on PC.
 - **Towers stand further apart, winged ones most** ([Placement](TOWERS.md#placement-and-height)): wings covered the tower next to them. Each
   tower now keeps a circle around it free of others: 3 studs for all six Infinites, 2 for wide weapons (Zarek, Sunkeeper, Moon Reaper),
   1.5 for the rest. While placing, winged and wide towers show it as a ring. Paths and walls are as close as before. Checked in a Studio

@@ -9,8 +9,28 @@
 The lobby's SHOP and TOWERS buttons open one full-screen menu. The shop previews whatever is pressed; the inventory picks
 the towers to bring. Some towers have an **Infinite** version, unlocked with Infinite Shards.
 
-**BACK** is a large pink button at the top left, in the same place in the shop's preview and the profile's CUSTOMIZE page. A
-preview opened from the inventory goes back to the inventory. X closes the whole menu.
+**BACK** is a large pink button at the top left, in the same place in the shop's preview and the profile's CUSTOMIZE page. X closes
+the whole menu.
+
+The shop is one long list. Its tabs are Featured, Infinite, Shards, Passes, Towers and Coins; Towers covers every category (`Tab` in
+`StoreShop`'s `SECTIONS`).
+
+### Buying
+
+A tower can be bought in the shop's preview and in the inventory, with the same button: `Client.Lobby.StorePrice` decides what it says and
+does. The green price on a pack or pass and UNLOCK on an Infinite card work without opening the preview.
+
+| The player | The button says | A press |
+| --- | --- | --- |
+| Can pay with Coins | The price | Buys it |
+| Has too few Coins | The price, gray | Says how many are missing |
+| Has too low a best wave | The price and the wave, gray | Says which wave they reached |
+| Can unlock an Infinite | UNLOCK | Asks first, then unlocks it |
+| Has too few Shards | GET 350 MORE | Opens the Shards packs |
+| Lacks the normal tower first | NEEDS GALAXOR | Shows that tower |
+
+`Client.Lobby.StoreConfirm` asks before Shards are spent (`Root.Confirm` of the menu): what they have, the cost and what is left. It is called in
+`ctx.Unlock` of `Client.Lobby.Store`, so nothing can skip it.
 
 **On a phone** (a menu under 520 px tall) the inventory has its own layout, in `StoreInventory`: three columns, tabs that swipe
 sideways, and a right side placed by `arrangeDetail` with the skins beside the tower. Buttons there aim for 44 px.
@@ -24,7 +44,7 @@ sideways, and a right side placed by `arrangeDetail` with the skins beside the t
 | Saved | `data.Shop`: `Shards`, `Owned`, `Set1` to `Set3`, `Started`, `SeenPasses`, `Unclaimed` (`Shared.ShopData`) |
 | Server | `Systems.TowerDefense.ShopService`; packets `Packets.Lobby.UnlockTower`, `SaveSet`, `SeenPass` and `SeenPack` |
 | Screen | `ReplicatedFirst.UILoader.Store`, templates `Assets.UI.Templates.Store…` and `InfiniteCard` |
-| Client | `Client.Lobby.Store` (opens, sizes, wallet), `StoreShop`, `StoreInventory`, `StoreCards`, `LiveFrame` (the light around Infinite cards) |
+| Client | `Client.Lobby.Store` (opens, sizes, wallet), `StoreShop`, `StoreInventory`, `StoreCards`, `StorePrice` (the buy button), `StoreConfirm` (asks before spending Shards), `LiveFrame` (the light around Infinite cards) |
 
 ## Getting towers
 
