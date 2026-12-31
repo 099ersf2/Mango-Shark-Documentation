@@ -93,14 +93,22 @@ steps). They are the [Anime characters](TOWERS.md#anime-models) in cosmic clothe
 
 | Tower | Theme | Its own effects |
 | --- | --- | --- |
-| Galaxor | Galaxy: crystal wings, a galaxy over his head | Comets, a galaxy that opens behind him at level 5 |
-| Glint | Gray hair and a blue and purple aura for wings. No rocks or comets | Flames of aura from the ground, `FxFlames` |
-| Lagoro | Clouds and a moon, not water. His fist is bigger at level 5 | Mist, `FxMist`, and gold bolts |
+| Galaxor | Galaxy: crystal wings, a galaxy over his head | Comets, a galaxy that opens behind him at level 5, stars and nebula from the wings |
+| Glint | Gray hair and a blue and purple aura for wings. No rocks or comets | Burning wings, flames of aura from the ground, `FxFlames` |
+| Lagoro | Clouds and a moon, not water. His fist is bigger at level 5 | Mist, `FxMist`, gold bolts, also in the wings |
 
 Each card has its own background, border and character: `Back`, `Border`, `Hero` and `Icon` in `ShopArt.Named`. A card with a `Border` skips
 the shared frame, rays and comets. `Border` and `Hero` share one canvas, `ShopArt.CANVAS` times the card, so both reach over its edge. The
 card sits on a lower `ZIndex`, so its border never covers the button of the card above. `Icon` is the picture everywhere else,
 instead of a 3D view.
+
+The cards move piece by piece (`Client.Lobby.LiveArt`). The border and the character are cut into layers in
+`Assets.UI.Templates.InfiniteLive.<tower id>`, and each layer's attributes say how it moves (`Move`: `Flap`, `Spin`, `Bolt`, `Flame` and more),
+so a new card needs no code. `Border` and `Hero` in `ShopArt.Named` are now only the still pictures for a card without layers. Only cards on
+screen move, a locked card dims the character but not the border, and Reduced Motion holds everything still.
+
+Glint's wings in a match are flat parts with a loop of nine flame pictures: `Texture`s with the attribute `Flame`, played by
+`Visuals.Motion`. Every sheet has a mirrored copy, because a `Texture` can't be flipped. `Beat` on a wing makes it beat wider and `Lag` later.
 
 ## Unlock cutscene
 

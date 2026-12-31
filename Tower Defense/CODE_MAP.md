@@ -32,6 +32,7 @@ Where every module lives: the [Game Template](../game-templates/game-template.md
 | `ReplicatedStorage.Modules.Client.Lobby.Leaderboards` | Fills the two boards in the lobby |
 | `ReplicatedStorage.Content.TowerDefense.Profile` / `ProfileArt` | What there is to collect and how; where its art is |
 | `ReplicatedStorage.Modules.Shared.ProfileData` / `TowerDefense.ProfileText` | Saved profile (Scribe fragment); its lists as text |
+| `ReplicatedStorage.Modules.Client.Lobby.LiveArt` | The moving layers of the Anime Infinites' cards |
 | `ReplicatedStorage.Modules.Client.Lobby.LiveFrame` | The rays, comets, embers and halo around Infinite cards and the featured banner |
 | `ReplicatedStorage.Modules.Client.Lobby.InfiniteUnlock` | The [cutscene](SHOP.md#unlock-cutscene) of unlocking an Infinite tower |
 | `ReplicatedStorage.Modules.Client.Lobby.PassUnlock` | The [cutscenes](SHOP.md#pass-cutscenes) of getting VIP, 2X Coins and 2X XP |

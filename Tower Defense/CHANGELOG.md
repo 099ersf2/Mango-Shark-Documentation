@@ -4,6 +4,11 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **Moving cards and wings for the Anime Infinites** ([The Anime Infinites](SHOP.md#the-anime-infinites)): the borders, wings and
+  effects of Galaxor, Glint and Lagoro were still pictures. Now the wings flap, Glint's aura burns, crystals and clouds drift, planets
+  turn, lightning strikes and light runs around the frames. In matches their wings beat wider and give off stars, flames or lightning at
+  every level, and Glint's are moving fire. Checked in Studio on PC with saving off: shop, inventory and all three at level 5 in a match,
+  60 frames a second. Not tried: a phone, many placed at once.
 - **New models and cards for the three Anime Infinites** ([The Anime Infinites](SHOP.md#the-anime-infinites)): Galaxor, Glint and Lagoro
   match their new Anime characters, with wings and effects that grow over five levels. Before, every level looked the same. Each
   card has its own background and border. Checked in Studio on PC with saving off: placing and upgrading to level 5, damage, wings,
