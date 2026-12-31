@@ -4,6 +4,14 @@ Every change, newest first.
 
 ## 2026-12-30
 
+- **The loading screen shows a random Infinite and a random tower**: one of the six Infinites on the left with its wings, orbs and rings
+  moving, one of ten Classic or Anime fighters on the right. Before, it was always a flat Pyromancer picture and the Scout. Both are
+  smaller than before. Checked in Studio on PC: each Infinite and fighter. The front view for Lagoro came after that. Not tried: a phone.
+- **Each Infinite gives a profile picture, border and effect** ([Collecting](PROFILE.md#collecting)). All tower pictures show the new
+  models, and the Infinite picture became an infinity symbol in Bronze, Silver, Gold, Platinum and a rainbow one. The lists scroll now.
+- **Pressing a profile item twice equips it.** Checked in Studio on PC with saving off: equipping the Supernova picture and effect,
+  a locked item staying off, unlocking the Snowballer. That its set then opens was checked in code only. Not tried: a phone, the
+  match enter screen with the new sets.
 - **Buying takes fewer presses** ([Buying](SHOP.md#buying)): the green UNLOCK under an Infinite card was only a picture, and a locked tower in
   the inventory said VIEW IN SHOP. Now UNLOCK is a button, the inventory shows the price and sells the tower, and the green price on a
   shop tile opens Roblox's purchase at once. Pressing a locked tower twice no longer opens the shop.

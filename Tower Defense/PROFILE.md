@@ -15,7 +15,7 @@ best run.
 | | |
 | --- | --- |
 | What there is to collect | `ReplicatedStorage.Content.TowerDefense.Profile` |
-| Its art | `ReplicatedStorage.Content.TowerDefense.ProfileArt`; sources in `Tower Defense/UI Mockups/profile` (`fx.py`, `export.py`, `export2.py`) |
+| Its art | `ReplicatedStorage.Content.TowerDefense.ProfileArt`; sources in `Tower Defense/UI Mockups/profile` (`fx.py`, `portraits.py`, `borders3d.py`, `infinity.py`, `export.py`, `export2.py`, `export3.py`) |
 | Saved | `data.Profile` (`Shared.ProfileData`); the two lists in it are read and written by `Shared.TowerDefense.ProfileText` |
 | Server | `Systems.TowerDefense.ProfileService`; packet `Packets.Lobby.WearProfile` |
 | Screen | `ReplicatedFirst.UILoader.Profile`, templates `ProfilePortrait`, `ProfileTile`, `ProfileRun` in `Assets.UI.Templates` |
@@ -28,15 +28,28 @@ best run.
 
 | | Free | VIP | Daily rewards | Playing |
 | --- | --- | --- | --- | --- |
-| Pictures (15) | Scout, Harvest, Snowday | Golden Gunner, Royal Sniper | Neon 3, Candy 10, Sunkeeper 15, Moon Reaper 24 | Firestarter: 1 win. Heavy: 10 wins. On Air: wave 30. Infinite: wave 50. Blue Fire: 10K defeated. Commander: 50K defeated |
-| Borders (10) | Starter, Chrome | Gold Crown | Neon 5, Cosmic 12, Frozen 17, Broken Rift 22, Diamond Crown 28 | Slimed: 1K defeated. Champion: 10 wins |
-| Effects (10) | None, Stardust | Liquid Gold, Prism | Black Hole 6, Blizzard 13, Krackle 18, Rift Storm 26 | Thunder: 25 wins. Slime Flood: 5K defeated |
+| Pictures (25) | Scout, Harvest, Snowday | Golden Gunner, Royal Sniper | Neon 3, Candy 10, Sunkeeper 15, Moon Reaper 24 | Firestarter: 1 win. Heavy: 10 wins. On Air: wave 30. Infinity symbol: Bronze wave 50, Silver 75, Gold 100, Platinum 150, Infinite 200. Blue Fire: 10K defeated. Commander: 50K defeated |
+| Borders (16) | Starter, Chrome | Gold Crown | Neon 5, Cosmic 12, Frozen 17, Broken Rift 22, Diamond Crown 28 | Slimed: 1K defeated. Champion: 10 wins |
+| Effects (16) | None, Stardust | Liquid Gold, Prism | Black Hole 6, Blizzard 13, Krackle 18, Rift Storm 26 | Thunder: 25 wins. Slime Flood: 5K defeated |
+
+**Every Infinite tower brings a set**: a picture, a border and an effect with moving wings. They are there as soon as the tower is unlocked,
+in whichever way, and the popup before unlocking says so.
+
+| Tower | Its set |
+| --- | --- |
+| Infinite Pyromancer | Supernova |
+| Infinite Minigunner | Eclipse |
+| Infinite Snowballer | Absolute Zero |
+| Infinite Galaxor, Glint, Lagoro | Named after the tower |
 
 - The number behind a daily one is its day. It comes on top of that day's normal reward, and the card shows it in the corner.
-- **Owning is not saved.** `Profile.Has` works it out from VIP, the rewards claimed, wins, best wave and enemies defeated. So a new
+- **Owning is not saved.** `Profile.Has` works it out from VIP, the rewards claimed, wins, best wave, enemies defeated and towers unlocked. So a new
   item is at once there for everyone who already earned it, and changing a requirement can also take one away.
 - Only what is worn is saved. The server checks that the player has it before saving.
-- Pressing a locked one still shows it on the card.
+- Pressing one shows it on the card, also when it is locked. Pressing it again, or EQUIP, puts it on if the player has it.
+- The Bronze symbol has the id `inf`, which was the only infinity picture before, so saves keep working. The Infinite one is a white
+  picture; the game colors it with a moving rainbow (`Rainbow`).
+- Pictures show the towers' current models. Harvest, Commander, Sunkeeper and Moon Reaper keep their old art: those models weren't remade.
 
 To add one: an entry in `Profile.LISTS` and its art in `ProfileArt`. A day of the daily rewards can give one item at most.
 
