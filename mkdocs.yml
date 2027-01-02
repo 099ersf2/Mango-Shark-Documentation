@@ -306,6 +306,20 @@ nav:
           - Performance: Iron Man Suits/PERFORMANCE.md
           - Security: Iron Man Suits/SECURITY.md
           - Changelog: Iron Man Suits/CHANGELOG.md
+  - Racing Game:
+      - Overview: Racing Game/index.md
+      - Get started:
+          - Claude project context: Racing Game/CLAUDE.md
+          - Code map: Racing Game/CODE_MAP.md
+          - Adding content: Racing Game/ADDING_CONTENT.md
+          - Next steps: Racing Game/NEXT_STEPS.md
+      - Systems:
+          - Driving: Racing Game/DRIVING.md
+          - Garage and parts: Racing Game/GARAGE.md
+          - UI: Racing Game/UI.md
+      - Reference:
+          - Design decisions: Racing Game/DECISIONS.md
+          - Changelog: Racing Game/CHANGELOG.md
   - Game templates:
       - game-templates/index.md
       - Game Template asset: game-templates/game-template.md

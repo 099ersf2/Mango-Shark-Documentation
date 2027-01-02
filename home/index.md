@@ -12,6 +12,7 @@ systems that can be dropped into any of them.
 | **Van Game** (working title) | A co-op road trip for up to four friends: fill a van with goods, sell them from town to town, fend off robbers, drive 26 miles | [Van Game overview](Van%20Game/index.md) |
 | **Iron Man [Suits]** | A hero fighting game: seven powers with their own abilities and finishers, against other players, robots or a hero bot of your choice | [Iron Man [Suits] overview](Iron%20Man%20Suits/index.md) |
 | **Tower Defense** | A co-op tower defense game: towers on three height levels, upgrades and abilities, endless waves with bosses | [Tower Defense overview](Tower%20Defense/index.md) |
+| **Racing Game** (working title) | A driving game: real-feeling cars that are easy to drive, with a tuning garage and a test track | [Racing Game overview](Racing%20Game/index.md) |
 
 New games get their own folder at the top of this repository; [New game docs](game-templates/new-game-docs.md) says how.
 
@@ -41,6 +42,7 @@ Both are also kept, ready to save again, in the Gun Game place under `ServerStor
 | Van Game | `Van Game/` | The same for the van road trip |
 | Iron Man [Suits] | `Iron Man Suits/` | The same for the hero fighting game |
 | Tower Defense | `Tower Defense/` | The same for the tower defense game |
+| Racing Game | `Racing Game/` | The same for the racing game |
 | Game templates | `game-templates/` | The Game Template asset, and the docs layout a new game copies |
 | Separate systems | `systems/` | Drop-in assets that work in any game built on the template |
 

@@ -12,7 +12,7 @@ import os
 
 from mkdocs.structure.files import File
 
-ROOTS = ["Gun Game", "Christmas Game", "Van Game", "Iron Man Suits", "Tower Defense", "game-templates", "systems"]
+ROOTS = ["Gun Game", "Christmas Game", "Van Game", "Iron Man Suits", "Tower Defense", "Racing Game", "game-templates", "systems"]
 
 
 def on_config(config):
