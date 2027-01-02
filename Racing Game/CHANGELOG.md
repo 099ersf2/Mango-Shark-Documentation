@@ -2,6 +2,11 @@
 
 Every change, newest first.
 
+## Sounds without code
+
+- **Every car and menu sound** is now a Sound object in `ReplicatedStorage.Assets.Sounds` ([Sounds](SOUNDS.md)). Ids, volumes and speeds
+  are the same as before. Checked without playing; not heard in a playtest yet.
+
 ## 2027-01-01, broadcast driving screen and the Ridgeback
 
 - **Driving screen redrawn** in the approved broadcast look, with a map ([UI](UI.md#screens)). Checked in a Studio playtest on desktop

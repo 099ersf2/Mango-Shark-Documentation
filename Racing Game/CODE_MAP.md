@@ -2,7 +2,7 @@
 
 | Where | Modules |
 | --- | --- |
-| `Content.Vehicles` | `Cars`, `Engines`, `Mods` (slots and parts), `Tuning` (numbers, stats, rating), `Sounds`, `TrackMap` (the map's roads) |
+| `Content.Vehicles` | `Cars`, `Engines`, `Mods` (slots and parts), `Tuning` (numbers, stats, rating), `Sounds` (finds the Sound objects in `Assets.Sounds.Cars`), `TrackMap` (the map's roads) |
 | `Shared.Vehicles` | `VehicleSim` (physics), `VehicleData` (saved fields), `SeatTiming`, `GarageBays` |
 | `Shared.Packets.Vehicles` | Control, Exit, Recover, Mod, Notice, Event |
 | `Shared.UnreliablePackets.Vehicles` | CarState, about 12 times a second |

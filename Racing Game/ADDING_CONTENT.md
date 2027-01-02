@@ -28,6 +28,10 @@ picture and the power curve all come from the numbers.
 
 Add a line to `STYLES` in `CarTools.WheelBuilder`, run `BuildAll()`, then add the name to the `Wheels` slot.
 
+## A sound
+
+See [Sounds](SOUNDS.md).
+
 ## The track and the garage
 
 `CarTools.TrackBuilder` and `CarTools.GarageBuilder` build `workspace.TestTrack`. Building again replaces it.

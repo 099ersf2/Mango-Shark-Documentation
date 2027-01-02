@@ -316,6 +316,7 @@ nav:
       - Systems:
           - Driving: Racing Game/DRIVING.md
           - Garage and parts: Racing Game/GARAGE.md
+          - Sounds: Racing Game/SOUNDS.md
           - UI: Racing Game/UI.md
       - Reference:
           - Design decisions: Racing Game/DECISIONS.md

@@ -11,6 +11,7 @@ keyboard, gamepad and touch. Maps, races and money come later.
 | [Driving](DRIVING.md) | Physics, controls, cameras, seats, what the server checks |
 | [Garage and parts](GARAGE.md) | The garage menu, every part slot, class rating, power curve |
 | [Adding content](ADDING_CONTENT.md) | New cars, parts, engines and wheels |
+| [Sounds](SOUNDS.md) | Change any sound without code |
 | [UI](UI.md) | The approved look, and what was rejected |
 | [Code map](CODE_MAP.md) | Where every module lives |
 | [CLAUDE.md](CLAUDE.md) | Rules for AI agents |
