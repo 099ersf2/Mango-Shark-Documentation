@@ -20,6 +20,7 @@ They are in `BUTTONS` and `AXES` in `Client.Vehicles.DriveInput`; key hints on s
 | --- | --- | --- |
 | Gas, brake, steer | W, S, A and D | R2, L2, left stick |
 | Handbrake, clutch | Space, Left Shift | A, X |
+| Nitrous, with a kit (hold) | Left Shift; Left Ctrl with a clutch | X; L3 with a clutch |
 | Shift up, down | E, Q | R1, L1 |
 | Camera, lights, exit | V, L, F | B, D-pad up, Y |
 | Signals, hazards, horn | Z and X, B, H | D-pad left and right, D-pad down, L3 |
@@ -38,6 +39,18 @@ the horizon calm: bumps move the car, not the view.
 
 Nothing see-through shows behind a windshield, because it is Roblox's Glass material. Anything on the road that must be seen from
 inside, like the racing arrows, has to be solid.
+
+## Nitrous
+
+Fit a kit in the garage, then hold the button. It also presses the gas. The bar under the speed shows what is left; the tank fills
+while you drive, in 20 seconds. Each kit's `Push` and `Time` are in `Content.Vehicles.Mods`, and `NitrousRefill` and `NitrousTop` in
+`Tuning.FEEL`. It pushes the body, not the wheels, so it never spins the tires, and fades out 12% above the car's own top speed.
+
+| Kit | Push | Lasts |
+| --- | --- | --- |
+| Street | 15 | 3 s |
+| Twin | 18 | 6 s |
+| Race | 28 | 4.5 s |
 
 ## Staying upright
 

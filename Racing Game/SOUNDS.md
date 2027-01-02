@@ -12,7 +12,7 @@ Keep the names: the game finds sounds by name. The folders are only for sorting.
 
 | Folder | Sounds |
 | --- | --- |
-| `Cars.Engine` | Engine, Growl, Bass, Spool, Start, Stall, BlowOff, Pop |
+| `Cars.Engine` | Engine, Growl, Bass, Spool, Start, Stall, BlowOff, Pop, Nitrous |
 | `Cars.Driving` | Road, Skid, Wind, Land |
 | `Cars.Gears` | Shift, Clutch, ShiftBark, Grind |
 | `Cars.Doors` | DoorOpen, DoorShut, LidOpen, LidShut |

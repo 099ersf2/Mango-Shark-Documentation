@@ -2,6 +2,12 @@
 
 Every change, newest first.
 
+## 2027-01-01, nitrous works
+
+- **Hold Left Shift for nitrous** in a car with a kit ([Driving](DRIVING.md)). Before, the bottles were only for looks.
+- It has a bar on the driving screen, blue flames, a hiss and a wider view.
+- Checked in Edit mode: speed, time and top speed for the three kits. The button, bar, flames and sound were not seen in a playtest.
+
 ## 2027-01-01, no more flipping, music, gear sounds
 
 - **Cars stay on their wheels** after hitting a guardrail at speed ([Driving](DRIVING.md)).

@@ -12,6 +12,8 @@
 
 ## Not checked
 
+- Nitrous in a playtest: its button on each device, the bar, the flames, the hiss, and other players seeing them.
+
 - In a playtest: hitting guardrails at top speed, the music, and how loud the gear shift and clutch are.
 
 - Racing with two real players: the invite, both cars on the grid, the gap, the rematch. The race card on a phone.
