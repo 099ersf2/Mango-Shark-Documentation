@@ -12,6 +12,8 @@
 
 ## Not checked
 
+- In a playtest: hitting guardrails at top speed, the music, and how loud the gear shift and clutch are.
+
 - Racing with two real players: the invite, both cars on the grid, the gap, the rematch. The race card on a phone.
 
 - Racing line and lap clock: a real phone, a gamepad, a live server, and full laps on Speedway and Street Circuit.

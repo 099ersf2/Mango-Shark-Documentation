@@ -39,6 +39,11 @@ the horizon calm: bumps move the car, not the view.
 Nothing see-through shows behind a windshield, because it is Roblox's Glass material. Anything on the road that must be seen from
 inside, like the racing arrows, has to be solid.
 
+## Staying upright
+
+A hit on a guardrail can throw one side of a car up. Past 7 degrees of lean, more than any corner causes, `VehicleSim` pushes it back
+level. The `UPRIGHT_` numbers at its top set when and how hard.
+
 ## The map
 
 The driving screen draws the road nearest to the car, from the points in `Content.Vehicles.TrackMap`. They are the same points

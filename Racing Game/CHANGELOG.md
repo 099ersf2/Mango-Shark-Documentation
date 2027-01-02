@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2027-01-01, no more flipping, music, gear sounds
+
+- **Cars stay on their wheels** after hitting a guardrail at speed ([Driving](DRIVING.md)).
+- **Music** plays from `Assets.Music` ([Sounds](SOUNDS.md)).
+- **Gear shift and clutch** are separate sounds, and automatics never play the clutch.
+- Checked in Edit mode: the driving code step by step with three cars, and that every recording loads. Not checked in a playtest.
+
 ## 2027-01-01, racing a friend, steering and camera
 
 - **Race a friend** on any circuit ([Racing a friend](RACES.md)).
