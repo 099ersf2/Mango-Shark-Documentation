@@ -25,9 +25,19 @@ They are in `BUTTONS` and `AXES` in `Client.Vehicles.DriveInput`; key hints on s
 | Signals, hazards, horn | Z and X, B, H | D-pad left and right, D-pad down, L3 |
 | More switches: gearbox, engine, reset | T opens the list; M, I, R | |
 | Garage (parked in the bay) | G | Select |
+| Race a friend (outside the bay) | J | Select |
 
 Touch has steering (further out turns more), pedals (higher on the gas is more), a drift button, and shift and clutch buttons
 with a manual.
+
+## Steering and camera
+
+The wheel follows the keys like a soft spring (`quick` in `steering`, in `VehicleSim`), so it starts and stops turning gently. The chase
+view does the same behind the car (`FOLLOW` in `Client.Vehicles.VehicleCamera`; higher is tighter). First person, hood and bumper keep
+the horizon calm: bumps move the car, not the view.
+
+Nothing see-through shows behind a windshield, because it is Roblox's Glass material. Anything on the road that must be seen from
+inside, like the racing arrows, has to be solid.
 
 ## The map
 

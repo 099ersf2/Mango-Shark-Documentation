@@ -2,6 +2,15 @@
 
 Every change, newest first.
 
+## 2027-01-01, racing a friend, steering and camera
+
+- **Race a friend** on any circuit ([Racing a friend](RACES.md)).
+- **Arrows show in first person**, and on the raised part of the test circuit, where they were under the road.
+- **Steering** starts and stops gently, stability control no longer jolts, and automatic gear changes keep pulling.
+- **Camera**: follows smoothly, tilts and shakes less, and widens less at speed.
+- Checked in Studio: steering, both cameras, and a race with one driver from the lights to the result. The invite, two real drivers, the
+  gap between them and the phone layout were not tried.
+
 ## 2027-01-01, racing line and lap times
 
 - **Colored arrows** show the fastest way round every circuit and when to brake, worked out for the car you drive.

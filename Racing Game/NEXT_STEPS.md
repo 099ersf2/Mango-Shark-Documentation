@@ -12,6 +12,8 @@
 
 ## Not checked
 
+- Racing with two real players: the invite, both cars on the grid, the gap, the rematch. The race card on a phone.
+
 - Racing line and lap clock: a real phone, a gamepad, a live server, and full laps on Speedway and Street Circuit.
 
 - The Mustang: switching to it in the garage, other engines under its hood, its turn signals, crash damage, its ride height after the
