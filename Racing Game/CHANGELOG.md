@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2027-01-01, broadcast driving screen and the Ridgeback
+
+- **Driving screen redrawn** in the approved broadcast look, with a map ([UI](UI.md#screens)). Checked in a Studio playtest on desktop
+  and at phone size.
+- **The Ridgeback**, an original muscle coupe, is modelled ([Adding content](ADDING_CONTENT.md#a-car)). Its setup tool passed a dry run
+  with stand-in blocks; the real model is not imported or driven yet.
+
 ## 2027-01-01, new driving and garage screens
 
 - **New look** for the driving screen and the garage menu, for desktop and phone ([UI](UI.md)).

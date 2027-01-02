@@ -1,5 +1,9 @@
 # Next steps
 
+## To do
+
+- Import `ridgeback.fbx` and run `CarTools.RidgebackSetup`. Then check its doors, seats, hood, engine and lights in a playtest.
+
 ## To fix
 
 - The second car carries a real brand's name and badge. Give it an original name before publishing.

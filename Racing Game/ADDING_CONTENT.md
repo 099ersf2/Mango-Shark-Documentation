@@ -9,6 +9,10 @@ Tools are in `ServerStorage.CarTools` and run in Edit mode from the command bar.
    parts it needs.
 2. Copy an entry in `Content.Vehicles.Cars` and give it the same name.
 
+Smooth cars are modelled in Blender. The Ridgeback, an original muscle coupe, is the example: `ridgeback.py` makes
+`ridgeback.fbx`, the 3D Importer brings it in, and `CarTools.RidgebackSetup` turns it into a car and adds its entry. Meshes are named
+`<Panel>__<Look>`, and four small Mark cubes give the size and direction.
+
 Use original names and shapes, no real brands.
 
 ## A part

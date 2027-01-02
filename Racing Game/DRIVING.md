@@ -29,6 +29,11 @@ They are in `BUTTONS` and `AXES` in `Client.Vehicles.DriveInput`; key hints on s
 Touch has steering (further out turns more), pedals (higher on the gas is more), a drift button, and shift and clutch buttons
 with a manual.
 
+## The map
+
+The driving screen draws the road nearest to the car, from the points in `Content.Vehicles.TrackMap`. They are the same points
+`CarTools.TrackBuilder` builds from, so change both together.
+
 ## Seats
 
 Doors have prompts. `SeatTiming` holds how long getting in takes; `CarPose` moves the character, and `CarVisuals` the doors,

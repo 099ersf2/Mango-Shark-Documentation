@@ -9,14 +9,16 @@ Approved 2027-01-01, after studying F1 and Forza. The colors and fonts are `CarK
 - **Builder Extended** for the car's name, gear, speed and big numbers; **Builder Sans** for everything else.
 - **White key caps** show the keys of the device in use.
 - **Real parts** as pictures and **real numbers** in the curve and bars.
-- The middle stays clear for the car. Nothing pops up there while driving: switching the gearbox shows a small word by the dial.
+- The middle stays clear for the car. Nothing pops up there while driving: switching the gearbox lights up its word beside the gear.
 
-Rejected: the first HUD and garage menu (a thin arc and plain lists), and a garage menu with labels pointing at the car's parts.
+Rejected: a dark round dial with chunky blocks ("not professional enough"), the first HUD and garage menu (a thin arc and plain lists), and a garage menu with labels pointing at the car's parts.
 
 ## Screens
 
-- **Driving** (`DriveHud`): rev lights around a big gear and the speed, with thin brake and gas bars. Bottom right, or top right
-  on touch. Key hints bottom left; "More" opens the rest.
+- **Driving** (`DriveHud`), the "broadcast" look, like a race on TV: the gear in a slanted white box, a big speed, a thin slanted
+  strip of rev lights, and a brake and a gas line under it. No panel, only a soft shade. Bottom right, or top right on touch.
+  Bottom left is a map of the road you are on ([Driving](DRIVING.md#the-map)). Key hints slide away while driving and come back
+  when you stand still or press More.
 - **Garage** (`GarageMenu`): name, tabs and rating on top, slots left, parts along the bottom, comparison right, keys at the foot.
 
 ## Sizes
