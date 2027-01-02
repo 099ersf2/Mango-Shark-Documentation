@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2027-01-01, the Mustang
+
+- **A third car**, modelled in Blender, with its own engine, wheels, trunk and optional spoiler. Its logos are separate parts
+  ([Adding content](ADDING_CONTENT.md#a-car)).
+- **Spoilers can be models** ([A spoiler](ADDING_CONTENT.md#a-spoiler)).
+- Checked in a Studio playtest: getting in, driving and the live gauges. The ride height was lowered afterwards and not driven again.
+
 ## Sounds without code
 
 - **Every car and menu sound** is now a Sound object in `ReplicatedStorage.Assets.Sounds` ([Sounds](SOUNDS.md)). Ids, volumes and speeds
