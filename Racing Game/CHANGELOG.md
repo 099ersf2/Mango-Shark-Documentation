@@ -2,6 +2,13 @@
 
 Every change, newest first.
 
+## 2027-01-02, a driving coach, driving fixed
+
+- **The coach** studies each lap and shows which turns cost time and why ([Driving coach](COACH.md)).
+- **Driving works again.** The nitrous update had stopped the controls from turning on.
+- Checked in Studio: planned mistakes on every circuit with three cars (278 of 295 named correctly, before the last small fixes), two
+  pretend laps through the real screen, and that the game starts without errors. Not driven in a playtest.
+
 ## 2027-01-01, nitrous works
 
 - **Hold Left Shift for nitrous** in a car with a kit ([Driving](DRIVING.md)). Before, the bottles were only for looks.

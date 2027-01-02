@@ -8,7 +8,7 @@
 | `Shared.UnreliablePackets.Vehicles` | CarState, about 12 times a second |
 | `Shared.PlayerSettings.Vehicles` | The driving settings |
 | `Systems.Vehicles` | `VehicleService` (cars, seats, parts, checks), `CarAssembler`, `EngineFactory`, `PartPictures`, `CarBreakage`, `LapTimes` (checks and saves laps), `Races` (racing a friend) |
-| `Client.Vehicles` | `CarClient` (state of every car), `DriveInput`, `Driver`, `CarVisuals`, `CarPose`, `VehicleCamera`, `VehicleAudio`, `CarHaptics`, `CarKit` (UI pieces), `DriveHud`, `RacingLine`, `LapTimer`, `RaceScreen`, `GarageMenu` |
+| `Client.Vehicles` | `CarClient` (state of every car), `DriveInput`, `Driver`, `CarVisuals`, `CarPose`, `VehicleCamera`, `VehicleAudio`, `CarHaptics`, `CarKit` (UI pieces), `DriveHud`, `RacingLine`, `LapTimer`, `RaceScreen`, `Coach`, `GarageMenu` |
 | `ServerStorage.CarTools` | `CarBuilder`, `Shapes`, `WheelBuilder`, `TrackBuilder`, `GarageBuilder`, `PorscheSetup`, `RidgebackSetup`, `MustangSetup` (imported cars) |
 | `ServerStorage.Vehicles` | The built cars and wheels |
 

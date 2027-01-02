@@ -12,6 +12,8 @@
 
 ## Not checked
 
+- Driving after the 2027-01-02 fix, and the coach on a real lap: its tips, the red band, and that it remembers after rejoining.
+
 - Nitrous in a playtest: its button on each device, the bar, the flames, the hiss, and other players seeing them.
 
 - In a playtest: hitting guardrails at top speed, the music, and how loud the gear shift and clutch are.

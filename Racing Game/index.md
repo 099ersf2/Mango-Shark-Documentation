@@ -11,6 +11,7 @@ keyboard, gamepad and touch. Maps, races and money come later.
 | [Driving](DRIVING.md) | Physics, controls, cameras, seats, what the server checks |
 | [Garage and parts](GARAGE.md) | The garage menu, every part slot, class rating, power curve |
 | [Adding content](ADDING_CONTENT.md) | New cars, parts, engines and wheels |
+| [Driving coach](COACH.md) | What each turn costs you, and why |
 | [Racing a friend](RACES.md) | Invites, the start, places and results |
 | [Racing line and lap times](LAPS.md) | The colored arrows, the lap clock and saved bests |
 | [Sounds](SOUNDS.md) | Change any sound without code |
