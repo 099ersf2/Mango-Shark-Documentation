@@ -2,6 +2,14 @@
 
 Every change, newest first.
 
+## 2027-01-01, racing line and lap times
+
+- **Colored arrows** show the fastest way round every circuit and when to brake, worked out for the car you drive.
+- **A lap clock** compares you with your best lap as you go, and saves the best on each circuit ([Racing line and lap times](LAPS.md)).
+- The test circuit has a painted start line.
+- Checked in Studio with a robot driver: full laps on the test circuit and Hill Climb, saving, going off the road and the wrong way. The
+  new Sound objects gave no errors in those drives, but nobody listened to them.
+
 ## 2027-01-01, the Mustang
 
 - **A third car**, modelled in Blender, with its own engine, wheels, trunk and optional spoiler. Its logos are separate parts

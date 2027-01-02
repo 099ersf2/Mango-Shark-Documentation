@@ -12,6 +12,8 @@
 
 ## Not checked
 
+- Racing line and lap clock: a real phone, a gamepad, a live server, and full laps on Speedway and Street Circuit.
+
 - The Mustang: switching to it in the garage, other engines under its hood, its turn signals, crash damage, its ride height after the
   last change, and its speed on a phone (about 244,000 triangles).
 

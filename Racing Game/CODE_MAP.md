@@ -3,12 +3,12 @@
 | Where | Modules |
 | --- | --- |
 | `Content.Vehicles` | `Cars`, `Engines`, `Mods` (slots and parts), `Tuning` (numbers, stats, rating), `Sounds` (finds the Sound objects in `Assets.Sounds.Cars`), `TrackMap` (the map's roads) |
-| `Shared.Vehicles` | `VehicleSim` (physics), `VehicleData` (saved fields), `SeatTiming`, `GarageBays` |
-| `Shared.Packets.Vehicles` | Control, Exit, Recover, Mod, Notice, Event |
+| `Shared.Vehicles` | `VehicleSim` (physics), `VehicleData` (saved fields), `SeatTiming`, `GarageBays`, `Circuits` (tracks, racing line, corner speeds) |
+| `Shared.Packets.Vehicles` | Control, Exit, Recover, Mod, Lap, Notice, Event |
 | `Shared.UnreliablePackets.Vehicles` | CarState, about 12 times a second |
 | `Shared.PlayerSettings.Vehicles` | The driving settings |
-| `Systems.Vehicles` | `VehicleService` (cars, seats, parts, checks), `CarAssembler`, `EngineFactory`, `PartPictures`, `CarBreakage` |
-| `Client.Vehicles` | `CarClient` (state of every car), `DriveInput`, `Driver`, `CarVisuals`, `CarPose`, `VehicleCamera`, `VehicleAudio`, `CarHaptics`, `CarKit` (UI pieces), `DriveHud`, `GarageMenu` |
+| `Systems.Vehicles` | `VehicleService` (cars, seats, parts, checks), `CarAssembler`, `EngineFactory`, `PartPictures`, `CarBreakage`, `LapTimes` (checks and saves laps) |
+| `Client.Vehicles` | `CarClient` (state of every car), `DriveInput`, `Driver`, `CarVisuals`, `CarPose`, `VehicleCamera`, `VehicleAudio`, `CarHaptics`, `CarKit` (UI pieces), `DriveHud`, `RacingLine`, `LapTimer`, `GarageMenu` |
 | `ServerStorage.CarTools` | `CarBuilder`, `Shapes`, `WheelBuilder`, `TrackBuilder`, `GarageBuilder`, `PorscheSetup`, `RidgebackSetup`, `MustangSetup` (imported cars) |
 | `ServerStorage.Vehicles` | The built cars and wheels |
 
